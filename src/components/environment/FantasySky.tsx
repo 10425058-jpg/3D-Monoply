@@ -81,19 +81,20 @@ function SkySurface({quality,cloudSource}:{quality:EnvironmentQuality;cloudSourc
     }
   });
   return <group>
-  <mesh ref={ref} name="kingdom-sky" scale={245} frustumCulled={false} renderOrder={-1000} raycast={()=>{}}>
+  {/* Fill the remaining clear-depth samples after opaque world geometry.
+      The transparent atmosphere still composites over the same sky. */}
+  <mesh ref={ref} name="kingdom-sky" scale={245} frustumCulled={false} renderOrder={1000} raycast={()=>{}}>
     <sphereGeometry args={[1,48,24]} />
-    <shaderMaterial side={THREE.BackSide} depthWrite={false} depthTest={false} uniforms={uniforms} toneMapped={false}
-      vertexShader="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}"
+    <shaderMaterial side={THREE.BackSide} depthWrite={false} uniforms={uniforms} toneMapped={false}
+      vertexShader="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w;}"
       fragmentShader="uniform sampler2D uSky;varying vec2 vUv;void main(){gl_FragColor=texture2D(uSky,vUv);}" />
   </mesh>
-  {/* Resolve the small solar disc at screen resolution. This opaque, depth-free
-      patch draws before the board; expensive colour math covers only the sun. */}
-  <mesh ref={sunRef} name="kingdom-sun-disc" renderOrder={-999} raycast={()=>{}}>
+  {/* Resolve the small solar disc over the sky at the same clear depth. */}
+  <mesh ref={sunRef} name="kingdom-sun-disc" renderOrder={1001} raycast={()=>{}}>
     <planeGeometry args={[230*Math.tan(SUN_ANGULAR_RADIUS)*2.5,230*Math.tan(SUN_ANGULAR_RADIUS)*2.5]} />
-    <shaderMaterial uniforms={sunUniforms} depthWrite={false} depthTest={false}
+    <shaderMaterial uniforms={sunUniforms} depthWrite={false}
       vertexShader={`varying vec3 vDirection;void main(){vec4 world=modelMatrix*vec4(position,1.);
-        vDirection=world.xyz-cameraPosition;gl_Position=projectionMatrix*viewMatrix*world;}`}
+        vDirection=world.xyz-cameraPosition;gl_Position=projectionMatrix*viewMatrix*world;gl_Position.z=gl_Position.w;}`}
       fragmentShader={`uniform sampler2D uSky;uniform vec3 uSun;uniform float uCosRadius;uniform float uRadiusSq;
         varying vec3 vDirection;void main(){vec3 d=normalize(vDirection);float sd=dot(d,uSun);
           float edge=max(fwidth(sd),.000001),disc=smoothstep(uCosRadius-edge,uCosRadius+edge,sd);

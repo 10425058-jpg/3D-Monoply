@@ -55,8 +55,10 @@ async function withGame(viewport, reduced, test) {
 const radius = pose => Math.hypot(...pose.position.map((value, axis) => value - pose.target[axis]));
 
 async function settledPose(read, frames) {
+  const deadline = performance.now() + 6_000;
   let previous = await read();
-  for (let attempt = 0; attempt < 30; attempt++) {
+  // Damping settles in elapsed time. A fixed frame budget expires sooner on high-refresh displays.
+  while (performance.now() < deadline) {
     await frames(3);
     const current = await read();
     if (current.position.every((value, index) => value === previous.position[index])) return current;

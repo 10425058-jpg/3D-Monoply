@@ -1,0 +1,1270 @@
+{
+  "quality": "high",
+  "before": {
+    "images": {
+      "01-overview": {
+        "camera": {
+          "position": [
+            -7.853451300749917,
+            66.74066500323904,
+            33.54120835149428
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": true,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4520,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.520000000000001,
+          "waterfall-right": 3.520000000000001,
+          "waterfall-hamlet-0": 3.520000000000001,
+          "waterfall-hamlet-1": 3.520000000000001,
+          "waterfall-hamlet-2": 3.520000000000001,
+          "cascade-royal-island-citadel-0": 3.520000000000001,
+          "cascade-royal-island-citadel-1": 3.520000000000001,
+          "cascade-royal-island-citadel-2": 3.520000000000001,
+          "cascade-sky-windmill-0": 3.520000000000001,
+          "cascade-sky-windmill-1": 3.520000000000001,
+          "cascade-sky-windmill-2": 3.520000000000001,
+          "cascade-sky-garden-0": 3.520000000000001,
+          "cascade-sky-garden-1": 3.520000000000001,
+          "cascade-sky-garden-2": 3.520000000000001,
+          "cascade-sky-garden-3": 3.520000000000001
+        },
+        "fountain": 3.520000000000001
+      },
+      "02-castle": {
+        "camera": {
+          "position": [
+            10.999999999999998,
+            12.000000000000004,
+            14.999999999999998
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            2.2,
+            -1
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005,
+          "cascade-royal-island-citadel-0": 3.5800000000000005,
+          "cascade-royal-island-citadel-1": 3.5800000000000005,
+          "cascade-royal-island-citadel-2": 3.5800000000000005,
+          "cascade-sky-windmill-0": 3.5800000000000005,
+          "cascade-sky-windmill-1": 3.5800000000000005,
+          "cascade-sky-windmill-2": 3.5800000000000005,
+          "cascade-sky-garden-0": 3.5800000000000005,
+          "cascade-sky-garden-1": 3.5800000000000005,
+          "cascade-sky-garden-2": 3.5800000000000005,
+          "cascade-sky-garden-3": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "03-tokens-on-go": {
+        "camera": {
+          "position": [
+            13,
+            15,
+            18
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            9.6,
+            0.4,
+            9.6
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005,
+          "cascade-royal-island-citadel-0": 3.5800000000000005,
+          "cascade-royal-island-citadel-1": 3.5800000000000005,
+          "cascade-royal-island-citadel-2": 3.5800000000000005,
+          "cascade-sky-windmill-0": 3.5800000000000005,
+          "cascade-sky-windmill-1": 3.5800000000000005,
+          "cascade-sky-windmill-2": 3.5800000000000005,
+          "cascade-sky-garden-0": 3.5800000000000005,
+          "cascade-sky-garden-1": 3.5800000000000005,
+          "cascade-sky-garden-2": 3.5800000000000005,
+          "cascade-sky-garden-3": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "04-floating-islands-waterfalls": {
+        "camera": {
+          "position": [
+            -7.0000000000000036,
+            -10,
+            9
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            -30,
+            -30,
+            -18
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005,
+          "cascade-royal-island-citadel-0": 3.5800000000000005,
+          "cascade-royal-island-citadel-1": 3.5800000000000005,
+          "cascade-royal-island-citadel-2": 3.5800000000000005,
+          "cascade-sky-windmill-0": 3.5800000000000005,
+          "cascade-sky-windmill-1": 3.5800000000000005,
+          "cascade-sky-windmill-2": 3.5800000000000005,
+          "cascade-sky-garden-0": 3.5800000000000005,
+          "cascade-sky-garden-1": 3.5800000000000005,
+          "cascade-sky-garden-2": 3.5800000000000005,
+          "cascade-sky-garden-3": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "08-late-game": {
+        "camera": {
+          "position": [
+            0,
+            32,
+            32
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005,
+          "cascade-royal-island-citadel-0": 3.5800000000000005,
+          "cascade-royal-island-citadel-1": 3.5800000000000005,
+          "cascade-royal-island-citadel-2": 3.5800000000000005,
+          "cascade-sky-windmill-0": 3.5800000000000005,
+          "cascade-sky-windmill-1": 3.5800000000000005,
+          "cascade-sky-windmill-2": 3.5800000000000005,
+          "cascade-sky-garden-0": 3.5800000000000005,
+          "cascade-sky-garden-1": 3.5800000000000005,
+          "cascade-sky-garden-2": 3.5800000000000005,
+          "cascade-sky-garden-3": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "05-dice-rolling": {
+        "camera": {
+          "position": [
+            6,
+            7,
+            14.000000000000004
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.8,
+            4.2
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4860,
+        "phase": "ROLLING",
+        "waterfalls": {
+          "waterfall-left": 3.86,
+          "waterfall-right": 3.86,
+          "waterfall-hamlet-0": 3.86,
+          "waterfall-hamlet-1": 3.86,
+          "waterfall-hamlet-2": 3.86,
+          "cascade-royal-island-citadel-0": 3.86,
+          "cascade-royal-island-citadel-1": 3.86,
+          "cascade-royal-island-citadel-2": 3.86,
+          "cascade-sky-windmill-0": 3.86,
+          "cascade-sky-windmill-1": 3.86,
+          "cascade-sky-windmill-2": 3.86,
+          "cascade-sky-garden-0": 3.86,
+          "cascade-sky-garden-1": 3.86,
+          "cascade-sky-garden-2": 3.86,
+          "cascade-sky-garden-3": 3.86
+        },
+        "fountain": 3.86
+      },
+      "06-token-moving": {
+        "camera": {
+          "position": [
+            9,
+            6.999999999999999,
+            21
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            6,
+            0.5,
+            9.6
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 5350,
+        "phase": "MOVING",
+        "waterfalls": {
+          "waterfall-left": 4.3500000000000005,
+          "waterfall-right": 4.3500000000000005,
+          "waterfall-hamlet-0": 4.3500000000000005,
+          "waterfall-hamlet-1": 4.3500000000000005,
+          "waterfall-hamlet-2": 4.3500000000000005,
+          "cascade-royal-island-citadel-0": 4.3500000000000005,
+          "cascade-royal-island-citadel-1": 4.3500000000000005,
+          "cascade-royal-island-citadel-2": 4.3500000000000005,
+          "cascade-sky-windmill-0": 4.3500000000000005,
+          "cascade-sky-windmill-1": 4.3500000000000005,
+          "cascade-sky-windmill-2": 4.3500000000000005,
+          "cascade-sky-garden-0": 4.3500000000000005,
+          "cascade-sky-garden-1": 4.3500000000000005,
+          "cascade-sky-garden-2": 4.3500000000000005,
+          "cascade-sky-garden-3": 4.3500000000000005
+        },
+        "fountain": 4.3500000000000005
+      },
+      "07-property-construction": {
+        "camera": {
+          "position": [
+            -1.9999999999999998,
+            6,
+            17
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            -3.5,
+            0.5,
+            9.9
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 6580,
+        "phase": "END_TURN",
+        "waterfalls": {
+          "waterfall-left": 5.579999999999999,
+          "waterfall-right": 5.579999999999999,
+          "waterfall-hamlet-0": 5.579999999999999,
+          "waterfall-hamlet-1": 5.579999999999999,
+          "waterfall-hamlet-2": 5.579999999999999,
+          "cascade-royal-island-citadel-0": 5.579999999999999,
+          "cascade-royal-island-citadel-1": 5.579999999999999,
+          "cascade-royal-island-citadel-2": 5.579999999999999,
+          "cascade-sky-windmill-0": 5.579999999999999,
+          "cascade-sky-windmill-1": 5.579999999999999,
+          "cascade-sky-windmill-2": 5.579999999999999,
+          "cascade-sky-garden-0": 5.579999999999999,
+          "cascade-sky-garden-1": 5.579999999999999,
+          "cascade-sky-garden-2": 5.579999999999999,
+          "cascade-sky-garden-3": 5.579999999999999
+        },
+        "fountain": 5.579999999999999
+      },
+      "09-classic-houses-hotels": {
+        "camera": {
+          "position": [
+            7.000000000000002,
+            7,
+            20
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            1,
+            0.5,
+            10
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 6900,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 5.8999999999999995,
+          "waterfall-right": 5.8999999999999995,
+          "waterfall-hamlet-0": 5.8999999999999995,
+          "waterfall-hamlet-1": 5.8999999999999995,
+          "waterfall-hamlet-2": 5.8999999999999995,
+          "cascade-royal-island-citadel-0": 5.8999999999999995,
+          "cascade-royal-island-citadel-1": 5.8999999999999995,
+          "cascade-royal-island-citadel-2": 5.8999999999999995,
+          "cascade-sky-windmill-0": 5.8999999999999995,
+          "cascade-sky-windmill-1": 5.8999999999999995,
+          "cascade-sky-windmill-2": 5.8999999999999995,
+          "cascade-sky-garden-0": 5.8999999999999995,
+          "cascade-sky-garden-1": 5.8999999999999995,
+          "cascade-sky-garden-2": 5.8999999999999995,
+          "cascade-sky-garden-3": 5.8999999999999995
+        },
+        "fountain": 5.8999999999999995
+      },
+      "10-sunset-horizon": {
+        "camera": {
+          "position": [
+            44,
+            -11.999999999999996,
+            42.99999999999999
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            45.5,
+            -29.5,
+            -7
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 6900,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 5.8999999999999995,
+          "waterfall-right": 5.8999999999999995,
+          "waterfall-hamlet-0": 5.8999999999999995,
+          "waterfall-hamlet-1": 5.8999999999999995,
+          "waterfall-hamlet-2": 5.8999999999999995,
+          "cascade-royal-island-citadel-0": 5.8999999999999995,
+          "cascade-royal-island-citadel-1": 5.8999999999999995,
+          "cascade-royal-island-citadel-2": 5.8999999999999995,
+          "cascade-sky-windmill-0": 5.8999999999999995,
+          "cascade-sky-windmill-1": 5.8999999999999995,
+          "cascade-sky-windmill-2": 5.8999999999999995,
+          "cascade-sky-garden-0": 5.8999999999999995,
+          "cascade-sky-garden-1": 5.8999999999999995,
+          "cascade-sky-garden-2": 5.8999999999999995,
+          "cascade-sky-garden-3": 5.8999999999999995
+        },
+        "fountain": 5.8999999999999995
+      },
+      "11-volume-through-cloud-deck": {
+        "camera": {
+          "position": [
+            13.999999999999998,
+            -31,
+            27.999999999999993
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            -77,
+            -7
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 6900,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 5.8999999999999995,
+          "waterfall-right": 5.8999999999999995,
+          "waterfall-hamlet-0": 5.8999999999999995,
+          "waterfall-hamlet-1": 5.8999999999999995,
+          "waterfall-hamlet-2": 5.8999999999999995,
+          "cascade-royal-island-citadel-0": 5.8999999999999995,
+          "cascade-royal-island-citadel-1": 5.8999999999999995,
+          "cascade-royal-island-citadel-2": 5.8999999999999995,
+          "cascade-sky-windmill-0": 5.8999999999999995,
+          "cascade-sky-windmill-1": 5.8999999999999995,
+          "cascade-sky-windmill-2": 5.8999999999999995,
+          "cascade-sky-garden-0": 5.8999999999999995,
+          "cascade-sky-garden-1": 5.8999999999999995,
+          "cascade-sky-garden-2": 5.8999999999999995,
+          "cascade-sky-garden-3": 5.8999999999999995
+        },
+        "fountain": 5.8999999999999995
+      }
+    },
+    "shadowPasses": {
+      "stationary": 0,
+      "camera-only": 0,
+      "dice": 4,
+      "movement": 7,
+      "construction": 4,
+      "landmark": 1
+    },
+    "upgradeTransfers": [
+      {
+        "id": 1,
+        "fromId": 0,
+        "toId": null,
+        "amount": 100,
+        "pieces": [
+          100
+        ]
+      },
+      {
+        "id": 2,
+        "fromId": 0,
+        "toId": null,
+        "amount": 50,
+        "pieces": [
+          50
+        ]
+      }
+    ],
+    "hiddenFrames": 0
+  },
+  "after": {
+    "images": {
+      "01-overview": {
+        "camera": {
+          "position": [
+            -7.853451300749917,
+            66.74066500323904,
+            33.54120835149428
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": true,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4520,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.520000000000001,
+          "waterfall-right": 3.520000000000001,
+          "waterfall-hamlet-0": 3.520000000000001,
+          "waterfall-hamlet-1": 3.520000000000001,
+          "waterfall-hamlet-2": 3.520000000000001,
+          "cascade-royal-island-citadel-0": 3.520000000000001,
+          "cascade-royal-island-citadel-1": 3.520000000000001,
+          "cascade-royal-island-citadel-2": 3.520000000000001,
+          "cascade-sky-windmill-0": 3.520000000000001,
+          "cascade-sky-windmill-1": 3.520000000000001,
+          "cascade-sky-windmill-2": 3.520000000000001,
+          "cascade-sky-garden-0": 3.520000000000001,
+          "cascade-sky-garden-1": 3.520000000000001,
+          "cascade-sky-garden-2": 3.520000000000001,
+          "cascade-sky-garden-3": 3.520000000000001
+        },
+        "fountain": 3.520000000000001
+      },
+      "02-castle": {
+        "camera": {
+          "position": [
+            10.999999999999998,
+            12.000000000000004,
+            14.999999999999998
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            2.2,
+            -1
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005,
+          "cascade-royal-island-citadel-0": 3.5800000000000005,
+          "cascade-royal-island-citadel-1": 3.5800000000000005,
+          "cascade-royal-island-citadel-2": 3.5800000000000005,
+          "cascade-sky-windmill-0": 3.5800000000000005,
+          "cascade-sky-windmill-1": 3.5800000000000005,
+          "cascade-sky-windmill-2": 3.5800000000000005,
+          "cascade-sky-garden-0": 3.5800000000000005,
+          "cascade-sky-garden-1": 3.5800000000000005,
+          "cascade-sky-garden-2": 3.5800000000000005,
+          "cascade-sky-garden-3": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "03-tokens-on-go": {
+        "camera": {
+          "position": [
+            13,
+            15,
+            18
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            9.6,
+            0.4,
+            9.6
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005,
+          "cascade-royal-island-citadel-0": 3.5800000000000005,
+          "cascade-royal-island-citadel-1": 3.5800000000000005,
+          "cascade-royal-island-citadel-2": 3.5800000000000005,
+          "cascade-sky-windmill-0": 3.5800000000000005,
+          "cascade-sky-windmill-1": 3.5800000000000005,
+          "cascade-sky-windmill-2": 3.5800000000000005,
+          "cascade-sky-garden-0": 3.5800000000000005,
+          "cascade-sky-garden-1": 3.5800000000000005,
+          "cascade-sky-garden-2": 3.5800000000000005,
+          "cascade-sky-garden-3": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "04-floating-islands-waterfalls": {
+        "camera": {
+          "position": [
+            -7.0000000000000036,
+            -10,
+            9
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            -30,
+            -30,
+            -18
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005,
+          "cascade-royal-island-citadel-0": 3.5800000000000005,
+          "cascade-royal-island-citadel-1": 3.5800000000000005,
+          "cascade-royal-island-citadel-2": 3.5800000000000005,
+          "cascade-sky-windmill-0": 3.5800000000000005,
+          "cascade-sky-windmill-1": 3.5800000000000005,
+          "cascade-sky-windmill-2": 3.5800000000000005,
+          "cascade-sky-garden-0": 3.5800000000000005,
+          "cascade-sky-garden-1": 3.5800000000000005,
+          "cascade-sky-garden-2": 3.5800000000000005,
+          "cascade-sky-garden-3": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "08-late-game": {
+        "camera": {
+          "position": [
+            0,
+            32,
+            32
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005,
+          "cascade-royal-island-citadel-0": 3.5800000000000005,
+          "cascade-royal-island-citadel-1": 3.5800000000000005,
+          "cascade-royal-island-citadel-2": 3.5800000000000005,
+          "cascade-sky-windmill-0": 3.5800000000000005,
+          "cascade-sky-windmill-1": 3.5800000000000005,
+          "cascade-sky-windmill-2": 3.5800000000000005,
+          "cascade-sky-garden-0": 3.5800000000000005,
+          "cascade-sky-garden-1": 3.5800000000000005,
+          "cascade-sky-garden-2": 3.5800000000000005,
+          "cascade-sky-garden-3": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "05-dice-rolling": {
+        "camera": {
+          "position": [
+            6,
+            7,
+            14.000000000000004
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.8,
+            4.2
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4860,
+        "phase": "ROLLING",
+        "waterfalls": {
+          "waterfall-left": 3.86,
+          "waterfall-right": 3.86,
+          "waterfall-hamlet-0": 3.86,
+          "waterfall-hamlet-1": 3.86,
+          "waterfall-hamlet-2": 3.86,
+          "cascade-royal-island-citadel-0": 3.86,
+          "cascade-royal-island-citadel-1": 3.86,
+          "cascade-royal-island-citadel-2": 3.86,
+          "cascade-sky-windmill-0": 3.86,
+          "cascade-sky-windmill-1": 3.86,
+          "cascade-sky-windmill-2": 3.86,
+          "cascade-sky-garden-0": 3.86,
+          "cascade-sky-garden-1": 3.86,
+          "cascade-sky-garden-2": 3.86,
+          "cascade-sky-garden-3": 3.86
+        },
+        "fountain": 3.86
+      },
+      "06-token-moving": {
+        "camera": {
+          "position": [
+            9,
+            6.999999999999999,
+            21
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            6,
+            0.5,
+            9.6
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 5350,
+        "phase": "MOVING",
+        "waterfalls": {
+          "waterfall-left": 4.3500000000000005,
+          "waterfall-right": 4.3500000000000005,
+          "waterfall-hamlet-0": 4.3500000000000005,
+          "waterfall-hamlet-1": 4.3500000000000005,
+          "waterfall-hamlet-2": 4.3500000000000005,
+          "cascade-royal-island-citadel-0": 4.3500000000000005,
+          "cascade-royal-island-citadel-1": 4.3500000000000005,
+          "cascade-royal-island-citadel-2": 4.3500000000000005,
+          "cascade-sky-windmill-0": 4.3500000000000005,
+          "cascade-sky-windmill-1": 4.3500000000000005,
+          "cascade-sky-windmill-2": 4.3500000000000005,
+          "cascade-sky-garden-0": 4.3500000000000005,
+          "cascade-sky-garden-1": 4.3500000000000005,
+          "cascade-sky-garden-2": 4.3500000000000005,
+          "cascade-sky-garden-3": 4.3500000000000005
+        },
+        "fountain": 4.3500000000000005
+      },
+      "07-property-construction": {
+        "camera": {
+          "position": [
+            -1.9999999999999998,
+            6,
+            17
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            -3.5,
+            0.5,
+            9.9
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 6580,
+        "phase": "END_TURN",
+        "waterfalls": {
+          "waterfall-left": 5.579999999999999,
+          "waterfall-right": 5.579999999999999,
+          "waterfall-hamlet-0": 5.579999999999999,
+          "waterfall-hamlet-1": 5.579999999999999,
+          "waterfall-hamlet-2": 5.579999999999999,
+          "cascade-royal-island-citadel-0": 5.579999999999999,
+          "cascade-royal-island-citadel-1": 5.579999999999999,
+          "cascade-royal-island-citadel-2": 5.579999999999999,
+          "cascade-sky-windmill-0": 5.579999999999999,
+          "cascade-sky-windmill-1": 5.579999999999999,
+          "cascade-sky-windmill-2": 5.579999999999999,
+          "cascade-sky-garden-0": 5.579999999999999,
+          "cascade-sky-garden-1": 5.579999999999999,
+          "cascade-sky-garden-2": 5.579999999999999,
+          "cascade-sky-garden-3": 5.579999999999999
+        },
+        "fountain": 5.579999999999999
+      },
+      "09-classic-houses-hotels": {
+        "camera": {
+          "position": [
+            7.000000000000002,
+            7,
+            20
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            1,
+            0.5,
+            10
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 6900,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 5.8999999999999995,
+          "waterfall-right": 5.8999999999999995,
+          "waterfall-hamlet-0": 5.8999999999999995,
+          "waterfall-hamlet-1": 5.8999999999999995,
+          "waterfall-hamlet-2": 5.8999999999999995,
+          "cascade-royal-island-citadel-0": 5.8999999999999995,
+          "cascade-royal-island-citadel-1": 5.8999999999999995,
+          "cascade-royal-island-citadel-2": 5.8999999999999995,
+          "cascade-sky-windmill-0": 5.8999999999999995,
+          "cascade-sky-windmill-1": 5.8999999999999995,
+          "cascade-sky-windmill-2": 5.8999999999999995,
+          "cascade-sky-garden-0": 5.8999999999999995,
+          "cascade-sky-garden-1": 5.8999999999999995,
+          "cascade-sky-garden-2": 5.8999999999999995,
+          "cascade-sky-garden-3": 5.8999999999999995
+        },
+        "fountain": 5.8999999999999995
+      },
+      "10-sunset-horizon": {
+        "camera": {
+          "position": [
+            44,
+            -11.999999999999996,
+            42.99999999999999
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            45.5,
+            -29.5,
+            -7
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 6900,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 5.8999999999999995,
+          "waterfall-right": 5.8999999999999995,
+          "waterfall-hamlet-0": 5.8999999999999995,
+          "waterfall-hamlet-1": 5.8999999999999995,
+          "waterfall-hamlet-2": 5.8999999999999995,
+          "cascade-royal-island-citadel-0": 5.8999999999999995,
+          "cascade-royal-island-citadel-1": 5.8999999999999995,
+          "cascade-royal-island-citadel-2": 5.8999999999999995,
+          "cascade-sky-windmill-0": 5.8999999999999995,
+          "cascade-sky-windmill-1": 5.8999999999999995,
+          "cascade-sky-windmill-2": 5.8999999999999995,
+          "cascade-sky-garden-0": 5.8999999999999995,
+          "cascade-sky-garden-1": 5.8999999999999995,
+          "cascade-sky-garden-2": 5.8999999999999995,
+          "cascade-sky-garden-3": 5.8999999999999995
+        },
+        "fountain": 5.8999999999999995
+      },
+      "11-volume-through-cloud-deck": {
+        "camera": {
+          "position": [
+            13.999999999999998,
+            -31,
+            27.999999999999993
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            -77,
+            -7
+          ]
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1.0000000298023224,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 6900,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 5.8999999999999995,
+          "waterfall-right": 5.8999999999999995,
+          "waterfall-hamlet-0": 5.8999999999999995,
+          "waterfall-hamlet-1": 5.8999999999999995,
+          "waterfall-hamlet-2": 5.8999999999999995,
+          "cascade-royal-island-citadel-0": 5.8999999999999995,
+          "cascade-royal-island-citadel-1": 5.8999999999999995,
+          "cascade-royal-island-citadel-2": 5.8999999999999995,
+          "cascade-sky-windmill-0": 5.8999999999999995,
+          "cascade-sky-windmill-1": 5.8999999999999995,
+          "cascade-sky-windmill-2": 5.8999999999999995,
+          "cascade-sky-garden-0": 5.8999999999999995,
+          "cascade-sky-garden-1": 5.8999999999999995,
+          "cascade-sky-garden-2": 5.8999999999999995,
+          "cascade-sky-garden-3": 5.8999999999999995
+        },
+        "fountain": 5.8999999999999995
+      }
+    },
+    "shadowPasses": {
+      "stationary": 0,
+      "camera-only": 0,
+      "dice": 4,
+      "movement": 7,
+      "construction": 4,
+      "landmark": 1
+    },
+    "upgradeTransfers": [
+      {
+        "id": 1,
+        "fromId": 0,
+        "toId": null,
+        "amount": 100,
+        "pieces": [
+          100
+        ]
+      },
+      {
+        "id": 2,
+        "fromId": 0,
+        "toId": null,
+        "amount": 50,
+        "pieces": [
+          50
+        ]
+      }
+    ],
+    "hiddenFrames": 0
+  },
+  "pixels": {
+    "01-overview": {
+      "hashes": [
+        "6d40c3093920761cf4e279b1d5fc5128aaabd95370b99edd9af52368b0c03288",
+        "69df2048d30f7ed6cf880e60ad91ebbec053ca00708cdd112ac376c7ade437a7"
+      ],
+      "changedPixels": 212,
+      "aboveThree": 5,
+      "maxChannelDelta": 12
+    },
+    "02-castle": {
+      "hashes": [
+        "5f31bf38bba4d471407e655717569033cbc765d87d23ad4e8784e2c51e0c5f51",
+        "50fae0d868d2b7cb92898154f233bf0dca33b2f1f0c9d9302d8d561b13732d3a"
+      ],
+      "changedPixels": 57,
+      "aboveThree": 0,
+      "maxChannelDelta": 1
+    },
+    "03-tokens-on-go": {
+      "hashes": [
+        "34850339a68ed41097966327f1e618507699870bd07339602c8d871d58f3b02f",
+        "2f4288d4b7bf93c21ae115fe75390112c22b660f21ba757e31e41fea8bf19a61"
+      ],
+      "changedPixels": 18,
+      "aboveThree": 0,
+      "maxChannelDelta": 1
+    },
+    "04-floating-islands-waterfalls": {
+      "hashes": [
+        "dc5cc92f2003d9036040ac5bb05ed3d0f5ae329b469fb49df411e8593b5c70d4",
+        "f2b9c05bc861f3f3b7373a35388a481b9b8f77f2b68f7c417ee51f21cdb292e4"
+      ],
+      "changedPixels": 176,
+      "aboveThree": 0,
+      "maxChannelDelta": 1
+    },
+    "08-late-game": {
+      "hashes": [
+        "2b7109b4a9c1313717787dfee42b0f63bed4539d9832778f786010cba220bfc8",
+        "9c4aed9dfe9aca77991ab3e37b8e7fe84868dc7baae806ab6997b6c0439f206b"
+      ],
+      "changedPixels": 417,
+      "aboveThree": 4,
+      "maxChannelDelta": 5
+    },
+    "05-dice-rolling": {
+      "hashes": [
+        "a809083e47737db3e960b5099f45a2d60e3bf8792eb6ad14ee3eecc384f3a461",
+        "db1cc0fca15e520189a1599092f426f3bd602fbf4fb775dc236052d788b2b011"
+      ],
+      "changedPixels": 17,
+      "aboveThree": 0,
+      "maxChannelDelta": 1
+    },
+    "06-token-moving": {
+      "hashes": [
+        "b5146aa3276ff45551997d8fb896d507c01e2d3397ef727b4431795e80924c14",
+        "3da2dd2d4d4c7917d0340b693e4117597e4b352ecf626071c85ffd5ead1a5100"
+      ],
+      "changedPixels": 14,
+      "aboveThree": 0,
+      "maxChannelDelta": 1
+    },
+    "07-property-construction": {
+      "hashes": [
+        "9bcf36cca4344db82e013267004918d26e27b917d5ba63c176ba530bf8cf38c6",
+        "f3e882de9834b0334dd9ba5102382b69cecc2894fe30be5b02e5d5ea8658638e"
+      ],
+      "changedPixels": 14,
+      "aboveThree": 0,
+      "maxChannelDelta": 1
+    },
+    "09-classic-houses-hotels": {
+      "hashes": [
+        "4da534118205c37a74cdcfef939885678761d9014cea9dbe5f2cc9382440a7b2",
+        "195cce64c8a3edb01611b98480d91c2b106e240b4af94fa67c6e705143c005c2"
+      ],
+      "changedPixels": 5,
+      "aboveThree": 0,
+      "maxChannelDelta": 1
+    },
+    "10-sunset-horizon": {
+      "hashes": [
+        "693b0c72982c5c7838a28cb2289ba30eb6dee0934341e3f26b2f0f1062febebe",
+        "d562e1f6b176e8d06eb85a1d9b61ccb55512e26770fce569f41558543d6c0fc4"
+      ],
+      "changedPixels": 223,
+      "aboveThree": 0,
+      "maxChannelDelta": 1
+    },
+    "11-volume-through-cloud-deck": {
+      "hashes": [
+        "312879c8338bbfec2e636ab6a9cfc165fdb899f0d406182cc03085ae5c5cd593",
+        "312879c8338bbfec2e636ab6a9cfc165fdb899f0d406182cc03085ae5c5cd593"
+      ],
+      "changedPixels": 0,
+      "aboveThree": 0,
+      "maxChannelDelta": 0
+    }
+  }
+}

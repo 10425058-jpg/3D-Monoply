@@ -1,0 +1,1221 @@
+{
+  "startedAt": "2026-11-28T14:56:09.854Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "quality": "balanced",
+  "url": "http://127.0.0.1:4370",
+  "seconds": 5,
+  "build": "before",
+  "variants": [
+    {
+      "variant": "d3d11-headed",
+      "headless": false,
+      "legacyTimer": false,
+      "windows": [
+        {
+          "scenario": "frame",
+          "summary": {
+            "frames": 7,
+            "fps": 1.593008966363673,
+            "cpuP50": 3.2999999970197678,
+            "gpuP50": 198.38804,
+            "draws": {
+              "mountains": 8,
+              "islets": 8,
+              "waterfallSheets": 56,
+              "waterfallSpray": 64,
+              "cloudDeck": 8,
+              "cloudBanks": 8
+            },
+            "shadowPasses": 0,
+            "sync": {
+              "calls": 0,
+              "ms": 0
+            }
+          },
+          "wallMs": 5015.20000000298,
+          "samples": [
+            {
+              "frameMs": 580,
+              "renderCpuMs": 4.700000002980232,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 200.20000000298023,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 268.59999999403954,
+              "renderCpuMs": 2.8999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 1723.0999999940395,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 1036.1000000089407,
+              "renderCpuMs": 4.199999988079071,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 294.8999999910593,
+              "renderCpuMs": 3.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 291.30000001192093,
+              "renderCpuMs": 3.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            }
+          ],
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "camera": {
+            "position": [
+              0,
+              25.999999999999996,
+              36.00000000000001
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.7,
+              0
+            ]
+          },
+          "sync": {
+            "calls": 0,
+            "ms": 0
+          },
+          "gpu": {
+            "frames": 8,
+            "timer": true,
+            "disjoint": false,
+            "draws": {
+              "mountains": 8,
+              "islets": 8,
+              "waterfallSheets": 56,
+              "waterfallSpray": 64,
+              "cloudDeck": 8,
+              "cloudBanks": 8
+            },
+            "shadowPasses": 0,
+            "droppedQueries": 0,
+            "samples": [
+              148.27111,
+              198.38804
+            ]
+          }
+        },
+        {
+          "scenario": "cloudDeck",
+          "summary": {
+            "frames": 7,
+            "fps": 1.67914028017775,
+            "cpuP50": 3.2999999970197678,
+            "gpuP50": 0.38196,
+            "draws": {
+              "mountains": 8,
+              "islets": 8,
+              "waterfallSheets": 56,
+              "waterfallSpray": 64,
+              "cloudDeck": 8,
+              "cloudBanks": 8
+            },
+            "shadowPasses": 0,
+            "sync": {
+              "calls": 0,
+              "ms": 0
+            }
+          },
+          "wallMs": 5002.29999999702,
+          "samples": [
+            {
+              "frameMs": 83.79999999701977,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 284.30000001192093,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 1098,
+              "renderCpuMs": 3.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 973.1999999880791,
+              "renderCpuMs": 4,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 1028.800000011921,
+              "renderCpuMs": 3.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 341.59999999403954,
+              "renderCpuMs": 2.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 359.09999999403954,
+              "renderCpuMs": 3.6000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            }
+          ],
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "camera": {
+            "position": [
+              0,
+              25.999999999999996,
+              36.00000000000001
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.7,
+              0
+            ]
+          },
+          "sync": {
+            "calls": 0,
+            "ms": 0
+          },
+          "gpu": {
+            "frames": 8,
+            "timer": true,
+            "disjoint": false,
+            "draws": {
+              "mountains": 8,
+              "islets": 8,
+              "waterfallSheets": 56,
+              "waterfallSpray": 64,
+              "cloudDeck": 8,
+              "cloudBanks": 8
+            },
+            "shadowPasses": 0,
+            "droppedQueries": 0,
+            "samples": [
+              0.35924,
+              0.38196
+            ]
+          }
+        },
+        {
+          "scenario": "cloudBanks",
+          "summary": {
+            "frames": 11,
+            "fps": 2.5700934579439254,
+            "cpuP50": 3,
+            "gpuP50": 0.34316,
+            "draws": {
+              "mountains": 12,
+              "islets": 12,
+              "waterfallSheets": 84,
+              "waterfallSpray": 96,
+              "cloudDeck": 12,
+              "cloudBanks": 12
+            },
+            "shadowPasses": 0,
+            "sync": {
+              "calls": 0,
+              "ms": 0
+            }
+          },
+          "wallMs": 5013,
+          "samples": [
+            {
+              "frameMs": 137.6000000089407,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 329.59999999403954,
+              "renderCpuMs": 2.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 333,
+              "renderCpuMs": 3.1000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 387.70000000298023,
+              "renderCpuMs": 3.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 285.3999999910593,
+              "renderCpuMs": 4.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 464.5,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 365.5,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 351.70000000298023,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 977.9000000059605,
+              "renderCpuMs": 2.800000011920929,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 318.20000000298023,
+              "renderCpuMs": 3.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 328.8999999910593,
+              "renderCpuMs": 2.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            }
+          ],
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "camera": {
+            "position": [
+              0,
+              25.999999999999996,
+              36.00000000000001
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.7,
+              0
+            ]
+          },
+          "sync": {
+            "calls": 0,
+            "ms": 0
+          },
+          "gpu": {
+            "frames": 12,
+            "timer": true,
+            "disjoint": false,
+            "draws": {
+              "mountains": 12,
+              "islets": 12,
+              "waterfallSheets": 84,
+              "waterfallSpray": 96,
+              "cloudDeck": 12,
+              "cloudBanks": 12
+            },
+            "shadowPasses": 0,
+            "droppedQueries": 0,
+            "samples": [
+              0.269,
+              0.39584,
+              0.34316
+            ]
+          }
+        },
+        {
+          "scenario": "mountains",
+          "summary": {
+            "frames": 13,
+            "fps": 2.7173345038808128,
+            "cpuP50": 2.7999999970197678,
+            "gpuP50": 0.56364,
+            "draws": {
+              "mountains": 14,
+              "islets": 14,
+              "waterfallSheets": 98,
+              "waterfallSpray": 112,
+              "cloudDeck": 14,
+              "cloudBanks": 14
+            },
+            "shadowPasses": 0,
+            "sync": {
+              "calls": 0,
+              "ms": 0
+            }
+          },
+          "wallMs": 5009.20000000298,
+          "samples": [
+            {
+              "frameMs": 69.79999999701977,
+              "renderCpuMs": 3.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 205.3999999910593,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 931.1000000089407,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 305.59999999403954,
+              "renderCpuMs": 2.6000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 378.5,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 358.29999999701977,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 380.30000001192093,
+              "renderCpuMs": 3.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 418.5,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 361.59999999403954,
+              "renderCpuMs": 3.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 400.59999999403954,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 436.6000000089407,
+              "renderCpuMs": 3.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 301.5,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 236.29999999701977,
+              "renderCpuMs": 3.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            }
+          ],
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "camera": {
+            "position": [
+              0,
+              25.999999999999996,
+              36.00000000000001
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.7,
+              0
+            ]
+          },
+          "sync": {
+            "calls": 0,
+            "ms": 0
+          },
+          "gpu": {
+            "frames": 14,
+            "timer": true,
+            "disjoint": false,
+            "draws": {
+              "mountains": 14,
+              "islets": 14,
+              "waterfallSheets": 98,
+              "waterfallSpray": 112,
+              "cloudDeck": 14,
+              "cloudBanks": 14
+            },
+            "shadowPasses": 0,
+            "droppedQueries": 1,
+            "samples": [
+              0.56364,
+              0.62548,
+              0.55628
+            ]
+          }
+        },
+        {
+          "scenario": "islets",
+          "summary": {
+            "frames": 4,
+            "fps": 1.0692042447425552,
+            "cpuP50": 3,
+            "gpuP50": 0.0188,
+            "draws": {
+              "mountains": 5,
+              "islets": 5,
+              "waterfallSheets": 35,
+              "waterfallSpray": 40,
+              "cloudDeck": 5,
+              "cloudBanks": 5
+            },
+            "shadowPasses": 0,
+            "sync": {
+              "calls": 0,
+              "ms": 0
+            }
+          },
+          "wallMs": 5006.29999999702,
+          "samples": [
+            {
+              "frameMs": 1058.2999999970198,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 267.6000000089407,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 1142,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            },
+            {
+              "frameMs": 1273.199999988079,
+              "renderCpuMs": 4.200000002980232,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 242
+            }
+          ],
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "camera": {
+            "position": [
+              0,
+              25.999999999999996,
+              36.00000000000001
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.7,
+              0
+            ]
+          },
+          "sync": {
+            "calls": 0,
+            "ms": 0
+          },
+          "gpu": {
+            "frames": 5,
+            "timer": true,
+            "disjoint": false,
+            "draws": {
+              "mountains": 5,
+              "islets": 5,
+              "waterfallSheets": 35,
+              "waterfallSpray": 40,
+              "cloudDeck": 5,
+              "cloudBanks": 5
+            },
+            "shadowPasses": 0,
+            "droppedQueries": 1,
+            "samples": [
+              0.0188
+            ]
+          }
+        },
+        {
+          "scenario": "waterfallSheets",
+          "summary": {
+            "frames": 8,
+            "fps": 1.6601299051681593,
+            "cpuP50": 1.300000011920929,
+            "gpuP50": 0.34252,
+            "draws": {
+              "mountains": 9,
+              "islets": 9,
+              "waterfallSheets": 45,
+              "waterfallSpray": 63,
+              "cloudDeck": 9,
+              "cloudBanks": 9
+            },
+            "shadowPasses": 0,
+            "sync": {
+              "calls": 0,
+              "ms": 0
+            }
+          },
+          "wallMs": 5011.79999999702,
+          "samples": [
+            {
+              "frameMs": 2004.3999999910593,
+              "renderCpuMs": 1.2000000029802322,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 208.1000000089407,
+              "renderCpuMs": 1.6000000089406967,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 667.0999999940395,
+              "renderCpuMs": 1.300000011920929,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 199.5,
+              "renderCpuMs": 1.2000000029802322,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 299.29999999701977,
+              "renderCpuMs": 1.2999999970197678,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 870.2999999970198,
+              "renderCpuMs": 1.2000000029802322,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 386,
+              "renderCpuMs": 1.699999988079071,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 184.20000000298023,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            }
+          ],
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "camera": {
+            "position": [
+              -40,
+              -7,
+              9.000000000000004
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              -31,
+              -28,
+              -17
+            ]
+          },
+          "sync": {
+            "calls": 0,
+            "ms": 0
+          },
+          "gpu": {
+            "frames": 9,
+            "timer": true,
+            "disjoint": false,
+            "draws": {
+              "mountains": 9,
+              "islets": 9,
+              "waterfallSheets": 45,
+              "waterfallSpray": 63,
+              "cloudDeck": 9,
+              "cloudBanks": 9
+            },
+            "shadowPasses": 0,
+            "droppedQueries": 9,
+            "samples": [
+              0.34252,
+              0.00988
+            ]
+          }
+        },
+        {
+          "scenario": "waterfallSpray",
+          "summary": {
+            "frames": 14,
+            "fps": 3.074895673182517,
+            "cpuP50": 2.2000000029802322,
+            "gpuP50": 0.08768,
+            "draws": {
+              "mountains": 15,
+              "islets": 15,
+              "waterfallSheets": 75,
+              "waterfallSpray": 105,
+              "cloudDeck": 15,
+              "cloudBanks": 15
+            },
+            "shadowPasses": 0,
+            "sync": {
+              "calls": 0,
+              "ms": 0
+            }
+          },
+          "wallMs": 5003.0999999940395,
+          "samples": [
+            {
+              "frameMs": 185.59999999403954,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 279.29999999701977,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 325.5,
+              "renderCpuMs": 1.8999999910593033,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 95.1000000089407,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 181,
+              "renderCpuMs": 1.3999999910593033,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 902.2000000029802,
+              "renderCpuMs": 1,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 299.69999998807907,
+              "renderCpuMs": 2.300000011920929,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 253,
+              "renderCpuMs": 1.8999999910593033,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 247.30000001192093,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 916.1999999880791,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 201.70000000298023,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 217.5,
+              "renderCpuMs": 2.7000000029802322,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 218.29999999701977,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            },
+            {
+              "frameMs": 230.6000000089407,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 94,
+              "triangles": 225430,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 243
+            }
+          ],
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "camera": {
+            "position": [
+              -40,
+              -7,
+              9.000000000000004
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              -31,
+              -28,
+              -17
+            ]
+          },
+          "sync": {
+            "calls": 0,
+            "ms": 0
+          },
+          "gpu": {
+            "frames": 15,
+            "timer": true,
+            "disjoint": false,
+            "draws": {
+              "mountains": 15,
+              "islets": 15,
+              "waterfallSheets": 75,
+              "waterfallSpray": 105,
+              "cloudDeck": 15,
+              "cloudBanks": 15
+            },
+            "shadowPasses": 0,
+            "droppedQueries": 0,
+            "samples": [
+              66.35224,
+              0.08768,
+              0.08136,
+              0.07608
+            ]
+          }
+        }
+      ],
+      "gpu": {
+        "devices": [
+          {
+            "vendorId": 4098,
+            "deviceId": 5710,
+            "subSysId": 2151028650,
+            "revision": 216,
+            "vendorString": "",
+            "deviceString": "AMD Radeon(TM) 610M",
+            "driverVendor": "AMD",
+            "driverVersion": "32.0.21030.34003"
+          },
+          {
+            "vendorId": 4318,
+            "deviceId": 11609,
+            "subSysId": 2151028650,
+            "revision": 161,
+            "vendorString": "",
+            "deviceString": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "driverVendor": "",
+            "driverVersion": "32.0.16.1074"
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "subSysId": 0,
+            "revision": 0,
+            "vendorString": "",
+            "deviceString": "Microsoft Basic Render Driver",
+            "driverVendor": "",
+            "driverVersion": "10.0.26100.9818"
+          }
+        ],
+        "featureStatus": {
+          "2d_canvas": "enabled",
+          "direct_rendering_display_compositor": "disabled_off_ok",
+          "gpu_compositing": "enabled",
+          "multiple_raster_threads": "enabled_on",
+          "opengl": "enabled_on",
+          "rasterization": "enabled",
+          "skia_graphite": "enabled_on",
+          "trees_in_viz": "disabled_off",
+          "video_decode": "enabled",
+          "video_encode": "enabled",
+          "webgl": "enabled",
+          "webgpu": "enabled",
+          "webnn": "disabled_off"
+        },
+        "glRenderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.21030.34003)"
+      },
+      "browser": "Chrome/158.0.8127.38",
+      "display": {
+        "visibility": "visible",
+        "focused": true,
+        "screen": [
+          1707,
+          1067
+        ],
+        "dpr": 1.0000000298023224
+      }
+    }
+  ]
+}

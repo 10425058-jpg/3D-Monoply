@@ -23,12 +23,16 @@ const zoom = Array.from({ length: 14 }, (_, i) => ({ at: 87 * i, deltaY: i < 7 ?
 const pilot = process.argv.includes('--profile');
 const gpu = process.argv.includes('--gpu');
 const angle = process.env.MOTION_ANGLE;
+const adapter = process.env.GPU_ADAPTER_LUID;
+const headless = process.env.MOTION_HEADED !== '1';
 const beforeOnly = process.argv.includes('--before-only');
 const rounds = beforeOnly ? 1 : Number(process.env.MOTION_ROUNDS ?? 4);
+const args = angle ? ['--enable-gpu', '--use-gl=angle', `--use-angle=${angle}`] : [];
+if (adapter) args.push(`--use-adapter-luid=${adapter}`);
+if (!headless) args.push('--window-size=1500,1020');
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  headless: true,
-  args: angle ? ['--use-gl=angle', `--use-angle=${angle}`] : [],
+  headless, args,
 });
 
 function percentile(values, quantile) {
@@ -57,6 +61,7 @@ async function run(build, round) {
   const context = await browser.createBrowserContext();
   try {
     const page = await context.newPage();
+    await page.bringToFront();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewport(viewport);
@@ -239,7 +244,7 @@ async function run(build, round) {
   }
 }
 
-const report = { startedAt: new Date().toISOString(), conditions: { quality, viewport, referenceHz, pose, origin, seed, orbit, zoom, urls, gpu, angle,
+const report = { startedAt: new Date().toISOString(), conditions: { quality, viewport, referenceHz, pose, origin, seed, orbit, zoom, urls, gpu, angle, headless, adapter,
   browser: await browser.version(), node: process.version, platform: os.platform(), cpu: os.cpus()[0].model,
   logicalCores: os.cpus().length, ramBytes: os.totalmem() }, runs: [] };
 try {

@@ -8,6 +8,18 @@ import { mayAnimateEnvironment } from './environmentMotion';
 import { SKY_SUN_DIRECTION } from './sunConfig';
 import { cloudAtlasTexture, cloudAtlasUrl, CLOUD_LIGHT_RESPONSE } from './cloudAtlas';
 import { releaseInstanceBuffers } from './instanceResources';
+import { createInstanceVisibility } from './instanceVisibility';
+
+function markSlots(attribute: THREE.InstancedBufferAttribute, first: number, last: number) {
+  const start=first*attribute.itemSize,end=(last+1)*attribute.itemSize;
+  const range=attribute.updateRanges[0];
+  if(range){
+    const endPending=range.start+range.count;
+    range.start=Math.min(range.start,start);
+    range.count=Math.max(endPending,end)-range.start;
+  }else attribute.addUpdateRange(start,end-start);
+  attribute.needsUpdate=true;
+}
 
 /** Eight offline cumulus volumes, one instanced pass. Sort only when the camera
  * changes, preserving the actual world positions and each bank's identity. */
@@ -27,43 +39,70 @@ export function FloatingClouds({ quality, animate }: { quality:EnvironmentQualit
       return transform.matrix.clone();
     });
     const depths=new Float64Array(clouds.length);
-    return {matrices,depths,compare:(a:number,b:number)=>depths[a]-depths[b],initialized:false,
+    // These spheres cover the camera-facing corners and the entire shader drift.
+    const visibility=createInstanceVisibility(clouds.map(cloud=>new THREE.Sphere(new THREE.Vector3(...cloud.position),
+      .5*Math.hypot(cloud.size[0]*CLOUD_CARD_EXTENT[0],cloud.size[1]*CLOUD_CARD_EXTENT[1])+1.5)));
+    return {matrices,depths,visibility,visible:new Uint8Array(clouds.length),uploaded:[] as number[],
+      compare:(a:number,b:number)=>depths[a]-depths[b],initialized:false,
       previous:new THREE.Matrix4(),order:clouds.map((_,i)=>i),
-      data:new THREE.InstancedBufferAttribute(new Float32Array(clouds.length*4),4)};
+      data:new THREE.InstancedBufferAttribute(new Float32Array(clouds.length*4),4).setUsage(THREE.DynamicDrawUsage)};
   },[clouds]);
   useLayoutEffect(()=>{
     if(!ref.current)return;
     const instance=ref.current;
     sorting.initialized=false;
+    sorting.visibility.reset();
+    sorting.uploaded.length=0;
+    instance.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     instance.geometry.setAttribute('cloudData',sorting.data);
     return()=>releaseInstanceBuffers(instance);
   },[sorting]);
   useFrame(({camera},delta)=>{
     if(mayAnimateEnvironment(animate))uniforms.uTime.value+=Math.min(delta,.1);
     const instance=ref.current;
-    if(!instance||(sorting.initialized&&sorting.previous.equals(camera.matrixWorldInverse)))return;
-    sorting.previous.copy(camera.matrixWorldInverse);
-    const view=camera.matrixWorldInverse.elements;
-    const {order,depths}=sorting;
-    for(let i=0;i<clouds.length;i++){
-      const [x,y,z]=clouds[i].position;
-      depths[i]=view[2]*x+view[6]*y+view[10]*z+view[14];
+    if(!instance)return;
+    const visible=sorting.visibility.update(camera,instance);
+    const viewChanged=!sorting.initialized||!sorting.previous.equals(camera.matrixWorldInverse);
+    if(!viewChanged&&!visible)return;
+    if(visible){
+      sorting.visible.fill(0);
+      for(const index of visible) sorting.visible[index]=1;
     }
-    let changed=!sorting.initialized;
-    for(let i=1;!changed&&i<order.length;i++) changed=depths[order[i-1]]>depths[order[i]];
-    // Dolly and small rotations usually keep the same transparent draw order.
-    if(!changed)return;
-    sorting.initialized=true;
-    order.sort(sorting.compare);
-    for(let slot=0;slot<order.length;slot++){
-      const index=order[slot],cloud=clouds[index];
+    const {order,depths,uploaded}=sorting;
+    if(viewChanged){
+      sorting.initialized=true;
+      sorting.previous.copy(camera.matrixWorldInverse);
+      const view=camera.matrixWorldInverse.elements;
+      for(let i=0;i<clouds.length;i++){
+        const [x,y,z]=clouds[i].position;
+        depths[i]=view[2]*x+view[6]*y+view[10]*z+view[14];
+      }
+      // Preserve the stable depth order, including cards that leave and
+      // later return to the visible part of the instance buffer.
+      for(let i=1;i<order.length;i++){
+        if(depths[order[i-1]]<=depths[order[i]])continue;
+        order.sort(sorting.compare);
+        break;
+      }
+    }
+    let count=0,first=Infinity,last=-1;
+    for(const index of order){
+      if(!sorting.visible[index])continue;
+      const slot=count++;
+      if(uploaded[slot]===index)continue;
+      uploaded[slot]=index;
+      first=Math.min(first,slot);last=slot;
+      const cloud=clouds[index];
       instance.setMatrixAt(slot,sorting.matrices[index]);
       sorting.data.setXYZW(slot,cloud.variant,cloud.opacity,cloud.layer,index*.731);
     }
-    instance.instanceMatrix.needsUpdate=true;sorting.data.needsUpdate=true;
-    instance.computeBoundingSphere();instance.boundingSphere!.radius+=1.5;
+    instance.count=count;
+    if(last>=0){
+      markSlots(instance.instanceMatrix,first,last);
+      markSlots(sorting.data,first,last);
+    }
   });
-  return <instancedMesh ref={ref} name="kingdom-cloud-layers" args={[undefined,undefined,clouds.length]} renderOrder={2} raycast={()=>{}}>
+  return <instancedMesh ref={ref} name="kingdom-cloud-layers" args={[undefined,undefined,clouds.length]} frustumCulled={false} renderOrder={2} raycast={()=>{}}>
     <planeGeometry args={[...CLOUD_CARD_EXTENT]} />
     <shaderMaterial transparent depthWrite={false} uniforms={uniforms} toneMapped={false}
       vertexShader={`attribute vec4 cloudData;uniform float uTime;uniform vec3 uSun;
