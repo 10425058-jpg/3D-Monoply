@@ -13,6 +13,8 @@ type ArcadeAuditBuilding = {
   source: 'gltf' | 'fallback';
 };
 
+type SubmittedFrame = { at: number; renderMs: number; position: [number, number, number] };
+
 function islandScreenBounds(group: THREE.Object3D, camera: THREE.Camera, rect: DOMRect) {
   const bounds = new THREE.Box2();
   const vertex = new THREE.Vector3(), point = new THREE.Vector2();
@@ -96,7 +98,7 @@ export function GraphicsAudit({ quality }: { quality: string }) {
     gl.domElement.addEventListener('webglcontextlost', lost);
     gl.domElement.addEventListener('webglcontextrestored', restored);
     const samples: Record<string, number | null>[] = [];
-    const renderListeners = new Set<(frame: { at: number; renderMs: number }) => void>();
+    const renderListeners = new Set<(frame: SubmittedFrame) => void>();
     let collecting = false;
     gl.render = function (...args: Parameters<typeof gl.render>) {
       const query = contextAvailable && timer && pending.length < 8 ? context.createQuery() : null;
@@ -112,7 +114,8 @@ export function GraphicsAudit({ quality }: { quality: string }) {
       // A useFrame callback alone does not prove Three submitted the scene.
       if (boardFrame) {
         const at = performance.now();
-        renderListeners.forEach(listener => listener({ at, renderMs: at - start }));
+        const frame: SubmittedFrame = { at, renderMs: at - start, position: camera.position.toArray() };
+        renderListeners.forEach(listener => listener(frame));
       }
     };
     const audit = {
@@ -305,7 +308,7 @@ export function GraphicsAudit({ quality }: { quality: string }) {
           .map(object => object.name) ?? [];
       },
       stop() { collecting = false; return { samples: [...samples], metadata: audit.metadata() }; },
-      observeRender(listener: (frame: { at: number; renderMs: number }) => void) {
+      observeRender(listener: (frame: SubmittedFrame) => void) {
         renderListeners.add(listener);
         return () => { renderListeners.delete(listener); };
       },

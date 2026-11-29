@@ -1,6 +1,8 @@
 # Advanced GPU rendering
 
-The baseline is `c09f35450bc71bbe3df5cc6d89f4a2cfc2a98cc8`, the latest `main` at the start of this work. It includes V10–V12, the PR #102 atmosphere, and the PR #103 camera. The production changes are confined to the sky and cloud-card renderer.
+The baseline is `c09f35450bc71bbe3df5cc6d89f4a2cfc2a98cc8`, the latest `main` at the start of this work. It includes V10–V12, the PR #102 atmosphere, and the PR #103 camera. The changes to normal rendering are confined to the sky and cloud-card renderer.
+
+The follow-up holds one foreground Chrome process per adapter, adds Chrome compositor traces, and repeats the paired timing on the RTX 5060 and Radeon 610M. [Foreground frame-pacing results](FOREGROUND.md)
 
 ## Baseline validation
 
