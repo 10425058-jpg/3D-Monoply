@@ -4,6 +4,7 @@ import os from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import puppeteer from 'puppeteer-core';
+import { installGpuProbe } from './gpu-rendering-probe.mjs';
 
 // Run against Vite previews of main and the candidate. Both use the existing
 // graphicsAudit and loopback Solo fixtures in a fresh browser context per run.
@@ -17,13 +18,23 @@ const overview = [[0, 35, 37], [0, 0.5, 0]];
 const streets = [1, 3, 6, 8, 9, 11, 13, 14, 16, 18, 19, 21, 23, 24, 26, 27, 29, 31, 32, 34, 37, 39];
 const baselineOnly = process.argv.includes('--baseline');
 const warmDice = process.argv.includes('--warm-dice');
+const extended = process.argv.includes('--extended');
+const windowMs = Number(process.env.V10_WINDOW_MS ?? (extended ? 8000 : 2600));
+const gpuMode = process.env.V10_GPU ?? (extended ? 'off' : 'legacy');
+const headless = process.env.V10_HEADED !== '1';
+const angle = process.env.V10_ANGLE;
+const adapter = process.env.GPU_ADAPTER_LUID;
+const expectedRenderer = process.env.V10_EXPECT_RENDERER;
 const rollSamples = warmDice ? 6 : 1;
 const constructionSamples = warmDice ? 3 : 1;
 const software = process.env.V10_SOFTWARE === '1';
+const args = software ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
+if (angle && !software) args.push('--enable-gpu', '--use-gl=angle', `--use-angle=${angle}`);
+if (adapter && !software) args.push(`--use-adapter-luid=${adapter}`);
+if (!headless) args.push('--window-size=1500,1020');
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  headless: true,
-  args: software ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [],
+  headless, args,
 });
 
 function percentile(values, fraction) {
@@ -31,13 +42,19 @@ function percentile(values, fraction) {
   return sorted.length ? sorted[Math.floor((sorted.length - 1) * fraction)] : null;
 }
 
-function summarize({ samples, wallMs, longTasks }, scenario) {
+function summarize({ samples, wallMs, longTasks, gpu, shader }, scenario) {
   assert.ok(samples.length >= 3, `${scenario} submitted only ${samples.length} measured frames`);
   const metric = (name, p = .5) => percentile(samples.map(frame => frame[name]), p);
   const mean = samples.reduce((total, frame) => total + frame.frameMs, 0) / samples.length;
+  const slowest = samples.map(frame => frame.frameMs).toSorted((a, b) => b - a).slice(0, Math.ceil(samples.length / 100));
+  const gpuTimes = gpu?.timer ? gpu.samples : samples.map(frame => frame.gpuMs).filter(Number.isFinite);
   return {
     frames: samples.length, wallMs, fps: 1000 / mean, frameP50: metric('frameMs'), frameP95: metric('frameMs', .95),
-    cpuP50: metric('renderCpuMs'), cpuP95: metric('renderCpuMs', .95), gpuP50: metric('gpuMs'), gpuP95: metric('gpuMs', .95),
+    fps1Low: 1000 * slowest.length / slowest.reduce((sum, ms) => sum + ms, 0), frameP99: metric('frameMs', .99),
+    missed60HzSlots: samples.reduce((sum, frame) => sum + Math.max(0, Math.round(frame.frameMs * .06) - 1), 0),
+    cpuP50: metric('renderCpuMs'), cpuP95: metric('renderCpuMs', .95),
+    gpuP50: percentile(gpuTimes, .5), gpuP95: percentile(gpuTimes, .95), gpuSamples: gpuTimes.length,
+    shadowPasses: gpu?.shadowPasses, links: shader.link,
     calls: metric('calls'), triangles: metric('triangles'), textures: metric('textures'), geometries: metric('geometries'),
     longTasks: longTasks.length, longTaskMs: longTasks.reduce((sum, task) => sum + task.duration, 0),
   };
@@ -48,7 +65,11 @@ function combine(parts) {
   const { metadata } = parts.at(-1);
   const shader = Object.fromEntries(Object.keys(parts[0].shader)
     .map(key => [key, parts.reduce((total, part) => total + part.shader[key], 0)]));
-  return { metadata, shader, samples: parts.flatMap(part => part.samples),
+  const resources = Object.fromEntries(Object.keys(parts[0].resources)
+    .map(key => [key, parts.reduce((total, part) => total + part.resources[key], 0)]));
+  return { metadata, shader, resources, samples: parts.flatMap(part => part.samples),
+    gpu: parts[0].gpu && { timer: parts[0].gpu.timer, samples: parts.flatMap(part => part.gpu.samples),
+      shadowPasses: parts.reduce((n, part) => n + part.gpu.shadowPasses, 0) },
     longTasks: parts.flatMap(part => part.longTasks), wallMs: parts.reduce((total, part) => total + part.wallMs, 0) };
 }
 
@@ -61,7 +82,9 @@ async function run(label, round) {
   page.on('request', request => { if (request.url().endsWith('.glb')) requests.push(request.url()); });
   try {
     await page.setViewport(viewport);
-    await page.evaluateOnNewDocument(tier => {
+    await page.bringToFront();
+    if (extended || gpuMode !== 'legacy') await page.evaluateOnNewDocument(installGpuProbe, quality, gpuMode === 'legacy', gpuMode === 'sparse', true);
+    await page.evaluateOnNewDocument((tier, extended, gpuMode) => {
       localStorage.setItem('monopoly-graphics-quality', tier);
       localStorage.setItem('monopoly-audio-muted', 'true');
       let seed = 10425058;
@@ -70,7 +93,29 @@ async function run(label, round) {
       new PerformanceObserver(list => tasks.push(...list.getEntries().map(({ startTime, duration }) => ({ startTime, duration }))))
         .observe({ type: 'longtask', buffered: true });
       const shader = { compile: 0, link: 0, submitMs: 0, linkStatusMs: 0 };
+      const resources = { createTexture: 0, deleteTexture: 0, createBuffer: 0, deleteBuffer: 0, bufferUploadBytes: 0 };
       const native = WebGL2RenderingContext.prototype;
+      if (extended) {
+        for (const method of ['createTexture', 'deleteTexture', 'createBuffer', 'deleteBuffer']) {
+          const original = native[method];
+          native[method] = function (...args) {
+            const result = original.apply(this, args);
+            if (method.startsWith('create') ? result : args[0]) resources[method]++;
+            return result;
+          };
+        }
+        for (const method of ['bufferData', 'bufferSubData']) {
+          const original = native[method];
+          native[method] = function (...args) {
+            const data = args[method === 'bufferData' ? 1 : 2];
+            if (data?.byteLength) {
+              const elementBytes = data.BYTES_PER_ELEMENT ?? 1;
+              resources.bufferUploadBytes += args[4] ? args[4] * elementBytes : data.byteLength - (args[3] ?? 0) * elementBytes;
+            }
+            return original.apply(this, args);
+          };
+        }
+      }
       for (const [method, counter] of [['compileShader', 'compile'], ['linkProgram', 'link']]) {
         const original = native[method];
         native[method] = function (...args) {
@@ -86,22 +131,27 @@ async function run(label, round) {
         try { return getProgramParameter.call(this, program, key); }
         finally { shader.linkStatusMs += performance.now() - start; }
       };
-      let started, initialShader;
+      let started, initialShader, initialResources;
       window.__v10 = {
-        tasks, shader,
+        tasks, shader, resources,
         start() {
           started = performance.now();
           initialShader = { ...shader };
+          initialResources = { ...resources };
+          if (extended) window.gpuProbe.start(gpuMode === 'sparse' ? 'frame' : 'shadows');
           window.__graphicsAudit.start();
         },
         stop() {
           const ended = performance.now();
-          return { ...window.__graphicsAudit.stop(), wallMs: ended - started,
+          const result = { ...window.__graphicsAudit.stop(), wallMs: ended - started,
             shader: Object.fromEntries(Object.entries(shader).map(([key, value]) => [key, value - initialShader[key]])),
+            resources: Object.fromEntries(Object.entries(resources).map(([key, value]) => [key, value - initialResources[key]])),
             longTasks: tasks.filter(task => task.startTime >= started && task.startTime < ended) };
+          return extended ? window.gpuProbe.stop().then(gpu => ({ ...result, gpu })) : result;
         },
       };
-    }, quality);
+    }, quality, extended, gpuMode);
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
     page.setDefaultTimeout(90000);
     await page.goto(`${urls[label]}/?soloTest&graphicsAudit#solo`, { waitUntil: 'domcontentloaded', timeout: 90000 });
     const when = (predicate, ...args) => page.waitForFunction(predicate, { polling: 35 }, ...args);
@@ -111,9 +161,12 @@ async function run(label, round) {
       window.__graphicsAudit.islands().islands.every(island => island.statueDraws > 0));
     await wait(1950);
     const initial = await page.evaluate(() => ({ atMs: performance.now(), shader: window.__v10.shader,
-      longTasks: window.__v10.tasks, metadata: window.__graphicsAudit.metadata() }));
+      longTasks: window.__v10.tasks, metadata: window.__graphicsAudit.metadata(),
+      focused: document.hasFocus(), visibility: document.visibilityState }));
+    if (expectedRenderer) assert.ok(initial.metadata.renderer.includes(expectedRenderer), initial.metadata.renderer);
+    console.log(JSON.stringify({ label, round, renderer: initial.metadata.renderer, focused: initial.focused }));
     const camera = (position, target) => page.evaluate((p, t) => window.__graphicsAudit.camera(p, t), position, target);
-    const measure = async (action, duration = 2600) => {
+    const measure = async (action, duration = windowMs) => {
       await page.evaluate(() => window.__v10.start());
       const start = performance.now();
       await action?.();
@@ -140,7 +193,10 @@ async function run(label, round) {
               if (previous === 'ROLLING' || previous === 'MOVING') phases[previous] = measure.stop();
               previous = phase;
               if (phase === 'ROLLING' || phase === 'MOVING') measure.start();
-              if (phase === 'LANDED_ACTION') { stop(); resolve(phases); }
+              if (phase === 'LANDED_ACTION') {
+                stop();
+                Promise.all([phases.ROLLING, phases.MOVING]).then(([ROLLING, MOVING]) => resolve({ ROLLING, MOVING }));
+              }
             });
           });
         }
@@ -165,7 +221,32 @@ async function run(label, round) {
     workloads.idle = await measure();
 
     const beforeOrbit = workloads.idle.metadata.camera;
-    workloads.orbit = await measure(async () => {
+    const replayCamera = async kind => {
+      await camera(...overview);
+      await page.mouse.move(1010, 540);
+      if (kind === 'orbit') await page.mouse.down();
+      const result = await page.evaluate(async (kind, duration) => {
+        const canvas = document.querySelector('canvas[data-engine]');
+        const step = kind === 'orbit' ? 16 : 110;
+        const steps = Math.floor(duration / step);
+        window.__v10.start();
+        const start = performance.now();
+        for (let i = 1; i <= steps; i++) {
+          await new Promise(resolve => setTimeout(resolve, Math.max(0, start + i * step - performance.now())));
+          const event = kind === 'orbit'
+            ? new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', pointerId: 1, buttons: 1,
+              clientX: 1010 + Math.round(115 * Math.sin(.04 * i)), clientY: 540 + Math.round(24 * Math.sin(.024 * i)) })
+            : new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: i % 8 < 4 ? -120 : 120,
+              clientX: 1010, clientY: 540 });
+          canvas.dispatchEvent(event);
+        }
+        return window.__v10.stop();
+      }, kind, windowMs);
+      if (kind === 'orbit') await page.mouse.up();
+      await page.mouse.move(7, 7);
+      return result;
+    };
+    workloads.orbit = extended ? await replayCamera('orbit') : await measure(async () => {
       await page.mouse.move(1010, 455);
       await page.mouse.down();
       for (let i = 1; i <= 24; i++) {
@@ -180,6 +261,7 @@ async function run(label, round) {
       await page.mouse.move(7, 7);
     });
     assert.notDeepEqual(workloads.orbit.metadata.camera.position, beforeOrbit.position, 'Orbit input moved the camera');
+    if (extended) workloads.zoom = await replayCamera('zoom');
     await wait(500);
     await camera(...overview);
 
@@ -205,7 +287,7 @@ async function run(label, round) {
         await page.click(closeSettings);
         await page.waitForSelector('dialog[open].setup-modal', { hidden: true });
       }
-    });
+    }, 2600);
     assert.ok(await canvas.evaluate(element => element.isConnected), 'Popup kept the same canvas');
     assert.equal(requests.length, beforePopup, 'Popup issued no additional GLB requests');
 
@@ -235,33 +317,55 @@ async function run(label, round) {
     }
     workloads.construction = combine(upgrades);
 
-    await page.evaluate(() => {
+    const fixtureClassic = () => page.evaluate(() => {
       const { properties } = window.__soloTest.fixture('hotel');
       [[1, 3], [6, 8, 9], [11, 13, 14], [16, 18, 19]].forEach((group, index) => {
         group.forEach(id => Object.assign(properties[id], { ownerId: index % 3, houses: index === 3 ? 5 : 4 }));
       });
     });
-    await when(() => window.__graphicsAudit.actors().buildings.reduce((count, plot) => count + (plot.models ?? 0), 0) === 35);
+    const classicReady = () => when(() => window.__graphicsAudit.actors().buildings.reduce((count, plot) => count + (plot.models ?? 0), 0) === 35);
+    await fixtureClassic();
+    await classicReady();
     await wait(950);
     await camera(...overview);
     await render();
     workloads.classicLateGame = await measure();
 
+    const residency = [];
+    if (extended) {
+      const snapshotResources = () => page.evaluate(() => {
+        const { memory, allocationEstimates, programs } = window.__graphicsAudit.metadata();
+        return { memory, allocationEstimates, programs };
+      });
+      residency.push(await snapshotResources());
+      for (let cycle = 0; cycle < 2; cycle++) {
+        await page.evaluate(() => window.__soloTest.fixture('arcade-gallery-empty'));
+        await render();
+        await fixtureClassic();
+        await classicReady();
+        await render();
+        residency.push(await snapshotResources());
+      }
+    }
     const memory = await page.metrics();
     const shader = await page.evaluate(() => window.__v10.shader);
+    const resources = await page.evaluate(() => window.__v10.resources);
     const summaries = Object.fromEntries(Object.entries(workloads).map(([name, sample]) => [name, summarize(sample, name)]));
     console.log(JSON.stringify({ label, round, renderer: initial.metadata.renderer,
       gpuTimer: initial.metadata.gpuTimerAvailable, shader, summaries }));
     assert.deepEqual(errors, []);
-    return { label, round, initial, shader, memory, requests, errors, summaries, workloads };
+    return { label, round, initial, shader, resources, memory, residency, requests, errors, summaries, workloads };
   } finally {
     await context.close();
   }
 }
 
-const report = { conditions: { quality, viewport, motion: 'normal', seed: 10425058, software, warmDice, rollSamples, constructionSamples,
+const report = { startedAt: new Date().toISOString(), conditions: { quality, viewport, motion: 'normal', seed: 10425058, software, warmDice, rollSamples, constructionSamples,
+  extended, windowMs, gpuMode, headless, angle, adapter,
   browser: await browser.version(), node: process.version, platform: os.platform(), cpu: os.cpus()[0].model,
   logicalCores: os.cpus().length, ramBytes: os.totalmem(), urls }, runs: [] };
+const reportPath = join(output, `${baselineOnly ? 'baseline' : 'benchmark'}-${quality}.json`);
+const saveReport = () => writeFile(reportPath, JSON.stringify(report) + '\n');
 try {
   await mkdir(output, { recursive: true });
   for (let round = 1; round <= (baselineOnly ? 1 : rounds); round++) {
@@ -274,6 +378,7 @@ try {
       }
       assert.deepEqual(first.workloads.idle.metadata.camera, second.workloads.idle.metadata.camera, 'Matched idle camera pose');
     }
+    await saveReport();
   }
 } catch (error) {
   report.failure = error.stack;
@@ -281,5 +386,5 @@ try {
   process.exitCode = 1;
 } finally {
   await browser.close();
-  await writeFile(join(output, `${baselineOnly ? 'baseline' : 'benchmark'}-${quality}.json`), JSON.stringify(report) + '\n');
+  await saveReport();
 }

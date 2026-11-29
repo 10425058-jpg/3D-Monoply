@@ -13,10 +13,15 @@ const builds = {
 };
 const viewport = { width: 1440, height: 900, deviceScaleFactor: 1 };
 const streets = [1, 3, 6, 8, 9, 11, 13, 14, 16, 18, 19, 21, 23, 24, 26, 27, 29, 31, 32, 34, 37, 39];
+const matchedShadowCache = process.argv.includes('--matched-shadow-cache');
+const headless = process.env.V10_HEADED !== '1';
+const args = process.env.V10_SOFTWARE === '1' ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
+if (process.env.V10_ANGLE && !args.length) args.push('--enable-gpu', '--use-gl=angle', `--use-angle=${process.env.V10_ANGLE}`);
+if (process.env.GPU_ADAPTER_LUID) args.push(`--use-adapter-luid=${process.env.GPU_ADAPTER_LUID}`);
+if (!headless) args.push('--window-size=1500,1020');
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  headless: true,
-  args: process.env.V10_SOFTWARE === '1' ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [],
+  headless, args,
 });
 
 async function captureBuild(label, url) {
@@ -27,7 +32,8 @@ async function captureBuild(label, url) {
   try {
     await mkdir(join(output, label), { recursive: true });
     await page.setViewport(viewport);
-    await page.evaluateOnNewDocument(tier => {
+    await page.bringToFront();
+    await page.evaluateOnNewDocument((tier, matchedShadowCache) => {
       localStorage.setItem('monopoly-graphics-quality', tier);
       localStorage.setItem('monopoly-audio-muted', 'true');
       let seed = 10425058;
@@ -52,6 +58,12 @@ async function captureBuild(label, url) {
       const targets = new WeakMap();
       let offscreenDepthClears = 0, screenDepthClears = 0;
       const gl = WebGL2RenderingContext.prototype;
+      if (matchedShadowCache) {
+        const getExtension = gl.getExtension;
+        gl.getExtension = function (name) {
+          return name === 'EXT_disjoint_timer_query_webgl2' ? null : getExtension.call(this, name);
+        };
+      }
       const glyphShaders = new WeakSet(), glyphPrograms = new WeakSet(), currentPrograms = new WeakMap();
       let upgradeLabelDraws = 0;
       const shaderSource = gl.shaderSource;
@@ -112,7 +124,7 @@ async function captureBuild(label, url) {
           });
         },
       };
-    }, quality);
+    }, quality, matchedShadowCache);
 
     await page.goto(`${url}/?soloTest&graphicsAudit#solo`, { waitUntil: 'domcontentloaded', timeout: 90000 });
     const when = (predicate, ...args) => page.waitForFunction(predicate, { timeout: 90000, polling: 35 }, ...args);
@@ -194,12 +206,14 @@ async function captureBuild(label, url) {
     await camera([-2, 6, 17], [-3.5, .5, 9.9]);
     await page.evaluate(() => document.querySelector('.evolution-footer button').click());
     await when(() => window.__graphicsAudit.arcade().construction.some(entry => entry.level === 1));
-    // Wait for the actual label submission while holding the upgrade clock.
-    // Unrelated requests can still be active when the text is ready.
-    await when(() => window.__v10Capture.upgradeLabelDraws() > 0);
-    report.upgradeLabelRendered = true;
+    if (!matchedShadowCache) {
+      // The original V10 board displayed the upgrade cost in a Troika label.
+      await when(() => window.__v10Capture.upgradeLabelDraws() > 0);
+      report.upgradeLabelRendered = true;
+    }
     await scanShadows('construction', async () => { for (let i = 0; i < 4; i++) await frame(70); });
     assert.equal(await page.evaluate(() => window.__soloTest.state().properties[6].developmentLevel), 1);
+    if (matchedShadowCache) report.upgradeTransfers = await page.evaluate(() => window.__graphicsAudit.islands().transactions);
     await shot('07-property-construction');
 
     await page.evaluate(() => {
@@ -212,6 +226,13 @@ async function captureBuild(label, url) {
     for (let i = 0; i < 4; i++) await frame(80);
     await camera([7, 7, 20], [1, .5, 10]);
     await shot('09-classic-houses-hotels');
+
+    if (matchedShadowCache) {
+      await camera([44, -12, 43], [45.5, -29.5, -7]);
+      await shot('10-sunset-horizon');
+      await camera([14, -31, 28], [0, -77, -7]);
+      await shot('11-volume-through-cloud-deck');
+    }
 
     await scanShadows('landmark', async () => {
       await page.evaluate(() => window.__centralCityAudit.previewLevel(5));
@@ -284,7 +305,12 @@ try {
     assert.ok(differences.aboveThree <= 8, `${name} has ${differences.aboveThree} pixels with a channel difference greater than 3`);
   }
   if (quality !== 'low') {
-    assert.ok(before.shadowPasses.stationary >= 4 && before.shadowPasses['camera-only'] >= 2);
+    if (matchedShadowCache) {
+      assert.equal(before.shadowPasses.stationary, 0);
+      assert.equal(before.shadowPasses['camera-only'], 0);
+    } else {
+      assert.ok(before.shadowPasses.stationary >= 4 && before.shadowPasses['camera-only'] >= 2);
+    }
     assert.equal(after.shadowPasses.stationary, 0, 'Idle scenery animation reuses the map');
     assert.equal(after.shadowPasses['camera-only'], 0, 'Camera movement alone reuses the same world-space map');
     for (const view of quality === 'high' ? ['dice', 'movement', 'construction', 'landmark'] : ['dice', 'movement', 'landmark']) {
