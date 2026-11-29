@@ -1,0 +1,4294 @@
+{
+  "startedAt": "2026-11-28T14:57:22.498Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "quality": "balanced",
+  "url": "http://127.0.0.1:4370",
+  "seconds": 7,
+  "build": "before-rtx",
+  "adapter": "0,67479",
+  "variants": [
+    {
+      "variant": "d3d11-headed",
+      "headless": false,
+      "legacyTimer": false,
+      "windows": [
+        {
+          "scenario": "idle",
+          "summary": {
+            "frames": 167,
+            "fps": 24.15214404512257,
+            "cpuP50": 2.3999999910593033,
+            "gpuP50": null,
+            "sync": {
+              "calls": 0,
+              "ms": 0
+            }
+          },
+          "wallMs": 7012.800000011921,
+          "samples": [
+            {
+              "frameMs": 23.5,
+              "renderCpuMs": 1.699999988079071,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 41.79999999701977,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.200000002980232,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 36.70000000298023,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 9.5,
+              "renderCpuMs": 3.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 130.5,
+              "renderCpuMs": 3.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 18,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 50.099999994039536,
+              "renderCpuMs": 3.8999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.20000000298023,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 38.5,
+              "renderCpuMs": 3.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 63.8999999910593,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 47.70000000298023,
+              "renderCpuMs": 3.199999988079071,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34.400000005960464,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 39,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 60.79999999701977,
+              "renderCpuMs": 2.6000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 49.400000005960464,
+              "renderCpuMs": 3.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 38.79999999701977,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.0999999940395355,
+              "renderCpuMs": 4,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 50.20000000298023,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 38.29999999701977,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 54.1000000089407,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 51.8999999910593,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 50.1000000089407,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48,
+              "renderCpuMs": 3.1000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 32.79999999701977,
+              "renderCpuMs": 3.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.5999999940395355,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 43.900000005960464,
+              "renderCpuMs": 1.699999988079071,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.399999991059303,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 9,
+              "renderCpuMs": 2.8999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.800000011920929,
+              "renderCpuMs": 2.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 90,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 10.099999994039536,
+              "renderCpuMs": 3.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 74.90000000596046,
+              "renderCpuMs": 4,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 55.3999999910593,
+              "renderCpuMs": 4.299999997019768,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.100000008940697,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6,
+              "renderCpuMs": 2.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.0999999940395355,
+              "renderCpuMs": 1.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 24.400000005960464,
+              "renderCpuMs": 1.1000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 660.2999999970198,
+              "renderCpuMs": 1.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 47.5,
+              "renderCpuMs": 3.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 35,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 11.599999994039536,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 38,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.2999999970197678,
+              "renderCpuMs": 2.1000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.9000000059604645,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.799999997019768,
+              "renderCpuMs": 1.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 49.400000005960464,
+              "renderCpuMs": 1.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.399999991059303,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 25,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 56.30000001192093,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 11.599999994039536,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 36.70000000298023,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 28.599999994039536,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 9.400000005960464,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 59.20000000298023,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 22.19999998807907,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 71.40000000596046,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 29.5,
+              "renderCpuMs": 3.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.299999997019768,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 57.79999999701977,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 19.100000008940697,
+              "renderCpuMs": 2.1000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 32.099999994039536,
+              "renderCpuMs": 2.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.7000000029802322,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 78.59999999403954,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 13.300000011920929,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 32.599999994039536,
+              "renderCpuMs": 1.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 82.29999999701977,
+              "renderCpuMs": 1.6000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 24.700000002980232,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 51.400000005960464,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 143.59999999403954,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 4.4000000059604645,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.0999999940395355,
+              "renderCpuMs": 3.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 45.79999999701977,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42.79999999701977,
+              "renderCpuMs": 3.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34.5,
+              "renderCpuMs": 3.6000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 54.30000001192093,
+              "renderCpuMs": 3.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 11.199999988079071,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 68.6000000089407,
+              "renderCpuMs": 2.8999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.8999999910593033,
+              "renderCpuMs": 2.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 45.900000005960464,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 47.599999994039536,
+              "renderCpuMs": 1.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.7000000029802322,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 79.5,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.79999999701977,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.200000002980232,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 24.700000002980232,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 9.599999994039536,
+              "renderCpuMs": 1.800000011920929,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 57.1000000089407,
+              "renderCpuMs": 1.1000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.5,
+              "renderCpuMs": 3.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 11.799999997019768,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 697.0999999940395,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 4.100000008940697,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 44,
+              "renderCpuMs": 3.1000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 10.599999994039536,
+              "renderCpuMs": 1.8999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.5,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42.20000000298023,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 25.700000002980232,
+              "renderCpuMs": 1.300000011920929,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 53.5,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34.29999999701977,
+              "renderCpuMs": 1.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 2.9000000059604645,
+              "renderCpuMs": 1.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 35.5,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 79.59999999403954,
+              "renderCpuMs": 1.6000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 67.70000000298023,
+              "renderCpuMs": 1.800000011920929,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 21.200000002980232,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.0999999940395355,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 41,
+              "renderCpuMs": 3.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.4000000059604645,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 45,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 65.8999999910593,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 4,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.200000002980232,
+              "renderCpuMs": 1.199999988079071,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6,
+              "renderCpuMs": 1.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 89.29999999701977,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 26.200000002980232,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 40.900000005960464,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42.099999994039536,
+              "renderCpuMs": 3.300000011920929,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 33.099999994039536,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 7.4000000059604645,
+              "renderCpuMs": 3.199999988079071,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.9000000059604645,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.799999997019768,
+              "renderCpuMs": 3.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 16.200000002980232,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 4.5,
+              "renderCpuMs": 3.8999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.5,
+              "renderCpuMs": 2.1000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 30.599999994039536,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 26.900000005960464,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 20.899999991059303,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 10.100000008940697,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 58.19999998807907,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 135.5,
+              "renderCpuMs": 1.6000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 32.20000000298023,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 4.200000002980232,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 30.400000005960464,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 31.899999991059303,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 32.79999999701977,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 35.80000001192093,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.8999999910593033,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 31.400000005960464,
+              "renderCpuMs": 1.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 22,
+              "renderCpuMs": 2.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 39.20000000298023,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 55.5,
+              "renderCpuMs": 3.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 75.5,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 36.599999994039536,
+              "renderCpuMs": 3.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 30.400000005960464,
+              "renderCpuMs": 5.299999997019768,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 56.099999994039536,
+              "renderCpuMs": 2.6000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 20,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.5999999940395355,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 54.70000000298023,
+              "renderCpuMs": 1.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 12.100000008940697,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 56.69999998807907,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 16.80000001192093,
+              "renderCpuMs": 4,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 38.099999994039536,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 4.299999997019768,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 24.700000002980232,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 55.900000005960464,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.79999999701977,
+              "renderCpuMs": 3.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 66.70000000298023,
+              "renderCpuMs": 4.200000002980232,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.5,
+              "renderCpuMs": 4.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 66.29999999701977,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 21.700000002980232,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42.599999994039536,
+              "renderCpuMs": 1,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.5999999940395355,
+              "renderCpuMs": 1.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 73.20000000298023,
+              "renderCpuMs": 1.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 2.9000000059604645,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            }
+          ],
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "camera": {
+            "position": [
+              0,
+              25.999999999999996,
+              36.00000000000001
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.7,
+              0
+            ]
+          },
+          "sync": {
+            "calls": 0,
+            "ms": 0
+          },
+          "gpu": null
+        },
+        {
+          "scenario": "orbit",
+          "summary": {
+            "frames": 116,
+            "fps": 18.090797086732625,
+            "cpuP50": 2.2000000029802322,
+            "gpuP50": null,
+            "sync": {
+              "calls": 0,
+              "ms": 0
+            }
+          },
+          "wallMs": 7004.9000000059605,
+          "samples": [
+            {
+              "frameMs": 5.300000011920929,
+              "renderCpuMs": 2.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 43.599999994039536,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.700000002980232,
+              "renderCpuMs": 4.299999997019768,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 36.29999999701977,
+              "renderCpuMs": 4,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.299999997019768,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 913780,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 21.600000008940697,
+              "renderCpuMs": 2.9000000059604645,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 913780,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 7.199999988079071,
+              "renderCpuMs": 2.8999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 913792,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 59.20000000298023,
+              "renderCpuMs": 3.199999988079071,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 913792,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 64.1000000089407,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 927172,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 25.19999998807907,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 920482,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42.5,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 920482,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 4.9000000059604645,
+              "renderCpuMs": 3.3999999910593033,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 921716,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 31.799999997019768,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 921716,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 44.6000000089407,
+              "renderCpuMs": 1.699999988079071,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 921716,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 69.79999999701977,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 918718,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 66.8999999910593,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 912028,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 20.100000008940697,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 912028,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.79999999701977,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.7999999970197678,
+              "renderCpuMs": 2.8999999910593033,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 25.299999997019768,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34.900000005960464,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42.599999994039536,
+              "renderCpuMs": 3.0999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42.6000000089407,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.5,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 885268,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 36.70000000298023,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 885268,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.29999999701977,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 885268,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 33.599999994039536,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 885268,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34.70000000298023,
+              "renderCpuMs": 3.5999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 885268,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 47.20000000298023,
+              "renderCpuMs": 2.699999988079071,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 885268,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 19.5,
+              "renderCpuMs": 1.8999999910593033,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 83.79999999701977,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34.599999994039536,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 265.80000001192093,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.5999999940395355,
+              "renderCpuMs": 4.899999991059303,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 921716,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 191.90000000596046,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 921716,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 273.09999999403954,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 920482,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 22.700000002980232,
+              "renderCpuMs": 4.200000002980232,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 953926,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 44.099999994039536,
+              "renderCpuMs": 2.9000000059604645,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 947236,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 20.100000008940697,
+              "renderCpuMs": 3.0999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34.69999998807907,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 32.70000000298023,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.7000000029802322,
+              "renderCpuMs": 1.4000000059604645,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 953926,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 109.20000000298023,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 953926,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 78.8999999910593,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 953390,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 616.8000000119209,
+              "renderCpuMs": 4.0999999940395355,
+              "gpuMs": null,
+              "calls": 254,
+              "triangles": 944054,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 45.69999998807907,
+              "renderCpuMs": 2.1000000089406967,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 944302,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 20.80000001192093,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 953144,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 46.3999999910593,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 960616,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.4000000059604645,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 953926,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 76.59999999403954,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 953926,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 10.299999997019768,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 67.30000001192093,
+              "renderCpuMs": 2.7000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 8.599999994039536,
+              "renderCpuMs": 2.7000000029802322,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 947236,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 68,
+              "renderCpuMs": 1,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 947236,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 45.400000005960464,
+              "renderCpuMs": 1.3999999910593033,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 953926,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.0999999940395355,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 30.299999997019768,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.5,
+              "renderCpuMs": 1.6000000089406967,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 60.900000005960464,
+              "renderCpuMs": 1.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.5999999940395355,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42.70000000298023,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 33.900000005960464,
+              "renderCpuMs": 1.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 913792,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 32.599999994039536,
+              "renderCpuMs": 3.1000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 913792,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 51,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 927172,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 35.400000005960464,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 920482,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 35.29999999701977,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 920482,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 36.20000000298023,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 921716,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 60.599999994039536,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 921716,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 33,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 918718,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34.400000005960464,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 912028,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.0999999940395355,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 912028,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 62.20000000298023,
+              "renderCpuMs": 3.1000000089406967,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 912028,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 47,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 13.099999994039536,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 10.299999997019768,
+              "renderCpuMs": 3.0999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 46.30000001192093,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.299999997019768,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 49.79999999701977,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 43.20000000298023,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 891958,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.7000000029802322,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 885268,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 22.5,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 885268,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 55.29999999701977,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 885268,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 66.8999999910593,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 885268,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 25.700000002980232,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 885268,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42.6000000089407,
+              "renderCpuMs": 2.9000000059604645,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 891958,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.399999991059303,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 28.600000008940697,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 37.3999999910593,
+              "renderCpuMs": 1.6000000089406967,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 60.900000005960464,
+              "renderCpuMs": 2.6000000089406967,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 33.20000000298023,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34.79999999701977,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 898648,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 65.59999999403954,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 905338,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 20.400000005960464,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 912028,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 912028,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 46.29999999701977,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 921716,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 19.299999997019768,
+              "renderCpuMs": 1.6000000089406967,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 921716,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 47.20000000298023,
+              "renderCpuMs": 1.4000000059604645,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 921716,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 20.200000002980232,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 920482,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 64.5,
+              "renderCpuMs": 2.8999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 920482,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 64.79999999701977,
+              "renderCpuMs": 1.8999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 920482,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 4,
+              "renderCpuMs": 3.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 913792,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 99.70000000298023,
+              "renderCpuMs": 2.6000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 913792,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 33.20000000298023,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 33.69999998807907,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 37.5,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 953926,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 22.200000002980232,
+              "renderCpuMs": 3.5,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 947236,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 10.5,
+              "renderCpuMs": 3.8999999910593033,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 947236,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 21.400000005960464,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 947236,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 30.5,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 947236,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 58.3999999910593,
+              "renderCpuMs": 1.8999999910593033,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 946002,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.70000000298023,
+              "renderCpuMs": 2.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 949064,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 130.20000000298023,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 953926,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 975.2000000029802,
+              "renderCpuMs": 4.0999999940395355,
+              "gpuMs": null,
+              "calls": 259,
+              "triangles": 960616,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            }
+          ],
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "camera": {
+            "position": [
+              6.7358194858058225,
+              25.999999999999993,
+              35.364229609234215
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.7,
+              0
+            ]
+          },
+          "sync": {
+            "calls": 0,
+            "ms": 0
+          },
+          "gpu": null
+        },
+        {
+          "scenario": "zoom",
+          "summary": {
+            "frames": 125,
+            "fps": 18.472269429116714,
+            "cpuP50": 2.0999999940395355,
+            "gpuP50": null,
+            "sync": {
+              "calls": 0,
+              "ms": 0
+            }
+          },
+          "wallMs": 7002.199999988079,
+          "samples": [
+            {
+              "frameMs": 218,
+              "renderCpuMs": 4.100000008940697,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 29.100000008940697,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 913790,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 36.599999994039536,
+              "renderCpuMs": 3.5,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 38,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 11.200000002980232,
+              "renderCpuMs": 2.7000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 102.3999999910593,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.100000008940697,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.200000002980232,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.799999997019768,
+              "renderCpuMs": 3.5,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 30.599999994039536,
+              "renderCpuMs": 1.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 7.799999997019768,
+              "renderCpuMs": 3.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 34.900000005960464,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 103.90000000596046,
+              "renderCpuMs": 4.299999997019768,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 20.799999997019768,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.299999997019768,
+              "renderCpuMs": 2.199999988079071,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 62.099999994039536,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 45.6000000089407,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 17.899999991059303,
+              "renderCpuMs": 1.2000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.6000000089407,
+              "renderCpuMs": 1.4000000059604645,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 12.599999994039536,
+              "renderCpuMs": 1.6000000089406967,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 30.799999997019768,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 431.30000001192093,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 239.19999998807907,
+              "renderCpuMs": 3.5,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 20.5,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 9.5,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 54.5,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 9.400000005960464,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42.29999999701977,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 26.299999997019768,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.800000011920929,
+              "renderCpuMs": 2.6000000089406967,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.0999999940395355,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 56.5,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.200000002980232,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 913790,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 62.70000000298023,
+              "renderCpuMs": 1.699999988079071,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 913790,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 80.69999998807907,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 913790,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 51.70000000298023,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 913790,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 46.79999999701977,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.100000008940697,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 12.399999991059303,
+              "renderCpuMs": 1.2999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 31.5,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 16.900000005960464,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 51.599999994039536,
+              "renderCpuMs": 2.7000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.1000000089406967,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 31.5,
+              "renderCpuMs": 1.6000000089406967,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 4.799999997019768,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 8.400000005960464,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 35.19999998807907,
+              "renderCpuMs": 1.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.900000005960464,
+              "renderCpuMs": 3.6000000089406967,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 36.79999999701977,
+              "renderCpuMs": 4.0999999940395355,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.20000000298023,
+              "renderCpuMs": 2.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.400000005960464,
+              "renderCpuMs": 2.800000011920929,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 27.69999998807907,
+              "renderCpuMs": 3.1000000089406967,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 39.400000005960464,
+              "renderCpuMs": 4.200000002980232,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 735.7000000029802,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 33.8999999910593,
+              "renderCpuMs": 3.800000011920929,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 49.400000005960464,
+              "renderCpuMs": 3.3999999910593033,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 23.200000002980232,
+              "renderCpuMs": 3.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.700000002980232,
+              "renderCpuMs": 2.699999988079071,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 23.69999998807907,
+              "renderCpuMs": 2.800000011920929,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 65,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.7000000029802322,
+              "renderCpuMs": 2.9000000059604645,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 9.400000005960464,
+              "renderCpuMs": 1.8999999910593033,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 70.20000000298023,
+              "renderCpuMs": 1.3999999910593033,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 48.29999999701977,
+              "renderCpuMs": 2.7000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 913790,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 17.599999994039536,
+              "renderCpuMs": 2.5,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 69.20000000298023,
+              "renderCpuMs": 4.700000002980232,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 10.799999997019768,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 103.29999999701977,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 4.5,
+              "renderCpuMs": 2.7000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 30.200000002980232,
+              "renderCpuMs": 3.0999999940395355,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 52.900000005960464,
+              "renderCpuMs": 1.4000000059604645,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 44.8999999910593,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.700000002980232,
+              "renderCpuMs": 1.699999988079071,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 28.100000008940697,
+              "renderCpuMs": 3.4000000059604645,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 2.7999999970197678,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 29.899999991059303,
+              "renderCpuMs": 1.2999999970197678,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 51.1000000089407,
+              "renderCpuMs": 1.2000000029802322,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 24.799999997019768,
+              "renderCpuMs": 3.2999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 21.299999997019768,
+              "renderCpuMs": 3,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 54.29999999701977,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 12.100000008940697,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 50.8999999910593,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 16.200000002980232,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 9.299999997019768,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 292,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.200000002980232,
+              "renderCpuMs": 3.8999999910593033,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.9000000059604645,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 7.0999999940395355,
+              "renderCpuMs": 1.699999988079071,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 396,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.299999997019768,
+              "renderCpuMs": 1.8999999910593033,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 40.400000005960464,
+              "renderCpuMs": 2.5999999940395355,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 36.099999994039536,
+              "renderCpuMs": 1.5999999940395355,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.9000000059604645,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.0999999940395355,
+              "renderCpuMs": 1.2999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6.200000002980232,
+              "renderCpuMs": 1.1000000089406967,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 42.5,
+              "renderCpuMs": 1.5,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 9.299999997019768,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 64.5,
+              "renderCpuMs": 1.300000011920929,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.200000002980232,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 6,
+              "renderCpuMs": 2.2999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 69.40000000596046,
+              "renderCpuMs": 2.7999999970197678,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 8.599999994039536,
+              "renderCpuMs": 3.5,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 913790,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 113.79999999701977,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 913790,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 3.300000011920929,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 88,
+              "renderCpuMs": 1.7000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 14.199999988079071,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 9.5,
+              "renderCpuMs": 3.0999999940395355,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 19,
+              "renderCpuMs": 2.2000000029802322,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 67.1000000089407,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 45.099999994039536,
+              "renderCpuMs": 3.4000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 133.6000000089407,
+              "renderCpuMs": 2,
+              "gpuMs": null,
+              "calls": 258,
+              "triangles": 952692,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 11.899999991059303,
+              "renderCpuMs": 2.3999999910593033,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.5,
+              "renderCpuMs": 4.100000008940697,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 98.40000000596046,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 17.5,
+              "renderCpuMs": 1.8999999910593033,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 50.29999999701977,
+              "renderCpuMs": 2.6000000089406967,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 528.5999999940395,
+              "renderCpuMs": 2.4000000059604645,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 180.80000001192093,
+              "renderCpuMs": 4,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 5.5999999940395355,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 7.299999997019768,
+              "renderCpuMs": 3.2000000029802322,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 952680,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 36.79999999701977,
+              "renderCpuMs": 1.7999999970197678,
+              "gpuMs": null,
+              "calls": 257,
+              "triangles": 921886,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 66.6000000089407,
+              "renderCpuMs": 1.9000000059604645,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            },
+            {
+              "frameMs": 20.5,
+              "renderCpuMs": 2.0999999940395355,
+              "gpuMs": null,
+              "calls": 256,
+              "triangles": 921884,
+              "passes": 1,
+              "textures": 38,
+              "geometries": 250
+            }
+          ],
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "camera": {
+            "position": [
+              0,
+              24.45886686609805,
+              33.807083287728474
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.7,
+              0
+            ]
+          },
+          "sync": {
+            "calls": 0,
+            "ms": 0
+          },
+          "gpu": null
+        }
+      ],
+      "gpu": {
+        "devices": [
+          {
+            "vendorId": 4318,
+            "deviceId": 11609,
+            "subSysId": 2151028650,
+            "revision": 161,
+            "vendorString": "",
+            "deviceString": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "driverVendor": "",
+            "driverVersion": "32.0.16.1074"
+          },
+          {
+            "vendorId": 4098,
+            "deviceId": 5710,
+            "subSysId": 2151028650,
+            "revision": 216,
+            "vendorString": "",
+            "deviceString": "AMD Radeon(TM) 610M",
+            "driverVendor": "NVIDIA",
+            "driverVersion": "32.0.21030.34003"
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "subSysId": 0,
+            "revision": 0,
+            "vendorString": "",
+            "deviceString": "Microsoft Basic Render Driver",
+            "driverVendor": "",
+            "driverVersion": "10.0.26100.9818"
+          }
+        ],
+        "featureStatus": {
+          "2d_canvas": "enabled",
+          "direct_rendering_display_compositor": "disabled_off_ok",
+          "gpu_compositing": "enabled",
+          "multiple_raster_threads": "enabled_on",
+          "opengl": "enabled_on",
+          "rasterization": "enabled",
+          "skia_graphite": "enabled_on",
+          "trees_in_viz": "disabled_off",
+          "video_decode": "enabled",
+          "video_encode": "enabled",
+          "webgl": "enabled",
+          "webgpu": "enabled",
+          "webnn": "disabled_off"
+        },
+        "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1074)"
+      },
+      "browser": "Chrome/158.0.8127.38",
+      "display": {
+        "visibility": "visible",
+        "focused": true,
+        "screen": [
+          1707,
+          1067
+        ],
+        "dpr": 1.0000000298023224
+      }
+    }
+  ]
+}
