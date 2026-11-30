@@ -14,21 +14,24 @@ import { GraphicsAudit, graphicsAuditEnabled } from './GraphicsAudit';
 import { BoardShadowLight } from './BoardShadowLight';
 import { useReducedMotion } from '../../presentation/useMotionPreferences';
 import { boardPointerEvents } from './boardPointerEvents';
-
-type GraphicsQuality = 'low' | 'balanced' | 'high';
+import type { GraphicsQuality } from '../../loading/graphicsQuality';
+import type { SceneFrameAttempt } from '../../loading/GameStartup';
+import { SceneFirstFrame } from '../../loading/SceneFirstFrame';
 
 const CAMERA = { position: [0, 29, 27] as [number, number, number], fov: 40, near: .5, far: 400 };
 
-export const Scene3D = React.memo<{ quality?: GraphicsQuality }>(({ quality = 'balanced' }) => {
+export const Scene3D = React.memo<{ quality?: GraphicsQuality; mount?: boolean; frameAttempt?: SceneFrameAttempt }>(
+  ({ quality = 'balanced', mount = true, frameAttempt }) => {
   const reducedMotion = useReducedMotion();
   const root = React.useRef<RootState | null>(null);
   const [visible, setVisible] = React.useState(() => !document.hidden);
+  const activeLoop = mount ? 'always' : 'demand';
 
   React.useEffect(() => {
     const sync = () => {
       const next = !document.hidden;
       const state = root.current?.get();
-      const frameloop = next ? 'always' : 'never';
+      const frameloop = next ? activeLoop : 'never';
       if (state && state.frameloop !== frameloop) {
         const { clock } = state;
         const { startTime, oldTime, elapsedTime } = clock;
@@ -42,12 +45,12 @@ export const Scene3D = React.memo<{ quality?: GraphicsQuality }>(({ quality = 'b
     document.addEventListener('visibilitychange', sync);
     sync();
     return () => document.removeEventListener('visibilitychange', sync);
-  }, []);
+  }, [activeLoop]);
 
   return <div className="relative h-full w-full">
     <Canvas camera={CAMERA} events={boardPointerEvents}
       shadows={quality === 'low' ? false : 'soft'}
-      frameloop={visible ? 'always' : 'never'}
+      frameloop={visible ? activeLoop : 'never'}
       dpr={quality === 'low' ? [0.75, 0.9] : quality === 'high' ? [1, 1.25] : [0.85, 1]}
       onCreated={state => {
         root.current = state;
@@ -57,6 +60,7 @@ export const Scene3D = React.memo<{ quality?: GraphicsQuality }>(({ quality = 'b
         gl.outputColorSpace = THREE.SRGBColorSpace;
       }}
       gl={{ antialias: quality !== 'low', alpha: false, powerPreference: 'high-performance' }}>
+      {mount && <>
       <color attach="background" args={['#35244f']} />
       <fog attach="fog" args={['#79668d', 48, 150]} />
       <FantasySkyBackground quality={quality} />
@@ -76,6 +80,8 @@ export const Scene3D = React.memo<{ quality?: GraphicsQuality }>(({ quality = 'b
       <GameplayEffects quality={quality} />
       <PlayerIslands3D reducedMotion={reducedMotion} quality={quality} />
       {graphicsAuditEnabled() && <GraphicsAudit quality={quality} />}
+      {frameAttempt && <SceneFirstFrame attempt={frameAttempt} />}
+      </>}
     </Canvas>
   </div>;
 });

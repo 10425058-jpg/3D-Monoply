@@ -79,7 +79,11 @@ async function verifyOptionalFont(){
   fault.on('request',r=>{if(/unicode-font-resolver/i.test(r.url())){blocked.push(r.url());r.abort('failed');}else r.continue();});
   await fault.goto(`${origin}/?graphicsAudit&soloTest#solo`);await fault.waitForFunction(()=>window.__soloTest&&window.__graphicsAudit&&window.__centralCityAudit?.ready&&window.__phase2Environment?.ready,{timeout:90000});
   const rentRoll=async()=>{
-    await fault.evaluate(()=>window.__soloTest.fixture('rent'));await pause(300);
+    await fault.evaluate(()=>{
+      performance.clearMarks('game-loading:revealed');
+      window.__soloTest.fixture('rent');
+    });
+    await fault.waitForFunction(()=>performance.getEntriesByName('game-loading:revealed').length>0);
     await fault.evaluate(()=>{let faces=[1,2],original=Math.random;Math.random=()=>{const value=(faces.shift()-.5)/6;if(!faces.length)Math.random=original;return value;};});
     await fault.click('[aria-label="Roll dice"]');
     await fault.locator('dialog[open].rent-payment [data-variant="primary"]').click();

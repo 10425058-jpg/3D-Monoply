@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
+  ArrowLeft,
   Bot,
   Flag,
   Gift,
@@ -27,7 +28,7 @@ import { BottomActionDock } from './components/ui/BottomActionDock';
 import { PropertyCard } from './components/ui/PropertyCard';
 import { PropertyEvolution } from './components/ui/PropertyEvolution';
 import { ActivityLog, MatchActivityNotices } from './components/ui/ActivityLog';
-import { RoyalArt, RoyalButton, RoyalModal, RoyalNotice, RoyalPresence, RoyalTabs } from './components/ui/RoyalUI';
+import { RoyalArt, RoyalButton, RoyalModal, RoyalModalsEnabled, RoyalNotice, RoyalPresence, RoyalTabs } from './components/ui/RoyalUI';
 import { CharacterAvatar } from './components/ui/Avatars';
 import { BookOpen, ClipboardCheck, Disc3, Handshake, Layers, Settings, TrainFront, Vault } from 'lucide-react';
 import { StatsModal } from './components/ui/StatsModal';
@@ -44,6 +45,8 @@ import {aiDecisionDelay, runSoloAiAuction, runSoloAiRaid, runSoloAiStep} from '.
 import {useSoloAudit} from './game/useSoloAudit';
 import {groupHasBuildings} from './game/soloRules';
 import {TradeTerms} from './components/ui/TradeTerms';
+import { GameSceneBoundary, GameStartupOverlay, useGameStartup } from './loading/GameStartup';
+import type { GraphicsQuality } from './loading/graphicsQuality';
 
 const DEFAULT_SETUP = [
   { name: 'You', isAI: false, token: 'rubber_duck' as TokenType, color: '#f59e0b' },
@@ -51,21 +54,6 @@ const DEFAULT_SETUP = [
   { name: 'Arthur', isAI: true, token: 'racecar' as TokenType, color: '#3b82f6' },
   { name: 'Elena', isAI: true, token: 'yacht' as TokenType, color: '#10b981' },
 ];
-
-type GraphicsQuality = 'low' | 'balanced' | 'high';
-
-const getInitialGraphicsQuality = (): GraphicsQuality => {
-  if (typeof window === 'undefined') return 'balanced';
-  try {
-    const saved = window.localStorage.getItem('monopoly-graphics-quality');
-    if (saved === 'low' || saved === 'balanced' || saved === 'high') return saved;
-  } catch {
-    // Storage fallback
-  }
-  const cores = window.navigator.hardwareConcurrency || 8;
-  const memory = (window.navigator as Navigator & { deviceMemory?: number }).deviceMemory || 8;
-  return cores <= 4 || memory <= 4 ? 'low' : 'balanced';
-};
 
 const money = (value: number) => `$${value.toLocaleString('en-US')}`;
 
@@ -76,7 +64,9 @@ const localDateKey = (date = new Date()) => {
   return `${year}-${month}-${day}`;
 };
 
-export const App: React.FC<{ onHome?: () => void }> = ({ onHome }) => {
+export const App: React.FC<{
+  onHome: () => void; quality: GraphicsQuality; setQuality: (quality: GraphicsQuality) => void;
+}> = ({ onHome, quality: graphicsQuality, setQuality }) => {
   useSoloAudit();
   const game = useGameStore();
   const [showSetup, setShowSetup] = useState(false);
@@ -93,7 +83,6 @@ export const App: React.FC<{ onHome?: () => void }> = ({ onHome }) => {
   const [tradeOfferCash, setTradeOfferCash] = useState<string>('0');
   const [tradeRequestCash, setTradeRequestCash] = useState<string>('150');
   const [tradeFeedback, setTradeFeedback] = useState<string>('');
-  const [graphicsQuality, setGraphicsQuality] = useState<GraphicsQuality>(getInitialGraphicsQuality);
   const [isWheelSpinning, setIsWheelSpinning] = useState(false);
   const [lastPackReveal, setLastPackReveal] = useState<{ stickers: string[]; duplicateCount: number } | null>(null);
 
@@ -116,6 +105,7 @@ export const App: React.FC<{ onHome?: () => void }> = ({ onHome }) => {
   },[game.gameId]);
   const arcade = game.ruleset === 'arcade';
   const matchId = `solo-${game.gameId}`;
+  const startup = useGameStartup(matchId, graphicsQuality, game);
   const { selectedSpaceId } = game;
   const evolutionOpen = arcade && evolutionSpaceId !== null && evolutionSpaceId === selectedSpaceId;
   const selectedSpace = selectedSpaceId === null ? null : BOARD_SPACES[selectedSpaceId];
@@ -156,30 +146,30 @@ export const App: React.FC<{ onHome?: () => void }> = ({ onHome }) => {
   // AI Turn handler
   useEffect(() => {
     const delay = aiDecisionDelay[game.turnPhase];
-    if (!delay || !debtPlayer?.isAI || debtPlayer.isBankrupt || game.winner || game.pendingTrade || game.railroadRaid) return;
+    if (!startup.revealed || !delay || !debtPlayer?.isAI || debtPlayer.isBankrupt || game.winner || game.pendingTrade || game.railroadRaid) return;
     const timer = window.setTimeout(() => runSoloAiStep(game.gameId, debtPlayer.id, game.turnPhase), delay / game.gameSpeed);
     return () => window.clearTimeout(timer);
-  }, [game.gameId, debtPlayer, game.turnPhase, game.winner, game.pendingDebt, game.pendingTrade, game.railroadRaid, game.gameSpeed]);
+  }, [startup.revealed, game.gameId, debtPlayer, game.turnPhase, game.winner, game.pendingDebt, game.pendingTrade, game.railroadRaid, game.gameSpeed]);
 
   // AI Auction handler
   useEffect(() => {
     const auction = game.auction;
-    if (!auction || !game.players.find(player => player.id === auction.currentBidderId)?.isAI) return;
+    if (!startup.revealed || !auction || !game.players.find(player => player.id === auction.currentBidderId)?.isAI) return;
     const timer = window.setTimeout(() => runSoloAiAuction(game.gameId, auction), 530 / game.gameSpeed);
     return () => window.clearTimeout(timer);
-  }, [game.gameId, game.auction, game.players, game.properties, game.gameSpeed]);
+  }, [startup.revealed, game.gameId, game.auction, game.players, game.properties, game.gameSpeed]);
 
   // AI Railroad Raid handler
   useEffect(() => {
     const raid = game.railroadRaid;
-    if (!raid) return;
+    if (!startup.revealed || !raid) return;
     const attacker = game.players.find((player) => player.id === raid.attackerId);
     if (!attacker?.isAI) return;
 
     const timer = window.setTimeout(() => runSoloAiRaid(game.gameId, raid), 490 / game.gameSpeed);
 
     return () => window.clearTimeout(timer);
-  }, [game.gameId, game.railroadRaid, game.players, game.gameSpeed]);
+  }, [startup.revealed, game.gameId, game.railroadRaid, game.players, game.gameSpeed]);
 
   const openTrade = () => {
     if (!tradePlayer || tradePlayer.isAI || tradePlayer.isBankrupt || game.winner || game.pendingTrade || game.railroadRaid || !['PRE_ROLL','LANDED_ACTION','END_TURN','DEBT_RESOLUTION'].includes(game.turnPhase)) return;
@@ -226,20 +216,14 @@ export const App: React.FC<{ onHome?: () => void }> = ({ onHome }) => {
     setShowSetup(false);
   };
 
-  return (
-    <main className="monopoly-app">
+  const hud = startup.ready && (
+    <RoyalModalsEnabled.Provider value={startup.revealed}>
       <GameplayFeedback activityNotices />
       <MatchActivityNotices matchId={matchId} events={game.activity} draw={cardDraw}
         paused={!!(decisionDeck || game.pendingTrade || game.pendingDebt || game.auction || game.winner ||
           showStats || showSetup || showRules || showTradeModal || showMetaHub || (game.railroadRaid && !activePlayer?.isAI))} />
       <SoloDecisions onOpenTrade={openTrade} tradeOpen={showTradeModal}
         onOpenEvolution={openEvolution} evolutionOpen={evolutionOpen} />
-      {/* 3D Scene Layer */}
-      <div className="world-layer">
-        <Scene3D quality={graphicsQuality} />
-      </div>
-      <div className="world-vignette" aria-hidden="true" />
-
       {/* 1. TOP HUD */}
       <TopHeader onOpenSettings={() => setShowSetup(true)} />
 
@@ -559,11 +543,9 @@ export const App: React.FC<{ onHome?: () => void }> = ({ onHome }) => {
         <RoyalModal key="setup" title="Game Settings" titleId="setup-title" icon={Settings} className="setup-modal"
           onClose={() => setShowSetup(false)} closeLabel="Close settings" footer={<RoyalButton variant="primary" className="modal-primary" onClick={handleStart}>Restart The Game <ArrowRight size={17} /></RoyalButton>}>
             <label className="trade-field">Graphics quality
-              <select value={graphicsQuality} onChange={event => {
-                const quality = event.target.value as GraphicsQuality;
-                setGraphicsQuality(quality);
-                try { localStorage.setItem('monopoly-graphics-quality', quality); } catch { /* Session preference still applies. */ }
-              }}><option value="low">Low</option><option value="balanced">Balanced</option><option value="high">High</option></select>
+              <select value={graphicsQuality} onChange={event => setQuality(event.target.value as GraphicsQuality)}>
+                <option value="low">Low</option><option value="balanced">Balanced</option><option value="high">High</option>
+              </select>
             </label>
             <AudioControls />
             <div className="setup-facts">
@@ -619,7 +601,7 @@ export const App: React.FC<{ onHome?: () => void }> = ({ onHome }) => {
       <RoyalPresence>{game.winner && !showSetup && (
         <RoyalModal key="result" title={game.winner.name === 'You' ? 'You win!' : `${game.winner.name} wins!`} titleId="solo-winner-title" icon={humanDefeat ? Flag : Trophy} tone={humanDefeat ? "ruby" : "gold"}
           className="winner-modal" priority="result" footer={<>
-            {onHome && <RoyalButton onClick={onHome}>Main menu</RoyalButton>}
+            <RoyalButton onClick={onHome}>Main menu</RoyalButton>
             <RoyalButton variant="primary" onClick={() => { sounds.playClick(); setShowSetup(true); }}>Start a new game <RotateCcw size={16} /></RoyalButton>
           </>}>
             {!humanDefeat && <VictoryCelebration />}
@@ -636,8 +618,22 @@ export const App: React.FC<{ onHome?: () => void }> = ({ onHome }) => {
             <ActivityLog matchId={matchId} events={game.activity} layout="results" />
         </RoyalModal>
       )}</RoyalPresence>
-    </main>
+      <button className="city-solo-home" onClick={onHome}><ArrowLeft size={14} />Main menu</button>
+    </RoyalModalsEnabled.Provider>
   );
+
+  return <>
+    <main className="monopoly-app" ref={element => { if (element) element.inert = !startup.revealed; }}>
+      <div className="world-layer">
+        <GameSceneBoundary key={startup.attempt} report={startup.report}>
+          <Scene3D quality={graphicsQuality} mount={startup.mount} frameAttempt={startup.frameAttempt} />
+        </GameSceneBoundary>
+      </div>
+      <div className="world-vignette" aria-hidden="true" />
+      {hud}
+    </main>
+    <GameStartupOverlay startup={startup} onExit={onHome} />
+  </>;
 };
 
 export default App;

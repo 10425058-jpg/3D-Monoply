@@ -5,14 +5,14 @@ import * as THREE from 'three';
 import { finishEnvironmentMaterial, isScenicEnvironmentAsset } from './environmentMaterial';
 import { releaseInstanceBuffers } from './instanceResources';
 import { createInstanceVisibility } from './instanceVisibility';
+import { environmentModelUrl } from '../../loading/sceneAssetUrls';
+export { environmentModelUrl } from '../../loading/sceneAssetUrls';
 
 export interface EnvironmentPlacement {
   position: [number, number, number];
   scale: number;
   rotation?: number;
 }
-export const environmentModelUrl = (file: string) => new URL(`assets/models/environment/${file}`, document.baseURI).href;
-
 /** Each exported material is one instanced draw, even for several distant copies.
  * GLB geometry/atlas stay in Drei's URL cache; background models never intercept
  * board input or join the board's real-time shadow pass.

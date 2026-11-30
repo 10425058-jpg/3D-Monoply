@@ -93,7 +93,7 @@ export async function checkBoardMotion(page, {out, name, speed, motion}) {
   }));
   try {
     await page.evaluate(installMotionObserver, expectedDice);
-    await wait(page, () => window.__boardMotion?.ready && document.querySelector('[aria-label="Roll dice"]:enabled'));
+    await wait(page, () => window.__boardMotion?.ready && document.querySelector('.monopoly-app:not([inert]) [aria-label="Roll dice"]:enabled'));
     const initial = await page.evaluate(() => window.__boardMotion.ready);
     assert.equal(initial.phase, 'PRE_ROLL');
     assert.equal(initial.speed, speed);

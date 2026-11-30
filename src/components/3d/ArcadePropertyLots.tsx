@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { GLTFLoader } from 'three-stdlib';
 import * as THREE from 'three';
 import { BOARD_SPACES } from '../../data/boardData';
 import type { ArcadeLevel } from '../../types/game';
@@ -8,12 +7,14 @@ import { usePresentationEvents } from '../../presentation/PresentationProvider';
 import type { PresentationEvent } from '../../presentation/effectEvents';
 import { useSceneState } from '../../presentation/SceneStore';
 import { releaseInstanceBuffers } from '../environment/instanceResources';
-import { isArcadeOwnerTintMaterial, prepareArcadeRoofForOwnerTint } from './arcadeOwnerRoofMaterial';
+import { isArcadeOwnerTintMaterial } from './arcadeOwnerRoofMaterial';
+import { cachedArcadeStage, loadArcadeStage, type ArcadeModelPart } from './arcadePropertyModels';
+import type { ArcadeStage } from './arcadePropertyAssets';
 import { useInvalidateBoardShadow } from './BoardShadowLight';
 import { smoothStep } from '../../presentation/animationMath';
 import {
   ARCADE_PROPERTY_STAGES, ARCADE_CONSTRUCTION_MS, CONSTRUCTION_MS,
-  arcadeConstructionPose, arcadePlotPlacement, arcadePropertyAsset,
+  arcadeConstructionPose, arcadePlotPlacement,
 } from './arcadePropertyLayout';
 
 type Site = ReturnType<typeof arcadePlotPlacement> & {
@@ -22,59 +23,10 @@ type Site = ReturnType<typeof arcadePlotPlacement> & {
   color: string;
   mortgaged: boolean;
 };
-type Stage = typeof ARCADE_PROPERTY_STAGES[number];
 type Construction = { event: PresentationEvent; duration: number };
-type ModelPart = { geometry: THREE.BufferGeometry; material: THREE.Material; matrix: THREE.Matrix4; roof: boolean };
-type StageModel = { parts: ModelPart[] | null; request: Promise<ModelPart[] | null> };
 const STREET_IDS = BOARD_SPACES.filter(space => space.type === 'property').map(space => space.id);
 const NO_RAYCAST = () => {};
 const settledPose = arcadeConstructionPose(CONSTRUCTION_MS, CONSTRUCTION_MS);
-
-/** The Blender generator exports the same palette and embedded atlas for every stage.
- * Reuse the first loaded materials, so only one atlas goes to the GPU.
- */
-const palette = new Map<string, THREE.Material>();
-let paletteAtlas: THREE.Texture | undefined;
-function sharedMaterial(source: THREE.Material) {
-  const cached = palette.get(source.name);
-  if (cached) return cached;
-  const material = prepareArcadeRoofForOwnerTint(source);
-  if (material instanceof THREE.MeshStandardMaterial && material.map) {
-    paletteAtlas ??= material.map;
-    material.map = paletteAtlas;
-  }
-  palette.set(source.name, material);
-  return material;
-}
-
-const models = new Map<Stage, StageModel>();
-function loadStage(stage: Stage) {
-  const cached = models.get(stage);
-  if (cached) return cached;
-  const url = new URL(arcadePropertyAsset(stage, 'glb'), document.baseURI).href;
-  // An unavailable decorative asset should leave the active game rendering.
-  const entry: StageModel = {
-    parts: null,
-    request: new GLTFLoader().loadAsync(url).then(({ scene }) => {
-      const parts: ModelPart[] = [];
-      scene.updateMatrixWorld(true);
-      scene.traverse(node => {
-        if (node instanceof THREE.Mesh && !Array.isArray(node.material)) {
-          parts.push({ geometry: node.geometry, material: sharedMaterial(node.material), matrix: node.matrixWorld.clone(),
-            roof: isArcadeOwnerTintMaterial(node.material.name) });
-        }
-      });
-      if (!parts.length) throw new Error(`Missing Arcade geometry for ${stage}`);
-      entry.parts = parts;
-      return parts;
-    }).catch(() => {
-      models.delete(stage);
-      return null;
-    }),
-  };
-  models.set(stage, entry);
-  return entry;
-}
 
 function LotFallback({ sites, level }: { sites: readonly Site[]; level: ArcadeLevel }) {
   return <group name="arcade-lot-loading">
@@ -107,14 +59,14 @@ function LotFallback({ sites, level }: { sites: readonly Site[]; level: ArcadeLe
 }
 
 type PropertyStageProps = {
-  stage: Stage; level: ArcadeLevel; sites: readonly Site[]; quality: string; active: ReadonlyMap<number, Construction>;
+  stage: ArcadeStage; level: ArcadeLevel; sites: readonly Site[]; quality: string; active: ReadonlyMap<number, Construction>;
 };
 
 function PropertyStage(props: PropertyStageProps) {
-  const [parts, setParts] = useState(() => models.get(props.stage)?.parts ?? null);
+  const [parts, setParts] = useState(() => cachedArcadeStage(props.stage) ?? null);
   useEffect(() => {
     let mounted = true;
-    void loadStage(props.stage).request.then(result => {
+    void loadArcadeStage(props.stage).request.then(result => {
       if (mounted) setParts(result);
     });
     return () => { mounted = false; };
@@ -122,7 +74,7 @@ function PropertyStage(props: PropertyStageProps) {
   return parts ? <PropertyBatch {...props} parts={parts} /> : <LotFallback sites={props.sites} level={props.level} />;
 }
 
-function PropertyBatch({ stage, level, sites, quality, active, parts }: PropertyStageProps & { parts: ModelPart[] }) {
+function PropertyBatch({ stage, level, sites, quality, active, parts }: PropertyStageProps & { parts: ArcadeModelPart[] }) {
   const meshes = useRef<(THREE.InstancedMesh | null)[]>([]);
   const animated = useRef(new Set<number>());
   const pose = useMemo(() => ({ actor: new THREE.Object3D(), matrix: new THREE.Matrix4(), color: new THREE.Color() }), []);

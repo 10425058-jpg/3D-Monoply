@@ -18,6 +18,7 @@ const ciChromeArgs = process.env.CI
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true,
   args: ['--disable-background-timer-throttling', '--disable-renderer-backgrounding', ...ciChromeArgs] });
 const observations = new Map(); const errors = []; const results = [];
+const allowPreloads = { allowScenePreloads: true };
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function until(fn, message, timeout = 30000) {
   const end = Date.now() + timeout;
@@ -26,8 +27,10 @@ async function until(fn, message, timeout = 30000) {
 }
 async function click(page, label) {
   await page.bringToFront();
-  await page.waitForFunction(text => [...(document.querySelector('dialog[open]') ?? document).querySelectorAll('button')].some(b => b.textContent.trim() === text && !b.disabled), { timeout: 30000 }, label);
-  const handle = await page.evaluateHandle(text => [...(document.querySelector('dialog[open]') ?? document).querySelectorAll('button')].find(b => b.textContent.trim() === text && !b.disabled), label);
+  const handle = await page.waitForFunction(text =>
+    [...(document.querySelector('dialog[open]') ?? document).querySelectorAll('button')].find(button =>
+      button.textContent.trim() === text && !button.disabled && !button.closest('[inert]') && button.getClientRects().length),
+  { timeout: 30000 }, label);
   await handle.asElement().click(); await handle.dispose();
 }
 async function pageFor(context, width = 1440, height = 900) {
@@ -77,7 +80,7 @@ async function matchReady(page) {
   // the real Three.js scene after a page reload. Keep the full 3D assertion;
   // never bypass it just because the React HUD already says "Connected".
   const timeout = process.env.CI ? 120000 : 30000;
-  await page.waitForSelector('.city-match', { timeout });
+  await page.waitForSelector('.city-match:not([inert])', { timeout });
   await page.waitForFunction(() => !!document.querySelector('.city-match-header .city-connection.connected'), { timeout });
   try {
     await page.waitForFunction(() => !!window.__graphicsAudit?.game()?.players.length, { timeout });
@@ -138,9 +141,9 @@ try {
   a = await pageFor(ca); b = await pageFor(cb);
   await go(a, 'home'); await a.waitForSelector('.main-menu-panel');
   await a.waitForFunction(() => document.querySelector('.main-menu-art')?.naturalWidth > 0);
-  await assertNoGameplay(a, observations.get(a).requests, 'Main menu'); await shot(a, '01-menu-desktop');
+  await assertNoGameplay(a, observations.get(a).requests, 'Main menu', allowPreloads); await shot(a, '01-menu-desktop');
   await go(a, 'online/lobby'); await a.waitForSelector('input[name=email]'); await shot(a, '02-auth-desktop');
-  await assertNoGameplay(a, observations.get(a).requests, 'Authentication');
+  await assertNoGameplay(a, observations.get(a).requests, 'Authentication', allowPreloads);
   await a.setViewport({ width: 390, height: 844 }); await shot(a, '02-auth-mobile');
   assert.equal(await a.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   await a.setViewport({ width: 1440, height: 900 });
@@ -153,7 +156,7 @@ try {
   const stored = await a.evaluate(() => ({ ...localStorage, ...sessionStorage }));
   assert.ok(!Object.keys(stored).some(k => /token|csrf|password/i.test(k))); passed('B: register, logout, login, CSRF reload restoration, memory-only credentials');
   const bob = await register(b, 'Bob');
-  await assertNoGameplay(a, observations.get(a).requests, 'Authenticated lobby');
+  await assertNoGameplay(a, observations.get(a).requests, 'Authenticated lobby', allowPreloads);
   await assertNoGameplay(b, observations.get(b).requests, 'Second player lobby');
   await shot(a, '03-lobby-desktop');
   await click(a, 'Create a room'); await shot(a, '04-create-room');
@@ -165,21 +168,47 @@ try {
   await a.waitForFunction(name => document.querySelector('.city-seats').textContent.includes(name), {}, bob.username);
   await click(b, 'I’m ready'); await a.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent.includes('Start game') && !b.disabled));
   await shot(a, '05-waiting-room');
-  await assertNoGameplay(a, observations.get(a).requests, 'Host waiting room');
+  await assertNoGameplay(a, observations.get(a).requests, 'Host waiting room', allowPreloads);
   await assertNoGameplay(b, observations.get(b).requests, 'Guest waiting room');
   // Delay the real REST response to prove the renderer cannot load from the URL alone.
   const heldSnapshots = [];
+  const heldWorldAssets = [];
+  await a.setCacheEnabled(false);
   await a.setRequestInterception(true);
   const holdSnapshot = request => {
-    if (request.method() === 'GET' && /\/api\/v1\/matches\/[^/]+$/.test(new URL(request.url()).pathname)) heldSnapshots.push(request);
+    const pathname = new URL(request.url()).pathname;
+    if (request.method() === 'GET' && /\/api\/v1\/matches\/[^/]+$/.test(pathname) && !heldSnapshots.length) heldSnapshots.push(request);
+    else if (pathname.endsWith('/central-royal-district-low.glb') && !heldWorldAssets.length) heldWorldAssets.push(request);
     else void request.continue();
   };
   a.on('request', holdSnapshot);
+  const requestOffset = observations.get(a).requests.length;
+  const onlineStart = await a.evaluate(() => performance.now());
   await click(a, 'Start game'); await until(() => heldSnapshots.length > 0, 'match snapshot pending');
-  await assertNoGameplay(a, observations.get(a).requests, 'Match awaiting server confirmation');
+  await assertNoGameplay(a, observations.get(a).requests, 'Match awaiting server confirmation', allowPreloads);
   for (const request of heldSnapshots) await request.continue();
+  await until(() => heldWorldAssets.length > 0, 'required scene asset pending');
+  await a.waitForSelector('.city-match[inert]');
+  assert.ok(await a.$('.kingdom-loading[data-phase="assets"]'));
+  assert.equal(await a.$('.city-online-dock'), null, 'Online commands are absent while assets load');
+  assert.equal(observations.get(a).actions.length, 0);
+  for (const request of heldWorldAssets) await request.continue();
   a.off('request', holdSnapshot); await a.setRequestInterception(false);
   await matchReady(a); await matchReady(b);
+  const entry = await a.evaluate(start => {
+    const frame = performance.getEntriesByName('game-loading:first-frame-ready').at(-1).startTime;
+    const reveal = performance.getEntriesByName('game-loading:revealed').at(-1).startTime;
+    return { firstFrameReadyMs: Math.round(frame - start), revealedMs: Math.round(reveal - start),
+      fallbackMeshes: window.__graphicsAudit.environment().fallbacks, cityReady: !!window.__centralCityAudit?.ready,
+      gpuResourceCounts: window.__graphicsAudit.metadata().memory };
+  }, onlineStart);
+  assert.ok(entry.firstFrameReadyMs > 0 && entry.revealedMs >= entry.firstFrameReadyMs);
+  assert.equal(entry.fallbackMeshes, 0);
+  assert.equal(entry.cityReady, true);
+  const entryAssets = observations.get(a).requests.slice(requestOffset).filter(url => /\.(glb|png)$/.test(url));
+  assert.equal(new Set(entryAssets).size, entryAssets.length);
+  results.push({ scenario: 'Authorized Online startup', passed: true, ...entry, assetRequests: entryAssets.length,
+    jsHeapUsedBytes: (await a.metrics()).JSHeapUsedSize });
   assert.equal(observations.get(a).match.matchId, observations.get(b).match.matchId); passed('C: public room, live membership/readiness, host start, both clients enter existing 3D scene');
   await synchronized(a, b);
   let duplicateChecked = false;
@@ -244,7 +273,7 @@ try {
   await click(b, 'Forfeit'); await click(b, 'Forfeit');
   await until(() => observations.get(a).match?.status === 'FINISHED' && observations.get(b).match?.status === 'FINISHED', 'server declares a common result');
   await a.waitForSelector('.city-results'); await shot(a, '07-results');
-  await a.reload({ waitUntil: 'domcontentloaded' }); await a.waitForSelector('.city-result-row');
+  await a.reload({ waitUntil: 'domcontentloaded' }); await a.waitForSelector('dialog[open] .city-result-row');
   assert.equal(await a.$$eval('.city-result-row', rows => rows.length), 2); passed('I: server terminal state, identical results and standings survive reload');
   await click(a, 'Back to lobby'); await b.waitForSelector('.city-results'); await click(b, 'Back to lobby');
   await click(a, 'Create a room'); await a.locator('dialog[open] label:has(input[name=visibility][value="private"])').click(); await click(a, 'Create room'); await a.waitForSelector('.city-invite strong');
@@ -285,7 +314,8 @@ try {
   await assertNoGameplay(rejectedMatch, observations.get(rejectedMatch).requests, 'Server-rejected match URL');
   await rejectedMatch.close(); await a.bringToFront();
   // Seed only the existing Solo RNG: 1 + 2 lands on a purchasable property at space 3.
-  await go(a, 'solo'); await a.waitForFunction(() => !!window.__graphicsAudit?.game()?.players.length);
+  await go(a, 'solo');
+  await a.waitForSelector('.monopoly-app:not([inert]) button[aria-label="Roll dice"]');
   await a.evaluate(() => {
     const original = Math.random; let n = 0; Math.random = () => n++ % 2 ? .2 : 0;
     document.querySelector('button[aria-label="Roll dice"]').click(); Math.random = original;

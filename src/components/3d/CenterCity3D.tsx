@@ -11,10 +11,9 @@ import {SakuraTree3D, sakuraModelUrl} from '../environment/SakuraTree3D';
 import {BOARD_SAKURA} from '../environment/sakuraLayout';
 import {ContactOcclusion} from './ContactOcclusion';
 import {useInvalidateBoardShadow} from './BoardShadowLight';
+import {centralCityUrl} from '../../loading/sceneAssetUrls';
 
 type Quality='low'|'balanced'|'high';
-
-export const centralCityUrl=(quality:Quality)=>new URL(`assets/models/central-city/central-royal-district${quality==='high'?'':`-${quality}`}.glb`,document.baseURI).href;
 
 class CityAssetBoundary extends React.Component<{children:React.ReactNode;fallback:React.ReactNode},{failed:boolean}>{
   state={failed:false};

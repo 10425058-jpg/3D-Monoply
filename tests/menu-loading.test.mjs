@@ -19,7 +19,7 @@ function staticGraph(entry) {
       const specifier = node.moduleSpecifier.text;
       if (!specifier.startsWith('.')) { packages.add(specifier); continue; }
       const candidate = path.resolve(path.dirname(filename), specifier);
-      if (candidate.endsWith('.css')) continue;
+      if (/\.(css|webp)$/.test(candidate)) continue;
       const resolved = ['', '.ts', '.tsx', '.js', '/index.ts', '/index.tsx'].map(ext => candidate + ext).find(existsSync);
       assert.ok(resolved, `Resolve ${specifier} from ${filename}`);
       visit(resolved);
@@ -28,11 +28,16 @@ function staticGraph(entry) {
   visit(path.join(root, entry));
   return { files: [...files].map(file => path.relative(root, file).replaceAll('\\', '/')), packages: [...packages] };
 }
-test('the menu entry graph excludes all gameplay renderers, assets, rules and WebGL packages', () => {
+test('the synchronous menu entry graph excludes gameplay renderers, rules and WebGL packages', () => {
   const graph = staticGraph('src/main.tsx');
   assert.deepEqual(graph.files.filter(file => /src\/(App\.tsx|game\/|components\/3d\/|components\/environment\/|store\/useGameStore|presentation\/SceneStore)/.test(file)), []);
   assert.deepEqual(graph.packages.filter(name => /^(three|@react-three\/|canvas-confetti|socket\.io-client)/.test(name)), []);
   assert.ok(graph.files.includes('src/menu/MainMenu.tsx'));
+});
+test('the background asset entry shares the cache without importing the game or constructing a scene', () => {
+  const graph = staticGraph('src/loading/SceneAssetPreloader.tsx');
+  assert.deepEqual(graph.files.filter(file => /src\/(App\.tsx|game\/|store\/useGameStore|data\/boardData|components\/3d\/Scene3D)/.test(file)), []);
+  assert.ok(graph.packages.includes('@react-three/fiber'));
 });
 test('explicit Solo and verified-match modules retain the existing real 3D engine', () => {
   for (const entry of ['src/game/SoloGame.tsx', 'src/online/OnlineMatchScreen.tsx']) {
@@ -52,4 +57,9 @@ test('the decorative menu image is a compact local JPEG, independent of game ass
   const bytes = readFileSync(path.join(root, 'public/assets/menu/fantasy-city-menu.jpg'));
   assert.equal(bytes.readUInt16BE(0), 0xffd8);
   assert.ok(bytes.length < 650000, 'Keep the menu artwork below 650 KB');
+});
+test('the loading illustration is a lightweight local WebP', () => {
+  const bytes = readFileSync(path.join(root, 'src/assets/loading-kingdom.webp'));
+  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+  assert.ok(bytes.length < 320_000);
 });

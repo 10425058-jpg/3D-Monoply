@@ -12,7 +12,14 @@ await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]
 await page.evaluateOnNewDocument(()=>{localStorage.setItem('monopoly-graphics-quality','balanced');let seed=10425058;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};});
 const state=()=>page.evaluate(()=>window.__soloTest.state());
 const wait=fn=>page.waitForFunction(fn,{timeout:60000});
-const fixture=async(name,settle=true)=>{await page.evaluate(n=>window.__soloTest.fixture(n),name);if(settle)await pause(2600);};
+const fixture=async(name,settle=true)=>{
+  await page.evaluate(n=>{
+    performance.clearMarks('game-loading:revealed');
+    window.__soloTest.fixture(n);
+  },name);
+  await wait(()=>performance.getEntriesByName('game-loading:revealed').length>0);
+  if(settle)await pause(2600);
+};
 const capture=async name=>{await page.screenshot({path:`${out}/${name}.png`});results.scenarios.push({name,state:await state(),board:await page.evaluate(()=>window.__graphicsAudit.board()),actors:await page.evaluate(()=>window.__graphicsAudit.actors())});console.log(`Passed browser scenario: ${name}`);};
 async function roll(a=1,b=2){
   await wait(()=>{const b=document.querySelector('[aria-label="Roll dice"]');return b&&!b.disabled&&b.getBoundingClientRect().width>0;});

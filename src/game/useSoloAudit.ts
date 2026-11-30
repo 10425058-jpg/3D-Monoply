@@ -17,7 +17,7 @@ export function useSoloAudit(){
       currentPlayerIndex:s.currentPlayerIndex,pendingDebt:s.pendingDebt,pendingTrade:s.pendingTrade,activeCard:s.activeCard,heldJailCards:s.heldJailCards,auction:s.auction,railroadRaid:s.railroadRaid,winner:s.winner,logs:s.logs,
       ruleset:s.ruleset,arcadeLanding:s.arcadeLanding,activity:s.activity};};
     const fixture=(name:string)=>{
-      const names=['opening','rent','building','hotel','jail','go-to-jail','chance','ai-chance','chest','card-chain','debt','bankruptcy','victory','ai','six-players','ownership','debt-trade','birthday-trade','auction-small-bid','utility-unowned','utility-self','utility-opponent',
+      const names=['opening','rent','building','hotel','jail','go-to-jail','chance','ai-chance','chest','card-chain','debt','bankruptcy','victory','ai','ai-opening','six-players','ownership','debt-trade','birthday-trade','auction-small-bid','utility-unowned','utility-self','utility-opponent',
         'arcade-evolution','arcade-activity','arcade-gallery','arcade-gallery-empty','royal-tokens','royal-tokens-property',
         'arcade-rent','arcade-rent-short','ai-rent','railroad-rent'];
       if(!names.includes(name))throw new Error('Unknown Solo QA fixture');
@@ -30,7 +30,7 @@ export function useSoloAudit(){
         : ['rubber_duck','cat','racecar','yacht','top_hat','scottie_dog'] as const;
       useGameStore.getState().startNewGame(Array.from({length:count},(_, i) => ({
         name: arcade ? ['You', 'Victoria', 'Arthur', 'Elena'][i] : i === 0 ? 'You' : `Rival ${i}`,
-        isAI: (royal || name === 'ai' || name === 'arcade-activity' || name.startsWith('arcade-rent') || aiLanding) && i > 0,
+        isAI: (royal || name === 'ai' || name === 'ai-opening' || name === 'arcade-activity' || name.startsWith('arcade-rent') || aiLanding) && i > 0,
         token: tokenIds[i],
         color: ['#f59e0b','#ec4899','#3b82f6','#10b981','#9c74df','#e56d52'][i],
       })), arcade ? 'arcade' : 'classic');
@@ -87,7 +87,7 @@ export function useSoloAudit(){
         chestDeck = [chest, ...chestDeck.filter(card => card !== chest)];
       }
       useGameStore.setState({players,properties,selectedSpaceId,gameSpeed:2,chanceDeck,chestDeck,heldJailCards,
-        ...(aiLanding && {currentPlayerIndex:1})});
+        ...((aiLanding || name === 'ai-opening') && {currentPlayerIndex:1})});
       if(aiLanding){
         const original = Math.random, rolls = [.03, .20];
         try {

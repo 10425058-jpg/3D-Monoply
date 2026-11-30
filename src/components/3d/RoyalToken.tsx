@@ -5,6 +5,7 @@ import { Box3, Mesh, Object3D, Vector3 } from 'three';
 import type { RoyalTokenAsset } from '../../data/royalTokenAssets';
 import { EnvironmentAssetBoundary } from '../environment/EnvironmentAssetBoundary';
 import { useInvalidateBoardShadow } from './BoardShadowLight';
+import { playerTokenUrl } from '../../loading/sceneAssetUrls';
 
 const standRadius = .35;
 const standHeight = .86;
@@ -64,7 +65,7 @@ function TokenScene({ url, file, shadows }: { url: string; file: string; shadows
 export function RoyalToken({ asset, fallback, shadows }: {
   asset: RoyalTokenAsset; fallback: ReactNode; shadows: boolean;
 }) {
-  const url = new URL(`assets/models/player-tokens/${asset.file}`, document.baseURI).href;
+  const url = playerTokenUrl(asset.file);
   return <EnvironmentAssetBoundary key={url} label={asset.name} fallback={fallback}>
     <Suspense fallback={fallback}>
       <TokenScene url={url} file={asset.file} shadows={shadows} />

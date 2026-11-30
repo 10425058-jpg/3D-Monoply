@@ -1,4 +1,4 @@
-import { RoyalButton, RoyalPresence } from '../components/ui/RoyalUI';
+import { RoyalButton, RoyalModalsEnabled, RoyalPresence } from '../components/ui/RoyalUI';
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Dice5, DoorOpen, RefreshCw, Settings2, Trophy, Users, Wifi, X } from 'lucide-react';
 import { useStore } from 'zustand';
@@ -14,6 +14,7 @@ import { Brand, Busy, Dialog, ErrorNotice, cash, tokenNames, useSession, type Qu
 import type { OnlineController } from './onlineController';
 import type { ActionName } from './types';
 import { sounds } from '../utils/audio';
+import { GameSceneBoundary, GameStartupOverlay, useGameStartup } from '../loading/GameStartup';
 import '../app-ui.css';
 import '../fantasy-hud.css';
 import '../game-effects.css';
@@ -28,6 +29,7 @@ export function OnlineMatch({ controller, quality, settings, onLobby }: { contro
   const sceneProperties = useSceneState(s => s.properties);
   const sceneEpoch = useSceneState(s => s.gameId);
   const presentationPhase = useSceneState(s => s.turnPhase);
+  const startup = useGameStartup(`online-${match?.matchId}`, quality, { players: scenePlayers, properties: sceneProperties });
   const animatedCardId = useSceneState(s => s.committedEffects?.find(effect => effect.kind === 'card')?.activityId);
   const [confirm, setConfirm] = useState<{ action: ActionName; target?: string } | null>(null);
   const [playersOpen, setPlayersOpen] = useState(() => window.innerWidth > 760);
@@ -43,7 +45,7 @@ export function OnlineMatch({ controller, quality, settings, onLobby }: { contro
   const selected = selectedId === null ? null : BOARD_SPACES[selectedId];
   const owner = match.players.find(p => p.playerId === match.properties.find(p => p.spaceId === selectedId)?.ownerPlayerId);
   const card = match.lastCardResolved ? cards.get(match.lastCardResolved.cardId) : null;
-  const disabled = !!state.pending || state.animating || state.syncing || !!state.uncertain || state.connection !== 'connected';
+  const disabled = !startup.revealed || !!state.pending || state.animating || state.syncing || !!state.uncertain || state.connection !== 'connected';
   const actions = match.allowedActions.filter(a => !['forfeit', 'forfeit-player', 'abandon'].includes(a));
   const purchase = match.pendingPurchaseSpaceId === null ? null : BOARD_SPACES[match.pendingPurchaseSpaceId];
   const cue = state.syncing ? 'Synchronizing game state' : state.pending ? 'Waiting for the server' :
@@ -52,7 +54,7 @@ export function OnlineMatch({ controller, quality, settings, onLobby }: { contro
     match.currentPlayerId === viewer?.playerId ?
       match.turnPhase === 'PRE_ROLL' ? viewer?.inJail ? 'Choose how to leave Jail' : match.pendingExtraRoll ? 'Doubles · Roll again' : 'Your roll' :
       match.turnPhase === 'LANDED_ACTION' ? 'Choose whether to buy' : 'End your turn' : `${active?.username ?? 'The active player'} is playing`;
-  return <main className="city-match"><div className="world-layer"><Scene3D quality={quality} /></div><div className="city-match-vignette" />
+  const hud = startup.ready && <RoyalModalsEnabled.Provider value={startup.revealed}>
     <GameplayFeedback online activityNotices localSeat={viewer?.seatOrder} />
     <MatchActivityNotices events={state.activity} matchId={match.matchId} layout="online"
       animating={state.animating} animatedCardId={animatedCardId} paused={!!confirm || state.syncing || state.connection !== 'connected' || (terminal && !state.animating)} />
@@ -91,7 +93,20 @@ export function OnlineMatch({ controller, quality, settings, onLobby }: { contro
       {match.standings?.map(row => <div className="city-result-row" key={row.playerId}><strong>{row.rank}. {match.players.find(p => p.playerId === row.playerId)?.username}</strong><span>{cash(row.netWorth)} net · {cash(row.money)} cash · {match.properties.filter(p => p.ownerPlayerId === row.playerId).length} deeds</span></div>)}
       <ActivityLog events={state.activity} matchId={match.matchId} layout="results" />
       <RoyalButton variant="primary" onClick={onLobby}>Back to lobby<ArrowRight size={18} /></RoyalButton></div></Dialog>}</RoyalPresence>
-  </main>;
+  </RoyalModalsEnabled.Provider>;
+
+  return <>
+    <main className="city-match" ref={element => { if (element) element.inert = !startup.revealed; }}>
+      <div className="world-layer">
+        <GameSceneBoundary key={startup.attempt} report={startup.report}>
+          <Scene3D quality={quality} mount={startup.mount} frameAttempt={startup.frameAttempt} />
+        </GameSceneBoundary>
+      </div>
+      <div className="city-match-vignette" />
+      {hud}
+    </main>
+    <GameStartupOverlay startup={startup} onExit={onLobby} exitLabel="Back to lobby" />
+  </>;
 }
 
 /** Loaded only after an authorized REST snapshot confirms the server match. */

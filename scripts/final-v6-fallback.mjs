@@ -42,6 +42,8 @@ try {
     }
   });
   await page.goto(`${origin}/?graphicsAudit&soloTest#solo`, { waitUntil: 'domcontentloaded' });
+  await page.locator('::-p-text(Use fallback scenery)').click();
+  await page.waitForSelector('.monopoly-app:not([inert])');
   await wait(() => window.__soloTest && window.__graphicsAudit && window.__phase2Environment?.ready && window.__fallbackFountainAudit);
   await pause(500);
   assert.ok(results.blockedRequests.length > 0, 'the central model request actually fails');
@@ -130,7 +132,8 @@ try {
   results.unexpectedConsoleErrors = results.consoleErrorDetails.filter(({ text, url }) => !(
     expectedModelError(text) ||
     (centralModel.test(url || '') && text === 'Failed to load resource: net::ERR_FAILED') ||
-    (text.startsWith('The above error occurred in the <RoyalDistrict> component:') && text.includes('CityAssetBoundary'))
+    (text.startsWith('The above error occurred in the <RoyalDistrict> component:') && text.includes('CityAssetBoundary')) ||
+    (text.startsWith('The above error occurred in the <ModelProbe> component:') && text.includes('AssetProbeBoundary'))
   ));
   assert.deepEqual(results.unexpectedConsoleErrors, []);
   await page.evaluate(() => { location.hash = 'home'; });

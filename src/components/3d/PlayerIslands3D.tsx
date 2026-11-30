@@ -12,6 +12,7 @@ import { makeIslandChain, makePlayerIsland } from './playerIslandGeometry';
 import { ISLAND_SCALE, islandPosition, PLAYER_ISLANDS, STATUE_PLINTH_TOP, type PlayerIslandSite } from './playerIslandLayout';
 import { makeRoyalCoins } from './royalCoinMeshes';
 import { useIslandTreasuryMotion, type TreasuryBalance } from './useIslandTreasuryMotion';
+import { playerStatueUrl } from '../../loading/sceneAssetUrls';
 
 const noRaycast = () => {};
 const fallbackColor = '#4564a2';
@@ -71,7 +72,7 @@ function StatueSculpture({ url, name }: { url: string; name: string }) {
 }
 
 function IslandStatue({ statue, facing }: PlayerIslandSite) {
-  const url = new URL(`assets/models/player-islands/${statue}Statue.glb`, document.baseURI).href;
+  const url = playerStatueUrl(statue);
   const crest = <mesh name="island-statue-loading-crest" position={[0, .66, 0]} raycast={noRaycast}>
     <octahedronGeometry args={[.53, 0]} />
     <meshStandardMaterial color="#c59a50" roughness={.48} metalness={.45} />

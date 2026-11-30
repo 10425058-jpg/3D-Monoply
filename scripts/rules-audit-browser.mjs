@@ -19,8 +19,11 @@ await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'reduce
 const wait = predicate => page.waitForFunction(predicate, {timeout: 30000});
 const state = () => page.evaluate(() => window.__soloTest.state());
 async function fixture(name) {
-  await page.evaluate(name => window.__soloTest.fixture(name), name);
-  await wait(() => !document.querySelector('#trade-title'));
+  await page.evaluate(name => {
+    performance.clearMarks('game-loading:revealed');
+    window.__soloTest.fixture(name);
+  }, name);
+  await wait(() => performance.getEntriesByName('game-loading:revealed').length > 0 && !document.querySelector('#trade-title'));
 }
 async function clickText(selector, label, options) {
   const buttons = await page.$$(selector);

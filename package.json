@@ -13,6 +13,7 @@
     "test:board-browser": "node scripts/board-v5-regression.mjs && node scripts/board-v5-resilience.mjs && node scripts/rules-audit-browser.mjs",
     "test:menu": "node --test tests/menu-loading.test.mjs",
     "test:menu-browser": "node scripts/menu-browser.mjs",
+    "test:loading-browser": "node scripts/loading-browser.mjs",
     "test:online-browser": "node scripts/online-browser.mjs",
     "test:rules-online-browser": "node scripts/rules-audit-online-browser.mjs",
     "test:arcade-browser": "node scripts/arcade-v8-browser.mjs",

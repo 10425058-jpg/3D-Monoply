@@ -7,9 +7,6 @@ import { EnvironmentAssetBoundary } from './EnvironmentAssetBoundary';
 import type { EnvironmentQuality } from './environmentLayout';
 import { LanternHalos } from './LanternHalos';
 
-export const sunsetFiles = (quality: EnvironmentQuality) =>
-  (Object.keys(SUNSET_KINGDOM) as SunsetLandmark[]).map(id => qualityAsset(id, quality));
-
 /** Material-batched Blender scenery. No input handlers, extra lights, board
  * transforms or realtime shadow casters. Each family loads independently. */
 export function SunsetKingdoms({ quality, animate }: { quality: EnvironmentQuality; animate: boolean }) {
