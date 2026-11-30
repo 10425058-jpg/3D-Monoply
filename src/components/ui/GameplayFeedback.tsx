@@ -62,7 +62,7 @@ export function GameplayFeedback({ online = false, activityNotices = false, loca
   const NoticeIcon = icons[notice?.kind as keyof typeof icons] ?? Sparkles;
   const change = latest.find(e => e.kind === 'money');
   const standalone = change && !receipts.length && notice?.kind !== 'transaction' && notice?.kind !== 'bankrupt';
-  return <div className={`gameplay-feedback${online ? ' gameplay-feedback-online' : ''}`} aria-live="polite" aria-atomic="false">
+  return <div className="gameplay-feedback" aria-live="polite" aria-atomic="false">
     {landed && dice && <div key={landed.id} className="dice-result" data-effect-kind="dice-land" data-doubles={doubles || undefined}>
       <span>{doubles ? 'Doubles' : 'Dice result'}</span>
       <strong><i>{dice[0]}</i> + <i>{dice[1]}</i> = <b>{dice[0] + dice[1]}</b></strong>

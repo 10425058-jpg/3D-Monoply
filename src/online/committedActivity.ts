@@ -146,9 +146,9 @@ function commitEntries(events: readonly PublicActivityEvent[], actorFor: ActorLo
         return { kind: 'match', title: 'Match abandoned',
           details: [payload.reason === 'ALL_PLAYERS_OFFLINE_24H' ? 'Every player was offline for 24 hours.' : 'The host closed the paused match.'] };
       case 'game:paused':
-        return { kind: 'match', title: 'Match paused', details: ['Waiting for a player to reconnect.'] };
+        return { kind: 'match', title: 'Match paused', details: ['Waiting for a player to reconnect.'], silent: true };
       case 'game:resumed':
-        return { kind: 'match', title: 'Match resumed' };
+        return { kind: 'match', title: 'Match resumed', silent: true };
       case 'player:connection_changed':
         if (actor) return { kind: 'connection', actor, title: `${actor.name} ${payload.connectionStatus === 'CONNECTED' ? 'connected' : 'disconnected'}` };
         return;

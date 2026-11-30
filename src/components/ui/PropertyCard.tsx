@@ -1,13 +1,8 @@
 import React, { useId } from 'react';
-import { RoyalButton } from './RoyalUI';
 import { motion, useReducedMotion } from 'framer-motion';
-import { X, Crown, Home, Coins, TrainFront, Zap, Droplets, Castle, Hammer } from 'lucide-react';
-import type { BoardSpace, PropertyState, Player } from '../../types/game';
-import { BOARD_SPACES } from '../../data/boardData';
-import { useGameStore } from '../../store/useGameStore';
+import { X, Crown, TrainFront, Zap, Droplets, Castle } from 'lucide-react';
+import type { BoardSpace } from '../../types/game';
 import { sounds } from '../../utils/audio';
-import {unmortgageCost} from '../../game/soloRules';
-import { ARCADE_STAGES, arcadeLevel, arcadeRent, arcadeSellRefund } from '../../game/arcadeRules';
 
 const money = (value: number) => `$${value.toLocaleString('en-US')}`;
 
@@ -29,38 +24,22 @@ function PropertyArtwork({ space }: { space: BoardSpace }) {
   </svg>;
 }
 
-export const PropertyCard: React.FC<{
-  space: BoardSpace; state?: PropertyState; owner?: Player; onClose: () => void; onOpenEvolution: (spaceId: number) => void;
-}> = ({ space, state, owner, onClose, onOpenEvolution }) => {
-  const activePlayer = useGameStore(s => s.players[s.currentPlayerIndex]);
-  const phase = useGameStore(s => s.turnPhase);
-  const arcade = useGameStore(s => s.ruleset === 'arcade') && space.type === 'property';
-  const level = arcadeLevel(state);
-  const canBuildHouse = useGameStore(s => s.canBuildHouse);
-  const canSellHouse = useGameStore(s => s.canSellHouse);
-  const buildHouse = useGameStore(s => s.buildHouse);
-  const sellHouse = useGameStore(s => s.sellHouse);
-  const toggleMortgage = useGameStore(s => s.toggleMortgage);
-  const buyCurrentProperty = useGameStore(s => s.buyCurrentProperty);
+export type DeedRow = [label: string, value: string];
+
+export function PropertyCard({ space, owner, facts, rentRows, rentNote, mortgaged, onClose, children }: {
+  space: BoardSpace;
+  owner?: string | null;
+  facts?: readonly DeedRow[];
+  rentRows: readonly DeedRow[];
+  rentNote?: string;
+  mortgaged?: boolean;
+  onClose: () => void;
+  children?: React.ReactNode;
+}) {
   const reduced = useReducedMotion();
-  const isOwner = !!activePlayer && state?.ownerId === activePlayer.id;
-  const isHuman = activePlayer && !activePlayer.isAI && !activePlayer.isBankrupt;
-  const canBuild = isOwner && isHuman && canBuildHouse(activePlayer.id, space.id);
-  const canSell = isOwner && isHuman && canSellHouse(activePlayer.id, space.id);
-  const releaseCost = space.mortgageValue === undefined ? undefined : unmortgageCost(space.mortgageValue);
-  const canMortgage = isOwner && isHuman && useGameStore.getState().canToggleMortgage(activePlayer.id,space.id);
-  const canBuy = isHuman && phase === 'LANDED_ACTION' && activePlayer.position === space.id &&
-    state?.ownerId === null && space.price !== undefined && activePlayer.money >= space.price;
   const group = space.colorGroup === 'none' ? space.type.replace(/_/g, ' ') :
     space.colorGroup === 'railroad' ? 'Railroad' : space.colorGroup === 'utility' ? 'Utility' : `${space.colorGroup.replace(/_/g, ' ')} group`;
   const Icon = space.type === 'railroad' ? TrainFront : space.type === 'utility' ? (space.id === 12 ? Zap : Droplets) : Castle;
-  const rentLabels = ['Base rent', 'With 1 house', 'With 2 houses', 'With 3 houses', 'With 4 houses', 'With hotel'];
-  const rows = arcade ? ([0, 1, 2, 3] as const).map(stage => [ARCADE_STAGES[stage].name, money(arcadeRent(space, stage))]) :
-    space.type === 'property' ? (space.rent ?? []).map((rent, index) => [rentLabels[index], money(rent)]) :
-    space.type === 'railroad' ? (space.rent ?? []).map((rent, index) => [`${index + 1} railroad${index ? 's' : ''} owned`, money(rent)]) :
-    space.type === 'utility' ? [['1 utility owned', '4 × dice total'], ['2 utilities owned', '10 × dice total']] : [];
-  const currentRent = state && state.ownerId !== null && space.type !== 'utility' ?
-    useGameStore.getState().calculateRent(space.id, 0) : null;
   return <motion.section className="fantasy-deed" aria-label={`${space.name} title deed`}
     style={{ '--property-color': space.colorHex } as React.CSSProperties}
     initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : 8 }}
@@ -72,40 +51,18 @@ export const PropertyCard: React.FC<{
       <div className="deed-group"><i />{group}</div>
       <div className="deed-illustration"><PropertyArtwork space={space} /></div>
       <dl className="deed-facts">
-        {state && <div><dt>Owner</dt><dd className={owner ? 'has-owner' : ''}>{owner?.name ?? 'Unowned'}</dd></div>}
+        {owner !== undefined && <div><dt>Owner</dt><dd className={owner ? 'has-owner' : ''}>{owner ?? 'Unowned'}</dd></div>}
         {space.price !== undefined && <div><dt>Purchase price</dt><dd>{money(space.price)}</dd></div>}
-        {space.mortgageValue !== undefined && <div><dt>Mortgage value</dt><dd>{money(space.mortgageValue)}</dd></div>}
-        {state?.isMortgaged && <div><dt>Mortgage status</dt><dd>Mortgaged</dd></div>}
-        {arcade && owner && <div><dt>Development</dt><dd>Level {level} · {ARCADE_STAGES[level].name}</dd></div>}
-        {space.type === 'property' && !arcade && state && <div><dt>Buildings</dt><dd>{state.houses === 5 ? 'Hotel' : `${state.houses} houses`}</dd></div>}
-        {currentRent !== null && <div><dt>Current rent</dt><dd>{money(currentRent)}</dd></div>}
+        {facts?.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         {space.taxAmount !== undefined && <div><dt>Tax due</dt><dd>{money(space.taxAmount)}</dd></div>}
       </dl>
-      {rows.length > 0 && <div className="deed-rents"><h3><Icon size={18} /> Rent schedule</h3>
-        <table aria-label={`${space.name} rent schedule`}><tbody>{rows.map(([label, value]) =>
+      {rentRows.length > 0 && <div className="deed-rents"><h3><Icon size={18} /> Rent schedule</h3>
+        <table aria-label={`${space.name} rent schedule`}><tbody>{rentRows.map(([label, value]) =>
           <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>
-        {space.type === 'property' && !arcade && <p>Unimproved rent doubles with a complete color group.</p>}
-        {(space.type === 'railroad' || space.type === 'utility') && <p>Based on the owner's unmortgaged {space.type === 'railroad' ? 'railroads' : 'utilities'}. Card instructions may override rent.</p>}
+        {rentNote && <p>{rentNote}</p>}
       </div>}
-      {state?.isMortgaged && <p className="deed-warning">Mortgaged · No rent collected</p>}
-      <div className="deed-actions">
-        {canBuy && <RoyalButton variant="primary" className="is-primary" onClick={() => { buyCurrentProperty(); }}><Coins size={17} />Buy for {money(space.price!)}</RoyalButton>}
-        {arcade && <RoyalButton variant="secondary" className="deed-evolution" onClick={() => onOpenEvolution(space.id)}>
-          <Hammer size={16} aria-hidden="true" />Property Evolution
-        </RoyalButton>}
-        {arcade && isOwner && isHuman && level > 0 && <RoyalButton variant="secondary" disabled={!canSell}
-          onClick={() => sellHouse(space.id, level)}>Sell stage {money(arcadeSellRefund(space, level))}</RoyalButton>}
-        {!arcade && isOwner && isHuman && space.type === 'property' && <>
-          <RoyalButton variant="secondary" disabled={!canBuild} title={canBuild ? 'Build on this property' : 'Requires a full color group, funds and even building'}
-            onClick={() => { buildHouse(space.id); }}><Home size={16} />Build {space.houseCost !== undefined && money(space.houseCost)}</RoyalButton>
-          <RoyalButton variant="secondary" disabled={!canSell} title="Sell a building using the existing even-selling rule"
-            onClick={() => { sellHouse(space.id, state?.houses); }}>Sell {space.houseCost !== undefined && money(Math.floor(space.houseCost / 2))}</RoyalButton>
-        </>}
-        {isOwner && isHuman && space.mortgageValue !== undefined && <RoyalButton variant="secondary" className="deed-mortgage" disabled={!canMortgage}
-          title={canMortgage ? 'Change mortgage status' : state?.isMortgaged ? 'Insufficient cash to unmortgage' :
-            arcade ? 'Sell development down to Land first' : 'Sell all buildings in this group first'}
-          onClick={event => { if(event.detail<=1)toggleMortgage(space.id,state?.isMortgaged); }}><Coins size={16} />{state?.isMortgaged ? `Unmortgage ${money(releaseCost!)}` : `Mortgage ${money(space.mortgageValue)}`}</RoyalButton>}
-      </div>
+      {mortgaged && <p className="deed-warning">Mortgaged · No rent collected</p>}
+      <div className="deed-actions">{children}</div>
     </div><div className="deed-footer" aria-hidden="true">◇ ✦ ◇</div>
   </motion.section>;
-};
+}

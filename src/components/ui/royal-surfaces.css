@@ -172,9 +172,8 @@
 .online-dialog .city-choice-row span { background:var(--ui-deep); color:var(--ui-muted); }
 .online-dialog .city-choice-row input:checked + span { background:#eed098; color:#342039; }
 .online-dialog .city-dialog-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
-.online-dialog .city-result-row { background:#382340; border-color:var(--ui-line); }
-.online-dialog .city-result-row span,.online-dialog .city-results p,.online-dialog .city-profile-detail p { color:var(--ui-muted); }
-.online-dialog .city-results h2,.online-dialog .city-result-row strong,.online-dialog .city-profile-detail h2 { color:var(--ui-bright); }
+.online-dialog .city-profile-detail p { color:var(--ui-muted); }
+.online-dialog .city-profile-detail h2 { color:var(--ui-bright); }
 .online-dialog form > .royal-button { margin-top:14px; width:100%; }
 .match-announcement-heading .royal-art { width:84px; }
 .royal-button:disabled { color:#d6c8d9; background:#514357; border-color:#807183; cursor:not-allowed; }
@@ -213,15 +212,6 @@
 .royal-dialog .royal-button { font: 700 14px/1.3 var(--ui-body); }
 .royal-dialog .city-choice-row input:focus-visible + span { outline-color: var(--ui-bright); }
 .royal-dialog .city-choice-row span { min-height: 44px; }
-.city-match :is(.city-reconnect, .city-inspector, .city-last-card, .city-online-dock .city-info) {
-  font-family: var(--ui-body); color: var(--ui-paper) !important; border-color: var(--ui-gold);
-  background: linear-gradient(145deg, #503054, #2b1b38); box-shadow: inset 0 0 0 2px #cda56933, 0 5px 15px #1b112b50;
-}
-.city-match :is(.city-reconnect, .city-inspector, .city-last-card, .city-online-dock .city-info) :is(h2,strong,summary,.city-eyebrow,.city-link,.city-icon) { color: var(--ui-bright); }
-.city-match :is(.city-reconnect, .city-inspector, .city-last-card, .city-online-dock .city-info) :is(p,small) { color: var(--ui-muted); }
-.city-match .city-inspector .city-icon { background: var(--ui-deep); border-color: var(--ui-line); }
-.city-match .city-last-card { border-inline-start: 3px solid var(--ui-gold); }
-.city-match .city-last-card[data-deck="chest"] { border-inline-start-color: #8abebd; }
 .city-invite.royal-ui-panel { color: var(--ui-paper); }
 .city-invite.royal-ui-panel :is(strong,small,.city-eyebrow,.city-link) { color: var(--ui-bright); }
 @media(max-width:760px) {

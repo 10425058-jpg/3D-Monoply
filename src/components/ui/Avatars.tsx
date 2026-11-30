@@ -1,5 +1,7 @@
 import React from 'react';
 
+export const seatPortraits = ['You', 'Victoria', 'Arthur', 'Elena'] as const;
+
 export const CharacterAvatar: React.FC<{
   character: 'You' | 'Victoria' | 'Arthur' | 'Elena' | string;
   color: string;

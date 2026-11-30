@@ -64,7 +64,7 @@ const auditIslands = page => page.evaluate(() => window.__graphicsAudit.islands(
 async function boardsClear(page) {
   const blockers = await page.evaluate(() => {
     const audit = window.__graphicsAudit;
-    const hud = [...document.querySelectorAll('.kingdom-brand, .resource-bar, .fantasy-players, .fantasy-shortcuts, .solo-turn-cue, .action-tray, .dice-controls, .city-solo-home')]
+    const hud = [...document.querySelectorAll('.kingdom-brand, .resource-bar, .fantasy-players, .fantasy-shortcuts, .game-turn-cue, .action-tray, .dice-controls, .city-solo-home')]
       .map(node => node.getBoundingClientRect()).filter(rect => rect.width && rect.height);
     const hudOverlaps = audit.islands(true).islands.filter(island => {
       const box = island.layout.screen;

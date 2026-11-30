@@ -83,7 +83,7 @@
 .royal-utility { transition: background .15s, transform .15s; }
 .royal-utility:hover { background: #51305e; }
 .royal-utility:active { transform: scale(.97); }
-.action-tray { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; padding: 12px; border: 2px solid var(--royal-gold); border-radius: 24px 10px; background: linear-gradient(135deg, #fff0d0, #e2bd7c); box-shadow: inset 0 0 0 3px #fff6dd, 0 6px 22px #12072566; }
+.action-tray { position: relative; display: grid; grid-template-columns: repeat(var(--dock-columns, 6), minmax(0, 1fr)); gap: 7px; padding: 12px; border: 2px solid var(--royal-gold); border-radius: 24px 10px; background: linear-gradient(135deg, #fff0d0, #e2bd7c); box-shadow: inset 0 0 0 3px #fff6dd, 0 6px 22px #12072566; }
 .dock-crest { position: absolute; left: calc(50% - 20px); top: -18px; display: grid; place-items: center; width: 40px; height: 29px; background: #3e2050; color: #ffd76a; border: 1px solid #d8a84d; border-radius: 4px 4px 14px 14px; }
 .royal-action { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 10px; border: 1px solid #a77450; border-radius: 12px; color: #fff1d0; background: linear-gradient(150deg, #543057, #321c45); font-weight: 700; font-size: 12px; box-shadow: inset 0 1px #fff3; transition: transform .15s, background .15s, box-shadow .15s; }
 .royal-action:not(:disabled):hover { background: #654061; box-shadow: inset 0 1px #fff3, 0 2px 8px #32145144; transform: translateY(-2px); }
@@ -238,12 +238,12 @@
   .fantasy-players .players-content { max-height: calc(100dvh - 252px); }
   .fantasy-deed { max-height: calc(100dvh - 252px); }
 }
-/* Compact only the six-button action tray (additional 10% reduction); keep the ROLL and utility controls
+/* Compact the desktop action tray while keeping the ROLL and utility controls
    at their original sizes. Touch layouts retain their existing hit targets. */
 @media (min-width: 761px) {
   .action-tray {
     box-sizing: border-box;
-    width: 76.5%;
+    width: calc(76.5% * var(--dock-columns, 6) / 6);
     min-width: 0;
     justify-self: center;
     gap: 5.355px;
@@ -272,7 +272,7 @@
   .action-tray .dock-action { min-height: 48.6px; font-size: 10px; }
 }
 @media (min-width: 1600px) {
-  .action-tray { max-width: 688.5px; padding: 11.475px; }
+  .action-tray { max-width: calc(688.5px * var(--dock-columns, 6) / 6); padding: 11.475px; }
   .action-tray .dock-action { min-height: 59.67px; font-size: 11.475px; }
 }
 
