@@ -7,7 +7,6 @@
 .dice-result b { color: #ffeaac; font-size: 24px; padding-inline-start: 2px; }
 .dice-result[data-doubles] { border-color: #ffe199; box-shadow: 0 0 22px #f3bd5988, inset 0 0 0 1px #ffdc9250; }
 .dice-result[data-doubles] span { color: #ffe199; font-weight: 800; }
-.gameplay-feedback-online .dice-result { bottom: clamp(174px, 24vh, 256px); }
 .turn-announcement {
   position: absolute; top: clamp(104px, 24vh, 186px); left: 50%; transform: translateX(-50%);
   display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px); padding: 7px 13px;
@@ -21,10 +20,8 @@
 .victory-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .royal-frame:has(.victory-confetti) .royal-crest { animation: victory-crest .62s ease-out both; }
 .kingdom-player { transition: border-color .23s ease, box-shadow .23s ease, filter .35s ease, opacity .35s ease; }
-.kingdom-player.is-bankrupt .player-portrait, .city-match-player.eliminated .city-avatar { filter: grayscale(1); }
-.city-match-player { transition: background .23s ease, border-color .23s ease, opacity .35s ease; }
+.kingdom-player.is-bankrupt .player-portrait { filter: grayscale(1); }
 .feedback-notices { position: absolute; top: 149px; left: 50%; transform: translateX(-50%); width: min(360px, calc(100vw - 28px)); display: grid; gap: 7px; }
-.gameplay-feedback-online .feedback-notices { top: 126px; }
 .effect-notice { display: flex; gap: 10px; align-items: center; padding: 9px 15px; background: #2c193ff2; border: 1px solid #b99459; border-radius: 14px 4px; box-shadow: 0 3px 15px #1b103544; animation: receipt-reveal .2s ease-out; }
 .effect-notice > svg { color: #ffd76a; flex-shrink: 0; }
 .effect-notice strong, .effect-notice span { display: block; font-size: 12px; }
@@ -43,10 +40,13 @@
 .receipt-credit { color: #9be9b8; }
 .receipt-rent { border-color: #e5a690; }
 .receipt-salary { border-color: #9dccb6; }
-.solo-turn-cue { position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 7px 12px; border: 1px solid #b99459; border-radius: 10px; color: #f6e6cf; background: #281837f5; font-size: 11px; white-space: nowrap; }
-.fantasy-dock > .solo-turn-cue { pointer-events: none; }
-.solo-turn-cue i { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; }
-.solo-turn-cue strong { color: #ffde9b; }
+.game-turn-cue { position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 7px 12px; border: 1px solid #b99459; border-radius: 10px; color: #f6e6cf; background: #281837f5; font-size: 11px; white-space: nowrap; }
+.fantasy-dock > .game-turn-cue { pointer-events: none; }
+.turn-cue-status { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.game-turn-cue i { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; }
+.game-turn-cue strong { color: #ffde9b; }
+.turn-cue-action { pointer-events: auto; padding: 4px 8px; min-height: 28px; border: 1px solid #bf9858; border-radius: 8px; background: #3a1d50; color: #ffde9b; font-weight: 700; white-space: nowrap; }
+.turn-cue-action:disabled { opacity: .65; }
 .purchase-details { display: grid; gap: 2px; min-width: 0; }
 .purchase-details small { color: #eacda6; }
 .strategy-details { position: relative; }
@@ -54,10 +54,6 @@
 .strategy-details > div { position: absolute; width: max-content; max-width: min(260px, 72vw); bottom: calc(100% + 12px); right: 0; padding: 9px 13px; background: #2b193f; border: 1px solid #c99f61; border-radius: 10px; line-height: 1.6; }
 .strategy-details p, .strategy-details ul { margin: 0; }
 .strategy-details ul { padding-left: 16px; }
-.city-game-cue { display: block; color: #566587; font-size: 10px; }
-.city-purchase-cue { margin: 0 0 8px; color: #405277; font-size: 12px; }
-.city-playback-speed { min-width: 30px; min-height: 30px; border: 1px solid #c9b8e6; border-radius: 7px; background: #f4efff; color: #55338a; font-weight: 800; cursor: pointer; }
-.city-playback-speed[aria-pressed="true"] { background: #5e3b9b; color: #fff; }
 .audio-quick-control { display: flex; }
 @keyframes receipt-reveal { from { opacity: 0; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
 @keyframes receipt-direction { from { opacity: 0; transform: translateX(-5px); } to { opacity: 1; transform: none; } }
@@ -67,13 +63,11 @@
   .resource-pill { padding-inline: 7px; gap: 5px; }
   .resource-bar .royal-icon { width: 32px; height: 34px; }
   .feedback-notices { top: 205px; width: min(300px, calc(100vw - 26px)); }
-  .gameplay-feedback-online .feedback-notices { top: 146px; }
-  .solo-turn-cue { bottom: calc(100% + 5px); font-size: 10px; padding: 5px 8px; }
+  .game-turn-cue { bottom: calc(100% + 5px); font-size: 10px; padding: 5px 8px; }
   .dice-result { bottom: clamp(132px, 26vh, 234px); padding: 5px 12px; }
-  .gameplay-feedback-online .dice-result { bottom: clamp(150px, 25vh, 225px); }
   .turn-announcement { top: clamp(109px, 29vh, 224px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gameplay-feedback *, .kingdom-player, .city-match-player { animation: none !important; transition: none !important; }
+  .gameplay-feedback *, .kingdom-player { animation: none !important; transition: none !important; }
 }
   .monopoly-app:has(.fantasy-deed) .dice-result { bottom: 122px; }

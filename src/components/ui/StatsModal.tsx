@@ -2,32 +2,40 @@ import React from 'react';
 import { RoyalModal, RoyalPanel, RoyalPresence } from './RoyalUI';
 import { CharacterAvatar } from './Avatars';
 import { BarChart3 } from 'lucide-react';
-import { useGameStore } from '../../store/useGameStore';
 import { BOARD_SPACES } from '../../data/boardData';
 import { sounds } from '../../utils/audio';
+import type { Player, PropertyState } from '../../types/game';
 
-export const StatsModal: React.FC<{
+type Portfolio = Pick<Player, 'id' | 'name' | 'money' | 'color'> & {
+  deedCount: number; propertyValue: number; avatar?: string;
+};
+
+export function summarizePortfolios(players: readonly Player[], properties: Record<number, PropertyState>): Portfolio[] {
+  const deeds = Object.values(properties);
+  return players.map(({ id, name, money, color }) => {
+    const owned = deeds.filter(property => property.ownerId === id);
+    const propertyValue = owned.reduce((sum, property) => sum + (BOARD_SPACES[property.spaceId]?.price || 0), 0);
+    return { id, name, money, color, deedCount: owned.length, propertyValue };
+  });
+}
+
+export function StatsModal({ isOpen, portfolios, onClose, children }: {
   isOpen: boolean;
   onClose: () => void;
-}> = ({ isOpen, onClose }) => {
-  const players = useGameStore((s) => s.players);
-  const properties = useGameStore((s) => s.properties);
-  const logs = useGameStore((s) => s.logs);
-
+  portfolios: readonly Portfolio[];
+  children: React.ReactNode;
+}) {
   return <RoyalPresence>{isOpen && <RoyalModal title="Empire Statistics" icon={BarChart3} size="large" dismissOnBackdrop
     onClose={() => { sounds.playClick(); onClose(); }} closeLabel="Close statistics">
     <h3>Player portfolios</h3>
-    <div className="portfolio-grid">{players.map(player => {
-      const owned = Object.values(properties).filter(property => property.ownerId === player.id);
-      const propertyValue = owned.reduce((sum, property) => sum + (BOARD_SPACES[property.spaceId]?.price || 0), 0);
-      return <RoyalPanel key={player.id}><h3><CharacterAvatar character={player.name} color={player.color} size={38} />{player.name}</h3>
-        <dl className="royal-facts"><div><dt>Net worth</dt><dd>${(player.money + propertyValue).toLocaleString()}</dd></div>
+    <div className="portfolio-grid">{portfolios.map(player => (
+      <RoyalPanel key={player.id}><h3><CharacterAvatar character={player.avatar ?? player.name} color={player.color} size={38} />{player.name}</h3>
+        <dl className="royal-facts"><div><dt>Net worth</dt><dd>${(player.money + player.propertyValue).toLocaleString()}</dd></div>
           <div><dt>Cash</dt><dd>${player.money.toLocaleString()}</dd></div>
-          <div><dt>{owned.length} properties</dt><dd>${propertyValue.toLocaleString()}</dd></div></dl>
-      </RoyalPanel>;
-    })}</div>
+          <div><dt>{player.deedCount} properties</dt><dd>${player.propertyValue.toLocaleString()}</dd></div></dl>
+      </RoyalPanel>
+    ))}</div>
     <h3>Recent game events</h3>
-    <ul className="royal-ledger">{logs.slice(0, 15).map(log =>
-      <li key={log.id}><span>{log.message}</span><small>{log.timestamp}</small></li>)}</ul>
+    {children}
   </RoyalModal>}</RoyalPresence>;
-};
+}

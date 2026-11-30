@@ -12,7 +12,9 @@ const motionOnly=process.argv.includes('--motion-only'),matrix=process.argv.incl
 async function open(quality='balanced',motion='reduce'){
   const page=await browser.newPage();await page.setViewport({width:1440,height:900,deviceScaleFactor:1});await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:motion}]);
   await page.evaluateOnNewDocument(q=>localStorage.setItem('monopoly-graphics-quality',q),quality);await page.goto(`${origin}/?graphicsAudit&soloTest#solo`);
-  await page.waitForFunction(()=>window.__graphicsAudit&&window.__soloTest&&window.__centralCityAudit?.ready&&window.__phase2Environment?.ready,{timeout:90000});return page;
+  await page.waitForFunction(()=>window.__graphicsAudit&&window.__soloTest&&window.__centralCityAudit?.ready&&
+    window.__phase2Environment?.ready&&document.querySelector('.monopoly-app:not([inert])')&&
+    !document.querySelector('.kingdom-loading'),{timeout:90000});return page;
 }
 async function motionChecks(){
   const profiles=matrix?['low','balanced','high'].flatMap(quality=>['no-preference','reduce'].flatMap(motion=>
@@ -81,7 +83,8 @@ async function verifyOptionalFont(){
   const rentRoll=async()=>{
     await fault.evaluate(()=>{
       performance.clearMarks('game-loading:revealed');
-      window.__soloTest.fixture('rent');
+      // The first four wallets use island coins. A fifth seat has the 3D text effect.
+      window.__soloTest.fixture('font-rent');
     });
     await fault.waitForFunction(()=>performance.getEntriesByName('game-loading:revealed').length>0);
     await fault.evaluate(()=>{let faces=[1,2],original=Math.random;Math.random=()=>{const value=(faces.shift()-.5)/6;if(!faces.length)Math.random=original;return value;};});
@@ -107,7 +110,7 @@ async function verifyOptionalFont(){
   });
   await rentRoll();await fault.waitForFunction(()=>window.__fontFallbackReceipt,{timeout:60000});
   const fallback=await fault.evaluate(()=>window.__fontFallbackReceipt);
-  assert.equal(fallback.appVisible,true);assert.equal(fallback.canvas,1);assert.deepEqual(fallback.money,[1496,1504,1500]);assert.match(fallback.receipt,/Rent on Baltic Avenue.*\$4.*1,496.*1,504/);
+  assert.equal(fallback.appVisible,true);assert.equal(fallback.canvas,1);assert.deepEqual(fallback.money,[1496,1500,1500,1500,1504]);assert.match(fallback.receipt,/Rent on Baltic Avenue.*\$4.*1,496.*1,504/);
   assert.equal(await fault.$eval('.monopoly-app',e=>e.getBoundingClientRect().height>0),true);
   await fault.screenshot({path:`${out}/optional-font-fallback.png`});results.fontFallback={blocked,warmupTransactions,...fallback};await fault.close();
 }

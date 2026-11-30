@@ -10,6 +10,7 @@ import { collectIslandTransfers } from '../src/presentation/islandMoney';
 import { EventTracker } from '../src/online/eventTracker';
 import { SocketClient, GAME_EVENTS } from '../src/online/socketClient';
 import { OnlineController } from '../src/online/onlineController';
+import { canSendMatchAction, matchActionFields } from '../src/online/matchHudActions';
 import type { Match, PublicActivityEvent } from '../src/online/types';
 import { useGameStore } from '../src/store/useGameStore';
 import { BoxGeometry, InstancedMesh, MeshBasicMaterial } from 'three';
@@ -221,6 +222,44 @@ function snapshot(): Match {
     currentPlayerId: 'uuid-a', turnNumber: 1, completedTurns: 0, turnPhase: 'PRE_ROLL', dice: null, doublesCount: 0, pendingExtraRoll: false, pendingPurchaseSpaceId: null,
     lastCardResolved: null, allowedActions: ['roll-dice', 'forfeit'], winnerPlayerId: null, finishReason: null, pausedAt: null, pauseReason: null, allPlayersOfflineSince: null, startedAt: '', updatedAt: '', standings: [] };
 }
+
+test('Online HUD uses viewer-specific actions and fields from the server snapshot', () => {
+  const match = snapshot();
+  assert.deepEqual(matchActionFields(match, 'user-a', 'roll-dice'), {});
+  assert.equal(matchActionFields(match, 'user-b', 'roll-dice'), null);
+  assert.equal(matchActionFields(match, undefined, 'forfeit'), null);
+  assert.equal(matchActionFields(match, 'user-a', 'end-turn'), null);
+  assert.deepEqual(matchActionFields(match, 'user-b', 'forfeit'), {});
+
+  const purchase: Match = { ...match, turnPhase: 'LANDED_ACTION', pendingPurchaseSpaceId: 3, allowedActions: ['buy-property', 'decline-property'] };
+  assert.deepEqual(matchActionFields(purchase, 'user-a', 'buy-property'), { spaceId: 3 });
+  assert.deepEqual(matchActionFields(purchase, 'user-a', 'decline-property'), { spaceId: 3 });
+  assert.equal(matchActionFields({ ...purchase, pendingPurchaseSpaceId: null }, 'user-a', 'buy-property'), null);
+  assert.equal(matchActionFields({ ...purchase, turnPhase: 'PRE_ROLL' }, 'user-a', 'buy-property'), null);
+  assert.equal(matchActionFields({ ...purchase, status: 'PAUSED' }, 'user-a', 'buy-property'), null);
+
+  match.players[1].inJail = true;
+  match.allowedActions = ['use-jail-card'];
+  assert.deepEqual(matchActionFields(match, 'user-a', 'use-jail-card'), { cardId: 'chest-jail' });
+  assert.equal(matchActionFields(match, 'user-a', 'pay-jail-bail'), null);
+});
+
+test('Online HUD gates requests while loading, disconnected, syncing or presenting a commit', () => {
+  const ready = { connection: 'connected' as const, syncing: false, pending: null, animating: false };
+  assert.equal(canSendMatchAction(true, ready), true);
+  assert.equal(canSendMatchAction(false, ready), false);
+  assert.equal(canSendMatchAction(true, { ...ready, connection: 'reconnecting' }), false);
+  assert.equal(canSendMatchAction(true, { ...ready, syncing: true }), false);
+  assert.equal(canSendMatchAction(true, { ...ready, pending: 'roll-dice' }), false);
+  assert.equal(canSendMatchAction(true, { ...ready, animating: true }), false);
+
+  const match: Match = { ...snapshot(), status: 'PAUSED', allowedActions: ['forfeit-player', 'abandon'] };
+  assert.equal(matchActionFields(match, 'user-a', 'forfeit-player', 'uuid-b'), null);
+  match.players[0].connectionStatus = 'DISCONNECTED';
+  assert.equal(matchActionFields(match, 'user-b', 'forfeit-player', 'uuid-b'), null);
+  assert.deepEqual(matchActionFields(match, 'user-a', 'forfeit-player', 'uuid-b'), { targetPlayerId: 'uuid-b' });
+  assert.equal(matchActionFields({ ...match, status: 'FINISHED' }, 'user-a', 'abandon'), null);
+});
 
 test('HTTP envelope parsing accepts data and masks internal messages and non-JSON outages', async () => {
   assert.deepEqual(await parseEnvelope(json({ answer: 42 }, 201)), { answer: 42 });

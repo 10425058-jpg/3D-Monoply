@@ -29,7 +29,8 @@ async function click(page, label) {
   await page.bringToFront();
   const handle = await page.waitForFunction(text =>
     [...(document.querySelector('dialog[open]') ?? document).querySelectorAll('button')].find(button =>
-      button.textContent.trim() === text && !button.disabled && !button.closest('[inert]') && button.getClientRects().length),
+      (button.textContent.trim() === text || button.getAttribute('aria-label') === text) &&
+      !button.disabled && !button.closest('[inert]') && button.getClientRects().length),
   { timeout: 30000 }, label);
   await handle.asElement().click(); await handle.dispose();
 }
@@ -48,7 +49,11 @@ async function pageFor(context, width = 1440, height = 900) {
       if (!url.pathname.startsWith('/api/v1/')) return;
       if (!response.ok()) { if (response.status() >= 400) console.log('API response:', url.pathname, response.status(), (await response.json()).error?.code); return; }
       const data = (await response.json()).data;
-      if (/\/auth\/(register|login)$/.test(url.pathname)) state.credentials = data;
+      if (/\/auth\/(register|login)$/.test(url.pathname)) {
+        state.credentials = data;
+        state.viewerId = data.user.id;
+      }
+      if (url.pathname.endsWith('/users/me')) state.viewerId = data.id;
       if (/\/matches\/[^/]+$/.test(url.pathname)) state.match = data;
       if (url.pathname.includes('/actions/')) state.actions.push({ route: url.pathname, body: JSON.parse(response.request().postData()), receipt: data });
     } catch { /* navigation may cancel an obsolete response */ }
@@ -80,8 +85,8 @@ async function matchReady(page) {
   // the real Three.js scene after a page reload. Keep the full 3D assertion;
   // never bypass it just because the React HUD already says "Connected".
   const timeout = process.env.CI ? 120000 : 30000;
-  await page.waitForSelector('.city-match:not([inert])', { timeout });
-  await page.waitForFunction(() => !!document.querySelector('.city-match-header .city-connection.connected'), { timeout });
+  await page.waitForSelector('.online-match:not([inert])', { timeout });
+  await page.waitForSelector('.online-connection[data-connected="true"]', { timeout });
   try {
     await page.waitForFunction(() => !!window.__graphicsAudit?.game()?.players.length, { timeout });
     await page.waitForFunction(() => window.__phase2Environment?.ready, { timeout });
@@ -92,8 +97,8 @@ async function matchReady(page) {
       auditPresent: !!window.__graphicsAudit,
       environmentReady: !!window.__phase2Environment?.ready,
       canvasCount: document.querySelectorAll('canvas').length,
-      connection: document.querySelector('.city-match-header .city-connection')?.textContent,
-      renderState: document.querySelector('.city-match')?.getAttribute('class'),
+      connection: document.querySelector('.online-connection')?.textContent,
+      renderState: document.querySelector('.online-match')?.getAttribute('class'),
     })).catch(() => ({ browser: 'unresponsive' }));
     throw new Error('3D renderer did not initialize in time: ' + JSON.stringify(diagnostics) + '; ' + error);
   }
@@ -125,6 +130,19 @@ async function synchronized(a, b) {
       throw new Error(`Rendered match did not settle: ${JSON.stringify({ expected, observed })}`, { cause: error });
     }
     const scene = await p.evaluate(() => window.__graphicsAudit.game());
+    const viewer = snapshot.players.find(player => player.userId === observations.get(p).viewerId);
+    const balance = `$${viewer.money.toLocaleString('en-US')}`;
+    await p.waitForFunction(cash => document.querySelector('.resource-pill .resource-value')?.textContent === cash, {}, balance);
+    const active = snapshot.players.find(player => player.playerId === snapshot.currentPlayerId);
+    const hud = await p.$eval('.fantasy-players', el => ({
+      turn: el.querySelector('[aria-current=true] .player-name')?.textContent,
+      colors: [...el.querySelectorAll('.kingdom-player')].map(row => row.style.getPropertyValue('--player-color')),
+      local: [...el.querySelectorAll('.kingdom-player')].find(row => row.querySelector('.player-status').textContent.endsWith('· You'))
+        ?.querySelector('.player-name').textContent,
+    }));
+    assert.equal(hud.turn, active?.username);
+    assert.equal(hud.local, viewer.username);
+    assert.deepEqual(hud.colors, [...snapshot.players].sort((left, right) => left.seatOrder - right.seatOrder).map(player => player.color));
     for (const player of snapshot.players) {
       assert.equal(scene.players.find(p => p.id === player.seatOrder)?.position, player.position, '3D token follows committed UUID/seat mapping');
       assert.equal(scene.players.find(p => p.id === player.seatOrder)?.money, player.money);
@@ -188,9 +206,9 @@ try {
   await assertNoGameplay(a, observations.get(a).requests, 'Match awaiting server confirmation', allowPreloads);
   for (const request of heldSnapshots) await request.continue();
   await until(() => heldWorldAssets.length > 0, 'required scene asset pending');
-  await a.waitForSelector('.city-match[inert]');
+  await a.waitForSelector('.online-match[inert]');
   assert.ok(await a.$('.kingdom-loading[data-phase="assets"]'));
-  assert.equal(await a.$('.city-online-dock'), null, 'Online commands are absent while assets load');
+  assert.equal(await a.$('.fantasy-dock'), null, 'Online commands are absent while assets load');
   assert.equal(observations.get(a).actions.length, 0);
   for (const request of heldWorldAssets) await request.continue();
   a.off('request', holdSnapshot); await a.setRequestInterception(false);
@@ -221,17 +239,13 @@ try {
       const actor = player.userId === observations.get(a).credentials.user.id ? a : b;
       const personal = observations.get(actor).match;
       const action = personal.allowedActions.includes('roll-dice') ? 'roll-dice' : personal.allowedActions.includes('buy-property') ? 'buy-property' : personal.allowedActions.includes('end-turn') ? 'end-turn' : 'decline-property';
-      const label = action === 'roll-dice' ? 'Roll dice' : action === 'end-turn' ? 'End turn' : action === 'decline-property' ? 'Pass on property' : null;
+      const label = { 'roll-dice': 'Roll dice', 'end-turn': 'End Turn', 'decline-property': 'Pass on property', 'buy-property': 'Buy property' }[action];
       const version = snapshot.stateVersion;
-      if (action === 'buy-property') {
-        await actor.waitForFunction(() => [...document.querySelectorAll('.city-dock-actions button')].some(b => b.textContent.startsWith('Buy property') && !b.disabled));
-        await actor.evaluate(() => [...document.querySelectorAll('.city-dock-actions button')].find(b => b.textContent.startsWith('Buy property')).click());
-      } else await click(actor, label);
+      await click(actor, label);
       await until(() => observations.get(a).match?.stateVersion > version && observations.get(b).match?.stateVersion > version, 'action reaches both browsers');
       await synchronized(a, b);
       if (action === 'roll-dice' && !duplicateChecked) {
         const completed = observations.get(actor).actions.at(-1);
-        const countBefore = observations.get(actor).actions.length;
         const replay = await actor.evaluate(async ({ route, body, token }) => {
           const response = await fetch(route, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(body) });
           return response.json();
@@ -261,21 +275,31 @@ try {
   passed('Multiple tabs: concurrent CSRF restoration preserves identity and match presence');
   const beforeDisconnect = observations.get(a).match;
   await b.close(); await until(() => observations.get(a).match?.status === 'PAUSED', 'server grace period pauses match', 22000);
+  await a.waitForFunction(() => document.querySelector('.game-turn-cue')?.textContent.includes('Waiting for players to reconnect'));
+  assert.ok(await a.$('.fantasy-roll:disabled'));
   await shot(a, '07-paused-match');
   b = await pageFor(cb); await b.goto(matchUrl, { waitUntil: 'domcontentloaded' }); await matchReady(b);
   await until(() => observations.get(a).match.status === 'IN_PROGRESS' && observations.get(b).match.status === 'IN_PROGRESS', 'original game resumes');
   assert.equal(observations.get(b).match.matchId, beforeDisconnect.matchId); assert.equal(observations.get(b).match.turnPhase, beforeDisconnect.turnPhase);
   await synchronized(a, b); passed('G: real socket loss, authoritative pause, cookie recovery and resume');
-  await click(b, 'Forfeit'); await b.waitForSelector('dialog[open]');
+  await click(b, 'Match options'); await b.waitForSelector('dialog[open]');
+  await click(b, 'Forfeit');
+  await b.waitForFunction(() => document.querySelector('dialog[open] h2')?.textContent === 'Forfeit your match?');
   await shot(b, '07-forfeit-confirmation');
   await b.keyboard.press('Escape');
   await b.waitForSelector('dialog[open]', { hidden: true });
+  await click(b, 'Match options'); await b.waitForSelector('dialog[open]');
   await click(b, 'Forfeit'); await click(b, 'Forfeit');
   await until(() => observations.get(a).match?.status === 'FINISHED' && observations.get(b).match?.status === 'FINISHED', 'server declares a common result');
-  await a.waitForSelector('.city-results'); await shot(a, '07-results');
-  await a.reload({ waitUntil: 'domcontentloaded' }); await a.waitForSelector('dialog[open] .city-result-row');
-  assert.equal(await a.$$eval('.city-result-row', rows => rows.length), 2); passed('I: server terminal state, identical results and standings survive reload');
-  await click(a, 'Back to lobby'); await b.waitForSelector('.city-results'); await click(b, 'Back to lobby');
+  const standings = 'dialog[open] [aria-label="Final standings"]';
+  await a.waitForSelector(standings); await shot(a, '07-results');
+  await a.reload({ waitUntil: 'domcontentloaded' }); await a.waitForSelector(standings);
+  const hostStandings = await a.$$eval(`${standings} li`, rows => rows.map(row => row.textContent));
+  await b.waitForSelector(standings);
+  assert.equal(hostStandings.length, 2);
+  assert.deepEqual(await b.$$eval(`${standings} li`, rows => rows.map(row => row.textContent)), hostStandings);
+  passed('I: server terminal state, identical results and standings survive reload');
+  await click(a, 'Back to lobby'); await click(b, 'Back to lobby');
   await click(a, 'Create a room'); await a.locator('dialog[open] label:has(input[name=visibility][value="private"])').click(); await click(a, 'Create room'); await a.waitForSelector('.city-invite strong');
   const privateRoom = new URL(a.url()).hash.split('/').at(-1); const invite = await a.$eval('.city-invite strong', e => e.textContent);
   await click(b, 'Refresh'); assert.equal(await b.evaluate(id => document.querySelector('.city-room-list')?.textContent.includes(id.slice(0, 8).toUpperCase()) ?? false, privateRoom), false);
@@ -336,7 +360,7 @@ try {
   console.error(error.stack);
   for (const [page, label] of [[a, 'alice-failure'], [b, 'bob-failure']]) if (page && !page.isClosed()) {
     await shot(page, label).catch(() => {});
-    console.error(label, await page.evaluate(() => ({ hash: location.hash, notices: [...document.querySelectorAll('.city-error,.city-connection')].map(el => el.textContent) })).catch(() => ({})));
+    console.error(label, await page.evaluate(() => ({ hash: location.hash, notices: [...document.querySelectorAll('.city-error,.online-connection,.game-turn-cue')].map(el => el.textContent) })).catch(() => ({})));
   }
   process.exitCode = 1;
 } finally { await browser.close(); }

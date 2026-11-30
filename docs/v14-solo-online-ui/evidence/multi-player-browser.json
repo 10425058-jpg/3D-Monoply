@@ -1,0 +1,64 @@
+{
+  "twoPlayer": {
+    "identicalRows": true,
+    "rent": 30,
+    "resultingBalances": [
+      1470,
+      1530
+    ],
+    "restoredQuietly": true
+  },
+  "threePlayer": {
+    "mobileRoster": true,
+    "pausedForDisconnect": true,
+    "hostRemovedAbsentPlayer": true
+  },
+  "fourPlayer": {
+    "identicalRows": true,
+    "playersPaid": 3,
+    "amountPerPlayer": 10,
+    "localCash": true,
+    "usedJailCard": true,
+    "paidBailOnceOnRetry": true
+  },
+  "remounts": [
+    {
+      "memory": {
+        "geometries": 252,
+        "textures": 37
+      },
+      "allocationEstimates": {
+        "geometryAttributeBytes": 17891826,
+        "instanceAttributeBytes": 83156,
+        "textureRgbaBytes": 27762688.000000007
+      },
+      "heapUsedBytes": 26293956
+    },
+    {
+      "memory": {
+        "geometries": 252,
+        "textures": 37
+      },
+      "allocationEstimates": {
+        "geometryAttributeBytes": 17891826,
+        "instanceAttributeBytes": 83156,
+        "textureRgbaBytes": 27762688.000000007
+      },
+      "heapUsedBytes": 27441640
+    },
+    {
+      "memory": {
+        "geometries": 252,
+        "textures": 37
+      },
+      "allocationEstimates": {
+        "geometryAttributeBytes": 17891826,
+        "instanceAttributeBytes": 83156,
+        "textureRgbaBytes": 27762688.000000007
+      },
+      "heapUsedBytes": 28528820
+    }
+  ],
+  "source": "Actual Chromium, NestJS, Socket.IO and PostgreSQL with deterministic mini-v1 rolls",
+  "browserErrors": []
+}

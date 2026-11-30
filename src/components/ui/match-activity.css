@@ -111,17 +111,15 @@
 .activity-transfer > span:last-child small { color: #b0efcf; }
 .activity-transfer svg { color: #f0c77b; }
 .activity-jump { display: block; margin: 0 8px 8px auto; padding-inline: 9px; }
-.match-activity--online { top: 166px; right: 24px; }
-.city-match:has(.city-reconnect) .match-activity--online { z-index: 10; }
-.match-activity--results {
+.match-activity--embedded {
   position: static;
   width: 100%;
   margin: 12px 0;
   text-align: left;
   box-shadow: none;
 }
-.match-activity--results .activity-scroll { max-height: 185px; }
-.city-match:has(.city-inspector) .match-activity--online, .monopoly-app:has(.fantasy-deed) .match-activity--solo { visibility: hidden; }
+.match-activity--embedded .activity-scroll { max-height: 185px; }
+.monopoly-app:has(.fantasy-deed) .match-activity--solo { visibility: hidden; }
 
 .match-notices {
   position: absolute;
@@ -134,7 +132,6 @@
   color: #fff1d6;
   font: 500 13px/1.35 var(--game-ui-font);
 }
-.match-notices--online { top: 118px; width: min(415px, calc(100vw - 32px)); }
 .match-notice {
   border: 1px solid var(--ui-gold);
   border-radius: 16px 7px;
@@ -174,7 +171,7 @@
 .match-notice-detail .activity-transfer { margin-top: 3px; }
 @media (max-width: 1150px) {
   .match-activity--solo { top: 114px; right: 84px; }
-  .match-notices--solo { top: 136px; width: min(320px, calc(100vw - 28px)); }
+  .match-notices--board { top: 136px; width: min(320px, calc(100vw - 28px)); }
 }
 @media (min-width: 761px) and (max-height: 640px) {
   .match-activity--solo { right: 150px; }
@@ -182,17 +179,13 @@
 }
 @media (max-width: 760px) {
   .match-activity--solo { top: 199px; right: 10px; }
-  .match-activity--online { top: 154px; right: 10px; }
   .match-activity { width: min(335px, calc(100vw - 20px)); }
   .match-activity:has(.match-activity-toggle[aria-expanded="false"]) { width: max-content; }
-  .match-activity.match-activity--results { width: 100%; }
+  .match-activity.match-activity--embedded { width: 100%; }
   .match-activity-toggle { padding: 9px 11px; font-size: 13px; }
   .activity-scroll { max-height: clamp(110px, calc(100dvh - 505px), 330px); }
-  .match-notices--solo { top: auto; bottom: 180px; width: min(340px, calc(100vw - 20px)); }
-  .match-notices--online { top: auto; bottom: 235px; width: min(340px, calc(100vw - 20px)); }
-  .monopoly-app:has(.fantasy-deed) .match-notices--solo { top: 199px; bottom: auto; }
-  .city-match:has(.city-reconnect) .match-activity--online { top: 251px; }
-  .city-match:has(.city-reconnect) .activity-scroll { max-height: max(100px, calc(100dvh - 575px)); }
+  .match-notices--board { top: auto; bottom: 180px; width: min(340px, calc(100vw - 20px)); }
+  .monopoly-app:has(.fantasy-deed) .match-notices--board { top: 199px; bottom: auto; }
   .match-activity :is(button, select) { min-height: 33px; }
 }
 @media (max-width: 760px) and (max-height: 740px) {
@@ -200,28 +193,22 @@
 }
 
 /* Open-board receipts sit in the HUD gutters. The inspector uses the original receipt position. */
-.monopoly-app:not(:has(.fantasy-deed)) .match-notices--solo,
-.city-match:not(:has(.city-inspector)) .match-notices--online { left: auto; top: 108px; transform: none; }
-.monopoly-app:not(:has(.fantasy-deed)) .match-notices--solo { right: 96px; width: clamp(220px, 28vw, 350px); }
-.city-match:not(:has(.city-inspector)) .match-notices--online { right: 102px; width: clamp(238px, 30vw, 415px); }
+.monopoly-app:not(:has(.fantasy-deed)) .match-notices--board { left: auto; top: 108px; transform: none; }
+.monopoly-app:not(:has(.fantasy-deed)) .match-notices--board { right: 96px; width: clamp(220px, 28vw, 350px); }
 @media (min-width: 761px) and (max-height: 640px) {
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--solo,
-  .city-match:not(:has(.city-inspector)) .match-notices--online { top: 82px; }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board { top: 82px; }
 }
 @media (max-width: 760px) {
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--solo {
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board {
     top: 141px; bottom: auto; right: 10px; width: min(225px, calc(100vw - 204px));
   }
-  .city-match:not(:has(.city-inspector)) .match-notices--online {
-    top: auto; right: 10px; bottom: clamp(72px, 11dvh, 100px); width: min(340px, calc(100vw - 20px));
-  }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--solo .match-notice { max-height: 108px; overflow: auto; pointer-events: auto; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--solo .match-notice-heading { gap: 5px; padding: 5px 6px; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--solo .match-notice-heading strong { font-size: 11px; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--solo .match-notice-close { width: 24px; height: 24px; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--solo .match-notice-icon,
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--solo .effect-transaction .match-notice-detail > p { display: none; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--solo .effect-transaction .match-notice-detail { margin: 0 6px 5px; }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .match-notice { max-height: 108px; overflow: auto; pointer-events: auto; }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .match-notice-heading { gap: 5px; padding: 5px 6px; }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .match-notice-heading strong { font-size: 11px; }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .match-notice-close { width: 24px; height: 24px; }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .match-notice-icon,
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .effect-transaction .match-notice-detail > p { display: none; }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .effect-transaction .match-notice-detail { margin: 0 6px 5px; }
 }
 .match-notices--center {
   top: 50%;

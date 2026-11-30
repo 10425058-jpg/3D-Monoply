@@ -43,7 +43,7 @@ async function loadPage(viewport, url = origin, reduce = true) {
 async function view(page, name, overview = true) {
   const audit = await page.evaluate(() => ({
     ...window.__graphicsAudit.islands(true), tiles: window.__graphicsAudit.tiles(),
-    hud: [...document.querySelectorAll('.kingdom-brand, .resource-bar, .fantasy-players, .fantasy-shortcuts, .solo-turn-cue, .action-tray, .dice-controls, .dock-utilities, .city-solo-home')]
+    hud: [...document.querySelectorAll('.kingdom-brand, .resource-bar, .fantasy-players, .fantasy-shortcuts, .game-turn-cue, .action-tray, .dice-controls, .dock-utilities, .city-solo-home')]
       .map(node => ({ name: node.classList[0], ...node.getBoundingClientRect().toJSON() })).filter(rect => rect.width && rect.height),
   }));
   assert.equal(audit.islands.length, 4);
