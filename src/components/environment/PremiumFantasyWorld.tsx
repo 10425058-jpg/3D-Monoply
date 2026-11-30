@@ -1,17 +1,18 @@
 import { Suspense, useEffect, useMemo } from 'react';
 import { useGLTF, useTexture } from '@react-three/drei';
 import { environmentModelUrl } from './GltfEnvironmentModel';
-import { FloatingIsland, qualityAsset } from './FantasyAssets';
+import { FloatingIsland } from './FantasyAssets';
 import { AnimatedWaterfall } from './AnimatedWaterfall';
 import { FantasyAirship } from './FantasyAirship';
 import type { EnvironmentQuality } from './environmentLayout';
-import { SupportingKingdoms, supportingFiles } from './SupportingKingdoms';
+import { SupportingKingdoms } from './SupportingKingdoms';
 import { EnvironmentAssetBoundary } from './EnvironmentAssetBoundary';
-import { SunsetKingdoms, sunsetFiles } from './SunsetKingdoms';
+import { SunsetKingdoms } from './SunsetKingdoms';
 import { FAR_LEFT, FAR_RIGHT, LEFT_ISLAND, LOW_FAR_LEFT, RIGHT_ISLAND } from './sunsetKingdomLayout';
 import { cloudAtlasUrl } from './cloudAtlas';
 import { scenicSakura } from './sakuraLayout';
 import { SakuraTree3D, sakuraModelUrl } from './SakuraTree3D';
+import { fantasyWorldFiles } from './environmentAssets';
 export { LEFT_ISLAND, RIGHT_ISLAND } from './sunsetKingdomLayout';
 
 export const WORLD_MILESTONE = 'final-background-overhaul-v1';
@@ -21,11 +22,7 @@ const RIGHT_PLACEMENTS = [RIGHT_ISLAND];
 /** Fixed world-space placements, independent of camera mode and game state. */
 export function PremiumFantasyWorld({ quality, animate }: { quality: EnvironmentQuality; animate: boolean }) {
   const trees = useMemo(() => scenicSakura(quality), [quality]);
-  const files = [qualityAsset('royal-island-left',quality), qualityAsset('royal-island-right',quality), qualityAsset('fantasy-airship',quality)];
-  files.push(qualityAsset('royal-island-left','distant'));
-  if (quality === 'high') files.push(qualityAsset('royal-island-right','distant'));
-  files.push(...supportingFiles(quality));
-  files.push(...sunsetFiles(quality));
+  const files = fantasyWorldFiles(quality);
   const urls = [...files.map(environmentModelUrl), sakuraModelUrl('lite')];
   // Warm just this quality's URLs in parallel; never fetch every LOD on startup.
   urls.forEach(url => useGLTF.preload(url));

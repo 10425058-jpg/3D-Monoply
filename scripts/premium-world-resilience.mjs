@@ -58,6 +58,8 @@ try {
   await broken.setRequestInterception(true);
   broken.on('request',request=>request.url().includes('/sky-observatory-low.glb')?request.abort('failed'):request.continue());
   await broken.goto(`${origin}/?graphicsAudit#solo`);
+  await broken.locator('::-p-text(Use fallback scenery)').click();
+  await broken.waitForSelector('.monopoly-app:not([inert])');
   await broken.waitForFunction(()=>window.__graphicsAudit?.environment().fallbacks>0);
   await pause(1000);
   const fault=await broken.evaluate(()=>({tiles:window.__graphicsAudit.tiles(),environment:window.__graphicsAudit.environment()}));
@@ -78,8 +80,10 @@ try {
   await cloudless.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
   await cloudless.evaluateOnNewDocument(()=>localStorage.setItem('monopoly-graphics-quality','low'));
   await cloudless.setRequestInterception(true);
-  cloudless.on('request',request=>request.url().includes('/cloud-volume-v2-low.png')?request.abort('failed'):request.continue());
+  cloudless.on('request',request=>request.url().includes('/cloud-volume-v3-low.png')?request.abort('failed'):request.continue());
   await cloudless.goto(`${origin}/?graphicsAudit#solo`);
+  await cloudless.locator('::-p-text(Use fallback scenery)').click();
+  await cloudless.waitForSelector('.monopoly-app:not([inert])');
   await cloudless.waitForFunction(()=>window.__graphicsAudit?.environment().landmarks.length===3);
   await pause(1000);
   assert.ok(cloudWarnings.some(warning=>warning.includes('soft cloud atlas')));

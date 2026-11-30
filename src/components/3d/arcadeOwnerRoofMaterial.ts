@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { OWNER_PENNANT_MATERIAL } from './arcadePropertyLayout';
+import { OWNER_PENNANT_MATERIAL } from './arcadePropertyAssets';
 
 /** All three developed Arcade GLBs use this same roof-only material. */
 export const ARCADE_OWNER_ROOF_MATERIAL = 'Arcade Glazed slate';

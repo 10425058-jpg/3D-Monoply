@@ -8,16 +8,14 @@ import { releaseInstanceBuffers } from './instanceResources';
 import { createInstanceVisibility } from './instanceVisibility';
 import { sakuraParts } from './sakuraModel';
 import { useInvalidateBoardShadow } from '../3d/BoardShadowLight';
+import { sakuraModelUrl } from '../../loading/sceneAssetUrls';
+export { sakuraModelUrl } from '../../loading/sceneAssetUrls';
 
 type SakuraDetail = 'full' | 'lite' | 'scenic';
 
 export interface SakuraPlacement extends EnvironmentPlacement {
   id?: string;
 }
-
-export const sakuraModelUrl = (detail: SakuraDetail) => new URL(
-  `assets/models/sakura/Sakura_Cherry_Blossom_Tree${detail === 'full' ? '' : '_Lite'}.glb`, document.baseURI,
-).href;
 
 function siteMatrix(site: SakuraPlacement) {
   let hash = 2166136261;

@@ -62,6 +62,7 @@ const subscribe = (listener: () => void) => {
 };
 export const useRoyalModalOpen = () => useSyncExternalStore(subscribe, () => !!currentDialog, () => false);
 export const useRoyalModalElement = () => useSyncExternalStore(subscribe, () => currentDialog?.element ?? null, () => null);
+export const RoyalModalsEnabled = createContext(true);
 
 function focusHeading(dialog: HTMLDialogElement) {
   dialog.querySelector<HTMLElement>('.royal-dialog-title')?.focus({ preventScroll: true });
@@ -136,14 +137,16 @@ export function RoyalModal({ title, titleId, icon: Icon = Crown, size = 'medium'
   const ref = useRef<HTMLDialogElement>(null);
   const backdropPress = useRef(false);
   const present = !useContext(RoyalClosing);
+  const enabled = useContext(RoyalModalsEnabled);
 
   useLayoutEffect(() => {
+    if (!enabled) return;
     const element = ref.current!;
     const entry = { element, priority: priority === 'result' ? 2 : priority === 'decision' ? 1 : 0 };
     dialogs.add(entry);
     updateDialog();
     return () => { dialogs.delete(entry); updateDialog(); };
-  }, [priority]);
+  }, [priority, enabled]);
 
   useLayoutEffect(() => {
     recoverDialogFocus(ref.current!);

@@ -112,6 +112,8 @@ async function checkMissingModel() {
       return request.continue();
     });
     await tab.goto(`${origin}/?soloTest&graphicsAudit#solo`, { waitUntil: 'domcontentloaded' });
+    await tab.locator('::-p-text(Use fallback scenery)').click();
+    await tab.waitForSelector('.monopoly-app:not([inert])');
     await tab.waitForFunction(() => window.__soloTest?.fixture && window.__graphicsAudit?.royalTokens);
     await tab.waitForNetworkIdle();
     await tab.waitForFunction(() => window.__graphicsAudit.royalTokens().filter(token => token.asset).length === 3 &&

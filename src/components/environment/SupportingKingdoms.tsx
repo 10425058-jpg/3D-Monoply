@@ -6,9 +6,6 @@ import { qualityAsset } from './FantasyAssets';
 import { EnvironmentAssetBoundary, LandmarkFallback } from './EnvironmentAssetBoundary';
 import type { EnvironmentQuality } from './environmentLayout';
 
-export const supportingFiles = (quality: EnvironmentQuality) =>
-  (Object.keys(ARCHIPELAGO) as ArchipelagoKind[]).map(kind => qualityAsset(`sky-${kind}`, quality));
-
 /** Ten destinations, three material-batched GLBs. Low retains the same world
  * coverage and landmarks, using smaller exported topology rather than hiding it. */
 export function SupportingKingdoms({ quality, animate }: { quality: EnvironmentQuality; animate: boolean }) {

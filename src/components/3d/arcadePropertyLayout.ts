@@ -1,8 +1,7 @@
 import { getSpaceTransform } from '../../data/boardData';
 import { smoothStep, tileActorHeight } from '../../presentation/animationMath';
 
-export const ARCADE_PROPERTY_STAGES = ['land', 'house', 'apartment', 'hotel'] as const;
-export const OWNER_PENNANT_MATERIAL = 'Arcade owner pennant';
+export { ARCADE_PROPERTY_STAGES, OWNER_PENNANT_MATERIAL, arcadePropertyAsset } from './arcadePropertyAssets';
 
 /** The lot starts over the color strip, behind the printed name and token lanes. */
 export function arcadePlotPlacement(spaceId: number, hovered: number | null, selected: number | null) {
@@ -15,9 +14,6 @@ export function arcadePlotPlacement(spaceId: number, hovered: number | null, sel
   ];
   return { position, rotationY: tile.rotationY };
 }
-
-export const arcadePropertyAsset = (stage: typeof ARCADE_PROPERTY_STAGES[number], extension: 'glb' | 'png') =>
-  `assets/models/arcade-properties/${stage}.${extension}`;
 
 export const CONSTRUCTION_MS = 635;
 export const HOTEL_CONSTRUCTION_MS = 845;

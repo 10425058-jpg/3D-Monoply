@@ -9,6 +9,10 @@ interface MainMenuProps {
   settings: () => void;
 }
 
+export function MiniatureCityWordmark({ id }: { id?: string }) {
+  return <h1 id={id} aria-label="Miniature City">MINIATURE<strong>CITY</strong></h1>;
+}
+
 /** Decorative artwork and DOM controls only. Gameplay is loaded by the selected route. */
 export default function MainMenu({ solo, online, settings }: MainMenuProps) {
   const { user } = useSession();
@@ -25,7 +29,7 @@ export default function MainMenu({ solo, online, settings }: MainMenuProps) {
         <div className="main-menu-logo">
           <span className="main-menu-crown" aria-hidden="true"><span /><Crown /><span /></span>
           <p>A LITTLE CITY. A GRAND ADVENTURE.</p>
-          <h1 id="main-menu-title">MINIATURE<strong>CITY</strong></h1>
+          <MiniatureCityWordmark id="main-menu-title" />
           <span className="main-menu-ribbon">FANTASY EDITION</span>
         </div>
         <p className="main-menu-invitation">A whole world of possibility.<br />Your next move starts here.</p>
