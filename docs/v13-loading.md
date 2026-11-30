@@ -28,13 +28,15 @@ Single samples from the production build on Node 22.23.5, headless Chrome on Win
 
 The menu completed 19 shared requests before the preloaded entry. The remaining four were the active Solo tokens. Restart kept the same Canvas. The throttled and mobile runs requested only the selected preset's resources and the distant models it renders. Each normal entry opened with the authored city, four statues and active royal tokens, the selected cloud atlas, and zero environment fallback meshes. The owned Arcade house used its GLB at reveal. The browser also held the GPU fence through an AI turn and verified that the AI rolled after release.
 
-The two-player Chrome suite passed all 11 scenarios on NestJS with a disposable PostgreSQL 16 database. It held the host's match snapshot and city GLB separately, verified that the match dock and commands stayed unavailable during loading, and checked synchronized dice, movement, purchases, reconnect and final standings after reveal. The responsive main-menu runs passed at four desktop and mobile sizes. Eight focused Solo rules scenarios also passed.
+The two-player Chrome suite passed all 11 scenarios on NestJS with a disposable PostgreSQL 16 database. It held the host's match snapshot and city GLB separately, verified that the match dock and commands stayed unavailable during loading, and checked synchronized dice, movement, purchases, reconnect and final standings after reveal. The responsive main-menu runs passed at four desktop and mobile sizes. Eight focused Solo rules scenarios and the full gameplay regression passed. Board resilience recovered WebGL contexts at all three presets and verified rendered dice and token motion.
 
 ## Reproduction
 
 Run `npm run build`, serve the production bundle with `npm run preview`, then run `npm run test:loading-browser`. Set `V13_TIMEOUT_TEST=1` to exercise the full timeout and recovery. The suite saves timings, per-URL request logs, scene allocation estimates, and screenshots to `.online-test/v13/`. Set `CHROME_PATH` when Chrome uses a different installation path.
 
-The Node 22 verification passed `test:menu`, `test:solo`, `test:online`, `test:animations`, `test:clouds`, and `test:environment-assets`. The V6 ownership-rail test reported four entries where it expected two. An isolated run of that assertion from `origin/main` produced the same failure.
+The Node 22 verification passed `test:menu`, `test:solo`, `test:online`, `test:animations`, `test:clouds`, and `test:environment-assets`.
+
+Two assertions also failed on an isolated `origin/main` checkout. The V6 ownership-rail test reported four entries where it expected two. The board resilience font check saw no request it could block. Its rent fixture routes money effects to the player islands and bypasses the optional 3D text renderer.
 
 ## Artwork
 
