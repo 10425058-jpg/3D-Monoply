@@ -6,14 +6,15 @@ import { join } from 'node:path';
 import puppeteer from 'puppeteer-core';
 import { io } from 'socket.io-client';
 
+const compareV15 = process.argv.includes('--v15');
 const origins = {
-  before: process.env.V14_BASELINE_URL ?? 'http://127.0.0.1:5176',
-  after: process.env.V14_TEST_URL ?? 'http://127.0.0.1:5177',
+  before: compareV15 ? process.env.V15_BASELINE_URL ?? 'http://127.0.0.1:5198' : process.env.V14_BASELINE_URL ?? 'http://127.0.0.1:5176',
+  after: compareV15 ? process.env.V15_TEST_URL ?? 'http://127.0.0.1:5197' : process.env.V14_TEST_URL ?? 'http://127.0.0.1:5177',
 };
 for (const origin of Object.values(origins)) {
   assert.ok(['localhost', '127.0.0.1'].includes(new URL(origin).hostname));
 }
-const output = process.env.V14_EVIDENCE_OUT ?? '.online-test/v14-hud';
+const output = compareV15 ? process.env.V15_FRAME_OUT ?? '.online-test/v15-frames' : process.env.V14_EVIDENCE_OUT ?? '.online-test/v14-hud';
 const quality = 'balanced';
 const warmupMs = Number(process.env.V14_WARMUP_MS ?? 2000);
 const sampleMs = Number(process.env.V14_SAMPLE_MS ?? 5000);
@@ -48,16 +49,23 @@ async function api(origin, method, path, body, token) {
   return result.data;
 }
 
-async function startMatch(origin) {
+async function registerAccounts(origin) {
   const accounts = [];
   for (const user of users) accounts.push(await api(origin, 'POST', '/auth/register', user));
+  return accounts;
+}
+
+async function startMatch(origin, accounts, parity = false) {
   const host = accounts[0].accessToken;
-  const { room, inviteCode } = await api(origin, 'POST', '/rooms', { mapId: 'central-castle', maxPlayers: 4, isPrivate: true }, host);
+  const rulesetId = parity ? 'arcade-v2' : 'mini-v1';
+  const contentVersion = parity ? 'central-castle@2' : 'central-castle@1';
+  const { room, inviteCode } = await api(origin, 'POST', '/rooms', { mapId: 'central-castle', maxPlayers: 4, isPrivate: true,
+    ...(parity && { rulesetId, durationMode: 'unlimited' }) }, host);
   for (const guest of accounts.slice(1)) {
     await api(origin, 'POST', `/rooms/${room.roomId}/join`, { inviteCode }, guest.accessToken);
     await api(origin, 'PATCH', `/rooms/${room.roomId}/ready`, { isReady: true }, guest.accessToken);
   }
-  const { matchId } = await api(origin, 'POST', `/rooms/${room.roomId}/start`, { rulesetId: 'mini-v1', contentVersion: 'central-castle@1' }, host);
+  const { matchId } = await api(origin, 'POST', `/rooms/${room.roomId}/start`, { rulesetId, contentVersion }, host);
   for (const account of accounts) {
     // Hold real opponent presence while the foreground browser measures a single 3D canvas.
     const socket = io(`${origin}/game`, { autoConnect: false, auth: { token: account.accessToken } });
@@ -68,6 +76,26 @@ async function startMatch(origin) {
       socket.connect();
     });
     assert.equal((await socket.timeout(8000).emitWithAck('match:join', { matchId })).ok, true);
+  }
+  if (parity) {
+    const url = `/matches/${matchId}`;
+    const action = async (name, seat, version) => api(origin, 'POST', `${url}/actions/${name}`, { contentVersion,
+      clientActionId: randomUUID(), expectedStateVersion: version }, accounts[seat].accessToken);
+    let state = await api(origin, 'GET', url, undefined, host);
+    for (const seat of [0, 1, 2, 3]) {
+      await action('opening-ready', seat, state.stateVersion);
+      state = await api(origin, 'GET', url, undefined, host);
+    }
+    while (state.parity.opening?.pending.length) {
+      await action('opening-roll', state.parity.opening.pending[0], state.stateVersion);
+      state = await api(origin, 'GET', url, undefined, host);
+    }
+    for (let attempt = 0; state.parity.opening && attempt < 30; attempt++) {
+      await wait(250);
+      state = await api(origin, 'GET', url, undefined, host);
+    }
+    assert.equal(state.parity.opening, null);
+    assert(state.players.every(player => player.money === 1500 && player.position === 0));
   }
   return matchId;
 }
@@ -99,9 +127,9 @@ async function capture(browser, { mode, side, format, round, matches }) {
       })).ok, users[0]));
     }
     const route = mode === 'solo' ? 'solo' : `online/match/${matches[side]}`;
-    const ready = mode === 'solo' ? '.monopoly-app:not([inert])' : side === 'before' ?
+    const ready = mode === 'solo' ? '.monopoly-app:not([inert])' : side === 'before' && !compareV15 ?
       '.city-match:not([inert]) .city-connection.connected' : '.online-match:not([inert]) .online-connection[data-connected=true]';
-    await page.goto(`${origin}/?graphicsAudit#${route}`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${origin}/?graphicsAudit${compareV15 && mode === 'solo' ? '&soloTest' : ''}#${route}`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector(ready, { timeout: 90000 });
     await page.waitForFunction(() => window.__phase2Environment?.ready && window.__graphicsAudit?.game().players.length === 4,
       { timeout: 90000 });
@@ -116,9 +144,11 @@ async function capture(browser, { mode, side, format, round, matches }) {
         return [Math.round(width), Math.round(height), getComputedStyle(element).fontFamily];
       }), hudSelectors);
     }
-    await page.evaluate(() => window.__graphicsAudit.start());
+    const startHeapBytes = await page.evaluate(() => { window.__graphicsAudit.start(); return performance.memory?.usedJSHeapSize ?? null; });
     await wait(sampleMs);
-    const { samples: frames, metadata } = await page.evaluate(() => window.__graphicsAudit.stop());
+    const { samples: frames, metadata, endHeapBytes } = await page.evaluate(() => ({
+      ...window.__graphicsAudit.stop(), endHeapBytes: performance.memory?.usedJSHeapSize ?? null,
+    }));
     assert.ok(frames.length >= 10, 'Rendered frames measured');
     const mean = frames.reduce((sum, frame) => sum + frame.frameMs, 0) / frames.length;
     const row = {
@@ -126,6 +156,7 @@ async function capture(browser, { mode, side, format, round, matches }) {
       p95Ms: percentile(frames, 'frameMs', .95), renderCpuP50Ms: percentile(frames, 'renderCpuMs', .5),
       drawCallsP50: percentile(frames, 'calls', .5), trianglesP50: percentile(frames, 'triangles', .5),
       renderer: metadata.renderer, viewport: metadata.viewport, dpr: metadata.dpr, camera: metadata.camera,
+      startHeapBytes, endHeapBytes,
     };
     samples.push(row);
     console.log(`${side} ${mode} ${format} #${round}: ${row.fps.toFixed(1)} FPS, p95 ${row.p95Ms.toFixed(2)} ms`);
@@ -138,15 +169,17 @@ await mkdir(output, { recursive: true });
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
-  args: process.env.CI ? ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [],
+  args: ['--enable-precise-memory-info', ...(process.env.CI ? ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [])],
 });
 try {
-  const matches = { before: await startMatch(origins.before), after: await startMatch(origins.after) };
+  const accounts = { before: await registerAccounts(origins.before), after: await registerAccounts(origins.after) };
+  const matches = compareV15 ? {} : { before: await startMatch(origins.before, accounts.before), after: await startMatch(origins.after, accounts.after) };
   for (const format of selectedFormats) {
     const formatRounds = format === 'mobile' && !mobileOnly ? 1 : rounds;
     for (let round = 1; round <= formatRounds; round++) {
       const order = round % 2 ? ['before', 'after'] : ['after', 'before'];
       for (const mode of ['solo', 'online']) for (const side of order) {
+        if (compareV15 && mode === 'online') matches[side] = await startMatch(origins[side], accounts[side], side === 'after');
         await capture(browser, { mode, side, round, format, matches });
       }
     }

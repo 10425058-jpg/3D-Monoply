@@ -24,7 +24,8 @@ function OnlineMatch({ controller, quality, settings, onLobby }: MatchScreenProp
   const auth = useSession();
   const players = useSceneState(s => s.players);
   const properties = useSceneState(s => s.properties);
-  const startup = useGameStartup(`online-${match?.matchId}`, quality, { players, properties });
+  const ruleset = useSceneState(s => s.ruleset);
+  const startup = useGameStartup(`online-${match?.matchId}`, quality, { players, properties, ruleset });
 
   if (!match) {
     return <main className="city-shell"><Busy text="Rejoining the city…" /><ErrorNotice message={error} />

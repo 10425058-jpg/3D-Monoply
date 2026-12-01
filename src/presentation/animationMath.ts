@@ -13,8 +13,7 @@ export const isAdjacentTile = (from: number, to: number) =>
   (to - from + 40) % 40 === 1 || (from - to + 40) % 40 === 1;
 
 export const movementDuration = (speed: number) => 0.145 / speed;
-export const DICE_ROLL_MS = 680;
-export const TOKEN_STEP_MS = 155;
+export { DICE_ROLL_MS, TOKEN_STEP_MS } from '../../backend/src/game/core/presentation/timing';
 
 const DICE_RELEASE = .135;
 export const DICE_IMPACTS = [[.61, .805, .94], [.652, .835, .953]] as const;

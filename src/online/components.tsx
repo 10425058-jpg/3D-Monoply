@@ -9,12 +9,15 @@ import { useSession } from './useSession';
 import { describeError } from './apiClient';
 import type { OnlineController } from './onlineController';
 import type { ActiveMatchPage, ActiveMatchSummary, Room, RoomPage, RoomSummary } from './types';
+import { matchModes, PARITY_CONTENT_VERSION, type OnlineRuleset } from '../../backend/src/matchConfig';
+import { MatchModeOptions } from '../components/ui/MatchModeOptions';
 
 export type Quality = 'low' | 'balanced' | 'high';
 export const privateInvites = new Map<string, string>();
 export { useSession } from './useSession';
 export const cash = (value: number) => `$${value.toLocaleString('en-US')}`;
 const short = (id: string) => id.slice(0, 8).toUpperCase();
+const rulesetName = (ruleset?: OnlineRuleset) => ruleset === 'arcade-v2' ? 'Arcade' : ruleset === 'classic-v2' ? 'Classic' : 'Mini (legacy)';
 export const tokenNames: Record<string, string> = {
   rubber_duck: ROYAL_TOKEN_ASSETS.rubber_duck.name,
   cat: ROYAL_TOKEN_ASSETS.cat.name,
@@ -90,6 +93,7 @@ export function Lobby({ enterRoom, resumeMatch }: { enterRoom: (room: Room) => v
   const [rooms, setRooms] = useState<RoomSummary[]>([]); const [cursor, setCursor] = useState<string | null>(null);
   const [loading, setLoading] = useState(true); const [error, setError] = useState<string | null>(null);
   const [modal, setModal] = useState<'create' | 'join' | null>(null); const [pending, setPending] = useState(false);
+  const [newRuleset, setNewRuleset] = useState<OnlineRuleset>('arcade-v2');
   const generation = useRef(0); const lock = useRef(false);
   const mounted = useRef(true);
   const load = async (next?: string) => {
@@ -140,11 +144,22 @@ export function Lobby({ enterRoom, resumeMatch }: { enterRoom: (room: Room) => v
       e.preventDefault(); const f = new FormData(e.currentTarget);
       void run(async () => {
         if (modal === 'join') return session.api.request<Room>(`/rooms/${String(f.get('roomId')).trim().toLowerCase()}/join`, { method: 'POST', body: { inviteCode: String(f.get('inviteCode')).trim() } });
-        const result = await session.api.request<{ room: Room; inviteCode?: string }>('/rooms', { method: 'POST', body: { mapId: 'central-castle', maxPlayers: Number(f.get('players')), isPrivate: f.get('visibility') === 'private' } });
+        const result = await session.api.request<{ room: Room; inviteCode?: string }>('/rooms', { method: 'POST', body: {
+          mapId: 'central-castle', maxPlayers: Number(f.get('players')), isPrivate: f.get('visibility') === 'private',
+          rulesetId: newRuleset, durationMode: newRuleset === 'mini-v1' ? 'unlimited' : f.get('durationMode'),
+        } });
         if (result.inviteCode && mounted.current) privateInvites.set(result.room.roomId, result.inviteCode);
         return result.room;
       });
     }}>{modal === 'create' ? <><p>One beautiful board. Room for your favorite people.</p><label className="city-field">Map<select name="map"><option value="central-castle">Central Castle</option></select></label><fieldset className="city-field"><legend>Players</legend><div className="city-choice-row">{[2, 3, 4].map(n => <label key={n}><input type="radio" name="players" value={n} defaultChecked={n === 4} /><span>{n} players</span></label>)}</div></fieldset><fieldset className="city-field"><legend>Visibility</legend><div className="city-choice-row"><label><input type="radio" name="visibility" value="public" defaultChecked /><span><Globe2 size={15} />Public</span></label><label><input type="radio" name="visibility" value="private" /><span><LockKeyhole size={15} />Private</span></label></div></fieldset></> : <><p>Ask your host for the room ID and invitation code.</p><label className="city-field">Room ID<input name="roomId" placeholder="Paste the full room ID" required pattern="[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}" /></label><label className="city-field">Invite code<input name="inviteCode" placeholder="Enter your private invite code" autoComplete="off" required maxLength={128} /></label><p className="city-info">Private codes come from your host. They never appear in the public lobby.</p></>}
+      {modal === 'create' && <>
+        <label className="city-field">Ruleset<select name="rulesetId" value={newRuleset} onChange={event => setNewRuleset(event.target.value as OnlineRuleset)}>
+          <option value="arcade-v2">Arcade</option><option value="classic-v2">Classic</option><option value="mini-v1">Mini (legacy)</option>
+        </select></label>
+        {newRuleset !== 'mini-v1' && <label className="city-field">Match duration
+          <select name="durationMode" defaultValue="unlimited"><MatchModeOptions /></select>
+        </label>}
+      </>}
       <ErrorNotice message={error} /><RoyalButton type="submit" variant="primary" disabled={pending}>{pending ? 'One moment…' : modal === 'create' ? 'Create room' : 'Join room'}<ArrowRight size={18} /></RoyalButton></form></Dialog>}</RoyalPresence>
   </>;
 }
@@ -157,11 +172,19 @@ export function WaitingRoom({ controller, onLeave }: { controller: OnlineControl
   if (!room) return <><Busy text="Opening your waiting room…" /><ErrorNotice message={state.error} /><button className="city-button outline" onClick={onLeave}>Back to lobby</button></>;
   const me = room.members.find(m => m.userId === auth.user?.id); const host = room.hostUserId === auth.user?.id;
   const ready = room.status === 'WAITING' && room.members.length >= 2 && room.members.every(m => m.isReady);
-  return <><div className="city-waiting-toolbar"><span className="city-room-id">ROOM #{short(room.roomId)}</span><span>{room.isPrivate ? <LockKeyhole size={15} /> : <Globe2 size={15} />}{room.isPrivate ? 'Private' : 'Public'} · Central Castle · {room.members.length}/{room.maxPlayers} players</span></div>
+  const rulesetId = room.rulesetId ?? 'mini-v1';
+  const start = () => controller.roomAction('start', async () => {
+    const response = await session.api.request<{ matchId: string }>(`/rooms/${room.roomId}/start`, { method: 'POST', body: {
+      rulesetId, contentVersion: rulesetId === 'mini-v1' ? 'central-castle@1' : PARITY_CONTENT_VERSION,
+    } });
+    if (controller.isActive) location.hash = `online/match/${response.matchId}`;
+  });
+  return <><div className="city-waiting-toolbar"><span className="city-room-id">ROOM #{short(room.roomId)}</span><span>{room.isPrivate ? <LockKeyhole size={15} /> : <Globe2 size={15} />}{room.isPrivate ? 'Private' : 'Public'} · Central Castle · {room.members.length}/{room.maxPlayers} players</span>
+    <span>{rulesetName(rulesetId)}{rulesetId !== 'mini-v1' && ` · ${matchModes[room.durationMode ?? 'unlimited'].label}`}</span></div>
     <div className="city-seats">{Array.from({ length: room.maxPlayers }, (_, seat) => { const member = room.members.find(m => m.seatOrder === seat);
       return <article className={`city-seat ${member ? '' : 'empty'}`} key={seat}><span className="city-seat-number">SEAT {seat + 1}</span><span className="city-seat-avatar" style={member ? { background: member.color } : undefined}>{member ? member.avatarUrl ? <img src={member.avatarUrl} alt="" referrerPolicy="no-referrer" /> : <UserRound size={42} /> : <Plus size={38} />}</span><h2>{member?.username ?? 'Open seat'}</h2><p>{member ? tokenNames[member.token] : 'Good company goes here'}</p><div className="city-seat-badges">{member ? <><span className={member.isHost ? 'city-badge host' : 'city-badge'}>{member.isHost ? <Crown size={13} /> : null}{member.isHost ? 'Host' : 'Player'}</span><span className={`city-badge ${member.isReady ? 'ready' : ''}`}>{member.isReady ? <Check size={13} /> : null}{member.isReady ? 'Ready' : 'Not ready'}</span></> : <span className="city-badge">Waiting for a friend</span>}</div></article>;
     })}</div>
     {room.isPrivate && host && <section className="city-invite royal-ui-panel"><div><span className="city-eyebrow">INVITE YOUR PEOPLE</span><strong>{invite ?? 'Generate a new invitation code'}</strong><small>Room ID: {room.roomId}</small></div><div><RoyalButton disabled={!invite || !!state.pending} onClick={async () => { try { await navigator.clipboard.writeText(`Room ID: ${room.roomId}\nInvite code: ${invite}`); setCopy('Copied!'); } catch { setCopy('Select and copy the code above'); } }}><Copy size={17} />{copy}</RoyalButton><button className="city-link" disabled={!!state.pending} onClick={() => void controller.roomAction('rotate', async () => { const result = await session.api.request<{ inviteCode: string }>(`/rooms/${room.roomId}/invite/rotate`, { method: 'POST', body: {} }); if (!controller.isActive) return; privateInvites.set(room.roomId, result.inviteCode); setInvite(result.inviteCode); setCopy('Copy invite'); })}>Replace code</button></div></section>}
-    <ErrorNotice message={state.error} /><div className="city-waiting-footer"><button className="city-link" disabled={!!state.pending} onClick={() => void controller.roomAction('leave', async () => { await session.api.request(`/rooms/${room.roomId}/leave`, { method: 'POST', body: {} }); privateInvites.delete(room.roomId); if (controller.isActive) onLeave(); })}><ArrowLeft size={17} />Leave room</button><span className={`city-connection ${state.connection}`}>{state.connection === 'connected' ? <Wifi size={16} /> : <RefreshCw size={16} />}{state.connection === 'connected' ? 'Everyone’s updates, in real time' : 'Reconnecting to your room…'}</span><div>{host ? <button className="city-button gold" disabled={!ready || !!state.pending || state.connection !== 'connected'} onClick={() => void controller.roomAction('start', async () => { const response = await session.api.request<{ matchId: string }>(`/rooms/${room.roomId}/start`, { method: 'POST', body: { rulesetId: 'mini-v1', contentVersion: 'central-castle@1' } }); if (controller.isActive) location.hash = `online/match/${response.matchId}`; })}>{state.pending === 'start' ? 'Starting…' : 'Start game'}<ArrowRight size={18} /></button> : <button className={`city-button ${me?.isReady ? 'outline' : 'purple'}`} disabled={!!state.pending || room.status !== 'WAITING'} onClick={() => void controller.roomAction('ready', async () => controller.acceptRoom(await session.api.request<Room>(`/rooms/${room.roomId}/ready`, { method: 'PATCH', body: { isReady: !me?.isReady } })))}>{me?.isReady ? 'Not ready' : 'I’m ready'}<Check size={18} /></button>}</div></div>
+    <ErrorNotice message={state.error} /><div className="city-waiting-footer"><button className="city-link" disabled={!!state.pending} onClick={() => void controller.roomAction('leave', async () => { await session.api.request(`/rooms/${room.roomId}/leave`, { method: 'POST', body: {} }); privateInvites.delete(room.roomId); if (controller.isActive) onLeave(); })}><ArrowLeft size={17} />Leave room</button><span className={`city-connection ${state.connection}`}>{state.connection === 'connected' ? <Wifi size={16} /> : <RefreshCw size={16} />}{state.connection === 'connected' ? 'Everyone’s updates, in real time' : 'Reconnecting to your room…'}</span><div>{host ? <button className="city-button gold" disabled={!ready || !!state.pending || state.connection !== 'connected'} onClick={() => void start()}>{state.pending === 'start' ? 'Starting…' : 'Start game'}<ArrowRight size={18} /></button> : <button className={`city-button ${me?.isReady ? 'outline' : 'purple'}`} disabled={!!state.pending || room.status !== 'WAITING'} onClick={() => void controller.roomAction('ready', async () => controller.acceptRoom(await session.api.request<Room>(`/rooms/${room.roomId}/ready`, { method: 'PATCH', body: { isReady: !me?.isReady } })))}>{me?.isReady ? 'Not ready' : 'I’m ready'}<Check size={18} /></button>}</div></div>
     <p className="city-waiting-hint">{host ? ready ? 'Your city is ready. Let the adventure begin.' : 'At least two players, and everyone ready. Then it’s game time.' : 'Get ready, then your host can start the game.'}</p></>;
 }

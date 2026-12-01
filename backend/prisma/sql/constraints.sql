@@ -14,9 +14,5 @@ ALTER TABLE "match_players" ADD CONSTRAINT "match_players_position_check" CHECK 
 ALTER TABLE "match_players" DROP CONSTRAINT IF EXISTS "match_players_money_check";
 ALTER TABLE "match_players" ADD CONSTRAINT "match_players_money_check" CHECK ("money" >= 0);
 
--- mini-v1 has no buildings or mortgages. Remove these two when a later ruleset adds them.
 ALTER TABLE "property_ownerships" DROP CONSTRAINT IF EXISTS "property_ownerships_houses_check";
-ALTER TABLE "property_ownerships" ADD CONSTRAINT "property_ownerships_houses_check" CHECK ("houses" = 0);
-
-ALTER TABLE "property_ownerships" DROP CONSTRAINT IF EXISTS "property_ownerships_is_mortgaged_check";
-ALTER TABLE "property_ownerships" ADD CONSTRAINT "property_ownerships_is_mortgaged_check" CHECK ("is_mortgaged" = false);
+ALTER TABLE "property_ownerships" ADD CONSTRAINT "property_ownerships_houses_check" CHECK ("houses" BETWEEN 0 AND 5);

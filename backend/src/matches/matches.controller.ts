@@ -3,21 +3,13 @@ import { AuthGuard, UserId } from '../auth/auth.guard';
 import { matchNotFound, validationError } from '../common/errors';
 import { RateLimit } from '../common/rate-limit.guard';
 import { body, int, isUuid, str, uuid } from '../common/validate';
-import { ActionName, ACTION_NAMES } from '../game/rules/types';
+import { actionFields, type MatchAction } from '../game/parity/actions';
 import { ActionRequest, MatchesService } from './matches.service';
 
-/** Extra body fields each action accepts, on top of the three common ones. */
-const EXTRA_FIELDS: Record<ActionName, string[]> = {
-  'roll-dice': [],
-  'buy-property': ['spaceId'],
-  'decline-property': ['spaceId'],
-  'end-turn': [],
-  'pay-jail-bail': [],
-  'use-jail-card': ['cardId'],
-  forfeit: [],
-  'forfeit-player': ['targetPlayerId'],
-  abandon: [],
-};
+function deedIds(value: unknown, field: string) {
+  if (!Array.isArray(value) || value.length > 28) throw validationError(`${field} must contain at most 28 deeds.`);
+  return value.map(id => int(id, field, 0, 39));
+}
 
 @Controller('matches')
 @UseGuards(AuthGuard)
@@ -49,9 +41,9 @@ export class MatchesController {
   @RateLimit(120, 60)
   act(@Param('matchId') matchId: string, @Param('action') action: string, @UserId() userId: string, @Body() raw: unknown) {
     if (!isUuid(matchId)) throw matchNotFound();
-    if (!ACTION_NAMES.includes(action as ActionName)) throw validationError(`Unknown action "${action}".`);
-    const name = action as ActionName;
-    const extra = EXTRA_FIELDS[name];
+    if (!Object.hasOwn(actionFields, action)) throw validationError(`Unknown action "${action}".`);
+    const name = action as MatchAction;
+    const extra = actionFields[name];
     const b = body(raw, ['clientActionId', 'expectedStateVersion', 'contentVersion', ...extra]);
 
     const request: ActionRequest = {
@@ -62,6 +54,12 @@ export class MatchesController {
     if (extra.includes('spaceId')) request.spaceId = int(b.spaceId, 'spaceId', 0, 39);
     if (extra.includes('cardId')) request.cardId = str(b.cardId, 'cardId', { max: 64 });
     if (extra.includes('targetPlayerId')) request.targetPlayerId = uuid(b.targetPlayerId, 'targetPlayerId');
+    if (extra.includes('increment')) request.increment = int(b.increment, 'increment', 1, 2147483647);
+    if (extra.includes('vaultIndex')) request.vaultIndex = int(b.vaultIndex, 'vaultIndex', 0, 2);
+    if (extra.includes('offerCash')) request.offerCash = int(b.offerCash, 'offerCash', 0, 2147483647);
+    if (extra.includes('requestCash')) request.requestCash = int(b.requestCash, 'requestCash', 0, 2147483647);
+    if (extra.includes('offerProperties')) request.offerProperties = deedIds(b.offerProperties, 'offerProperties');
+    if (extra.includes('requestProperties')) request.requestProperties = deedIds(b.requestProperties, 'requestProperties');
 
     return this.matches.performAction(matchId.toLowerCase(), userId, name, request);
   }

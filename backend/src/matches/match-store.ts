@@ -6,7 +6,10 @@ import { randomUUID } from 'node:crypto';
 import { config } from '../config';
 import { CONTENT } from '../game/content';
 import { allowedActions, netWorth } from '../game/rules/engine';
-import { ActionName, DeckType, DiceState, EngineEvent, EngineState, LastCardResolved } from '../game/rules/types';
+import { DeckType, DiceState, EngineEvent, EngineState, LastCardResolved } from '../game/rules/types';
+import type { MatchAction } from '../game/parity/actions';
+import { parityCheckpoint, parityStandings, projectParity } from './parity-store';
+import type { NetWorth } from '../game/core/game/netWorth';
 import { MatchBroadcast } from '../realtime/realtime.service';
 
 type Db = Prisma.TransactionClient;
@@ -15,6 +18,7 @@ const json = (value: unknown) => value as Prisma.InputJsonValue;
 
 // Only stored payloads for these public notifications can leave the event log.
 const PUBLIC_ACTIVITY_FIELDS: Record<string, readonly string[]> = {
+  'game:parity': ['activity', 'motion', 'logs', 'roll'],
   'game:dice_rolled': ['playerId', 'dice', 'total', 'fromPosition', 'toPosition'],
   'game:player_moved': ['playerId', 'fromPosition', 'toPosition', 'passedGo'],
   'game:property_purchased': ['playerId', 'spaceId', 'price', 'balance'],
@@ -282,7 +286,9 @@ export interface PublicMatchState {
   pendingExtraRoll: boolean;
   pendingPurchaseSpaceId: number | null;
   lastCardResolved: LastCardResolved | null;
-  allowedActions: ActionName[];
+  allowedActions: MatchAction[];
+  parity?: ReturnType<typeof projectParity>['parity'];
+  durationMode?: string;
   winnerPlayerId: string | null;
   finishReason: string | null;
   stateVersion: number;
@@ -291,7 +297,7 @@ export interface PublicMatchState {
   allPlayersOfflineSince: string | null;
   startedAt: string;
   updatedAt: string;
-  standings: Array<{ playerId: string; rank: number; money: number; netWorth: number }>;
+  standings: Array<{ playerId: string; rank: number; money: number; netWorth: number; equity?: NetWorth }>;
   activityEvents?: PublicActivityEvent[];
 }
 
@@ -303,6 +309,7 @@ const iso = (d: Date | null) => (d ? d.toISOString() : null);
  */
 export function projectMatchState(m: LoadedMatch, viewerUserId: string, nowMs: number): PublicMatchState {
   const state = toEngineState(m);
+  const parity = parityCheckpoint(m);
   const viewer = m.players.find((p) => p.userId === viewerUserId);
   const isConnectedHost = !!viewer && m.room.hostUserId === viewerUserId && viewer.connectionStatus === 'CONNECTED';
   return {
@@ -357,9 +364,10 @@ export function projectMatchState(m: LoadedMatch, viewerUserId: string, nowMs: n
     startedAt: m.startedAt.toISOString(),
     updatedAt: m.updatedAt.toISOString(),
     // The terminal event may be missed. Persisted ranks must survive page reloads.
-    standings: m.status === 'FINISHED' ? state.players
+    standings: m.status === 'FINISHED' ? parity ? parityStandings(m, parity) : state.players
       .map((p) => ({ playerId: p.playerId, rank: p.finalRank ?? 0, money: p.money, netWorth: netWorth(state, p, CONTENT) }))
       .sort((a, b) => a.rank - b.rank) : [],
+    ...(parity && projectParity(m, parity, viewerUserId, overduePlayerIds(m, nowMs), nowMs)),
   };
 }
 

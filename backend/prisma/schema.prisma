@@ -59,6 +59,8 @@ model Room {
   status         String   @db.VarChar(20) // WAITING | IN_PROGRESS | CLOSED
   mapId          String   @map("map_id") @db.VarChar(80)
   maxPlayers     Int      @map("max_players") @db.SmallInt
+  rulesetId      String   @default("mini-v1") @map("ruleset_id") @db.VarChar(80)
+  durationMode   String   @default("unlimited") @map("duration_mode") @db.VarChar(16)
   isPrivate      Boolean  @default(false) @map("is_private")
   inviteCodeHash String?  @map("invite_code_hash")
   roomRevision   Int      @default(0) @map("room_revision")
@@ -99,6 +101,9 @@ model Match {
   mapId                  String    @map("map_id") @db.VarChar(80)
   rulesetId              String    @map("ruleset_id") @db.VarChar(80)
   contentVersion         String    @map("content_version") @db.VarChar(80)
+  durationMode           String    @default("unlimited") @map("duration_mode") @db.VarChar(16)
+  gameplayState          Json?     @map("gameplay_state") // private versioned engine checkpoint
+  nextTransitionAt       DateTime? @map("next_transition_at") @db.Timestamptz(6)
   currentPlayerId        String?   @map("current_player_id") @db.Uuid
   turnNumber             Int       @default(1) @map("turn_number")
   completedTurns         Int       @default(0) @map("completed_turns")
@@ -128,6 +133,7 @@ model Match {
   events        GameEvent[]
 
   @@index([status])
+  @@index([status, nextTransitionAt])
   @@map("matches")
 }
 

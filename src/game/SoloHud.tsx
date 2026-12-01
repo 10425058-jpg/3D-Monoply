@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeftRight, Castle, ClipboardCheck, Disc3, Flag, Gavel, Gift, Hammer, Home, Landmark, Layers, Mail } from 'lucide-react';
+import { ArrowLeftRight, ClipboardCheck, Disc3, Flag, Gavel, Gift, Hammer, Home, Landmark, Layers, Mail } from 'lucide-react';
 import { BOARD_SPACES } from '../data/boardData';
 import { DAILY_MISSIONS } from '../data/metaGameData';
 import { useGameStore } from '../store/useGameStore';
@@ -9,6 +9,8 @@ import { PlayerSidebar } from '../components/ui/PlayerSidebar';
 import { RightActivityNav } from '../components/ui/RightActivityNav';
 import { StatsModal, summarizePortfolios } from '../components/ui/StatsModal';
 import { TopHeader } from '../components/ui/TopHeader';
+import { LandmarkUpgrade } from '../components/ui/LandmarkUpgrade';
+import { MatchCountdown } from '../components/ui/MatchTiming';
 
 export function SoloTopHeader({ onOpenSettings }: { onOpenSettings: () => void }) {
   const active = useGameStore(s => s.players[s.currentPlayerIndex] || s.players[0]);
@@ -16,10 +18,13 @@ export function SoloTopHeader({ onOpenSettings }: { onOpenSettings: () => void }
   const cameraMode = useGameStore(s => s.cameraMode);
   const setCameraMode = useGameStore(s => s.setCameraMode);
   const stars = useGameStore(s => s.metaProgress.stickerStars);
+  const clock = useGameStore(s => s.matchClock);
+  const complete = useGameStore(s => s.turnPhase === 'GAME_OVER');
   return <TopHeader onOpenSettings={onOpenSettings} settingsLabel="Game Settings & New Game" stars={stars}
     balance={{ value: active?.money ?? 0, playerKey: active?.id ?? 0, epoch: gameId, title: 'Current player cash balance',
       onClick: () => sounds.playCash() }}
     camera={{ mode: cameraMode, toggle: () => setCameraMode(cameraMode === 'top' ? 'isometric' : 'top') }}
+    status={<MatchCountdown clock={clock} final={complete} />}
     tool={{ label: 'Inbox & Rewards', Icon: Mail }} />;
 }
 
@@ -32,6 +37,7 @@ export function SoloPlayerSidebar() {
   const pendingTrade = useGameStore(s => s.pendingTrade);
   const raid = useGameStore(s => s.railroadRaid);
   const winner = useGameStore(s => s.winner);
+  const opening = useGameStore(s => s.opening);
   const upgradeLandmark = useGameStore(s => s.upgradeLandmark);
   const landmarkUpgradeCost = useGameStore(s => s.landmarkUpgradeCost);
   const active = players[currentPlayerIndex] || players[0];
@@ -48,7 +54,7 @@ export function SoloPlayerSidebar() {
 
   const rows = players.map((player, index) => {
     const count = Object.values(properties).filter(p => p.ownerId === player.id).length;
-    const activeTurn = index === currentPlayerIndex && !player.isBankrupt;
+    const activeTurn = index === currentPlayerIndex && !opening && phase !== 'GAME_OVER' && !player.isBankrupt;
     return {
       ...player,
       status: player.isBankrupt ? 'Bankrupt' : player.inJail ? 'In jail' :
@@ -57,16 +63,8 @@ export function SoloPlayerSidebar() {
     };
   });
   return <PlayerSidebar players={rows} epoch={gameId} summary={{ label: `${active.name}'s turn`, balance: active }}>
-    <section className="landmark-upgrade" aria-label={`${active.name}'s landmark`}>
-      <div className="landmark-heading"><Castle size={16} aria-hidden="true" /><strong>Landmark · Level {active.landmarkLevel}/5</strong></div>
-      <p className="landmark-income">GO income <b>${200 + active.landmarkLevel * 50}</b></p>
-      {!maximumLevel && <p>Next level earns ${250 + active.landmarkLevel * 50} on GO (+$50).</p>}
-      <button className="royal-action" disabled={!!upgradeUnavailable} aria-describedby="landmark-upgrade-status"
-        onClick={event => { if (event.detail <= 1) upgradeLandmark(active.landmarkLevel, active.id); }}>
-        {maximumLevel ? 'Maximum level' : `Upgrade for $${upgradeCost.toLocaleString()}`}
-      </button>
-      <p id="landmark-upgrade-status" role="status">{upgradeUnavailable || 'Available before rolling or at the end of your turn.'}</p>
-    </section>
+    <LandmarkUpgrade name={active.name} level={active.landmarkLevel} unavailable={upgradeUnavailable}
+      onUpgrade={() => upgradeLandmark(active.landmarkLevel, active.id)} />
   </PlayerSidebar>;
 }
 

@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { randomToken, safeEqualHex, sha256 } from '../auth/tokens';
 import { conflict, forbidden, roomNotFound } from '../common/errors';
 import { CONTENT_VERSION, MAP_ID, RULESET_ID } from '../game/rules/types';
+import { PARITY_CONTENT_VERSION, type MatchMode, type OnlineRuleset } from '../matchConfig';
 import { MatchesService } from '../matches/matches.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { RealtimeService } from '../realtime/realtime.service';
@@ -43,13 +44,16 @@ export class RoomsService {
         memberCount: r._count.members,
         maxPlayers: r.maxPlayers,
         status: r.status,
+        rulesetId: r.rulesetId,
+        durationMode: r.durationMode,
       })),
       nextCursor: rooms.length > limit ? page[page.length - 1].id : null,
     };
   }
 
   /** POST /rooms — the creator becomes host in seat 0. */
-  async create(userId: string, maxPlayers: number, isPrivate: boolean): Promise<{ room: RoomState; inviteCode?: string }> {
+  async create(userId: string, maxPlayers: number, isPrivate: boolean, rulesetId: OnlineRuleset = RULESET_ID,
+    durationMode: MatchMode = 'unlimited'): Promise<{ room: RoomState; inviteCode?: string }> {
     const inviteCode = isPrivate ? newInviteCode() : undefined;
     const roomId = await this.prisma.$transaction(async (tx: Tx) => {
       const room = await tx.room.create({
@@ -58,6 +62,8 @@ export class RoomsService {
           status: 'WAITING',
           mapId: MAP_ID,
           maxPlayers,
+          rulesetId,
+          durationMode,
           isPrivate,
           inviteCodeHash: inviteCode ? sha256(inviteCode) : null,
         },
@@ -157,14 +163,16 @@ export class RoomsService {
   }
 
   /** POST /rooms/:roomId/start — host only, 2-4 members, everyone else ready. */
-  async start(roomId: string, userId: string, contentVersion: string) {
+  async start(roomId: string, userId: string, contentVersion: string, rulesetId: OnlineRuleset = RULESET_ID) {
     const started = await this.prisma.$transaction(async (tx: Tx) => {
       const room = await this.lockAndLoad(tx, roomId);
       if (room.hostUserId !== userId) throw forbidden('Only the host can start the match.');
       if (room.status !== 'WAITING') throw notWaiting(room.status);
-      if (contentVersion !== CONTENT_VERSION) {
+      if (room.rulesetId !== rulesetId) throw conflict('INVALID_ACTION', 'The room ruleset was selected when the room was created.');
+      const expectedContent = rulesetId === RULESET_ID ? CONTENT_VERSION : PARITY_CONTENT_VERSION;
+      if (contentVersion !== expectedContent) {
         throw conflict('CONTENT_VERSION_MISMATCH', 'Your game data is out of date. Reload the page.', {
-          contentVersion: CONTENT_VERSION,
+          contentVersion: expectedContent,
         });
       }
       const members = await tx.roomMember.findMany({
@@ -179,6 +187,7 @@ export class RoomsService {
         tx,
         roomId,
         members.map((m) => ({ userId: m.userId, seatOrder: m.seatOrder, username: m.user.username })),
+        rulesetId, room.durationMode as MatchMode,
       );
       await tx.room.update({ where: { id: roomId }, data: { status: 'IN_PROGRESS', roomRevision: { increment: 1 } } });
       return match;
@@ -187,7 +196,7 @@ export class RoomsService {
     await this.afterChange(roomId, true);
     // Lobby subscribers get the ids only; each player then fetches a personal snapshot.
     this.realtime.toRoom(roomId, 'match:started', { matchId: started.matchId, stateVersion: started.stateVersion });
-    return { matchId: started.matchId, stateVersion: started.stateVersion, status: 'IN_PROGRESS', mapId: MAP_ID, rulesetId: RULESET_ID };
+    return { matchId: started.matchId, stateVersion: started.stateVersion, status: 'IN_PROGRESS', mapId: MAP_ID, rulesetId };
   }
 
   // -------------------------------------------------------------------------

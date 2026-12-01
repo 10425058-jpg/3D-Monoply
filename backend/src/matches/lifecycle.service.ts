@@ -3,17 +3,20 @@ import { Prisma } from '@prisma/client';
 import { config } from '../config';
 import { abandonMatch } from '../game/rules/engine';
 import type { EngineEvent } from '../game/rules/types';
+import { advanceParity, nextParityTransition, withDecisionDeadline } from '../game/parity/match';
+import { secureRng } from '../game/secureRng';
 import { PrismaService } from '../prisma/prisma.service';
 import { MatchBroadcast, RealtimeService } from '../realtime/realtime.service';
 import { loadRoomState, lockRoom } from '../rooms/room-state';
 import { appendEvents, CONTENT, isTerminal, loadMatch, lockMatch, nextAllPlayersOfflineSince, overduePlayerIds, saveEngineState, toEngineState } from './match-store';
+import { parityCheckpoint, saveParity, uuidAtSeat } from './parity-store';
 
 const ACTIVE = ['IN_PROGRESS', 'PAUSED'];
 
 /**
  * Presence and match lifecycle (docs/API-CONTRACT.md §5):
  * - a player is DISCONNECTED only when all of their match sockets are gone
- * - 120 seconds offline -> the match is PAUSED (never an automatic forfeit)
+ * - 120 seconds offline -> legacy mini-v1 may pause
  * - everyone still in the game reconnects -> the match resumes
  * - host offline for 120 seconds -> the connected, non-bankrupt player with the lowest seat becomes host
  * - nobody online for 24 hours -> the match is ABANDONED
@@ -30,7 +33,9 @@ export class LifecycleService implements OnModuleInit, OnModuleDestroy {
   /** socket id -> the "matchId:userId" keys it belongs to. */
   private readonly keysBySocket = new Map<string, Set<string>>();
   private timer: NodeJS.Timeout | null = null;
+  private parityTimer: NodeJS.Timeout | null = null;
   private sweeping = false;
+  private sweepingParity = false;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -44,10 +49,12 @@ export class LifecycleService implements OnModuleInit, OnModuleDestroy {
       this.logger.error(`Could not reset presence at startup: ${error instanceof Error ? error.message : error}`);
     }
     this.timer = setInterval(() => void this.sweep(), config.lifecycleSweepMs);
+    this.parityTimer = setInterval(() => void this.sweepParity(), 1000);
   }
 
   onModuleDestroy(): void {
     if (this.timer) clearInterval(this.timer);
+    if (this.parityTimer) clearInterval(this.parityTimer);
   }
 
   // -------------------------------------------------------------------------
@@ -122,7 +129,18 @@ export class LifecycleService implements OnModuleInit, OnModuleDestroy {
       }];
       const everyoneOnline = m.players.filter((p) => !p.isBankrupt).every((p) => p.connectionStatus === 'CONNECTED');
 
-      if (m.status === 'PAUSED' && everyoneOnline) {
+      const checkpoint = parityCheckpoint(m);
+      if (checkpoint) {
+        const anyOnline = m.players.some(candidate => !candidate.isBankrupt && candidate.connectionStatus === 'CONNECTED');
+        const wake = !!m.allPlayersOfflineSince && anyOnline && checkpoint.game.matchClock?.mode === 'unlimited';
+        const state = wake ? withDecisionDeadline(checkpoint, checkpoint, now.getTime(), true) : checkpoint;
+        const next = nextParityTransition(state, anyOnline);
+        await tx.match.update({ where: { id: matchId }, data: {
+          allPlayersOfflineSince: anyOnline ? null : m.allPlayersOfflineSince ?? now,
+          nextTransitionAt: next === null ? null : new Date(next),
+          ...(wake && { gameplayState: state as unknown as Prisma.InputJsonValue }),
+        } });
+      } else if (m.status === 'PAUSED' && everyoneOnline) {
         // Everyone still in the game is back: resume the exact same turn and phase.
         stateVersion += 1;
         await tx.match.update({
@@ -162,6 +180,52 @@ export class LifecycleService implements OnModuleInit, OnModuleDestroy {
   // Periodic sweep
   // -------------------------------------------------------------------------
 
+  private async sweepParity(): Promise<void> {
+    if (this.sweepingParity) return;
+    this.sweepingParity = true;
+    try {
+      await this.guard(async () => {
+        const due = await this.prisma.match.findMany({
+          where: { status: 'IN_PROGRESS', nextTransitionAt: { lte: new Date() } },
+          orderBy: [{ nextTransitionAt: 'asc' }, { id: 'asc' }], take: 32, select: { id: true },
+        });
+        for (const { id } of due) await this.guard(() => this.transitionParity(id));
+      });
+    } finally {
+      this.sweepingParity = false;
+    }
+  }
+
+  private async transitionParity(matchId: string) {
+    const outcome = await this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      if (!(await lockMatch(tx, matchId))) return null;
+      const match = await loadMatch(tx, matchId);
+      if (!match || match.status !== 'IN_PROGRESS') return null;
+      const checkpoint = parityCheckpoint(match);
+      if (!checkpoint) return null;
+      const now = new Date();
+      const hasConnectedPlayer = match.players.some(player => !player.isBankrupt && player.connectionStatus === 'CONNECTED');
+      const at = nextParityTransition(checkpoint, hasConnectedPlayer);
+      if (at === null || at > now.getTime()) {
+        await tx.match.update({ where: { id: matchId }, data: { nextTransitionAt: at === null ? null : new Date(at) } });
+        return null;
+      }
+      const result = advanceParity(checkpoint, secureRng, now, seat => uuidAtSeat(match, seat));
+      if (!result.changed) return null;
+      const status = result.state.game.winner || result.state.game.timedResult ? 'FINISHED' : match.status;
+      const version = match.stateVersion + 1;
+      await saveParity(tx, match, result.state, status, version, now);
+      const events: EngineEvent[] = [{ type: 'game:parity', actorPlayerId: result.trace.roll?.rolledByPlayerId ?? null, payload: { ...result.trace } }];
+      return { broadcasts: await appendEvents(tx, matchId, version, events, now), roomId: match.roomId, finished: status === 'FINISHED' };
+    }, { maxWait: 10000, timeout: 15000 });
+    if (!outcome) return;
+    this.realtime.toMatch(matchId, outcome.broadcasts);
+    if (outcome.finished) {
+      const room = await loadRoomState(this.prisma, outcome.roomId);
+      if (room) this.realtime.toRoom(outcome.roomId, 'room:updated', room);
+    }
+  }
+
   async sweep(): Promise<void> {
     if (this.sweeping) return;
     this.sweeping = true;
@@ -175,7 +239,7 @@ export class LifecycleService implements OnModuleInit, OnModuleDestroy {
           isBankrupt: false,
           connectionStatus: 'DISCONNECTED',
           disconnectedAt: { lte: graceCutoff },
-          match: { status: 'IN_PROGRESS' },
+          match: { status: 'IN_PROGRESS', rulesetId: 'mini-v1' },
         },
         select: { matchId: true },
         distinct: ['matchId'],
@@ -220,7 +284,7 @@ export class LifecycleService implements OnModuleInit, OnModuleDestroy {
       if (!(await lockMatch(tx, matchId))) return [];
       const m = await loadMatch(tx, matchId);
       // Recheck inside the lock: the player may have reconnected a moment ago.
-      if (!m || m.status !== 'IN_PROGRESS' || overduePlayerIds(m, Date.now()).length === 0) return [];
+      if (!m || m.rulesetId !== 'mini-v1' || m.status !== 'IN_PROGRESS' || overduePlayerIds(m, Date.now()).length === 0) return [];
       const now = new Date();
       const stateVersion = m.stateVersion + 1;
       const reason = 'PLAYER_DISCONNECTED';
@@ -297,6 +361,13 @@ export class LifecycleService implements OnModuleInit, OnModuleDestroy {
       if (Date.now() - m.allPlayersOfflineSince.getTime() < config.allOfflineAbandonMs) return null;
       const now = new Date();
       const stateVersion = m.stateVersion + 1;
+      const checkpoint = parityCheckpoint(m);
+      if (checkpoint) {
+        if (m.durationMode !== 'unlimited') return null;
+        await saveParity(tx, m, checkpoint, 'ABANDONED', stateVersion, now);
+        const events: EngineEvent[] = [{ type: 'game:abandoned', actorPlayerId: null, payload: { reason: 'ALL_PLAYERS_OFFLINE_24H' } }];
+        return { roomId: m.roomId, broadcasts: await appendEvents(tx, matchId, stateVersion, events, now) };
+      }
       const result = abandonMatch(toEngineState(m), 'ALL_PLAYERS_OFFLINE_24H', {
         rng: { int: () => 0 },
         content: CONTENT,
