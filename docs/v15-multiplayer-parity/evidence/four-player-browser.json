@@ -1,0 +1,61 @@
+{
+  "chrome": "Chrome/158.0.8127.38",
+  "results": [
+    {
+      "mode": "unlimited",
+      "rules": "arcade-v2",
+      "count": 4,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "manualRolls": 6,
+      "seats": [
+        [
+          0,
+          "#f59e0b",
+          "rubber_duck"
+        ],
+        [
+          1,
+          "#ec4899",
+          "cat"
+        ],
+        [
+          2,
+          "#3b82f6",
+          "racecar"
+        ],
+        [
+          3,
+          "#10b981",
+          "yacht"
+        ]
+      ],
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "clock": {
+        "mode": "unlimited",
+        "deadline": null,
+        "startedAt": 1796094860612
+      },
+      "tradeBalances": [
+        1525,
+        1500,
+        1500,
+        1475
+      ],
+      "gameplayDice": [
+        4,
+        4
+      ],
+      "landing": "DEVELOPED"
+    }
+  ],
+  "errors": []
+}

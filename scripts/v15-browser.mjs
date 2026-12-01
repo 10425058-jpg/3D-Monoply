@@ -177,16 +177,13 @@ try {
     if (rolled.turnPhase === 'LANDED_ACTION' && (await snapshot(active)).allowedActions.includes('buy-property')) {
       await click(active.page, 'Buy property');
       const spaceId = rolled.pendingPurchaseSpaceId;
-      if (rules === 'arcade-v2' && ![5, 12, 15, 25, 28, 35].includes(spaceId)) {
-        const confirm = await active.page.waitForSelector('.property-evolution .evolution-purchase-actions .is-primary', { visible: true });
-        await confirm.click();
-      }
       const bought = await until(async () => {
         const state = await snapshot(active);
         return state.properties.find(property => property.spaceId === spaceId)?.ownerPlayerId === rolled.currentPlayerId && state;
       }, 'purchased property');
       landing = 'PURCHASED';
       if (bought.allowedActions.includes('upgrade-property')) {
+        await click(active.page, 'Build');
         const upgrade = await active.page.waitForSelector('.evolution-footer button.is-primary:not(:disabled)', { visible: true });
         await upgrade.click();
         await until(async () => (await snapshot(active)).parity.development[spaceId] === 1, 'property development');

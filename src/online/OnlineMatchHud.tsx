@@ -18,7 +18,7 @@ import { TopHeader } from '../components/ui/TopHeader';
 import { BOARD_SPACES } from '../data/boardData';
 import { arcadeLevel, arcadeSellRefund } from '../game/arcadeRules';
 import { gameplayRules } from '../game/gameplayRules';
-import { unmortgageCost } from '../game/soloRules';
+import { landmarkCost, unmortgageCost } from '../game/soloRules';
 import type { BoardSpace, DeckCard } from '../types/game';
 import { useSceneState } from '../presentation/SceneStore';
 import { sounds } from '../utils/audio';
@@ -134,7 +134,7 @@ export function OnlineMatchHud({ controller, match, viewerUserId, revealed, card
   const hasDeedAction = (options: readonly ActionName[]) => Object.values(parity?.deedActions ?? {}).some(actions => actions.some(action => options.includes(action)));
   const buyAction: DockAction = { name: 'Buy', Icon: Home, enabled: buy, primary: buy, label: matchActionLabels['buy-property'],
     hint: buy && purchase ? `Buy ${purchase.name} for ${cash(purchase.price ?? 0)}` : 'Buy an available deed on your turn',
-    run: () => parity?.ruleset === 'arcade' && purchase?.type === 'property' ? select(purchase.id) : submit('buy-property') };
+    run: () => submit('buy-property') };
   const actions: DockAction[] = parity ? [buyAction,
     { name: 'Build', Icon: Hammer, enabled: ready && hasDeedAction(build), hint: 'Develop an eligible property',
       run: () => { if (buildSpace !== undefined) select(Number(buildSpace)); else setPanel('build'); } },
@@ -201,6 +201,11 @@ export function OnlineMatchHud({ controller, match, viewerUserId, revealed, card
   const deed = selectedId === null ? undefined : properties[selectedId];
   const owner = players.find(player => player.id === deed?.ownerId);
   const rent = selected && getDeedRent(selected, !!parity);
+  const deedFacts: DeedRow[] = [];
+  if (parity && selected && owner && deed && selected.type === 'property') {
+    deedFacts.push(['Development', deed.houses === 5 ? 'Hotel' : `${deed.houses} ${deed.houses === 1 ? 'house' : 'houses'}`],
+      ['Current rent', cash(parity.deedRents[selected.id] ?? 0)]);
+  }
   const localBalance = local?.money ?? viewer?.money;
   const hasDecision = !!(parity?.opening || parity?.auction || parity?.pendingTrade?.toPlayerId === viewer?.seatOrder && parity?.pendingTrade ||
     parity?.pendingDebt?.debtorId === viewer?.seatOrder && parity?.pendingDebt || parity?.railroadRaid?.attackerId === viewer?.seatOrder && parity?.railroadRaid ||
@@ -235,7 +240,8 @@ export function OnlineMatchHud({ controller, match, viewerUserId, revealed, card
       </span></>} />
     <PlayerSidebar players={rows} epoch={epoch} summary={{ label: turnLabel }}>
       {parity && viewer && local && !viewer.isBankrupt && !terminal && <LandmarkUpgrade name="Your city" level={local.landmarkLevel}
-        unavailable={canSubmit('upgrade-landmark') ? undefined : 'Upgrade is available before rolling or at the end of your turn with enough cash.'}
+        unavailable={canSubmit('upgrade-landmark') || local.landmarkLevel >= 5 ? undefined : !ownTurn ? 'Wait for your turn.' :
+          local.money < landmarkCost(local.landmarkLevel) ? `Requires ${cash(landmarkCost(local.landmarkLevel))} cash.` : 'Complete the current decision before upgrading.'}
         onUpgrade={() => submit('upgrade-landmark')} />}
     </PlayerSidebar>
     <BottomActionDock actions={actions} cue={cue} roll={{
@@ -250,7 +256,8 @@ export function OnlineMatchHud({ controller, match, viewerUserId, revealed, card
           onUpgrade={() => submit('upgrade-property', { spaceId: selected.id })}>
           {deedButtons(selected, mortgage)}
         </PropertyEvolution> : <PropertyCard key={selected.id} space={selected}
-        owner={deed ? owner?.name ?? null : undefined} mortgaged={deed?.isMortgaged} rentRows={rent.rows} rentNote={rent.note} onClose={() => select(null)}>
+        owner={deed ? owner?.name ?? null : undefined} mortgaged={deed?.isMortgaged} facts={deedFacts}
+        rentRows={rent.rows} rentNote={rent.note} onClose={() => select(null)}>
         {buy && purchase?.id === selected.id && <RoyalButton variant="primary" onClick={() => submit('buy-property')}>
           <Coins size={17} aria-hidden="true" />Buy for {cash(purchase.price ?? 0)}
         </RoyalButton>}

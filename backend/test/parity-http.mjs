@@ -103,11 +103,12 @@ try {
   });
   const synchronized = Promise.all([eventFor(hostSocket), eventFor(guestSocket)]);
   const [first, duplicate, competing] = await Promise.all([
-    act(rolling, 'roll-dice', command), act(rolling, 'roll-dice', command), act(rolling, 'roll-dice', body(ready.stateVersion)),
+    act(rolling, 'roll-dice', command), act(rolling, 'roll-dice', command), act(waiting, 'roll-dice', body(ready.stateVersion)),
   ]);
   assert.equal(first.status, 200, JSON.stringify(first.error));
   assert.deepEqual(first, duplicate);
-  assert.equal(competing.error.code, 'STATE_VERSION_CONFLICT');
+  assert(['STATE_VERSION_CONFLICT', 'INVALID_ACTION'].includes(competing.error.code));
+  assert.equal((await act(rolling, 'roll-dice', body(ready.stateVersion))).error.code, 'STATE_VERSION_CONFLICT');
   const [a, b] = await synchronized;
   assert.deepEqual(a, b);
   const [after, mirrored] = await Promise.all([snapshot(rolling), snapshot(waiting)]);
