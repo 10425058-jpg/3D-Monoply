@@ -15,6 +15,7 @@
     "test:menu-browser": "node scripts/menu-browser.mjs",
     "test:loading-browser": "node scripts/loading-browser.mjs",
     "test:online-browser": "node scripts/online-browser.mjs",
+    "test:v15-browser": "node scripts/v15-browser.mjs",
     "test:rules-online-browser": "node scripts/rules-audit-online-browser.mjs",
     "test:arcade-browser": "node scripts/arcade-v8-browser.mjs",
     "test:arcade-graphics-browser": "node scripts/arcade-v8-graphics-browser.mjs",

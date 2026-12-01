@@ -3,9 +3,12 @@ import type { SceneState } from '../presentation/SceneStore';
 import type { Match } from './types';
 import { DICE_ROLL_MS, TOKEN_STEP_MS } from '../presentation/animationMath';
 import { committedFeedback, committedMove, type CommittedEvent, type PresentationLabels } from './committedPresentation';
+import { collectEffectChanges } from '../presentation/effectEvents';
+import type { EffectTrace } from '../../backend/src/game/parity/state';
 
 /** UUID identity is explicitly mapped to immutable server seats, never array indices. */
-export function mapMatch(snapshot: Match): Pick<SceneState, 'players' | 'properties' | 'currentPlayerIndex' | 'dice' | 'turnPhase' | 'winner'> {
+export function mapMatch(snapshot: Match): Pick<SceneState, 'players' | 'properties' | 'currentPlayerIndex' | 'dice' | 'turnPhase' |
+  'winner' | 'ruleset' | 'activeCard' | 'auction' | 'pendingDebt' | 'railroadRaid'> {
   const ids = new Map<string, number>();
   const seats = new Set<number>();
   for (const player of snapshot.players) {
@@ -15,18 +18,24 @@ export function mapMatch(snapshot: Match): Pick<SceneState, 'players' | 'propert
   const players = [...snapshot.players].sort((a, b) => a.seatOrder - b.seatOrder).map(p => ({
     id: ids.get(p.playerId)!, name: p.username, isAI: false, token: p.token, color: p.color,
     money: p.money, position: p.position, inJail: p.inJail, jailTurns: p.jailTurns,
-    getOutOfJailCards: p.heldJailCardIds.length, isBankrupt: p.isBankrupt, landmarkLevel: 0,
+    getOutOfJailCards: p.heldJailCardIds.length, isBankrupt: p.isBankrupt, landmarkLevel: snapshot.parity?.landmarks[p.seatOrder] ?? 0,
   }));
   const properties: SceneState['properties'] = {};
   for (const p of snapshot.properties) {
     if (p.ownerPlayerId !== null && !ids.has(p.ownerPlayerId)) throw new Error('Unknown server property owner');
-    properties[p.spaceId] = { spaceId: p.spaceId, ownerId: p.ownerPlayerId === null ? null : ids.get(p.ownerPlayerId)!, houses: p.houses, isMortgaged: p.isMortgaged };
+    properties[p.spaceId] = { spaceId: p.spaceId, ownerId: p.ownerPlayerId === null ? null : ids.get(p.ownerPlayerId)!,
+      houses: p.houses, isMortgaged: p.isMortgaged, developmentLevel: snapshot.parity?.development[p.spaceId] };
   }
   return {
     players, properties,
     currentPlayerIndex: players.findIndex(p => p.id === ids.get(snapshot.currentPlayerId ?? '')),
     dice: snapshot.dice?.values ?? [1, 1], turnPhase: snapshot.turnPhase,
     winner: players.find(p => p.id === ids.get(snapshot.winnerPlayerId ?? '')) ?? null,
+    ruleset: snapshot.parity?.ruleset,
+    activeCard: snapshot.parity?.activeCard ?? null,
+    auction: snapshot.parity?.auction ?? null,
+    pendingDebt: snapshot.parity?.pendingDebt ?? null,
+    railroadRaid: snapshot.parity?.railroadRaid ?? null,
   };
 }
 export function createOnlineSceneStore() {
@@ -47,6 +56,7 @@ export class MatchPresenter {
   private timer: ReturnType<typeof setTimeout> | undefined;
   private previous: Match | null = null;
   private playing = false;
+  private finishInFlight?: () => void;
   private labels: PresentationLabels = { spaceName: id => `space ${id}`, card: () => undefined };
   constructor(private readonly animating: (value: boolean) => void) {}
   setLabels(labels: PresentationLabels) { this.labels = labels; }
@@ -65,26 +75,38 @@ export class MatchPresenter {
     const before = this.previous;
     if (before?.matchId === snapshot.matchId && snapshot.stateVersion <= before.stateVersion) return;
     const interrupted = this.playing;
+    const priorFinish = this.finishInFlight;
     this.previous = snapshot;
     this.cancel();
     const consecutive = before?.matchId === snapshot.matchId && snapshot.stateVersion === before.stateVersion + 1;
-    if (!animate || !consecutive || interrupted || !events.length) { this.resetTo(snapshot); return; }
+    if (!animate || !consecutive || !events.length || (interrupted && !snapshot.parity)) { this.resetTo(snapshot); return; }
+    if (interrupted) priorFinish?.();
     const mapped = mapMatch(snapshot);
     const { rolls, beats } = committedMove(before, snapshot, events, this.labels);
-    const effects = committedFeedback(before, snapshot, events, mapped.players, this.labels);
+    const parityCommit = events.find(event => event.type === 'game:parity');
+    const trace = parityCommit?.payload as unknown as EffectTrace | undefined;
+    const scene = this.store.getState();
+    const effects = trace ? collectEffectChanges(
+      { ...scene, ...mapMatch(before), committedEffects: undefined, activity: [], logs: [] },
+      { ...scene, ...mapped, committedEffects: undefined, activity: trace.activity, logs: trace.logs },
+    ).filter(effect => !['move', 'roll', 'dice-land'].includes(effect.kind)).map((effect, index) => ({
+      ...effect, activityId: `${snapshot.matchId}:${effect.activityId ?? `${snapshot.stateVersion}:${index}`}`,
+    })) : committedFeedback(before, snapshot, events, mapped.players, this.labels);
     const finish = () => {
+      this.finishInFlight = undefined;
       this.store.setState({ ...mapped, committedEffects: effects });
       this.setPlaying(false);
     };
-    if (!rolls) { finish(); return; }
+    if (!rolls && !beats.length) { finish(); return; }
     const generation = this.generation;
     const reduce = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.store.setState({ dice: mapped.dice, turnPhase: 'ROLLING' });
+    if (rolls) this.store.setState({ dice: mapped.dice, turnPhase: 'ROLLING' });
     if (reduce()) {
       finish();
       return;
     }
     this.setPlaying(true);
+    this.finishInFlight = finish;
     let index = 0;
     let step = 0;
     const advance = () => {
@@ -103,12 +125,14 @@ export class MatchPresenter {
       if (step === beat.positions.length) { index++; step = 0; }
       this.later(advance, TOKEN_STEP_MS / speed, generation);
     };
-    this.later(() => {
+    const move = () => {
       this.store.setState({ turnPhase: 'MOVING' });
       advance();
-    }, DICE_ROLL_MS / this.store.getState().gameSpeed, generation);
+    };
+    if (rolls) this.later(move, DICE_ROLL_MS / this.store.getState().gameSpeed, generation);
+    else move();
   }
-  cancel() { ++this.generation; clearTimeout(this.timer); this.setPlaying(false); }
+  cancel() { ++this.generation; clearTimeout(this.timer); this.finishInFlight = undefined; this.setPlaying(false); }
   reconcile() { this.cancel(); if (this.previous) this.resetTo(this.previous); }
   dispose() { this.cancel(); this.previous = null; }
 }

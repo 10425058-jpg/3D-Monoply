@@ -3,7 +3,6 @@ import { RoyalButton } from './RoyalUI';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronRight, Coins, Crown, Hammer, MapPin, X } from 'lucide-react';
 import { ARCADE_STAGES, arcadeLevel, arcadeNextLevel, arcadeRent, arcadeUpgradeCost } from '../../game/arcadeRules';
-import { useGameStore } from '../../store/useGameStore';
 import type { ArcadeLevel, BoardSpace, Player, PropertyState } from '../../types/game';
 import './property-evolution.css';
 
@@ -11,36 +10,16 @@ const stages = [0, 1, 2, 3] as const;
 const money = (amount: number) => `$${amount.toLocaleString('en-US')}`;
 const stageLabel = (level: ArcadeLevel) => `Level ${level} · ${ARCADE_STAGES[level].name}`;
 
-export function PropertyEvolution({ space, state, owner, onClose }: {
-  space: BoardSpace;
-  state?: PropertyState;
-  owner?: Player;
-  onClose: () => void;
+export function PropertyEvolution({ space, state, owner, onClose, status, rent, purchasePending, canBuy, canPass = true,
+  canUpgrade, onBuy, onPass, onUpgrade, children }: {
+  space: BoardSpace; state?: PropertyState; owner?: Player; onClose: () => void;
+  status?: string; rent: number; purchasePending: boolean; canBuy: boolean; canPass?: boolean; canUpgrade: boolean;
+  onBuy: () => void; onPass: () => void; onUpgrade: () => void; children?: React.ReactNode;
 }) {
-  const game = useGameStore();
-  const player = game.players[game.currentPlayerIndex];
-  const human = player && !player.isAI && !player.isBankrupt;
   const level = arcadeLevel(state);
   const next = arcadeNextLevel(level);
   const cost = next === undefined ? 0 : arcadeUpgradeCost(space, next);
-  const landing = game.arcadeLanding?.spaceId === space.id ? game.arcadeLanding : null;
-  const canUpgrade = !!(human && landing && game.canUpgradeProperty(player.id, space.id));
-  const purchasePending = !!(human && state?.ownerId === null && player.position === space.id && game.turnPhase === 'LANDED_ACTION');
-  const canBuy = purchasePending && player.money >= space.price!;
   const reduced = useReducedMotion();
-  const status = !owner ? purchasePending && !canBuy ? `You need ${money(space.price! - player.money)} more to buy this street.` :
-    `Buy this street for ${money(space.price ?? 0)} to begin development.` :
-    next === undefined ? 'This property has reached its highest rent tier.' :
-    state?.isMortgaged ? 'Release the mortgage to resume development.' :
-    landing?.upgraded ? 'You’ve used this landing’s upgrade. You can upgrade again on a later visit.' :
-    owner.id !== player?.id || !human ? `Owned by ${owner.name}.` :
-    !landing ? 'Land on this street to upgrade it.' :
-    player.money < cost ? `You need ${money(cost - player.money)} more for this upgrade.` : '';
-  const resolvePurchase = (action: 'buyCurrentProperty' | 'declineProperty') => {
-    const current = useGameStore.getState();
-    if (current.gameId === game.gameId && current.players[current.currentPlayerIndex]?.position === space.id) current[action]();
-  };
-
   return <motion.section className="fantasy-deed property-evolution" aria-label={`Property Evolution for ${space.name}`} style={{ '--property-color': space.colorHex } as React.CSSProperties}
     initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : 8 }}
     transition={{ duration: reduced ? 0 : .18 }} onKeyDown={event => { if (event.key === 'Escape') onClose(); }}>
@@ -67,7 +46,7 @@ export function PropertyEvolution({ space, state, owner, onClose }: {
       {owner && <dl className="evolution-facts">
         <div><dt>Owner</dt><dd>{owner.name}</dd></div>
         <div><dt>Purchase price</dt><dd>{money(space.price ?? 0)}</dd></div>
-        <div><dt>Current rent</dt><dd>{money(game.calculateRent(space.id, 0))}</dd></div>
+        <div><dt>Current rent</dt><dd>{money(rent)}</dd></div>
         {next !== undefined && <div><dt>Next upgrade cost</dt><dd>{money(cost)}</dd></div>}
         {next !== undefined && <div><dt>Next rent</dt><dd>{money(arcadeRent(space, next))}</dd></div>}
       </dl>}
@@ -75,14 +54,13 @@ export function PropertyEvolution({ space, state, owner, onClose }: {
     <footer className="evolution-footer">
       {status && <p>{status}</p>}
       {purchasePending && <div className="evolution-purchase-actions">
-        <RoyalButton variant="primary" className="is-primary" disabled={!canBuy} onClick={() => resolvePurchase('buyCurrentProperty')}>
+        <RoyalButton variant="primary" className="is-primary" disabled={!canBuy} onClick={onBuy}>
           <Coins size={17} aria-hidden="true" />Buy land for {money(space.price!)}
         </RoyalButton>
-        <RoyalButton variant="secondary" onClick={() => resolvePurchase('declineProperty')}>Decline purchase</RoyalButton>
+        <RoyalButton variant="secondary" disabled={!canPass} onClick={onPass}>Decline purchase</RoyalButton>
       </div>}
-      {!!owner && next !== undefined && <RoyalButton variant="primary" className="is-primary" disabled={!canUpgrade} onClick={() => {
-        if (landing) game.upgradeProperty(space.id, landing.id);
-      }}><Hammer size={19} aria-hidden="true" />Upgrade to {ARCADE_STAGES[next].name} · {money(cost)}</RoyalButton>}
+      {!!owner && next !== undefined && <RoyalButton variant="primary" className="is-primary" disabled={!canUpgrade} onClick={onUpgrade}><Hammer size={19} aria-hidden="true" />Upgrade to {ARCADE_STAGES[next].name} · {money(cost)}</RoyalButton>}
+      {children}
     </footer>
   </motion.section>;
 }

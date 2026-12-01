@@ -367,6 +367,26 @@ test('online scene has only presentation controls, without Solo commands or futu
   assert.equal(useGameStore.getState(), solo, 'Online presentation must leave the actual Solo store unchanged');
 });
 
+test('V2 permissions keep deed targets restricted and allow a decision for a non-active seat', () => {
+  const match: Match = { ...snapshot(), rulesetId: 'arcade-v2', contentVersion: 'central-castle@2',
+    allowedActions: ['bid-auction', 'sell-building'], parity: {
+      ruleset: 'arcade', opening: null, openingRolls: null, turnOrder: [1, 3], clock: null,
+      serverTime: 0, decisionAt: null, settlementEndsAt: null, sharedResult: false, pendingDebt: null,
+      auction: { spaceId: 3, currentBid: 10, highestBidderId: 1, currentBidderId: 3, passedPlayerIds: [] },
+      pendingTrade: null, railroadRaid: null, activeCard: null, pendingDeck: null, cardDrawId: 0, arcadeLanding: null,
+      landmarks: { 3: 2 }, development: { 1: 3 }, deedRents: { 1: 250 }, deedActions: { 1: ['sell-building'] },
+    } };
+  const nonActive = match.players.find(player => player.playerId !== match.currentPlayerId)!;
+  assert.deepEqual(matchActionFields(match, nonActive.userId, 'bid-auction', { increment: 10 }), { increment: 10 });
+  assert.deepEqual(matchActionFields(match, nonActive.userId, 'sell-building', { spaceId: 1 }), { spaceId: 1 });
+  assert.equal(matchActionFields(match, nonActive.userId, 'sell-building', { spaceId: 3 }), null);
+  assert.equal(matchActionFields(match, nonActive.userId, 'roll-dice'), null);
+  assert.equal(mapMatch(match).properties[1].developmentLevel, 3);
+  assert.equal(mapMatch(match).players.find(player => player.id === 3)?.landmarkLevel, 2);
+  nonActive.connectionStatus = 'DISCONNECTED';
+  assert.equal(matchActionFields(match, nonActive.userId, 'bid-auction', { increment: 10 }), null);
+});
+
 test('a canceled committed animation cannot overwrite a newer snapshot', async () => {
   const presenter = new MatchPresenter(() => {}); const before = snapshot(); presenter.apply(before, false);
   const roll = structuredClone(before); roll.stateVersion = 1; roll.players[1].position = 7; roll.dice = { values: [3, 4], total: 7, rolledByPlayerId: 'uuid-a' };

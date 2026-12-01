@@ -178,7 +178,8 @@ try {
   await assertNoGameplay(b, observations.get(b).requests, 'Second player lobby');
   await shot(a, '03-lobby-desktop');
   await click(a, 'Create a room'); await shot(a, '04-create-room');
-  await a.locator('dialog[open] label:has(input[name=players][value="2"])').click(); await click(a, 'Create room');
+  await a.locator('dialog[open] label:has(input[name=players][value="2"])').click();
+  await a.select('select[name=rulesetId]', 'mini-v1'); await click(a, 'Create room');
   await a.waitForSelector('.city-seats'); const roomId = new URL(a.url()).hash.split('/').at(-1);
   await click(b, 'Refresh'); await b.waitForFunction(id => [...document.querySelectorAll('.city-room-row')].some(r => r.textContent.includes(id.slice(0, 8).toUpperCase())), {}, roomId);
   const row = await b.evaluateHandle(id => [...document.querySelectorAll('.city-room-row')].find(r => r.textContent.includes(id.slice(0, 8).toUpperCase())).querySelector('button'), roomId);
@@ -338,7 +339,7 @@ try {
   await assertNoGameplay(rejectedMatch, observations.get(rejectedMatch).requests, 'Server-rejected match URL');
   await rejectedMatch.close(); await a.bringToFront();
   // Seed only the existing Solo RNG: 1 + 2 lands on a purchasable property at space 3.
-  await go(a, 'solo');
+  await a.goto(`${origin}/?graphicsAudit&soloTest#solo`, { waitUntil: 'domcontentloaded' });
   await a.waitForSelector('.monopoly-app:not([inert]) button[aria-label="Roll dice"]');
   await a.evaluate(() => {
     const original = Math.random; let n = 0; Math.random = () => n++ % 2 ? .2 : 0;

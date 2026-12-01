@@ -1,21 +1,23 @@
 import { createStore } from 'zustand/vanilla';
 import type { MatchActivityEvent } from '../game/matchActivity';
+import type { OpeningRoll } from '../../backend/src/game/core/game/opening';
 import { ApiError, describeError } from './apiClient';
 import { EventTracker } from './eventTracker';
 import type { MatchPresenter } from './gamePresentationAdapter';
 import type { CommittedEvent, PresentationLabels } from './committedPresentation';
 import { SocketClient } from './socketClient';
 import type { SessionManager } from './sessionManager';
-import type { ActionBody, ActionName, ActionReceipt, Connection, Envelope, EventPayloads, Match, PublicActivityEvent, Room } from './types';
+import type { ActionBody, ActionFields, ActionName, ActionReceipt, Connection, Envelope, EventPayloads, Match, PublicActivityEvent, Room } from './types';
 
 interface OnlineState {
   room: Room | null; match: Match | null; connection: Connection; error: string | null;
   pending: string | null; uncertain: { action: ActionName; body: ActionBody } | null;
   animating: boolean; syncing: boolean; activity: MatchActivityEvent[];
+  liveOpeningRolls: readonly OpeningRoll[];
 }
 export class OnlineController {
   readonly state = createStore<OnlineState>(() => ({ room: null, match: null, connection: 'connecting',
-    error: null, pending: null, uncertain: null, animating: false, syncing: false, activity: [] }));
+    error: null, pending: null, uncertain: null, animating: false, syncing: false, activity: [], liveOpeningRolls: [] }));
   private matchPresenter: MatchPresenter | null = null;
   get presenter() {
     if (!this.matchPresenter) throw new Error('Match presentation requires an authorized snapshot');
@@ -107,9 +109,11 @@ export class OnlineController {
         this.again = false;
         try {
           if (this.target.matchId) {
+            const requestedAt = Date.now();
             const { activityEvents, ...match } = await this.session.api.request<Match>(
               `/matches/${this.target.matchId}?activityAfter=${this.activitySequence}`,
             );
+            if (match.parity) match.serverTimeOffset = match.parity.serverTime - (requestedAt + Date.now()) / 2;
             if (this.disposed) return;
             if (!this.matchPresenter) {
               const [{ MatchPresenter }, activity] = await Promise.all([
@@ -123,15 +127,19 @@ export class OnlineController {
             if (!previous || match.stateVersion >= previous.stateVersion) {
               const connected = this.state.getState().connection === 'connected';
               const ready = connected && (typeof document === 'undefined' || !document.hidden);
+              let liveOpeningRolls = this.state.getState().liveOpeningRolls;
               if (!previous || match.stateVersion > previous.stateVersion) {
                 const commit = this.commits.get(match.stateVersion);
                 const stored = activityEvents?.filter(event => event.stateVersion === match.stateVersion && event.type.startsWith('game:'));
                 const effects = stored?.length ? stored : commit?.receipt ?? (commit?.gap ? [] : commit?.events);
+                const trace = effects?.find(event => event.type === 'game:parity')?.payload as unknown as EventPayloads['game:parity'] | undefined;
+                liveOpeningRolls = ready && !this.restoring && previous && previous.stateVersion + 1 === match.stateVersion
+                  ? trace?.openingRolls ?? [] : [];
                 this.presenter.apply(match, ready && !this.restoring, effects);
                 for (const version of this.commits.keys()) if (version <= match.stateVersion) this.commits.delete(version);
               }
               const activity = this.acceptActivity(match, activityEvents, !connected || this.restoring || !previous);
-              this.state.setState({ match, syncing: !ready, ...(activity && { activity }) });
+              this.state.setState({ match, syncing: !ready, liveOpeningRolls, ...(activity && { activity }) });
               if (connected) this.restoring = false;
             }
             const room = await this.session.api.request<Room>(`/rooms/${match.roomId}`);
@@ -175,7 +183,7 @@ export class OnlineController {
     try { return await fn(); } catch (error) { if (!this.disposed) this.state.setState({ error: describeError(error) }); }
     finally { if (!this.disposed) this.state.setState({ pending: null }); }
   }
-  async act(action: ActionName, extra: Pick<ActionBody, 'spaceId' | 'cardId' | 'targetPlayerId'> = {}, retry = false) {
+  async act(action: ActionName, extra: ActionFields = {}, retry = false) {
     const state = this.state.getState();
     if (!state.match || state.pending || state.animating || state.syncing || (!retry && state.uncertain)) return;
     const original = retry ? state.uncertain : null;

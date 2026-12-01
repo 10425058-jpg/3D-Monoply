@@ -27,14 +27,16 @@ function CardFace({ card }: { card: DeckCard }) {
   </article>;
 }
 
-export function CardReveal({ deck, card, onDraw, onResolve }: {
+export function CardReveal({ deck, card, onDraw, onResolve, disabled, feedback }: {
   deck: DeckCard['deck'];
   card: DeckCard | null;
   onDraw: () => void;
   onResolve: () => void;
+  disabled?: boolean;
+  feedback?: React.ReactNode;
 }) {
   const { reducedMotion } = useMotionPreferences();
-  const [turned, setTurned] = useState(false);
+  const [turned, setTurned] = useState(!!card);
   const revealed = !!card && (turned || reducedMotion);
   const flipping = !!card && !revealed;
   const chance = deck === 'chance';
@@ -43,7 +45,7 @@ export function CardReveal({ deck, card, onDraw, onResolve }: {
     priority="decision" tone={chance ? 'gold' : 'teal'} className={`card-reveal card-reveal-backdrop deck-${deck}`}
     description={revealed ? undefined : 'Draw a card to continue your turn.'}
     footer={<RoyalButton key={revealed ? 'confirm' : 'draw'} variant="primary" className="modal-primary"
-      disabled={flipping} onClick={event => { if (event.detail <= 1) (revealed ? onResolve : onDraw)(); }}>
+      disabled={flipping || disabled} onClick={event => { if (event.detail <= 1) (revealed ? onResolve : onDraw)(); }}>
       {revealed ? 'Confirm' : flipping ? 'Drawing card…' : 'Draw Card'} <ArrowRight size={16} aria-hidden="true" />
     </RoyalButton>}>
     <div className="card-spread" aria-live="polite" aria-busy={flipping}>
@@ -54,5 +56,6 @@ export function CardReveal({ deck, card, onDraw, onResolve }: {
         <DeckIcon size={56} strokeWidth={1.4} />
       </div>}
     </div>
+    {feedback}
   </RoyalModal>;
 }

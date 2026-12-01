@@ -2,6 +2,8 @@
 
 **Status:** Proposed normative contract for review, NOT implemented backend.
 **Transport:** REST for all mutations, Socket.IO for room/match subscription and broadcasts.
+
+For `classic-v2` and `arcade-v2` rooms, see the [V15 Online match contract](./v15-multiplayer-parity/API.md).
 **Sources:** [ONLINE-MVP-RULES.md](./ONLINE-MVP-RULES.md) defines game rules, [GAME-STATE.md](./GAME-STATE.md) shapes, [SOCKET-EVENTS.md](./SOCKET-EVENTS.md) realtime, [DATABASE-DESIGN.md](./DATABASE-DESIGN.md) persistence.
 
 ## 1. Release scope and naming

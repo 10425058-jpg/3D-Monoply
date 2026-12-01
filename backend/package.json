@@ -2,7 +2,7 @@
   "name": "monopoly-3d-backend",
   "version": "0.2.1",
   "private": true,
-  "description": "NestJS backend for 3D Monopoly online multiplayer (mini-v1 ruleset).",
+  "description": "NestJS backend for 3D Monopoly online multiplayer.",
   "scripts": {
     "postinstall": "prisma generate",
     "build": "nest build",
@@ -10,7 +10,8 @@
     "start:dev": "nest start --watch",
     "start:prod": "node dist/main",
     "lint": "tsc --noEmit -p tsconfig.json",
-    "test": "node --import tsx --test test/engine.test.ts test/session-cleanup.test.ts",
+    "test": "node --import tsx --test test/engine.test.ts test/session-cleanup.test.ts test/parity.test.ts",
+    "test:v15-integration": "node test/parity-http.mjs && node test/parity-economy.integration.mjs",
     "smoke": "node scripts/smoke.mjs",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",

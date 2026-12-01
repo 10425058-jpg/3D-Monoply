@@ -9,7 +9,6 @@ import {
   Star,
   PackageOpen,
   RotateCcw,
-  ShieldCheck,
   Sparkles,
   Trophy,
   UserRound,
@@ -24,12 +23,12 @@ import type { BoardSpace, SoloRuleset, TokenType, TradeOffer } from './types/gam
 import { SoloActionDock, SoloActivityNav, SoloPlayerSidebar, SoloStatsModal, SoloTopHeader } from './game/SoloHud';
 import { SoloPropertyCard } from './game/SoloPropertyCard';
 import { RulesModal } from './components/ui/RulesModal';
-import { PropertyEvolution } from './components/ui/PropertyEvolution';
+import { SoloPropertyEvolution } from './game/SoloPropertyEvolution';
 import { FinalStandings } from './components/ui/FinalStandings';
 import { ActivityLog, MatchActivityNotices } from './components/ui/ActivityLog';
 import { RoyalArt, RoyalButton, RoyalModal, RoyalModalsEnabled, RoyalNotice, RoyalPresence, RoyalTabs } from './components/ui/RoyalUI';
 import { CharacterAvatar } from './components/ui/Avatars';
-import { ClipboardCheck, Disc3, Handshake, Layers, Settings, TrainFront, Vault } from 'lucide-react';
+import { ClipboardCheck, Disc3, Handshake, Layers, Settings } from 'lucide-react';
 import { sounds } from './utils/audio';
 import './app-ui.css';
 import './fantasy-hud.css';
@@ -39,12 +38,18 @@ import { GameplayFeedback, VictoryCelebration } from './components/ui/GameplayFe
 import { CardReveal } from './components/ui/CardReveal';
 import { AudioControls } from './components/ui/AudioControls';
 import {SoloDecisions} from './components/ui/SoloDecisions';
+import { RailroadDecision } from './components/ui/MatchDecisions';
 import {aiDecisionDelay, runSoloAiAuction, runSoloAiRaid, runSoloAiStep} from './game/soloAi';
 import {useSoloAudit} from './game/useSoloAudit';
 import {groupHasBuildings} from './game/soloRules';
+import { gameplayRules } from './game/gameplayRules';
 import {TradeTerms} from './components/ui/TradeTerms';
 import { GameSceneBoundary, GameStartupOverlay, useGameStartup } from './loading/GameStartup';
 import type { GraphicsQuality } from './loading/graphicsQuality';
+import { OpeningDialog } from './components/ui/MatchTiming';
+import { MatchModeOptions } from './components/ui/MatchModeOptions';
+import { rollSoloOpening, tickSoloMatch } from './game/soloMatch';
+import type { MatchMode } from '../backend/src/matchConfig';
 
 const DEFAULT_SETUP = [
   { name: 'You', isAI: false, token: 'rubber_duck' as TokenType, color: '#f59e0b' },
@@ -67,8 +72,9 @@ export const App: React.FC<{
 }> = ({ onHome, quality: graphicsQuality, setQuality }) => {
   useSoloAudit();
   const game = useGameStore();
-  const [showSetup, setShowSetup] = useState(false);
+  const [showSetup, setShowSetup] = useState(() => game.gameId === 0 && !new URLSearchParams(location.search).has('soloTest'));
   const [nextRuleset, setNextRuleset] = useState<SoloRuleset>('arcade');
+  const [nextMode, setNextMode] = useState<MatchMode>('unlimited');
   const [evolutionSpaceId, setEvolutionSpaceId] = useState<number | null>(null);
   const [showRules, setShowRules] = useState(false);
   const [showStats, setShowStats] = useState(false);
@@ -104,6 +110,11 @@ export const App: React.FC<{
   const arcade = game.ruleset === 'arcade';
   const matchId = `solo-${game.gameId}`;
   const startup = useGameStartup(matchId, graphicsQuality, game);
+  useEffect(() => {
+    if (!startup.revealed || (!game.opening && game.matchClock?.deadline == null) || game.timedResult || game.winner) return;
+    const timer = window.setInterval(() => tickSoloMatch(), game.opening ? 330 : 200);
+    return () => window.clearInterval(timer);
+  }, [startup.revealed, Boolean(game.opening), game.matchClock?.deadline, game.timedResult, game.winner]);
   const { selectedSpaceId } = game;
   const evolutionOpen = arcade && evolutionSpaceId !== null && evolutionSpaceId === selectedSpaceId;
   const selectedSpace = selectedSpaceId === null ? null : BOARD_SPACES[selectedSpaceId];
@@ -210,7 +221,7 @@ export const App: React.FC<{
 
   const handleStart = () => {
     sounds.playPurchase();
-    game.startNewGame(DEFAULT_SETUP, nextRuleset);
+    game.startNewGame(DEFAULT_SETUP, nextRuleset, nextMode);
     setShowSetup(false);
   };
 
@@ -219,7 +230,7 @@ export const App: React.FC<{
       <GameplayFeedback activityNotices />
       <MatchActivityNotices matchId={matchId} events={game.activity} draw={cardDraw}
         paused={!!(decisionDeck || game.pendingTrade || game.pendingDebt || game.auction || game.winner ||
-          showStats || showSetup || showRules || showTradeModal || showMetaHub || (game.railroadRaid && !activePlayer?.isAI))} />
+          game.opening || game.timedResult || showStats || showSetup || showRules || showTradeModal || showMetaHub || (game.railroadRaid && !activePlayer?.isAI))} />
       <SoloDecisions onOpenTrade={openTrade} tradeOpen={showTradeModal}
         onOpenEvolution={openEvolution} evolutionOpen={evolutionOpen} />
       {/* 1. TOP HUD */}
@@ -248,7 +259,7 @@ export const App: React.FC<{
       {/* 5. PROPERTY DEED INSPECTOR CARD */}
       <AnimatePresence mode="wait">
       {selectedSpace && (evolutionOpen && selectedSpace.type === 'property' ? (
-        <PropertyEvolution key={`evolution-${selectedSpace.id}`} space={selectedSpace} state={selectedState}
+        <SoloPropertyEvolution key={`evolution-${selectedSpace.id}`} space={selectedSpace} state={selectedState}
           owner={selectedOwner} onClose={closeProperty} />
       ) : (
         <SoloPropertyCard
@@ -338,50 +349,9 @@ export const App: React.FC<{
         </RoyalModal>
       )}</RoyalPresence>
 
-      {/* Railroad Raid Modal */}
-      <RoyalPresence>{game.railroadRaid && activePlayer?.id === game.railroadRaid.attackerId && !activePlayer.isAI && (
-        <RoyalModal key="railroad" title={game.railroadRaid.mode === 'choose' ? 'Railroad bonus' : 'Bank Heist'} titleId="raid-title"
-          icon={game.railroadRaid.mode === 'choose' ? TrainFront : Vault} priority="decision" size="large" className="raid-modal">
-            {game.railroadRaid.mode === 'choose' ? (
-              <>
-
-                <p>Use your railroad connection to raid the bank or disrupt a rival city landmark.</p>
-                <div className="raid-option-grid">
-                  <button className="raid-option raid-heist" onClick={game.startBankHeist}>
-                    <RoyalArt prop="vault" />
-                    <strong>Bank Heist</strong>
-                    <small>Pick one of three vaults. Rewards range from $150 to $550.</small>
-                  </button>
-                  <div className="raid-shutdown-list">
-                    <div className="raid-list-title"><ShieldCheck size={15} /> Shutdown a rival</div>
-                    {game.players.filter((player) => !player.isBankrupt && player.id !== activePlayer.id).map((player) => (
-                      <button className="raid-target" key={player.id} aria-label={`Attack ${player.name}’s landmark`} onClick={() => game.shutdownLandmark(player.id)}>
-                        <CharacterAvatar character={player.name} color={player.color} size={36} />
-                        <span className="raid-target-name">{player.name}</span>
-                        <span className="raid-target-level">{player.landmarkLevel ? `Level ${player.landmarkLevel} → ${player.landmarkLevel - 1}` : 'Empty site'}</span>
-                        <ArrowRight size={14} />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <RoyalButton variant="secondary" className="raid-skip" onClick={game.skipRailroadRaid}>Skip this event</RoyalButton>
-              </>
-            ) : (
-              <>
-
-                <p>Three vaults are locked. Choose one to reveal your bank heist reward.</p>
-                <div className="vault-grid">
-                  {[0, 1, 2].map((vaultIndex) => (
-                    <button className="vault-choice" key={vaultIndex} onClick={() => game.resolveBankHeist(vaultIndex)}>
-                      <RoyalArt prop="vault" />
-                      <strong>Vault {vaultIndex + 1}</strong>
-
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-        </RoyalModal>
+      <RoyalPresence>{game.railroadRaid && activePlayer && !activePlayer.isAI && !game.winner && (
+        <RailroadDecision key="railroad" mode={game.railroadRaid.mode} attacker={activePlayer.id} players={game.players}
+          onHeist={game.startBankHeist} onShutdown={game.shutdownLandmark} onVault={game.resolveBankHeist} onSkip={game.skipRailroadRaid} />
       )}</RoyalPresence>
 
       {/* Meta Hub (Daily, Missions, Album) */}
@@ -539,7 +509,10 @@ export const App: React.FC<{
       {/* Setup / New Game Modal */}
       <RoyalPresence>{showSetup && (
         <RoyalModal key="setup" title="Game Settings" titleId="setup-title" icon={Settings} className="setup-modal"
-          onClose={() => setShowSetup(false)} closeLabel="Close settings" footer={<RoyalButton variant="primary" className="modal-primary" onClick={handleStart}>Restart The Game <ArrowRight size={17} /></RoyalButton>}>
+          onClose={game.gameId === 0 ? onHome : () => setShowSetup(false)} closeLabel={game.gameId === 0 ? 'Main menu' : 'Close settings'}
+          footer={<RoyalButton variant="primary" className="modal-primary" onClick={handleStart}>
+            {game.gameId === 0 ? 'Start game' : 'Restart The Game'} <ArrowRight size={17} />
+          </RoyalButton>}>
             <label className="trade-field">Graphics quality
               <select value={graphicsQuality} onChange={event => setQuality(event.target.value as GraphicsQuality)}>
                 <option value="low">Low</option><option value="balanced">Balanced</option><option value="high">High</option>
@@ -560,26 +533,20 @@ export const App: React.FC<{
                   <span><strong>Classic</strong>Own a full color group and build houses evenly.</span></label>
               </div>
             </fieldset>
-            <RoyalNotice>Restarting begins a new match with the selected ruleset.</RoyalNotice>
+            <label className="trade-field">Match duration
+              <select name="durationMode" value={nextMode} onChange={event => setNextMode(event.target.value as MatchMode)}><MatchModeOptions /></select>
+            </label>
+            {game.gameId !== 0 && <RoyalNotice>Restarting begins a new match with the selected ruleset and duration.</RoyalNotice>}
         </RoyalModal>
       )}</RoyalPresence>
 
-      <RulesModal isOpen={showRules} onClose={() => setShowRules(false)} description={`Solo · ${arcade ? 'Arcade' : 'Classic'} rules`} rules={[
-        ['Roll & move', 'Roll two dice and travel clockwise around the board.'],
-        ['Acquire property', 'Buy unowned spaces and collect rent when rivals land on your holdings.'],
-        arcade ? ['Develop your streets', 'Buy a street, then choose one upgrade per landing. Land becomes a house, then an apartment, then a hotel. Each stage has its own cost and rent.'] :
-          ['Build your district', 'Own every property in a color group to build houses and hotels evenly.'],
-        ['Manage your fortune', 'Draw and confirm cards, confirm rent payments, and use mortgages to raise cash.'],
-        ['Watch the dice', 'Rolling doubles grants another turn. Three consecutive doubles send you to jail.'],
-        ['Grow your landmark', 'Upgrade your city landmark to increase the bonus you collect each time you pass GO.'],
-        ['Railroad bonus', 'Landing on a railroad unlocks a Bank Heist or a chance to shut down a rival landmark.'],
-        ['Jail options', 'Before rolling, pay $50 bail or use a held Jail card. Jail doubles release you without an extra roll; after three failed attempts, raise the bail and move using that roll.'],
-        ['Raise funds', (arcade ?
-          'Sell one stage for half its upgrade cost, rounded down. A street can be mortgaged at Land. Unmortgaged deeds carry their development in a trade.' :
-          'Sell buildings evenly for half cost or mortgage eligible deeds. A mortgaged deed blocks construction in its group.') +
-          ' Release a mortgage for principal plus 10% interest rounded up to whole dollars.'],
-        ['Local variations', 'Solo has unlimited building stock, counts unmortgaged companion railroads/utilities for rent, and permits optional property auctions. It is not a strict G0009 Classic mode.'],
-      ]} />
+      <RoyalPresence>{game.opening && game.matchClock && !showSetup && (
+        <OpeningDialog key="opening" opening={game.opening} mode={game.matchClock.mode} players={game.players}
+          viewer={game.players.find(player => !player.isAI)?.id} enabled={startup.revealed}
+          roll={() => rollSoloOpening(game.players.find(player => !player.isAI)!.id)} onExit={onHome} />
+      )}</RoyalPresence>
+
+      <RulesModal isOpen={showRules} onClose={() => setShowRules(false)} description={`Solo · ${arcade ? 'Arcade' : 'Classic'} rules`} rules={gameplayRules(arcade, game.matchClock?.mode)} />
 
       {/* Active Card Modal (Chance & Community Chest) */}
         <RoyalPresence key={game.gameId}>{decisionDeck && (
@@ -604,6 +571,18 @@ export const App: React.FC<{
               return { ...player, details: `${money(player.money)} · ${deeds} ${deeds === 1 ? 'deed' : 'deeds'}${player.isBankrupt ? ' · Eliminated' : ''}` };
             })} />
             <ActivityLog matchId={matchId} events={game.activity} layout="embedded" />
+        </RoyalModal>
+      )}</RoyalPresence>
+      <RoyalPresence>{game.timedResult && !showSetup && (
+        <RoyalModal key="timed-result" title="Final standings" icon={Trophy} className="winner-modal" priority="result"
+          footer={<><RoyalButton onClick={onHome}>Main menu</RoyalButton>
+            <RoyalButton variant="primary" onClick={() => setShowSetup(true)}>Start a new game <RotateCcw size={16} /></RoyalButton></>}>
+          <RoyalNotice>Time expired · {game.timedResult.shared ? 'Shared first place' : 'Highest net worth wins'}</RoyalNotice>
+          <FinalStandings label="Net worth standings" rows={game.timedResult.rankings.map(row => {
+            const player = game.players.find(candidate => candidate.id === row.seat)!;
+            return { ...player, rank: row.rank, equity: row.equity, details: `${money(row.equity.total)} net worth` };
+          })} />
+          <ActivityLog matchId={matchId} events={game.activity} layout="embedded" />
         </RoyalModal>
       )}</RoyalPresence>
       <button className="city-solo-home" onClick={onHome}><ArrowLeft size={14} />Main menu</button>

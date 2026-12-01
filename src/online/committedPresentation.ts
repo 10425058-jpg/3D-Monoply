@@ -22,6 +22,19 @@ function cardEffect(match: Match, event: CommittedEvent, index: number, labels: 
 /** The roll's destination can differ from the final snapshot after a card or Jail. */
 export function committedMove(before: Match, match: Match, events: readonly CommittedEvent[], labels: PresentationLabels) {
   const dice = match.dice;
+  const trace = events.find(event => event.type === 'game:parity')?.payload as unknown as EventPayloads['game:parity'] | undefined;
+  if (trace) {
+    const rolls = !!dice && !!trace.roll && dice.rolledByPlayerId === trace.roll.rolledByPlayerId &&
+      dice.values.every((value, index) => value === trace.roll!.values[index]);
+    const positions = new Map(before.players.map(player => [player.seatOrder, player.position]));
+    const beats: MoveBeat[] = [];
+    for (const move of trace.motion) {
+      if (!positions.has(move.seat) || !Number.isInteger(move.position) || move.position < 0 || move.position >= 40) return { rolls, beats: [] };
+      positions.set(move.seat, move.position);
+      beats.push({ seat: move.seat, positions: [move.position], jail: move.inJail });
+    }
+    return { rolls, beats: match.players.every(player => positions.get(player.seatOrder) === player.position) ? beats : [] };
+  }
   const rolled = events.find(event => event.type === 'game:dice_rolled')?.payload;
   const rolls = !!dice && rolled?.playerId === dice.rolledByPlayerId && rolled.total === dice.total &&
     Array.isArray(rolled.dice) && rolled.dice[0] === dice.values[0] && rolled.dice[1] === dice.values[1];

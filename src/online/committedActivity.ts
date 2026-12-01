@@ -160,6 +160,22 @@ function commitEntries(events: readonly PublicActivityEvent[], actorFor: ActorLo
 
 /** Normalize complete, persisted commits in sequence order. Never compare player balances across snapshots. */
 export function committedActivity(match: Match, rows: readonly PublicActivityEvent[], labels: PresentationLabels, silent = false): MatchActivityEvent[] {
+  if (match.parity) {
+    return rows.flatMap((row): MatchActivityEvent[] => {
+      if (row.type !== 'game:parity') {
+        const legacy = committedActivity({ ...match, parity: undefined }, [row], labels, silent);
+        return legacy.map(event => ({ ...event, sequence: row.sequence * 256 }));
+      }
+      const trace = row.payload as unknown as EventPayloads['game:parity'];
+      const records = trace.activity.map((event, index) => ({ ...event, matchId: match.matchId,
+        id: `${match.matchId}:${event.id}`, sequence: row.sequence * 256 + index,
+        silent: silent || !!event.silent || (row.stateVersion < match.stateVersion && !isCenterActivityNotice(event)) }));
+      if (trace.notice === 'TIME_EXPIRED') records.push({ id: `${match.matchId}:time-expired`, matchId: match.matchId,
+        sequence: row.sequence * 256 + records.length, kind: 'match', timestamp: row.occurredAt, turn: match.turnNumber,
+        title: 'Time expired', details: ['Committed transactions are being settled.'], silent });
+      return records;
+    });
+  }
   const actors = new Map(match.players.map(player => [player.playerId, { id: player.playerId, name: player.username, color: player.color }]));
   const actorFor: ActorLookup = id => typeof id === 'string' ? actors.get(id) : undefined;
   const turns = new Map<string, number>();

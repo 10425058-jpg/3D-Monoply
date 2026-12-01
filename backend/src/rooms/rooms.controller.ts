@@ -4,6 +4,7 @@ import { roomNotFound, validationError } from '../common/errors';
 import { RateLimit } from '../common/rate-limit.guard';
 import { body, bool, int, isUuid, literal, optionalStr } from '../common/validate';
 import { MAP_ID, RULESET_ID } from '../game/rules/types';
+import { matchModeIds, onlineRulesets, type MatchMode, type OnlineRuleset } from '../matchConfig';
 import { RoomsService } from './rooms.service';
 
 function roomId(value: string): string {
@@ -27,11 +28,17 @@ export class RoomsController {
   @Post()
   @RateLimit(20, 60)
   create(@UserId() userId: string, @Body() raw: unknown) {
-    const b = body(raw, ['mapId', 'maxPlayers', 'isPrivate']);
+    const b = body(raw, ['mapId', 'maxPlayers', 'isPrivate', 'rulesetId', 'durationMode']);
     literal(b.mapId, 'mapId', MAP_ID);
     const maxPlayers = b.maxPlayers === undefined ? 4 : int(b.maxPlayers, 'maxPlayers', 2, 4);
     const isPrivate = b.isPrivate === undefined ? false : bool(b.isPrivate, 'isPrivate');
-    return this.rooms.create(userId, maxPlayers, isPrivate);
+    const ruleset = b.rulesetId === undefined ? RULESET_ID : b.rulesetId;
+    if (ruleset !== RULESET_ID && !onlineRulesets.some(value => value === ruleset)) throw validationError('Unknown ruleset.');
+    const duration = b.durationMode === undefined ? 'unlimited' : b.durationMode;
+    if (!matchModeIds.some(value => value === duration) || (ruleset === RULESET_ID && duration !== 'unlimited')) {
+      throw validationError('Unknown duration for this ruleset.');
+    }
+    return this.rooms.create(userId, maxPlayers, isPrivate, ruleset as OnlineRuleset, duration as MatchMode);
   }
 
   @Get(':roomId')
@@ -71,9 +78,9 @@ export class RoomsController {
   @RateLimit(10, 60)
   start(@Param('roomId') id: string, @UserId() userId: string, @Body() raw: unknown) {
     const b = body(raw, ['rulesetId', 'contentVersion']);
-    literal(b.rulesetId, 'rulesetId', RULESET_ID);
+    if (b.rulesetId !== RULESET_ID && !onlineRulesets.some(value => value === b.rulesetId)) throw validationError('Unknown ruleset.');
     // A wrong contentVersion is a 409 CONTENT_VERSION_MISMATCH (checked in the service), not a 400.
     const contentVersion = typeof b.contentVersion === 'string' ? b.contentVersion : '';
-    return this.rooms.start(roomId(id), userId, contentVersion);
+    return this.rooms.start(roomId(id), userId, contentVersion, b.rulesetId as OnlineRuleset);
   }
 }

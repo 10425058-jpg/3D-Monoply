@@ -1,0 +1,56 @@
+{
+  "chrome": "Chrome/158.0.8127.38",
+  "results": [
+    {
+      "mode": "quick",
+      "rules": "arcade-v2",
+      "count": 3,
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1,
+        "isMobile": true,
+        "hasTouch": true
+      },
+      "manualRolls": 3,
+      "seats": [
+        [
+          0,
+          "#f59e0b",
+          "rubber_duck"
+        ],
+        [
+          1,
+          "#ec4899",
+          "cat"
+        ],
+        [
+          2,
+          "#3b82f6",
+          "racecar"
+        ]
+      ],
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "clock": {
+        "mode": "quick",
+        "deadline": 1796094504846,
+        "startedAt": 1796094204846
+      },
+      "tradeBalances": [
+        1525,
+        1500,
+        1475
+      ],
+      "gameplayDice": [
+        2,
+        2
+      ],
+      "landing": "END_TURN"
+    }
+  ],
+  "errors": []
+}

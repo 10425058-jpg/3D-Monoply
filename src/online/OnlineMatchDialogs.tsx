@@ -22,7 +22,7 @@ const confirmationCopy = {
   },
   abandon: {
     title: 'End the match for everyone?',
-    description: 'This paused match will end without a winner.',
+    description: 'This match will end without a winner.',
   },
 };
 
@@ -36,7 +36,8 @@ export function OnlineMatchOptions({ match, viewer, canSubmit, submit, onClose, 
 }) {
   const [selected, setSelected] = useState('');
   const [confirmation, setConfirmation] = useState<{ action: MatchManagementAction; target?: string } | null>(null);
-  const targets = match.players.filter(player => isAbsentOpponent(player, viewer));
+  const targets = match.players.filter(player => isAbsentOpponent(player, viewer) &&
+    (!match.parity || match.parity.forfeitTargetIds?.includes(player.playerId)));
   const target = targets.find(player => player.playerId === selected) ?? targets[0];
 
   if (confirmation) {
@@ -63,7 +64,7 @@ export function OnlineMatchOptions({ match, viewer, canSubmit, submit, onClose, 
       {match.allowedActions.includes('forfeit') && <RoyalButton disabled={!canSubmit('forfeit')}
         onClick={() => setConfirmation({ action: 'forfeit' })}>Forfeit</RoyalButton>}
       {match.allowedActions.includes('abandon') && <RoyalButton disabled={!canSubmit('abandon')}
-        onClick={() => setConfirmation({ action: 'abandon' })}>Abandon paused match</RoyalButton>}
+        onClick={() => setConfirmation({ action: 'abandon' })}>{match.parity ? 'Abandon match' : 'Abandon paused match'}</RoyalButton>}
       {viewer?.isBankrupt && <RoyalButton onClick={onLobby}>Back to lobby <ArrowRight size={16} /></RoyalButton>}
     </div>
   </RoyalModal>;
@@ -80,7 +81,9 @@ export function OnlineStandings({ match, card, activity, onLobby }: {
     const deeds = match.properties.filter(property => property.ownerPlayerId === player.playerId).length;
     return [{
       id: player.playerId, name: player.username, color: player.color, avatar: seatPortraits[player.seatOrder], rank: row.rank,
-      details: `${cash(row.netWorth)} net · ${cash(row.money)} cash · ${deeds} ${deeds === 1 ? 'deed' : 'deeds'}`,
+      details: row.equity ? `${cash(row.netWorth)} net worth${player.isBankrupt ? ' · Eliminated' : ''}` :
+        `${cash(row.netWorth)} net · ${cash(row.money)} cash · ${deeds} ${deeds === 1 ? 'deed' : 'deeds'}`,
+      equity: row.equity,
     }];
   });
   return <RoyalModal title={abandoned ? 'Match abandoned' : 'Final standings'} icon={abandoned ? Flag : Trophy}
@@ -88,7 +91,9 @@ export function OnlineStandings({ match, card, activity, onLobby }: {
     footer={<RoyalButton variant="primary" onClick={onLobby}>Back to lobby <ArrowRight size={16} /></RoyalButton>}>
     <VictoryCelebration />
     {winner && <h3>{winner.username} wins!</h3>}
-    {match.status === 'FINISHED' && <p>{match.finishReason === 'TURN_LIMIT' ? 'Highest net worth after 80 completed turns' : 'Last player standing'}</p>}
+    {match.status === 'FINISHED' && <p>{match.finishReason === 'TIME_LIMIT' ?
+      `Time expired · ${match.parity?.sharedResult ? 'Shared first place' : 'Highest net worth'}` :
+      match.finishReason === 'TURN_LIMIT' ? 'Highest net worth after 80 completed turns' : 'Last player standing'}</p>}
     {card && <p><strong>{card.deck === 'chance' ? 'Chance' : 'Community Chest'} · {card.title}</strong><br />{card.description}</p>}
     {rows.length > 0 && <FinalStandings label="Final standings" rows={rows} />}
     <ActivityLog events={activity} matchId={match.matchId} layout="embedded" />

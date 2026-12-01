@@ -1,18 +1,23 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { createHash, randomInt, randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { AppError, conflict, forbidden, matchNotFound } from '../common/errors';
 import { applyAction, createInitialState } from '../game/rules/engine';
 import {
+  ACTION_NAMES,
   ActionName,
   CONTENT_VERSION,
   EngineAction,
   EngineEvent,
   MAP_ID,
-  Rng,
   RuleError,
   RULESET_ID,
 } from '../game/rules/types';
+import { PARITY_CONTENT_VERSION, type MatchMode, type OnlineRuleset } from '../matchConfig';
+import { actionFields, type MatchAction, type MatchActionFields } from '../game/parity/actions';
+import { nextParityTransition, playParityCommand, startParityGame } from '../game/parity/match';
+import { secureRng } from '../game/secureRng';
+import { parityActions, parityCheckpoint, saveParity } from './parity-store';
 import { PrismaService } from '../prisma/prisma.service';
 import { MatchBroadcast, RealtimeService } from '../realtime/realtime.service';
 import { loadRoomState, SEAT_PALETTE } from '../rooms/room-state';
@@ -31,18 +36,12 @@ import {
   toEngineState,
 } from './match-store';
 
-/** Dice and shuffles use the operating system's secure random generator. */
-const secureRng: Rng = { int: (maxExclusive) => randomInt(maxExclusive) };
-
 const json = (value: unknown) => value as Prisma.InputJsonValue;
 
-export interface ActionRequest {
+export interface ActionRequest extends MatchActionFields {
   clientActionId: string;
   expectedStateVersion: number;
   contentVersion: string;
-  spaceId?: number;
-  cardId?: string;
-  targetPlayerId?: string;
 }
 
 interface StartingMember {
@@ -62,16 +61,17 @@ export class MatchesService {
    * Creates the match for a room that is starting. Called by RoomsService inside its
    * transaction (the room row is already locked).
    */
-  async createMatch(tx: Prisma.TransactionClient, roomId: string, members: StartingMember[]): Promise<{ matchId: string; stateVersion: number }> {
+  async createMatch(tx: Prisma.TransactionClient, roomId: string, members: StartingMember[], rulesetId: OnlineRuleset = RULESET_ID,
+    durationMode: MatchMode = 'unlimited'): Promise<{ matchId: string; stateVersion: number }> {
     const now = new Date();
     const match = await tx.match.create({
       data: {
         roomId,
         status: 'IN_PROGRESS',
         mapId: MAP_ID,
-        rulesetId: RULESET_ID,
-        contentVersion: CONTENT_VERSION,
-        turnPhase: 'PRE_ROLL',
+        rulesetId, durationMode,
+        contentVersion: rulesetId === RULESET_ID ? CONTENT_VERSION : PARITY_CONTENT_VERSION,
+        turnPhase: rulesetId === RULESET_ID ? 'PRE_ROLL' : 'SETUP',
         // Nobody has opened a match socket yet. Each player has the normal grace period
         // to send match:join before the match pauses.
         allPlayersOfflineSince: now,
@@ -96,6 +96,17 @@ export class MatchesService {
       seats.push({ playerId: player.id, seatOrder: member.seatOrder });
     }
 
+    if (rulesetId !== RULESET_ID) {
+      const state = startParityGame(members.map(member => ({
+        ...SEAT_PALETTE[member.seatOrder], id: member.seatOrder, name: member.username, isAI: false,
+      })), rulesetId === 'arcade-v2' ? 'arcade' : 'classic', secureRng, now, durationMode);
+      await tx.match.update({ where: { id: match.id }, data: {
+        gameplayState: json(state), nextTransitionAt: new Date(nextParityTransition(state, false)!),
+      } });
+      await tx.propertyOwnership.createMany({ data: Object.keys(state.game.properties)
+        .map(spaceId => ({ matchId: match.id, spaceId: Number(spaceId) })) });
+      return { matchId: match.id, stateVersion: 0 };
+    }
     const state = createInitialState(seats, secureRng, CONTENT);
     await tx.match.update({ where: { id: match.id }, data: { currentPlayerId: state.currentPlayerId } });
     await tx.propertyOwnership.createMany({
@@ -157,9 +168,11 @@ export class MatchesService {
    * expected state version -> rules -> save state + processed action + events in ONE
    * transaction -> broadcast after commit.
    */
-  async performAction(matchId: string, userId: string, action: ActionName, req: ActionRequest): Promise<unknown> {
+  async performAction(matchId: string, userId: string, action: MatchAction, req: ActionRequest): Promise<unknown> {
+    const newFields = actionFields[action].filter(field => !['spaceId', 'cardId', 'targetPlayerId'].includes(field));
     const requestHash = createHash('sha256')
-      .update(JSON.stringify([action, req.expectedStateVersion, req.contentVersion, req.spaceId ?? null, req.cardId ?? null, req.targetPlayerId ?? null]))
+      .update(JSON.stringify([action, req.expectedStateVersion, req.contentVersion, req.spaceId ?? null, req.cardId ?? null,
+        req.targetPlayerId ?? null, ...newFields.map(field => req[field] ?? null)]))
       .digest('hex');
 
     const outcome = await this.prisma.$transaction(
@@ -207,31 +220,54 @@ export class MatchesService {
 
         // 4. Rules.
         const stateVersion = m.stateVersion + 1;
-        const engineAction: EngineAction = {
-          type: action,
-          actorPlayerId: actor.id,
-          spaceId: req.spaceId,
-          cardId: req.cardId,
-          targetPlayerId: req.targetPlayerId,
-        };
-        let result;
+        let events: EngineEvent[];
+        let status: string;
+        let receiptData: Record<string, unknown> = {};
         try {
-          result = applyAction(toEngineState(m), engineAction, {
-            rng: secureRng,
-            content: CONTENT,
-            now: now.toISOString(),
-            stateVersion,
-          });
+          const checkpoint = parityCheckpoint(m);
+          if (checkpoint) {
+            if (!parityActions(m, checkpoint, userId, overduePlayerIds(m, now.getTime()), now.getTime()).includes(action)) {
+              throw new RuleError('INVALID_ACTION', 'That action is unavailable for this player.');
+            }
+            if (action === 'abandon') {
+              status = 'ABANDONED';
+              events = [{ type: 'game:abandoned', actorPlayerId: actor.id, payload: { reason: 'HOST_ABANDONED' } }];
+              await saveParity(tx, m, checkpoint, status, stateVersion, now);
+            } else {
+              const targetSeat = m.players.find(player => player.id === req.targetPlayerId)?.seatOrder;
+              const result = playParityCommand(checkpoint, actor.seatOrder, actor.id, action, { ...req, targetSeat },
+                secureRng, now, `${matchId}:${stateVersion}`);
+              if (!result.changed) throw new RuleError('INVALID_ACTION', 'That action is unavailable for the current decision.');
+              status = result.state.game.winner || result.state.game.timedResult ? 'FINISHED' : m.status;
+              events = [{ type: 'game:parity', actorPlayerId: actor.id, payload: { ...result.trace } }];
+              if (status === 'PAUSED' && m.players.every(player => player.connectionStatus === 'CONNECTED' ||
+                result.state.game.players.find(seat => seat.id === player.seatOrder)?.isBankrupt)) {
+                status = 'IN_PROGRESS';
+                events.push({ type: 'game:resumed', actorPlayerId: null, payload: { matchId, stateVersion } });
+              }
+              await saveParity(tx, m, result.state, status, stateVersion, now);
+            }
+          } else {
+            if (!ACTION_NAMES.includes(action as ActionName)) throw new RuleError('INVALID_ACTION', 'This match uses mini-v1 rules.');
+            const engineAction: EngineAction = {
+              type: action as ActionName, actorPlayerId: actor.id, spaceId: req.spaceId,
+              cardId: req.cardId, targetPlayerId: req.targetPlayerId,
+            };
+            const result = applyAction(toEngineState(m), engineAction, {
+              rng: secureRng, content: CONTENT, now: now.toISOString(), stateVersion,
+            });
+            events = result.events;
+            if (result.state.status === 'PAUSED' && everyoneConnected(m, result.state)) {
+              result.state.status = 'IN_PROGRESS';
+              events.push({ type: 'game:resumed', actorPlayerId: null, payload: { matchId, stateVersion } });
+            }
+            status = result.state.status;
+            receiptData = result.result;
+            await saveEngineState(tx, m, result.state, stateVersion, now);
+          }
         } catch (error) {
           if (error instanceof RuleError) throw new AppError(409, error.code, error.message);
           throw error;
-        }
-
-        // A forfeit can remove the last absent player: resume straight away if everyone left is connected.
-        const events: EngineEvent[] = result.events;
-        if (result.state.status === 'PAUSED' && everyoneConnected(m, result.state)) {
-          result.state.status = 'IN_PROGRESS';
-          events.push({ type: 'game:resumed', actorPlayerId: null, payload: { matchId, stateVersion } });
         }
 
         // 5. Save everything together.
@@ -240,11 +276,10 @@ export class MatchesService {
           actionId,
           matchId,
           stateVersion,
-          ...result.result,
-          status: result.state.status,
+          ...receiptData,
+          status,
           events: events.map((e) => ({ type: e.type, payload: e.payload })),
         };
-        await saveEngineState(tx, m, result.state, stateVersion, now);
         const broadcasts = await appendEvents(tx, matchId, stateVersion, events, now);
         await tx.processedAction.create({
           data: {
@@ -258,7 +293,7 @@ export class MatchesService {
             responseJson: json(response),
           },
         });
-        return { response: response as unknown, broadcasts, roomClosed: isTerminal(result.state.status), roomId: m.roomId };
+        return { response: response as unknown, broadcasts, roomClosed: isTerminal(status), roomId: m.roomId };
       },
       { maxWait: 10000, timeout: 15000 },
     );

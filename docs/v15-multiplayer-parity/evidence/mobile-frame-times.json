@@ -1,0 +1,485 @@
+{
+  "chrome": "Chrome/158.0.8127.38",
+  "node": "v24.21.0",
+  "quality": "balanced",
+  "sampleMs": 7000,
+  "warmupMs": 2500,
+  "formats": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 1,
+      "isMobile": true,
+      "hasTouch": true
+    }
+  },
+  "hudSelectors": [
+    ".kingdom-brand",
+    ".fantasy-roll",
+    ".royal-utility",
+    ".action-tray",
+    ".dock-action"
+  ],
+  "dimensions": {
+    "before-solo-mobile": [
+      [
+        170,
+        44,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        84,
+        84,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        42,
+        48,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        374,
+        69,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        56,
+        51,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ]
+    ],
+    "after-solo-mobile": [
+      [
+        170,
+        44,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        84,
+        84,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        42,
+        48,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        374,
+        69,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        56,
+        51,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ]
+    ],
+    "before-online-mobile": [
+      [
+        170,
+        44,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        84,
+        84,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        42,
+        48,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        374,
+        69,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        116,
+        51,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ]
+    ],
+    "after-online-mobile": [
+      [
+        170,
+        44,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        84,
+        84,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        42,
+        48,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        374,
+        69,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ],
+      [
+        56,
+        51,
+        "Poppins, \"DM Sans\", system-ui, sans-serif"
+      ]
+    ]
+  },
+  "samples": [
+    {
+      "mode": "solo",
+      "side": "before",
+      "format": "mobile",
+      "round": 1,
+      "frames": 406,
+      "fps": 58.04228795284905,
+      "p50Ms": 13.200000047683716,
+      "p95Ms": 34.09999996423721,
+      "renderCpuP50Ms": 2.199999988079071,
+      "drawCallsP50": 215,
+      "trianglesP50": 776970,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "camera": {
+        "position": [
+          -19.95515431830453,
+          120.91372534861894,
+          49.9612387049154
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": true,
+          "fullWidth": 390,
+          "fullHeight": 844,
+          "offsetX": -3.5714327399856955,
+          "offsetY": 17.553945471851364,
+          "width": 390,
+          "height": 844
+        },
+        "target": [
+          0,
+          0.7,
+          0
+        ]
+      },
+      "startHeapBytes": 88530385,
+      "endHeapBytes": 79639205
+    },
+    {
+      "mode": "solo",
+      "side": "after",
+      "format": "mobile",
+      "round": 1,
+      "frames": 442,
+      "fps": 63.436477409507944,
+      "p50Ms": 13.099999964237213,
+      "p95Ms": 27.600000023841858,
+      "renderCpuP50Ms": 2.099999964237213,
+      "drawCallsP50": 215,
+      "trianglesP50": 776970,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "camera": {
+        "position": [
+          -19.95515431830453,
+          120.91372534861894,
+          49.9612387049154
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": true,
+          "fullWidth": 390,
+          "fullHeight": 844,
+          "offsetX": -3.5714327399856955,
+          "offsetY": 17.553945471851364,
+          "width": 390,
+          "height": 844
+        },
+        "target": [
+          0,
+          0.7,
+          0
+        ]
+      },
+      "startHeapBytes": 69557906,
+      "endHeapBytes": 69958578
+    },
+    {
+      "mode": "online",
+      "side": "before",
+      "format": "mobile",
+      "round": 1,
+      "frames": 384,
+      "fps": 55.13201533340304,
+      "p50Ms": 13.399999976158142,
+      "p95Ms": 34.89999997615814,
+      "renderCpuP50Ms": 2.099999964237213,
+      "drawCallsP50": 215,
+      "trianglesP50": 776970,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "camera": {
+        "position": [
+          -19.95515431830453,
+          120.91372534861894,
+          49.9612387049154
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": true,
+          "fullWidth": 390,
+          "fullHeight": 844,
+          "offsetX": -3.5714327399856955,
+          "offsetY": 17.553945471851364,
+          "width": 390,
+          "height": 844
+        },
+        "target": [
+          0,
+          0.7,
+          0
+        ]
+      },
+      "startHeapBytes": 87339425,
+      "endHeapBytes": 81744226
+    },
+    {
+      "mode": "online",
+      "side": "after",
+      "format": "mobile",
+      "round": 1,
+      "frames": 413,
+      "fps": 59.17583677222395,
+      "p50Ms": 13.5,
+      "p95Ms": 27.600000023841858,
+      "renderCpuP50Ms": 1.899999976158142,
+      "drawCallsP50": 215,
+      "trianglesP50": 776970,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "camera": {
+        "position": [
+          -19.95515431830453,
+          120.91372534861894,
+          49.9612387049154
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": true,
+          "fullWidth": 390,
+          "fullHeight": 844,
+          "offsetX": -3.5714327399856955,
+          "offsetY": 17.553945471851364,
+          "width": 390,
+          "height": 844
+        },
+        "target": [
+          0,
+          0.7,
+          0
+        ]
+      },
+      "startHeapBytes": 87868255,
+      "endHeapBytes": 83337158
+    },
+    {
+      "mode": "solo",
+      "side": "after",
+      "format": "mobile",
+      "round": 2,
+      "frames": 385,
+      "fps": 55.080259807053615,
+      "p50Ms": 13.700000047683716,
+      "p95Ms": 34.69999998807907,
+      "renderCpuP50Ms": 1.399999976158142,
+      "drawCallsP50": 215,
+      "trianglesP50": 776970,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "camera": {
+        "position": [
+          -19.95515431830453,
+          120.91372534861894,
+          49.9612387049154
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": true,
+          "fullWidth": 390,
+          "fullHeight": 844,
+          "offsetX": -3.5714327399856955,
+          "offsetY": 17.553945471851364,
+          "width": 390,
+          "height": 844
+        },
+        "target": [
+          0,
+          0.7,
+          0
+        ]
+      },
+      "startHeapBytes": 80323507,
+      "endHeapBytes": 78950215
+    },
+    {
+      "mode": "solo",
+      "side": "before",
+      "format": "mobile",
+      "round": 2,
+      "frames": 356,
+      "fps": 51.41016939370844,
+      "p50Ms": 13.199999988079071,
+      "p95Ms": 59.09999996423721,
+      "renderCpuP50Ms": 2,
+      "drawCallsP50": 215,
+      "trianglesP50": 776970,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "camera": {
+        "position": [
+          -19.95515431830453,
+          120.91372534861894,
+          49.9612387049154
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": true,
+          "fullWidth": 390,
+          "fullHeight": 844,
+          "offsetX": -3.5714327399856955,
+          "offsetY": 17.553945471851364,
+          "width": 390,
+          "height": 844
+        },
+        "target": [
+          0,
+          0.7,
+          0
+        ]
+      },
+      "startHeapBytes": 82910943,
+      "endHeapBytes": 72230627
+    },
+    {
+      "mode": "online",
+      "side": "after",
+      "format": "mobile",
+      "round": 2,
+      "frames": 449,
+      "fps": 64.10439450626255,
+      "p50Ms": 13,
+      "p95Ms": 27.399999976158142,
+      "renderCpuP50Ms": 1.800000011920929,
+      "drawCallsP50": 215,
+      "trianglesP50": 776970,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "camera": {
+        "position": [
+          -19.95515431830453,
+          120.91372534861894,
+          49.9612387049154
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": true,
+          "fullWidth": 390,
+          "fullHeight": 844,
+          "offsetX": -3.5714327399856955,
+          "offsetY": 17.553945471851364,
+          "width": 390,
+          "height": 844
+        },
+        "target": [
+          0,
+          0.7,
+          0
+        ]
+      },
+      "startHeapBytes": 80239775,
+      "endHeapBytes": 77873563
+    },
+    {
+      "mode": "online",
+      "side": "before",
+      "format": "mobile",
+      "round": 2,
+      "frames": 434,
+      "fps": 62.130473995284284,
+      "p50Ms": 13.300000011920929,
+      "p95Ms": 27.30000001192093,
+      "renderCpuP50Ms": 1.899999976158142,
+      "drawCallsP50": 215,
+      "trianglesP50": 776970,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "camera": {
+        "position": [
+          -19.95515431830453,
+          120.91372534861894,
+          49.9612387049154
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": true,
+          "fullWidth": 390,
+          "fullHeight": 844,
+          "offsetX": -3.5714327399856955,
+          "offsetY": 17.553945471851364,
+          "width": 390,
+          "height": 844
+        },
+        "target": [
+          0,
+          0.7,
+          0
+        ]
+      },
+      "startHeapBytes": 77892609,
+      "endHeapBytes": 75961823
+    }
+  ],
+  "browserErrors": []
+}

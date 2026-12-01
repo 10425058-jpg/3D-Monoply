@@ -26,6 +26,8 @@ export interface RoomState {
   hostUserId: string;
   mapId: string;
   maxPlayers: number;
+  rulesetId: string;
+  durationMode: string;
   isPrivate: boolean;
   members: RoomMemberState[];
   matchId: string | null;
@@ -58,6 +60,8 @@ export async function loadRoomState(db: Prisma.TransactionClient, roomId: string
     hostUserId: room.hostUserId,
     mapId: room.mapId,
     maxPlayers: room.maxPlayers,
+    rulesetId: room.rulesetId,
+    durationMode: room.durationMode,
     isPrivate: room.isPrivate,
     members: room.members.map((m) => ({
       userId: m.userId,
