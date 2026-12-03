@@ -1,3 +1,4 @@
+import { DECK_NAMES } from '../data/boardData';
 import React, { useState } from 'react';
 import { ArrowRight, DoorOpen, Flag, Trophy } from 'lucide-react';
 import { ActivityLog } from '../components/ui/ActivityLog';
@@ -94,7 +95,7 @@ export function OnlineStandings({ match, card, activity, onLobby }: {
     {match.status === 'FINISHED' && <p>{match.finishReason === 'TIME_LIMIT' ?
       `Time expired · ${match.parity?.sharedResult ? 'Shared first place' : 'Highest net worth'}` :
       match.finishReason === 'TURN_LIMIT' ? 'Highest net worth after 80 completed turns' : 'Last player standing'}</p>}
-    {card && <p><strong>{card.deck === 'chance' ? 'Chance' : 'Community Chest'} · {card.title}</strong><br />{card.description}</p>}
+    {card && <p><strong>{DECK_NAMES[card.deck]} · {card.title}</strong><br />{card.description}</p>}
     {rows.length > 0 && <FinalStandings label="Final standings" rows={rows} />}
     <ActivityLog events={activity} matchId={match.matchId} layout="embedded" />
   </RoyalModal>;

@@ -61,10 +61,10 @@ void main(){
   // The static texture is authored in display colour, like a painted skybox.
   // Keeping its palette here avoids filmic compression washing pastel shadows
   // and peach highlights into the same gray-white blanket.
-  vec3 sky=mix(vec3(.61,.51,.79),vec3(.48,.59,.86),smoothstep(-.75,.80,elevation));
+  vec3 sky=mix(vec3(.68,.68,.87),vec3(.42,.62,.91),smoothstep(-.75,.80,elevation));
   float horizon=exp(-pow((elevation+.27)*2.7,2.));
-  sky=mix(sky,vec3(.91,.66,.74),horizon*.57);
-  sky=mix(sky,vec3(1.,.79,.60),warmth*.67);
+  sky=mix(sky,vec3(.89,.82,.93),horizon*.49);
+  sky=mix(sky,vec3(1.,.87,.70),warmth*.48);
   float lower=1.-smoothstep(-.85,-.18,d.y);
   float farDensity=cloudMass(d*vec3(15.,12.,15.)+vec3(23.,8.,9.));
   float farCover=smoothstep(.49,.67,farDensity)*(.35+lower*.25);
@@ -77,7 +77,7 @@ void main(){
   // static sky bake, not a per-frame volume march or a blurred cloud image.
   float litDensity=cloudMass(p+uSun*.34);
   float light=clamp(.61+(density-litDensity)*4.2+(detail-.5)*.18,.18,.98);
-  vec3 cloud=mix(vec3(.69,.62,.80),vec3(.99,.93,.89),light);
+  vec3 cloud=mix(vec3(.71,.72,.85),vec3(.99,.96,.92),light);
   cloud=mix(cloud,cloud*vec3(1.04,1.,.95),warmth*.5);
   float rim=cover*pow(1.-cover,1.8)*4.;
   cloud+=vec3(.055,.032,.020)*rim*light;

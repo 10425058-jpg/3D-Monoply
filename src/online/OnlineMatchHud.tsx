@@ -1,3 +1,4 @@
+import { PARDON_CARD_TITLE } from '../data/cardsData';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { ArrowLeftRight, Coins, DoorOpen, Flag, Gavel, Hammer, Home, Landmark, ScrollText, SkipForward, Wifi, WifiOff } from 'lucide-react';
@@ -15,7 +16,7 @@ import { RoyalButton, RoyalModal, RoyalNotice, RoyalPresence } from '../componen
 import { RulesModal, type Rule } from '../components/ui/RulesModal';
 import { StatsModal, summarizePortfolios } from '../components/ui/StatsModal';
 import { TopHeader } from '../components/ui/TopHeader';
-import { BOARD_SPACES } from '../data/boardData';
+import { BOARD_SPACES, DECK_NAMES } from '../data/boardData';
 import { arcadeLevel, arcadeSellRefund } from '../game/arcadeRules';
 import { gameplayRules } from '../game/gameplayRules';
 import { landmarkCost, unmortgageCost } from '../game/soloRules';
@@ -31,12 +32,12 @@ import { canSendMatchAction, matchActionFields, matchActionLabels, matchManageme
 import type { ActionFields, ActionName, Match } from './types';
 
 const miniRules: readonly Rule[] = [
-  ['Roll & move', 'Roll two dice and travel clockwise. Collect $200 when you pass GO.'],
+  ['Roll & move', 'Roll two dice and travel clockwise. Collect $200 when you pass the ' + BOARD_SPACES[0].name + ' (GO).'],
   ['Acquire property', 'Buy or pass on an affordable unowned deed. End your turn once your decisions are complete.'],
   ['Collect rent', 'The server pays rent automatically when you land on an opponent’s deed. A complete street group doubles its base rent. Railroad and utility rent depend on how many the owner holds.'],
-  ['Chance & Community Chest', 'The server draws and resolves cards when you land on either deck. Open Stats to review the instructions and outcome.'],
+  [DECK_NAMES.chance + ' & ' + DECK_NAMES.chest, 'The server draws and resolves cards when you land on either deck. Open Stats to review the instructions and outcome.'],
   ['Watch the dice', 'Roll again on doubles after any purchase decision. Three consecutive doubles send you to Jail.'],
-  ['Jail options', 'Pay $50 bail, use a held Jail card, or roll for doubles. Doubles release you without an extra roll. A third failed attempt requires bail before you can move using that roll.'],
+  [BOARD_SPACES[10].name + ' (Jail)', 'Pay $50 bail, use a held Jail card, or roll for doubles. Doubles release you without an extra roll. A third failed attempt requires bail before you can move using that roll.'],
   ['Win the match', 'Win as the last player standing or by having the highest cash and deed value after 80 completed turns.'],
 ];
 
@@ -150,11 +151,11 @@ export function OnlineMatchHud({ controller, match, viewerUserId, revealed, card
   ];
   if (match.allowedActions.includes('pay-jail-bail')) {
     actions.unshift({ name: 'Pay bail', Icon: Coins, label: matchActionLabels['pay-jail-bail'], enabled: canSubmit('pay-jail-bail'),
-      hint: 'Pay $50 to leave Jail', run: () => submit('pay-jail-bail') });
+      hint: 'Pay $50 to leave the ' + BOARD_SPACES[10].name, run: () => submit('pay-jail-bail') });
   }
   if (match.allowedActions.includes('use-jail-card')) {
     actions.unshift({ name: 'Use Jail card', Icon: ScrollText, enabled: canSubmit('use-jail-card'),
-      hint: 'Use a Get Out of Jail Free card', run: () => submit('use-jail-card') });
+      hint: 'Use a ' + PARDON_CARD_TITLE + ' card', run: () => submit('use-jail-card') });
   }
 
   const nextAction = motion === 'ROLLING' ? 'Rolling dice' : motion === 'MOVING' ? 'Moving across the board' :

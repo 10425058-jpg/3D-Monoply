@@ -1,3 +1,4 @@
+import { DECK_NAMES } from './data/boardData';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import {
@@ -565,7 +566,7 @@ export const App: React.FC<{
             {!humanDefeat && <VictoryCelebration />}
             <p>Last player standing</p>
             {bankruptcyMessage && <RoyalNotice tone="ruby">{bankruptcyMessage}</RoyalNotice>}
-            {finalCard && <p><strong>{finalCard.deck === 'chance' ? 'Chance' : 'Community Chest'} · {finalCard.title}</strong><br />{finalCard.instruction}</p>}
+            {finalCard && <p><strong>{DECK_NAMES[finalCard.deck]} · {finalCard.title}</strong><br />{finalCard.instruction}</p>}
             <FinalStandings label="Final portfolios" rows={[game.winner, ...game.players.filter(player => player.id !== game.winner?.id)].map(player => {
               const deeds = Object.values(game.properties).filter(property => property.ownerId === player.id).length;
               return { ...player, details: `${money(player.money)} · ${deeds} ${deeds === 1 ? 'deed' : 'deeds'}${player.isBankrupt ? ' · Eliminated' : ''}` };

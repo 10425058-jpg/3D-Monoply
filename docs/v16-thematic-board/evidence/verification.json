@@ -1,0 +1,404 @@
+{
+  "frames": [
+    {
+      "side": "before",
+      "round": 1,
+      "samples": 50,
+      "fps": 12.909222348684121,
+      "p50FrameMs": 72.70000004768372,
+      "p95FrameMs": 105.39999997615814,
+      "calls": 235,
+      "triangles": 894989,
+      "metadata": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "quality": "balanced",
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "camera": {
+          "position": [
+            -7.853451300749917,
+            66.74066500323904,
+            33.54120835149428
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": true,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "memory": {
+          "geometries": 230,
+          "textures": 37
+        },
+        "allocationEstimates": {
+          "geometryAttributeBytes": 23832208,
+          "instanceAttributeBytes": 130420,
+          "textureRgbaBytes": 34927957.33333332
+        }
+      }
+    },
+    {
+      "side": "after",
+      "round": 1,
+      "samples": 46,
+      "fps": 11.683133111310887,
+      "p50FrameMs": 81.5,
+      "p95FrameMs": 116.5,
+      "calls": 260,
+      "triangles": 993161,
+      "metadata": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "quality": "balanced",
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "camera": {
+          "position": [
+            -7.853451300749917,
+            66.74066500323904,
+            33.54120835149428
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": true,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "memory": {
+          "geometries": 238,
+          "textures": 37
+        },
+        "allocationEstimates": {
+          "geometryAttributeBytes": 24033856,
+          "instanceAttributeBytes": 349152,
+          "textureRgbaBytes": 34919765.33333332
+        }
+      }
+    },
+    {
+      "side": "after",
+      "round": 2,
+      "samples": 42,
+      "fps": 10.713192531439502,
+      "p50FrameMs": 90.39999997615814,
+      "p95FrameMs": 118.5,
+      "calls": 260,
+      "triangles": 993161,
+      "metadata": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "quality": "balanced",
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "camera": {
+          "position": [
+            -7.853451300749917,
+            66.74066500323904,
+            33.54120835149428
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": true,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "memory": {
+          "geometries": 238,
+          "textures": 37
+        },
+        "allocationEstimates": {
+          "geometryAttributeBytes": 24033856,
+          "instanceAttributeBytes": 349152,
+          "textureRgbaBytes": 34919765.33333332
+        }
+      }
+    },
+    {
+      "side": "before",
+      "round": 2,
+      "samples": 49,
+      "fps": 12.491396232035171,
+      "p50FrameMs": 78.20000004768372,
+      "p95FrameMs": 120.5,
+      "calls": 235,
+      "triangles": 894989,
+      "metadata": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "quality": "balanced",
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "camera": {
+          "position": [
+            -7.853451300749917,
+            66.74066500323904,
+            33.54120835149428
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": true,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "memory": {
+          "geometries": 230,
+          "textures": 37
+        },
+        "allocationEstimates": {
+          "geometryAttributeBytes": 23832208,
+          "instanceAttributeBytes": 130420,
+          "textureRgbaBytes": 34927957.33333332
+        }
+      }
+    },
+    {
+      "side": "before",
+      "round": 3,
+      "samples": 48,
+      "fps": 12.253650566582175,
+      "p50FrameMs": 78.39999997615814,
+      "p95FrameMs": 109.20000004768372,
+      "calls": 235,
+      "triangles": 894989,
+      "metadata": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "quality": "balanced",
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "camera": {
+          "position": [
+            -7.853451300749917,
+            66.74066500323904,
+            33.54120835149428
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": true,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "memory": {
+          "geometries": 230,
+          "textures": 37
+        },
+        "allocationEstimates": {
+          "geometryAttributeBytes": 23832208,
+          "instanceAttributeBytes": 130420,
+          "textureRgbaBytes": 34927957.33333332
+        }
+      }
+    },
+    {
+      "side": "after",
+      "round": 3,
+      "samples": 46,
+      "fps": 11.780071192676088,
+      "p50FrameMs": 79.20000004768372,
+      "p95FrameMs": 102.60000002384186,
+      "calls": 260,
+      "triangles": 993161,
+      "metadata": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "quality": "balanced",
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "camera": {
+          "position": [
+            -7.853451300749917,
+            66.74066500323904,
+            33.54120835149428
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": true,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "memory": {
+          "geometries": 238,
+          "textures": 37
+        },
+        "allocationEstimates": {
+          "geometryAttributeBytes": 24033856,
+          "instanceAttributeBytes": 349152,
+          "textureRgbaBytes": 34919765.33333332
+        }
+      }
+    }
+  ],
+  "inspected": {
+    "solo": 40,
+    "online": 40
+  },
+  "errors": [],
+  "developments": {
+    "buildings": [
+      {
+        "color": "#f59e0b",
+        "ownerId": 0,
+        "mortgaged": false,
+        "level": 0,
+        "spaceId": 6,
+        "position": [
+          -1.7999999523162842,
+          0.3580000028014183,
+          8.463000297546387
+        ],
+        "scale": [
+          1.0000000261280635,
+          0.9999999776482582,
+          1.0000000128874906
+        ],
+        "rotationY": 0,
+        "parts": 25,
+        "source": "procedural"
+      },
+      {
+        "color": "#ec4899",
+        "ownerId": 1,
+        "mortgaged": false,
+        "level": 1,
+        "spaceId": 16,
+        "position": [
+          -8.463000297546387,
+          0.3580000028014183,
+          -1.7999999523162842
+        ],
+        "scale": [
+          1.0000000261280635,
+          0.9999999776482582,
+          1.0000000128874906
+        ],
+        "rotationY": -1.5707963267948963,
+        "parts": 43,
+        "source": "procedural"
+      },
+      {
+        "color": "#3b82f6",
+        "ownerId": 2,
+        "mortgaged": false,
+        "level": 2,
+        "spaceId": 26,
+        "position": [
+          1.7999999523162842,
+          0.3580000028014183,
+          -8.463000297546387
+        ],
+        "scale": [
+          1.0000000261280635,
+          0.9999999776482582,
+          1.0000000128874906
+        ],
+        "rotationY": 3.141592653589793,
+        "parts": 34,
+        "source": "procedural"
+      },
+      {
+        "color": "#10b981",
+        "ownerId": 3,
+        "mortgaged": false,
+        "level": 3,
+        "spaceId": 37,
+        "position": [
+          8.463000297546387,
+          0.3580000028014183,
+          3.5999999046325684
+        ],
+        "scale": [
+          1.0000000261280635,
+          0.9999999776482582,
+          1.0000000128874906
+        ],
+        "rotationY": 1.5707963267948963,
+        "parts": 63,
+        "source": "procedural"
+      }
+    ],
+    "construction": [],
+    "drawMeshes": 16,
+    "triangles": 4004,
+    "shadowCasters": 0,
+    "atlasTextures": 0
+  }
+}

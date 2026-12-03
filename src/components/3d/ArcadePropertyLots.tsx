@@ -1,156 +1,131 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { BOARD_SPACES } from '../../data/boardData';
+import { BOARD_SPACES, type District } from '../../data/boardData';
 import type { ArcadeLevel } from '../../types/game';
 import { usePresentationEvents } from '../../presentation/PresentationProvider';
 import type { PresentationEvent } from '../../presentation/effectEvents';
 import { useSceneState } from '../../presentation/SceneStore';
 import { releaseInstanceBuffers } from '../environment/instanceResources';
-import { isArcadeOwnerTintMaterial } from './arcadeOwnerRoofMaterial';
-import { cachedArcadeStage, loadArcadeStage, type ArcadeModelPart } from './arcadePropertyModels';
-import type { ArcadeStage } from './arcadePropertyAssets';
+import { districtDevelopment } from './royalDistricts';
+import { createRoyalBoardKit, groupBoardPieces } from './royalBoardKit';
 import { useInvalidateBoardShadow } from './BoardShadowLight';
 import { smoothStep } from '../../presentation/animationMath';
 import {
-  ARCADE_PROPERTY_STAGES, ARCADE_CONSTRUCTION_MS, CONSTRUCTION_MS,
+  ARCADE_CONSTRUCTION_MS, CONSTRUCTION_MS,
   arcadeConstructionPose, arcadePlotPlacement,
 } from './arcadePropertyLayout';
 
-type Site = ReturnType<typeof arcadePlotPlacement> & {
+type Site = {
   spaceId: number;
   ownerId: number;
+  level: ArcadeLevel;
   color: string;
   mortgaged: boolean;
 };
 type Construction = { event: PresentationEvent; duration: number };
-const STREET_IDS = BOARD_SPACES.filter(space => space.type === 'property').map(space => space.id);
+
+const streets = BOARD_SPACES.filter(space => space.type === 'property');
 const NO_RAYCAST = () => {};
 const settledPose = arcadeConstructionPose(CONSTRUCTION_MS, CONSTRUCTION_MS);
 
-function LotFallback({ sites, level }: { sites: readonly Site[]; level: ArcadeLevel }) {
-  return <group name="arcade-lot-loading">
-    {sites.map(site => <group key={site.spaceId} name={`arcade-fallback-${site.spaceId}`}
-      userData={{ level, ownerId: site.ownerId, color: site.color }}
-      position={site.position} rotation={[0, site.rotationY, 0]}>
-      <mesh position={[0, .037, 0]} raycast={NO_RAYCAST}>
-        <boxGeometry args={[1.36, .074, .60]} /><meshStandardMaterial color="#ded1b6" />
-      </mesh>
-      <mesh position={[-.55, .117, 0]} raycast={NO_RAYCAST}>
-        <boxGeometry args={[.11, .10, .20]} /><meshStandardMaterial color={site.color} />
-      </mesh>
-      {level === 0 ? <mesh position={[.08, .10, 0]} raycast={NO_RAYCAST}>
-        <boxGeometry args={[.75, .07, .39]} /><meshStandardMaterial color="#88a45f" />
-      </mesh> : <>
-        <mesh position={[0, .125 + level * .111, 0]} raycast={NO_RAYCAST}>
-          <boxGeometry args={[.63 + level * .12, .16 + level * .24, .405]} />
-          <meshStandardMaterial color="#eedbb9" />
-        </mesh>
-        <mesh position={[0, .31 + level * .22, 0]} scale={[1, 1, .50]} raycast={NO_RAYCAST}>
-          <cylinderGeometry args={[level === 2 ? .32 : .02, .57, .22 + level * .023, 4]} />
-          <meshStandardMaterial color={site.color} />
-        </mesh>
-        {level === 3 && [-.46, .46].map(x => <mesh key={x} position={[x, 1.04, 0]} raycast={NO_RAYCAST}>
-          <coneGeometry args={[.16, .42, 8]} /><meshStandardMaterial color={site.color} />
-        </mesh>)}
-      </>}
-    </group>)}
-  </group>;
+function compileDevelopments(sites: readonly Site[]) {
+  const pieces = sites.flatMap(site => {
+    const owner = new THREE.Color(site.color);
+    if (site.mortgaged) owner.lerp(new THREE.Color('#848394'), .6);
+    const district = BOARD_SPACES[site.spaceId].colorGroup as District;
+    return districtDevelopment(district, site.level, '#' + owner.getHexString()).pieces.map(piece => ({
+      ...piece, site, color: site.mortgaged ? '#' + new THREE.Color(piece.color).lerp(new THREE.Color('#aaa6ad'), .26).getHexString() : piece.color,
+    }));
+  });
+  const batches = [...groupBoardPieces(pieces)];
+  const slots = new Map<number, { name: string; index: number; local: THREE.Matrix4 }[]>();
+  for (const [name, batch] of batches) batch.forEach(({ site, matrix }, index) => {
+    const list = slots.get(site.spaceId) ?? [];
+    list.push({ name, index, local: matrix });
+    slots.set(site.spaceId, list);
+  });
+  return { batches, slots };
 }
 
-type PropertyStageProps = {
-  stage: ArcadeStage; level: ArcadeLevel; sites: readonly Site[]; quality: string; active: ReadonlyMap<number, Construction>;
-};
-
-function PropertyStage(props: PropertyStageProps) {
-  const [parts, setParts] = useState(() => cachedArcadeStage(props.stage) ?? null);
-  useEffect(() => {
-    let mounted = true;
-    void loadArcadeStage(props.stage).request.then(result => {
-      if (mounted) setParts(result);
-    });
-    return () => { mounted = false; };
-  }, [props.stage]);
-  return parts ? <PropertyBatch {...props} parts={parts} /> : <LotFallback sites={props.sites} level={props.level} />;
-}
-
-function PropertyBatch({ stage, level, sites, quality, active, parts }: PropertyStageProps & { parts: ArcadeModelPart[] }) {
-  const meshes = useRef<(THREE.InstancedMesh | null)[]>([]);
+function PropertyBatch({ sites, quality, active, hovered, selected }: {
+  sites: readonly Site[]; quality: string; active: ReadonlyMap<number, Construction>;
+  hovered: number | null; selected: number | null;
+}) {
+  const kit = useMemo(createRoyalBoardKit, []);
+  const { batches, slots } = useMemo(() => compileDevelopments(sites), [sites]);
+  const meshes = useRef(new Map<string, THREE.InstancedMesh>());
   const animated = useRef(new Set<number>());
-  const pose = useMemo(() => ({ actor: new THREE.Object3D(), matrix: new THREE.Matrix4(), color: new THREE.Color() }), []);
+  const pose = useMemo(() => ({ actor: new THREE.Object3D(), matrix: new THREE.Matrix4() }), []);
   const invalidateShadow = useInvalidateBoardShadow();
   const shadows = quality === 'high';
-  const place = (site: Site, slot: number, shape: ReturnType<typeof arcadeConstructionPose>) => {
-    pose.actor.position.fromArray(site.position);
-    pose.actor.rotation.y = site.rotationY;
+
+  useEffect(() => () => kit.dispose(), [kit]);
+  function place(site: Site, shape: ReturnType<typeof arcadeConstructionPose>) {
+    const plot = arcadePlotPlacement(site.spaceId, hovered, selected);
+    pose.actor.position.fromArray(plot.position);
+    pose.actor.rotation.y = plot.rotationY;
     pose.actor.scale.set(shape.width, shape.height, shape.width);
     pose.actor.updateMatrix();
-    const roofDelay = level === 2 ? .13 * Math.sin(shape.t * Math.PI) * (1 - shape.t) : 0;
-    parts.forEach((part, index) => {
-      pose.matrix.multiplyMatrices(pose.actor.matrix, part.matrix);
-      if (part.roof) pose.matrix.elements[13] -= roofDelay;
-      meshes.current[index]?.setMatrixAt(slot, pose.matrix);
-    });
-  };
+    for (const { name, index, local } of slots.get(site.spaceId) ?? []) {
+      const mesh = meshes.current.get(name);
+      mesh?.setMatrixAt(index, pose.matrix.multiplyMatrices(pose.actor.matrix, local));
+    }
+  }
+
+  useLayoutEffect(() => {
+    const color = new THREE.Color();
+    const mounted = [...meshes.current.values()];
+    for (const [name, batch] of batches) {
+      const mesh = meshes.current.get(name)!;
+      batch.forEach((piece, index) => mesh.setColorAt(index, color.set(piece.color)));
+      mesh.instanceColor!.needsUpdate = true;
+    }
+    return () => mounted.forEach(releaseInstanceBuffers);
+  }, [batches]);
+
   useLayoutEffect(() => {
     animated.current.clear();
-    sites.forEach((site, slot) => {
-      place(site, slot, settledPose);
-      parts.forEach(({ material }, index) => {
-        if (isArcadeOwnerTintMaterial(material.name)) {
-          pose.color.set(site.color);
-          if (site.mortgaged) pose.color.lerp(new THREE.Color('#80738d'), .52);
-        } else {
-          pose.color.set(site.mortgaged ? '#cec8d4' : '#ffffff');
-        }
-        meshes.current[index]?.setColorAt(slot, pose.color);
-      });
-    });
-    for (const mesh of meshes.current) {
-      if (!mesh) continue;
+    for (const site of sites) place(site, settledPose);
+    for (const mesh of meshes.current.values()) {
       mesh.instanceMatrix.needsUpdate = true;
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
       mesh.computeBoundingSphere();
     }
     if (shadows) invalidateShadow();
-  }, [parts, sites, invalidateShadow, shadows]);
-  useLayoutEffect(() => {
-    if (shadows) return invalidateShadow;
-  }, [invalidateShadow, shadows]);
-  useEffect(() => {
-    const owned = meshes.current.filter((mesh): mesh is THREE.InstancedMesh => !!mesh);
-    return () => owned.forEach(releaseInstanceBuffers);
-  }, [parts, sites.length]);
+    return shadows ? invalidateShadow : undefined;
+  }, [sites, hovered, selected, shadows, invalidateShadow]);
+
   useFrame(() => {
     if (!active.size && !animated.current.size) return;
     const now = performance.now();
     let changed = false;
-    sites.forEach((site, slot) => {
+    for (const site of sites) {
       const construction = active.get(site.spaceId);
       const elapsed = construction ? now - construction.event.createdAt : Infinity;
-      const shape = construction && elapsed < construction.duration ? arcadeConstructionPose(elapsed, construction.duration, level) : settledPose;
-      if (shape.t < 1) {
-        animated.current.add(site.spaceId);
-      } else if (!animated.current.delete(site.spaceId)) {
-        return;
-      }
-      place(site, slot, shape);
+      const shape = construction && elapsed < construction.duration
+        ? arcadeConstructionPose(elapsed, construction.duration, site.level) : settledPose;
+      if (shape.t < 1) animated.current.add(site.spaceId);
+      else if (!animated.current.delete(site.spaceId)) continue;
+      place(site, shape);
       changed = true;
-    });
-    if (changed) {
-      for (const mesh of meshes.current) if (mesh) mesh.instanceMatrix.needsUpdate = true;
-      if (shadows) invalidateShadow();
     }
+    if (!changed) return;
+    for (const mesh of meshes.current.values()) mesh.instanceMatrix.needsUpdate = true;
+    if (shadows) invalidateShadow();
   });
-  return <group name={`arcade-stage-${stage}`} userData={{ level, sites }}>
-    {parts.map(({ geometry, material }, index) => <instancedMesh key={index} ref={mesh => { meshes.current[index] = mesh; }}
-      name={material.name} args={[geometry, material, sites.length]} matrixAutoUpdate={false} dispose={null} raycast={NO_RAYCAST}
-      castShadow={shadows && (material.name === 'Arcade Painted limestone' || material.name === 'Arcade Glazed slate')}
-      receiveShadow={quality !== 'low'} />)}
+
+  return <group name="royal-district-developments" userData={{ sites, slots }}>
+    {batches.map(([name, pieces]) => {
+      const { shape, finish } = pieces[0];
+      return <instancedMesh key={name} ref={mesh => { if (mesh) meshes.current.set(name, mesh); else meshes.current.delete(name); }}
+        name={name} args={[kit.geometry[shape], kit.materials[finish], pieces.length]} matrixAutoUpdate={false}
+        castShadow={shadows && finish === 'satin'} receiveShadow={quality !== 'low' && finish === 'satin'}
+        dispose={null} raycast={NO_RAYCAST} />;
+    })}
   </group>;
 }
 
-function ConstructionBurst({ site, construction, quality }: { site: Site; construction: Construction; quality: string }) {
+function ConstructionBurst({ site, construction, quality }: { site: Site & ReturnType<typeof arcadePlotPlacement>; construction: Construction; quality: string }) {
   const { event, duration } = construction;
   const level = event.developmentLevel!;
   const hotel = level === 3;
@@ -218,22 +193,20 @@ export function ArcadePropertyLots({ quality, reduced, visible }: { quality: str
   const selected = useSceneState(s => s.selectedSpaceId);
   const speed = useSceneState(s => s.gameSpeed);
   const mountedAt = useRef(performance.now());
-  const byLevel = useMemo(() => {
-    const levels: [Site[], Site[], Site[], Site[]] = [[], [], [], []];
+  const sites = useMemo(() => {
     const ownerColors = new Map(colors.split('|').map(entry => entry.split(':') as [string, string]));
-    for (const spaceId of STREET_IDS) {
+    return streets.flatMap(({ id: spaceId }): Site[] => {
       const property = properties[spaceId];
-      if (!property || property.ownerId === null || property.developmentLevel === undefined) continue;
-      levels[property.developmentLevel]?.push({
-        ...arcadePlotPlacement(spaceId, hovered, selected),
+      if (!property || property.ownerId === null || property.developmentLevel === undefined) return [];
+      return [{
         color: ownerColors.get(String(property.ownerId)) ?? '#e9c36d',
         ownerId: property.ownerId,
         mortgaged: property.isMortgaged,
+        level: property.developmentLevel,
         spaceId,
-      });
-    }
-    return levels;
-  }, [colors, hovered, properties, selected]);
+      }];
+    });
+  }, [colors, properties]);
   const active = useMemo(() => {
     const result = new Map<number, Construction>();
     if (reduced || !visible) return result;
@@ -249,16 +222,11 @@ export function ArcadePropertyLots({ quality, reduced, visible }: { quality: str
     return result;
   }, [events, properties, reduced, speed, visible]);
   return <group name="arcade-property-buildings">
-    {ARCADE_PROPERTY_STAGES.map((stage, index) => {
-      const level = index as ArcadeLevel;
-      const sites = byLevel[level];
-      return sites.length > 0
-        ? <PropertyStage key={stage} stage={stage} level={level} sites={sites} quality={quality} active={active} />
-        : null;
-    })}
-    {byLevel.flatMap(sites => sites.flatMap(site => {
+    {sites.length > 0 && <PropertyBatch sites={sites} quality={quality} active={active} hovered={hovered} selected={selected} />}
+    {sites.flatMap(site => {
       const construction = active.get(site.spaceId);
-      return construction ? <ConstructionBurst key={construction.event.id} site={site} construction={construction} quality={quality} /> : [];
-    }))}
+      const pose = arcadePlotPlacement(site.spaceId, hovered, selected);
+      return construction ? <ConstructionBurst key={construction.event.id} site={{ ...site, ...pose }} construction={construction} quality={quality} /> : [];
+    })}
   </group>;
 }

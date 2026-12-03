@@ -153,7 +153,7 @@ try {
   await wait(() => window.__graphicsAudit.arcade().construction.some(cue => cue.spaceId === 6 && cue.level === 1));
   await capture('03-house-construction');
   await wait(() => window.__graphicsAudit.arcade().buildings.some(model =>
-    model.spaceId === 6 && model.level === 1 && model.source === 'gltf' && model.scale[1] > .999));
+    model.spaceId === 6 && model.level === 1 && model.source !== 'fallback' && model.scale[1] > .999));
   await saveRecording('purchase-and-build.webm');
   assert.equal((await state()).players[0].money, 1350);
   assert.equal((await state()).activity.filter(event => event.kind === 'upgrade').length, 1);

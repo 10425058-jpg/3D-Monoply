@@ -1,3 +1,5 @@
+import { BOARD_SPACES } from '../../data/boardData';
+import { PARDON_CARD_TITLE } from '../../data/cardsData';
 import React, { useState } from 'react';
 
 export interface RulebookModalProps {
@@ -12,9 +14,9 @@ const RULE_SECTIONS = [
     icon: '👑',
     summary: 'Build an empire by acquiring color sets, developing houses and hotels, and bankrupting opponents.',
     points: [
-      'Each player starts on GO with $1,500 (or your custom starting capital).',
+      'Each player starts on the ' + BOARD_SPACES[0].name + ' (GO) with $1,500 (or your custom starting capital).',
       'Players take turns rolling two dice and advancing clockwise around the 3D board.',
-      'Pass or land on GO to collect $200 salary from the Bank.',
+      'Pass or land on the ' + BOARD_SPACES[0].name + ' to collect $200 salary from the Bank.',
       'The last remaining solvent player wins the match.',
     ],
   },
@@ -25,7 +27,7 @@ const RULE_SECTIONS = [
     summary: 'Roll two standard six-sided dice to navigate the city streets.',
     points: [
       'Roll Doubles (both dice show the same number) to earn an immediate bonus turn.',
-      'Rolling Doubles three consecutive times sends your token directly to Jail.',
+      'Rolling doubles three consecutive times sends your token to the ' + BOARD_SPACES[10].name + '.',
       'Your token triggers the action of the space where it finishes its movement.',
     ],
   },
@@ -58,9 +60,9 @@ const RULE_SECTIONS = [
     icon: '⛓️',
     summary: 'How you enter Jail and the three legal ways to exit.',
     points: [
-      'You are sent to Jail by landing on "Go to Jail", drawing a Jail card, or rolling 3 consecutive Doubles.',
+      'Go to the ' + BOARD_SPACES[10].name + ' when you land on ' + BOARD_SPACES[30].name + ', draw a Royal Summons card, or roll three consecutive doubles.',
       'You may still collect rent, trade, and manage buildings while in Jail.',
-      'Exit Jail by: (1) Paying $50 bail before rolling, (2) Using a Get Out of Jail Free card, or (3) Rolling Doubles on your turn (up to 3 attempts).',
+      'Exit Jail by: (1) Paying $50 bail before rolling, (2) Using a ' + PARDON_CARD_TITLE + ' card, or (3) Rolling Doubles on your turn (up to 3 attempts).',
     ],
   },
   {

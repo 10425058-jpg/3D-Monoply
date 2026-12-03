@@ -41,8 +41,8 @@ export function SoloDecisions({ onOpenTrade, tradeOpen, onOpenEvolution, evoluti
 function boardDecision(game: Game, onOpenEvolution: DecisionProps['onOpenEvolution'], evolutionOpen: boolean) {
   const active = game.players[game.currentPlayerIndex];
   if (!active || active.isAI || active.isBankrupt || game.railroadRaid) return null;
-  if (active.inJail && game.turnPhase === 'PRE_ROLL') return <section className="solo-decision-strip" aria-label="Jail options">
-    <strong>In Jail · attempt {active.jailTurns + 1} of 3</strong>
+  if (active.inJail && game.turnPhase === 'PRE_ROLL') return <section className="solo-decision-strip" aria-label={BOARD_SPACES[10].name + ' options'}>
+    <strong>{BOARD_SPACES[10].name} · attempt {active.jailTurns + 1} of 3</strong>
     <RoyalButton variant="primary" disabled={active.money < 50} onClick={game.payJailBail}>Pay $50 bail</RoyalButton>
     <RoyalButton disabled={active.getOutOfJailCards < 1} onClick={game.useJailCard}>Use Jail card</RoyalButton>
     <span>{active.money < 50 && 'Bail requires $50 cash. '}{active.getOutOfJailCards === 0 && 'No Jail card held. '}Roll to try doubles.</span>

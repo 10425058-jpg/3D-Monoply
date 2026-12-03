@@ -1,3 +1,4 @@
+import { BOARD_SPACES, DECK_NAMES } from '../../data/boardData';
 import React, { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -185,7 +186,7 @@ export const ActivityLog = memo(function ActivityLog(props: ActivityProps) {
 });
 
 const announcementLabels: Partial<Record<ActivityKind, string>> = {
-  rent: 'Rent Paid', jail: 'Jail', bankruptcy: 'Bankruptcy', railroad: 'Railroad bonus', upgrade: 'Property milestone', victory: 'Match complete',
+  rent: 'Rent Paid', jail: BOARD_SPACES[10].name, bankruptcy: 'Bankruptcy', railroad: 'Railroad bonus', upgrade: 'Property milestone', victory: 'Match complete',
 };
 
 function ActivityNotice({ notice, close, reduced }: { notice: QueuedNotice; close: () => void; reduced: boolean }) {
@@ -209,7 +210,7 @@ function ActivityNotice({ notice, close, reduced }: { notice: QueuedNotice; clos
       {closeButton}
       {event.card || heist ? <RoyalArt prop={heist ? 'vault' : event.card?.deck === 'chance' ? 'chance' : 'chest'} /> :
         <span className="match-announcement-icon" aria-hidden="true">{event.kind === 'jail' ? <LockKeyhole size={28} /> : <Icon size={28} />}</span>}
-      <span className="match-announcement-label">{event.card ? event.card.deck === 'chance' ? 'Chance' : 'Community Chest' :
+      <span className="match-announcement-label">{event.card ? DECK_NAMES[event.card.deck] :
         raid ? heist ? 'Bank Heist' : 'Shutdown result' : announcementLabels[event.kind] ?? 'Match milestone'}</span>
       <h2><ActivityTitle title={event.card?.title ?? (raid ? heist ? 'Vault opened' : event.level === undefined ?
         'Landmark site raided' : 'Landmark downgraded' : event.title)} /></h2>

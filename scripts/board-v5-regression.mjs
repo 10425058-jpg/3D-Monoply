@@ -86,7 +86,7 @@ try{
   await page.evaluate(()=>window.__soloTest.state());assert.equal((await state()).players[0].position,3);
   const token=(await page.evaluate(()=>window.__graphicsAudit.actors())).tokens[0];assert.ok(Math.abs(token.position[0]-3.6)<.6&&Math.abs(token.position[2]-9.55)<.6&&token.position[1]>=.34);
   await fixture('rent');await roll();await debtAction('Pay $4');s=await state();assert.equal(s.players[0].money,1496);assert.equal(s.players[1].money,1504);
-  await wait(()=>document.querySelector('.receipt-rent')?.getAttribute('aria-label')==='You paid $4 to Rival 1 · Rent on Baltic Avenue');
+  await wait(()=>document.querySelector('.receipt-rent')?.getAttribute('aria-label')==='You paid $4 to Rival 1 · Rent on Oakwood Village');
   const rentReceipt=await page.$eval('.receipt-rent',element=>element.textContent);
   assert.match(rentReceipt,/You.*1,496.*Rival 1.*1,504/);
   assert.equal(await page.$$('.receipt-rent').then(receipts=>receipts.length),1);

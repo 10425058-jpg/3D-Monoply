@@ -1,3 +1,4 @@
+import { DECK_NAMES } from '../../data/boardData';
 import React from 'react';
 import { CardData } from './types';
 
@@ -34,7 +35,7 @@ export const CardPopup: React.FC<CardPopupProps> = ({ card, isOpen, onConfirm })
                 : 'bg-sky-500/15 text-sky-300 border-sky-400/40'
             }`}
           >
-            {isChance ? 'Chance Card' : 'Community Chest'}
+            {DECK_NAMES[card.deck]}
           </span>
 
           {/* Center Emblem Illustration */}

@@ -150,7 +150,7 @@ try {
     await wait(() => !!document.querySelector('.card-reveal .card-parchment'));
     const instructions = await page.$eval('.card-reveal', element => element.textContent);
     assert.match(instructions, /10 times/);
-    assert.match(instructions, /same two dice.*land on Chance/);
+    assert.match(instructions, /same two dice.*land on Wheel of Fate/);
     assert.match(instructions, /Do not roll again/);
     await clickText('.card-reveal button', 'Confirm');
     await wait(() => window.__soloTest.state().players[0].position === 12 && !['CARD_DRAWN', 'MOVING'].includes(window.__soloTest.state().turnPhase));

@@ -48,7 +48,7 @@ test('Solo creates a single receipt only after a committed purchase or rent paym
   store.getState().buyCurrentProperty();
   store.getState().buyCurrentProperty();
   assert.deepEqual(store.getState().logs.flatMap(log => log.transfers ?? []), [
-    { fromId: 0, toId: null, amount: 60, reason: 'Purchased Baltic Avenue', category: 'purchase', spaceId: 3 },
+    { fromId: 0, toId: null, amount: 60, reason: 'Purchased Oakwood Village', category: 'purchase', spaceId: 3 },
   ]);
   own(3, 1);
   player(0, { position: 0 });
@@ -74,7 +74,7 @@ test('Solo creates a single receipt only after a committed purchase or rent paym
   unsubscribe();
   assert.equal(commits, 1);
   assert.deepEqual(store.getState().logs[0].transfers, [
-    { fromId: 0, toId: 1, amount: 4, reason: 'Rent on Baltic Avenue', category: 'rent', spaceId: 3 },
+    { fromId: 0, toId: 1, amount: 4, reason: 'Rent on Oakwood Village', category: 'rent', spaceId: 3 },
   ]);
   assert.deepEqual(store.getState().players.map(candidate => candidate.money), [1436, 1504, 1500]);
   assert.equal(store.getState().activity.filter(event => event.kind === 'rent').length, 1);

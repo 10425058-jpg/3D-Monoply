@@ -16,11 +16,13 @@ import { useGameStore } from '../src/store/useGameStore';
 import { BoxGeometry, InstancedMesh, MeshBasicMaterial } from 'three';
 import { releaseInstanceBuffers } from '../src/components/environment/instanceResources';
 
+import { BOARD_SPACES } from '../src/data/boardData';
+
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(status < 400 ? { data, meta: {} } : { error: { code: data, message: 'secret database stack trace' } }), { status });
 const user = { id: 'user-a', username: 'Alice', email: 'alice@example.com', avatarUrl: null, createdAt: '' };
 const tokens = { accessToken: 'memory-only', csrfToken: 'csrf-in-memory', expiresIn: 900 };
 const activityLabels = {
-  spaceName: (id: number) => ({ 0: 'GO', 3: 'Baltic Avenue', 7: 'Chance', 10: 'Jail', 12: 'Electric Company', 39: 'Boardwalk' })[id] ?? `space ${id}`,
+  spaceName: (id: number) => BOARD_SPACES[id]?.name ?? `space ${id}`,
   card: (id: string) => ({
     utility: { title: 'Advance to the nearest Utility', description: 'Pay ten times the dice roll.' },
     birthday: { title: 'It is your Birthday', description: 'Collect $10 from each player.' },
@@ -44,7 +46,7 @@ test('Online Match Activity collapses a committed rent debit and credit to one d
   const entries = committedActivity(s, rows, activityLabels);
   assert.equal(entries.length, 1);
   const [rent] = entries;
-  assert.equal(rent.title, 'Alice paid $70 rent to Bob for Baltic Avenue.');
+  assert.equal(rent.title, 'Alice paid $70 rent to Bob for Oakwood Village.');
   assert.equal(rent.id, 'event-3');
   assert.deepEqual(rent.transfers?.map(transfer => [transfer.from?.id, transfer.fromBalance, transfer.to?.id, transfer.toBalance, transfer.amount]),
     [['uuid-a', 1430, 'uuid-b', 1070, 70]]);
@@ -70,13 +72,13 @@ test('four Online players see the same multi-party card outcome and recorded ban
     assert.deepEqual(committedActivity(viewer, rows, activityLabels), entries);
   }
   assert.deepEqual(entries.map(item => [item.kind, item.turn]), [['card', 2], ['bankruptcy', 2], ['turn', 3]]);
-  assert.equal(entries[0].title, 'Alice drew Community Chest — It is your Birthday');
+  assert.equal(entries[0].title, 'Alice drew Kingdom Treasury — It is your Birthday');
   assert.equal(entries[0].card?.instruction, 'Collect $10 from each player.');
   assert.deepEqual(entries[0].transfers?.map(item => [item.from?.name, item.to?.name, item.amount]),
     [['Bob', 'Alice', 10], ['Dan', 'Alice', 10]]);
   assert.match(entries[0].details?.join(' ') ?? '', /Cara went bankrupt/);
   assert.equal(entries[1].transfers?.[0].amount, 3);
-  assert.deepEqual(entries[1].details, ['Boardwalk transferred to Alice.']);
+  assert.deepEqual(entries[1].details, ['Crown Palace transferred to Alice.']);
 });
 test('Online Chance records committed movement, rent and card rewards in the correct historical turn', () => {
   const s = { ...snapshot(), stateVersion: 3, turnNumber: 2 };
@@ -101,7 +103,7 @@ test('Online Chance records committed movement, rent and card rewards in the cor
   assert.deepEqual(entries.map(entry => entry.kind), ['roll', 'land', 'card', 'land', 'rent', 'turn', 'card']);
   assert.deepEqual(entries[0].details, ['Doubles earned another roll.']);
   assert.equal(entries[2].spaceId, 12);
-  assert.match(entries[2].details?.join(' ') ?? '', /moved to Electric Company.*paid \$40 to Bob/);
+  assert.match(entries[2].details?.join(' ') ?? '', /moved to Crystal Energy Tower.*paid \$40 to Bob/);
   assert.equal(entries[2].turn, 1);
   assert.equal(entries[2].silent, false, 'A live card remains eligible if a newer commit arrived first');
   assert.equal(entries[4].silent, false, 'A committed rent receipt stays live after the next turn');
@@ -121,7 +123,7 @@ test('an Online Jail card preserves its instructions and emits a priority Jail a
   const entries = committedActivity(match, rows, activityLabels);
   assert.deepEqual(entries.map(entry => [entry.kind, entry.silent]), [['card', false], ['jail', false]]);
   assert.equal(entries[1].emphasis, 'important');
-  assert.deepEqual(entries[0].details, ['Alice was sent to Jail.']);
+  assert.deepEqual(entries[0].details, ['Alice was sent to the Royal Dungeon.']);
 });
 
 test('Online cursors keep history quiet on initial mount and deduplicate repeated reconciliations', async () => {
@@ -141,9 +143,9 @@ test('Online cursors keep history quiet on initial mount and deduplicate repeate
   controller.state.setState({ connection: 'connected' });
   await controller.reconcile();
   assert.equal(controller.state.getState().activity.length, 0, 'The lazy authorized screen supplies catalog labels.');
-  controller.setSpaceNames(new Map([[3, 'Baltic Avenue']]), activityLabels.card);
+  controller.setSpaceNames(new Map([[3, BOARD_SPACES[3].name]]), activityLabels.card);
   const [purchase] = controller.state.getState().activity;
-  assert.equal(purchase.title, 'Alice purchased Baltic Avenue for $60');
+  assert.equal(purchase.title, 'Alice purchased Oakwood Village for $60');
   assert.equal(purchase.silent, true);
   assert.equal(purchase.transfers?.[0].fromBalance, 1440);
   await controller.reconcile();
@@ -192,7 +194,7 @@ test('the payer, owner and observer each receive one rent notice after a newer c
     const controller = new OnlineController(manager, '', { matchId: match.matchId }, () => {});
     t.after(() => controller.stop());
     controller.state.setState({ connection: 'connected' });
-    controller.setSpaceNames(new Map([[3, 'Baltic Avenue']]));
+    controller.setSpaceNames(new Map([[3, BOARD_SPACES[3].name]]));
     return controller;
   });
   const reconcile = () => Promise.all(controllers.map(controller => controller.reconcile()));
@@ -208,7 +210,7 @@ test('the payer, owner and observer each receive one rent notice after a newer c
   for (const controller of controllers) {
     const rents = controller.state.getState().activity.filter(event => event.kind === 'rent');
     assert.deepEqual(rents.map(event => [event.id, event.title, event.silent]),
-      [['event-3', 'Alice paid $4 rent to Bob for Baltic Avenue.', false]]);
+      [['event-3', 'Alice paid $4 rent to Bob for Oakwood Village.', false]]);
   }
   assert.equal(committedActivity(match, rows, activityLabels, true).find(event => event.kind === 'rent')?.silent, true);
 });

@@ -3,6 +3,8 @@ import { useFrame } from '@react-three/fiber';
 import { AnimatedToken, type TokenEffectGeometry } from './AnimatedToken';
 import { RoyalToken } from './RoyalToken';
 import { ArcadePropertyLots } from './ArcadePropertyLots';
+import { districtRoofColor } from './royalDistricts';
+import type { District } from '../../data/boardData';
 import { useMotionPreferences } from '../../presentation/useMotionPreferences';
 import { usePresentationEvents } from '../../presentation/PresentationProvider';
 import type { PresentationEvent } from '../../presentation/effectEvents';
@@ -335,11 +337,11 @@ function ClassicBuildings({ reduced }: { reduced: boolean }) {
 
   return (
     <>
-      {/* 3D Green Houses & Red Hotels on Color Strips */}
       {BOARD_SPACES.map((space) => {
         const prop = properties[space.id];
         if (!prop || prop.houses <= 0) return null;
         const tf = getSpaceTransform(space.id);
+        const roof = districtRoofColor(space.colorGroup as District);
         const construction = events.find(event => event.kind === 'build' && event.spaceId === space.id &&
           event.buildingCount === prop.houses && (event.amount ?? 0) > 0 && events.some(receipt =>
             receipt.spaceId === space.id && receipt.createdAt === event.createdAt && receipt.cash?.category === 'construction'));
@@ -352,11 +354,10 @@ function ClassicBuildings({ reduced }: { reduced: boolean }) {
             rotation={[0, tf.rotationY, 0]}
           >
             {prop.houses === 5 ? (
-              /* Red 3D Hotel */
               <PopInGroup reduced={reduced} event={construction} position={[0, 0.19, -tf.depth / 2 + 0.34]}>
                 <mesh castShadow receiveShadow>
                   <boxGeometry args={[0.58, 0.38, 0.42]} />
-                  <meshPhysicalMaterial color="#a92337" metalness={0.35} roughness={0.24} clearcoat={0.9} />
+                  <meshPhysicalMaterial color="#f1dbb8" metalness={0.1} roughness={0.46} clearcoat={0.4} />
                 </mesh>
                 <mesh position={[0, -0.065, 0.214]}>
                   <boxGeometry args={[0.18, 0.23, 0.025]} />
@@ -373,11 +374,13 @@ function ClassicBuildings({ reduced }: { reduced: boolean }) {
                 </mesh>
                 <mesh position={[0, 0.325, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
                   <coneGeometry args={[0.42, 0.2, 4]} />
-                  <meshPhysicalMaterial color="#5b1c2a" metalness={0.32} roughness={0.28} />
+                  <meshPhysicalMaterial color={roof} metalness={0.26} roughness={0.37} />
+                </mesh>
+                <mesh position={[0, .43, 0]} rotation={[0, Math.PI / 4, 0]}>
+                  <octahedronGeometry args={[.069]} /><meshStandardMaterial color="#efc16c" />
                 </mesh>
               </PopInGroup>
             ) : (
-              /* 1 to 4 Green 3D Houses */
               Array.from({ length: prop.houses }).map((_, hIdx) => {
                 const spacing = 0.38;
                 const startX = -((prop.houses - 1) * spacing) / 2;
@@ -398,7 +401,7 @@ function ClassicBuildings({ reduced }: { reduced: boolean }) {
                     <BuildingWindows {...windows.house} matrices={HOUSE_WINDOWS} />
                     <mesh position={[0, 0.19, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
                       <coneGeometry args={[0.23, 0.2, 4]} />
-                      <meshPhysicalMaterial color="#176b4a" metalness={0.28} roughness={0.3} clearcoat={0.75} />
+                      <meshPhysicalMaterial color={roof} metalness={0.22} roughness={0.42} clearcoat={0.4} />
                     </mesh>
                     <mesh position={[0, 0.085, 0.16]}>
                       <boxGeometry args={[0.31, 0.035, 0.025]} />

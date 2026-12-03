@@ -16,7 +16,7 @@ const readPublic = (path: string) => readFileSync(new URL(`../public/${path}`, i
 const sha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 const manifest = JSON.parse(readPublic('assets/models/arcade-properties/manifest.json').toString());
 
-test('the four rendered models use distinct geometry, a shared atlas and a tintable ownership pennant', () => {
+test('the archived Arcade GLBs use distinct geometry, a shared atlas and a tintable ownership pennant', () => {
   const atlasHashes = new Set<string>();
   const dimensions: number[] = [];
   for (const [level, stage] of ARCADE_PROPERTY_STAGES.entries()) {
@@ -51,7 +51,7 @@ test('the four rendered models use distinct geometry, a shared atlas and a tinta
   assert.ok(dimensions.every((height, i) => i === 0 || height > dimensions[i - 1] + .1));
 });
 
-test('every street keeps the actual miniature footprint inside its own inward tile strip', () => {
+test('every street keeps the original miniature footprint inside its own inward tile strip', () => {
   const orientations = new Set<number>();
   for (const space of BOARD_SPACES.filter(tile => tile.type === 'property')) {
     const tile = getSpaceTransform(space.id);

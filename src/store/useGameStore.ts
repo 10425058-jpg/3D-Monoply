@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { createGameRules, type GameData, type GameStore } from '../../backend/src/game/core/store/gameRules';
+import { currentBoardActivity, currentBoardCopy } from '../game/boardHistory';
 import { matchModeIds } from '../../backend/src/matchConfig';
 
 const storage = {
@@ -18,7 +19,12 @@ function restoreMatch(): GameData | undefined {
     const state = JSON.parse(saved) as GameData;
     if (state.gameId > 0 && state.matchClock && matchModeIds.includes(state.matchClock.mode) &&
       Array.isArray(state.players) && state.players.length >= 2 && state.properties && !animationPhases.has(state.turnPhase)) {
-      return state;
+      const names = state.players.map(player => player.name);
+      return { ...state, activity: state.activity?.map(currentBoardActivity) ?? [],
+        logs: state.logs.map(log => ({ ...log, message: currentBoardCopy(log.message, names),
+          transfers: log.transfers?.map(transfer => ({ ...transfer, reason: currentBoardCopy(transfer.reason, names) })),
+        })),
+      };
     }
   } catch { /* A new Solo game is still available if browser storage is unavailable. */ }
 }

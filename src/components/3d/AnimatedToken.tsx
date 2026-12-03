@@ -254,6 +254,20 @@ export function AnimatedToken({ player, index, reduced, visible, trails, elimina
         <meshPhysicalMaterial color={player.color} emissive={player.color} emissiveIntensity={.08}
           metalness={.12} roughness={.38} clearcoat={.3} side={THREE.DoubleSide} />
       </mesh>
+      {player.inJail && <group name="dungeon-lock" position={[0, .087, .34]}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} raycast={NO_RAYCAST}>
+          <circleGeometry args={[.126, 12]} />
+          <meshBasicMaterial color="#33244e" />
+        </mesh>
+        <mesh position={[0, .018, -.033]} rotation={[-Math.PI / 2, 0, 0]} raycast={NO_RAYCAST}>
+          <torusGeometry args={[.043, .011, 5, 12]} />
+          <meshBasicMaterial color="#ffdb85" toneMapped={false} />
+        </mesh>
+        <mesh position={[0, .024, .023]} raycast={NO_RAYCAST}>
+          <boxGeometry args={[.116, .019, .082]} />
+          <meshBasicMaterial color="#ffdb85" toneMapped={false} />
+        </mesh>
+      </group>}
     </group>
     <mesh ref={ripple} geometry={geometry.ripple} name={`token-ripple-${player.id}`} visible={false}
       rotation={[-Math.PI / 2, 0, 0]} raycast={NO_RAYCAST}>

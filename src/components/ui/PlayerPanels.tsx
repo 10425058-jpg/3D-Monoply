@@ -1,3 +1,4 @@
+import { PARDON_CARD_TITLE } from '../../data/cardsData';
 import React from 'react';
 import { Player, PropertyData, GROUP_COLORS } from './types';
 
@@ -206,7 +207,7 @@ export const PlayerPanels: React.FC<PlayerPanelsProps> = ({
                 {player.getOutOfJailCards ? (
                   <span
                     className="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30 shrink-0"
-                    title="Get Out of Jail Free Cards"
+                    title={PARDON_CARD_TITLE + ' cards'}
                   >
                     🗝️ ×{player.getOutOfJailCards}
                   </span>

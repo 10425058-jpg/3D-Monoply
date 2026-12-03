@@ -2,6 +2,7 @@ import React from 'react';
 import { Coins, Droplets, Flag, Gavel, Handshake, Scale, ShieldCheck, TrainFront, Vault, Zap, ArrowRight } from 'lucide-react';
 import { BOARD_SPACES } from '../../data/boardData';
 import { unmortgageCost } from '../../game/soloRules';
+import { currentBoardCopy } from '../../game/boardHistory';
 import { ARCADE_STAGES, arcadeLevel, arcadeSellRefund } from '../../game/arcadeRules';
 import type { GameStore } from '../../../backend/src/game/core/store/gameRules';
 import type { BoardSpace, Player } from '../../types/game';
@@ -144,7 +145,7 @@ export function debtDecision(game: Pick<GameStore, 'pendingDebt' | 'players' | '
     </>}>
     {rentSpace ? <RentSummary debt={debt} payer={payer} owner={creditor} space={rentSpace} arcade={game.ruleset === 'arcade'} /> :
     <RoyalNotice tone={shortfall > 0 ? 'ruby' : 'emerald'}>
-      {debt.reason} · Pay {creditor?.name ?? 'the Bank'}. Cash available <strong>{money(payer.money)}</strong>.
+      {currentBoardCopy(debt.reason)} · Pay {creditor?.name ?? 'the Bank'}. Cash available <strong>{money(payer.money)}</strong>.
     </RoyalNotice>}
     {rentSpace && shortfall > 0 && <RoyalNotice tone="ruby">Raise {money(shortfall)} to pay rent.</RoyalNotice>}
     {!rentSpace && <p>{payer.isAI ? 'The AI is raising funds using the same legal actions.' : game.ruleset === 'arcade' ?

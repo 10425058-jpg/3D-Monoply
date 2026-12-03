@@ -1,63 +1,56 @@
-import { DeckCard } from '../types/game';
+import type { DeckCard } from '../types/game';
+import { BOARD_SPACES, DECK_NAMES } from './boardData';
+
+const gateway = BOARD_SPACES[0].name;
+const dungeon = BOARD_SPACES[10].name;
+export const PARDON_CARD_TITLE = 'Royal Pardon';
+
+function advanceCard(id: string, deck: DeckCard['deck'], targetSpaceId: number, salary: 'land' | 'pass' | 'none'): DeckCard {
+  const name = BOARD_SPACES[targetSpaceId].name;
+  const title = 'Advance to ' + name;
+  const destination = salary === 'land' ? name + ' (GO)' : name;
+  const reward = salary === 'land' ? ' Collect $200.' :
+    salary === 'pass' ? ' If you pass ' + gateway + ' (GO), collect $200.' : '';
+  return { id, deck, title, description: 'Advance to ' + destination + '.' + reward, actionType: 'move_to', targetSpaceId };
+}
 
 export const CHANCE_CARDS: DeckCard[] = [
-  {
-    id: 'ch_1',
-    deck: 'chance',
-    title: 'Advance to GO',
-    description: 'Advance to GO. (Collect $200)',
-    actionType: 'move_to',
-    targetSpaceId: 0,
-  },
-  {
-    id: 'ch_2',
-    deck: 'chance',
-    title: 'Advance to Illinois Ave.',
-    description: 'Advance to Illinois Avenue. If you pass GO, collect $200.',
-    actionType: 'move_to',
-    targetSpaceId: 24,
-  },
-  {
-    id: 'ch_3',
-    deck: 'chance',
-    title: 'Advance to St. Charles Place',
-    description: 'Advance to St. Charles Place. If you pass GO, collect $200.',
-    actionType: 'move_to',
-    targetSpaceId: 11,
-  },
+  advanceCard('ch_1', 'chance', 0, 'land'),
+  advanceCard('ch_2', 'chance', 24, 'pass'),
+  advanceCard('ch_3', 'chance', 11, 'pass'),
   {
     id: 'ch_4',
     deck: 'chance',
-    title: 'Advance to Nearest Utility',
-    description: 'Advance to the nearest Utility. If unowned, you may buy it from the Bank. If another player owns it and it is not mortgaged, pay 10 times the total of the same two dice used to land on Chance. Do not roll again.',
+    title: 'The Crystal Circuit',
+    description: `Advance to the nearest utility. If unowned, you may buy it from the Bank. If another player owns it and it is not mortgaged, pay 10 times the total of the same two dice used to land on ${DECK_NAMES.chance}. Do not roll again.`,
     actionType: 'nearest_utility',
   },
   {
     id: 'ch_5',
     deck: 'chance',
-    title: 'Advance to Nearest Railroad',
-    description: 'Advance token to the nearest Railroad and pay owner rental due.',
+    title: 'Royal Transport Detour',
+    description: 'Advance to the nearest royal transport hub (railroad). Pay the owner any rent due.',
     actionType: 'nearest_railroad',
   },
   {
     id: 'ch_6',
     deck: 'chance',
-    title: 'Bank Pays Dividend',
-    description: 'Bank pays you a dividend of $50.',
+    title: 'Treasury Dividend',
+    description: 'The Bank issues a royal dividend. Collect $50.',
     actionType: 'collect',
     amount: 50,
   },
   {
     id: 'ch_7',
     deck: 'chance',
-    title: 'Get Out of Jail Free',
-    description: 'This card may be kept until needed or used to exit Jail.',
+    title: PARDON_CARD_TITLE,
+    description: `Keep this card until you use it to leave the ${dungeon} (Jail).`,
     actionType: 'get_out_of_jail',
   },
   {
     id: 'ch_8',
     deck: 'chance',
-    title: 'Go Back 3 Spaces',
+    title: 'Turn Back at the Crossroads',
     description: 'Move your token back 3 spaces.',
     actionType: 'move_relative',
     steps: -3,
@@ -65,15 +58,15 @@ export const CHANCE_CARDS: DeckCard[] = [
   {
     id: 'ch_9',
     deck: 'chance',
-    title: 'Go to Jail',
-    description: 'Go directly to Jail. Do not pass GO, do not collect $200.',
+    title: 'Royal Summons',
+    description: `Go directly to the ${dungeon} (Jail). Skip the ${gateway} (GO) and forfeit the $200 salary.`,
     actionType: 'go_to_jail',
   },
   {
     id: 'ch_10',
     deck: 'chance',
-    title: 'General Property Repairs',
-    description: 'Make general repairs on all your property: For each house pay $25, for each hotel $100.',
+    title: 'Restoration Decree',
+    description: 'Repair your properties. Pay $25 per house and $100 per hotel you own.',
     actionType: 'repairs',
     perHouse: 25,
     perHotel: 100,
@@ -81,161 +74,140 @@ export const CHANCE_CARDS: DeckCard[] = [
   {
     id: 'ch_11',
     deck: 'chance',
-    title: 'Speeding Fine',
-    description: 'Pay speeding fine of $15.',
+    title: 'Carriage Speed Fine',
+    description: 'The royal watch fines your carriage for speeding. Pay $15.',
     actionType: 'pay',
     amount: 15,
   },
-  {
-    id: 'ch_12',
-    deck: 'chance',
-    title: 'Trip to Reading Railroad',
-    description: 'Take a trip to Reading Railroad. If you pass GO, collect $200.',
-    actionType: 'move_to',
-    targetSpaceId: 5,
-  },
-  {
-    id: 'ch_13',
-    deck: 'chance',
-    title: 'Walk on the Boardwalk',
-    description: 'Advance token to Boardwalk.',
-    actionType: 'move_to',
-    targetSpaceId: 39,
-  },
+  advanceCard('ch_12', 'chance', 5, 'pass'),
+  advanceCard('ch_13', 'chance', 39, 'none'),
   {
     id: 'ch_14',
     deck: 'chance',
-    title: 'Chairman of the Board',
-    description: 'You have been elected Chairman of the Board. Pay each player $50.',
+    title: 'Keeper of the Royal Council',
+    description: 'The council names you its keeper. Pay each other player $50.',
     actionType: 'pay_each_player',
     amount: 50,
   },
   {
     id: 'ch_15',
     deck: 'chance',
-    title: 'Building Loan Matures',
-    description: 'Your building loan matures. Collect $150.',
+    title: 'Guild Loan Matures',
+    description: 'Your building loan from the guild matures. Collect $150.',
     actionType: 'collect',
     amount: 150,
   },
   {
     id: 'ch_16',
     deck: 'chance',
-    title: 'Crossword Competition',
-    description: 'You have won a crossword competition. Collect $100.',
+    title: 'Academy Riddle Prize',
+    description: 'You win the academy’s riddle contest. Collect $100.',
     actionType: 'collect',
     amount: 100,
   },
 ];
 
 export const COMMUNITY_CHEST_CARDS: DeckCard[] = [
-  {
-    id: 'cc_1',
-    deck: 'chest',
-    title: 'Advance to GO',
-    description: 'Advance to GO. (Collect $200)',
-    actionType: 'move_to',
-    targetSpaceId: 0,
-  },
+  advanceCard('cc_1', 'chest', 0, 'land'),
   {
     id: 'cc_2',
     deck: 'chest',
-    title: 'Bank Error in Your Favor',
-    description: 'Bank error in your favor. Collect $200.',
+    title: 'Treasury Ledger Correction',
+    description: 'The Bank corrects a ledger error in your favor. Collect $200.',
     actionType: 'collect',
     amount: 200,
   },
   {
     id: 'cc_3',
     deck: 'chest',
-    title: 'Doctor’s Fee',
-    description: 'Doctor’s fees. Pay $50.',
+    title: 'Court Healer’s Fee',
+    description: 'The court healer sends a bill. Pay $50.',
     actionType: 'pay',
     amount: 50,
   },
   {
     id: 'cc_4',
     deck: 'chest',
-    title: 'Sale of Stock',
-    description: 'From sale of stock you get $50.',
+    title: 'Guild Share Sale',
+    description: 'Collect $50 from selling your shares in a guild.',
     actionType: 'collect',
     amount: 50,
   },
   {
     id: 'cc_5',
     deck: 'chest',
-    title: 'Get Out of Jail Free',
-    description: 'This card may be kept until needed or used to exit Jail.',
+    title: PARDON_CARD_TITLE,
+    description: `Keep this card until you use it to leave the ${dungeon} (Jail).`,
     actionType: 'get_out_of_jail',
   },
   {
     id: 'cc_6',
     deck: 'chest',
-    title: 'Go to Jail',
-    description: 'Go directly to Jail. Do not pass GO, do not collect $200.',
+    title: 'Royal Summons',
+    description: `Go directly to the ${dungeon} (Jail). Skip the ${gateway} (GO) and forfeit the $200 salary.`,
     actionType: 'go_to_jail',
   },
   {
     id: 'cc_7',
     deck: 'chest',
-    title: 'Holiday Fund Matures',
-    description: 'Holiday Fund matures. Receive $100.',
+    title: 'Festival Savings Mature',
+    description: 'Your festival savings mature. Collect $100.',
     actionType: 'collect',
     amount: 100,
   },
   {
     id: 'cc_8',
     deck: 'chest',
-    title: 'Income Tax Refund',
-    description: 'Income tax refund. Collect $20.',
+    title: 'Royal Tribute Refund',
+    description: 'The treasury refunds part of your tribute. Collect $20.',
     actionType: 'collect',
     amount: 20,
   },
   {
     id: 'cc_9',
     deck: 'chest',
-    title: 'It Is Your Birthday',
-    description: 'It is your birthday. Collect $10 from every player.',
+    title: 'Royal Birthday',
+    description: 'The kingdom celebrates your birthday. Collect $10 from each other player.',
     actionType: 'collect_from_each_player',
     amount: 10,
   },
   {
     id: 'cc_10',
     deck: 'chest',
-    title: 'Life Insurance Matures',
-    description: 'Life insurance matures. Collect $100.',
+    title: 'Royal Assurance Matures',
+    description: 'Your assurance policy matures. Collect $100.',
     actionType: 'collect',
     amount: 100,
   },
   {
     id: 'cc_11',
     deck: 'chest',
-    title: 'Hospital Fees',
-    description: 'Pay hospital fees of $100.',
+    title: 'Infirmary Fees',
+    description: 'Pay $100 to the royal infirmary.',
     actionType: 'pay',
     amount: 100,
   },
   {
     id: 'cc_12',
     deck: 'chest',
-    title: 'School Fees',
-    description: 'Pay school fees of $50.',
+    title: 'Academy Tuition',
+    description: 'Pay the academy $50 in tuition.',
     actionType: 'pay',
     amount: 50,
   },
   {
     id: 'cc_13',
     deck: 'chest',
-    title: 'Consultancy Fee',
-    description: 'Receive $25 consultancy fee.',
+    title: 'Council Adviser’s Fee',
+    description: 'The royal council pays you $25 for your advice.',
     actionType: 'collect',
     amount: 25,
   },
   {
     id: 'cc_14',
     deck: 'chest',
-    title: 'Street Repairs Assessment',
-    description: 'You are assessed for street repairs: Pay $40 per house and $115 per hotel you own.',
+    title: 'Promenade Repairs',
+    description: 'Pay $40 per house and $115 per hotel you own for promenade repairs.',
     actionType: 'repairs',
     perHouse: 40,
     perHotel: 115,
@@ -243,17 +215,30 @@ export const COMMUNITY_CHEST_CARDS: DeckCard[] = [
   {
     id: 'cc_15',
     deck: 'chest',
-    title: 'Beauty Contest Prize',
-    description: 'You have won second prize in a beauty contest. Collect $10.',
+    title: 'Second Place at the Royal Pageant',
+    description: 'The royal pageant awards you second prize. Collect $10.',
     actionType: 'collect',
     amount: 10,
   },
   {
     id: 'cc_16',
     deck: 'chest',
-    title: 'Inheritance',
-    description: 'You inherit $100.',
+    title: 'Noble Inheritance',
+    description: 'Collect your inheritance of $100.',
     actionType: 'collect',
     amount: 100,
   },
 ];
+
+const cardsById = new Map([...CHANCE_CARDS, ...COMMUNITY_CHEST_CARDS].map(card => [card.id, card]));
+
+export function getBoardCard(id: string) {
+  return cardsById.get(id);
+}
+
+/** Saved decks and pending draws may still carry older copy. Keep their action data. */
+export function withCurrentCardText(card: DeckCard): DeckCard {
+  const current = getBoardCard(card.id);
+  if (!current || (card.title === current.title && card.description === current.description)) return card;
+  return { ...card, title: current.title, description: current.description };
+}

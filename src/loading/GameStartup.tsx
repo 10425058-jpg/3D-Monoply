@@ -9,7 +9,7 @@ export type FrameStage = 'warmup' | 'frame' | 'ready' | 'error';
 export type SceneFrameAttempt = { id: string; report: (stage: FrameStage) => void };
 const COMPLETE_ASSETS: SceneAsset[] = [];
 
-export function useGameStartup(gameKey: string, quality: GraphicsQuality, { players, properties, ruleset }: SceneAssetState) {
+export function useGameStartup(gameKey: string, quality: GraphicsQuality, { players }: SceneAssetState) {
   const [attempt, setAttempt] = useState(0);
   const [readyKey, setReadyKey] = useState('');
   const [revealedKey, setRevealedKey] = useState('');
@@ -19,8 +19,8 @@ export function useGameStartup(gameKey: string, quality: GraphicsQuality, { play
   const { visible } = useMotionPreferences();
   const id = `${gameKey}/${quality}/${attempt}`;
   const ready = readyKey === gameKey;
-  const assets = useMemo(() => ready ? COMPLETE_ASSETS : requiredSceneAssets(quality, { players, properties, ruleset }),
-    [ready, quality, players, properties, ruleset]);
+  const assets = useMemo(() => ready ? COMPLETE_ASSETS : requiredSceneAssets(quality, { players }),
+    [ready, quality, players]);
   const { pending, failed } = useSceneAssetStatus(assets);
   const stage = frame?.id === id ? frame.stage : undefined;
   const needsConsent = failed.some(asset => !acceptedFailures.has(asset.url));

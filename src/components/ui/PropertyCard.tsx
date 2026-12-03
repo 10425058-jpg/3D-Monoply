@@ -2,25 +2,25 @@ import React, { useId } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { X, Crown, TrainFront, Zap, Droplets, Castle } from 'lucide-react';
 import type { BoardSpace } from '../../types/game';
+import { boardSpaceSubtitle } from '../../data/boardData';
+import { BOARD_EMBLEMS, tileEnamel } from '../../data/boardHeraldry';
 import { sounds } from '../../utils/audio';
 
 const money = (value: number) => `$${value.toLocaleString('en-US')}`;
 
-/** Original vector vignette; the art is decorative and never supplies game values. */
 function PropertyArtwork({ space }: { space: BoardSpace }) {
   const id = useId().replace(/:/g, '');
-  return <svg className="deed-artwork" viewBox="0 0 320 110" role="img" aria-label={`${space.type === 'railroad' ? 'Royal station' : space.type === 'utility' ? 'City utility' : 'Miniature townhouse'} illustration`}>
-    <defs><linearGradient id={id} x2="0" y2="1"><stop stopColor="#71609c" /><stop offset="1" stopColor="#d7bdd8" /></linearGradient></defs>
-    <rect width="320" height="110" fill={`url(#${id})`} /><circle cx="263" cy="23" r="15" fill="#ffe9b5" />
-    <path d="M0 83 Q55 50 110 78 T230 70 T320 80 V110 H0Z" fill="#5d8069" />
-    <path d="M70 110L140 75H175L235 110" fill="#d7c6a9" />
-    <g fill="#eee0bf" stroke="#a87c45" strokeWidth="1.5"><path d="M117 83V43L157 19L200 43V83Z" /><path d="M100 84V49L117 36L133 49V84Z" /><path d="M189 84V49L206 36L222 49V84Z" /></g>
-    <g fill={space.type === 'property' ? space.colorHex : '#365991'} stroke="#e6ba69" strokeWidth="2"><path d="M108 44L157 12L209 44Z" /><path d="M94 49L117 27L140 49Z" /><path d="M183 49L206 27L229 49Z" /></g>
-    <g fill="#ffdb82" stroke="#9c714c" strokeWidth="2"><path d="M146 84V65Q157 49 168 65V84Z" /><rect x="124" y="54" width="10" height="15" rx="5" /><rect x="181" y="54" width="10" height="15" rx="5" /></g>
-    <g stroke="#76533f" strokeWidth="3"><path d="M49 96V66M270 95V63" /></g>
-    <g fill="#eda7ce"><circle cx="49" cy="60" r="19" /><circle cx="35" cy="65" r="13" /><circle cx="272" cy="58" r="20" /><circle cx="289" cy="66" r="12" /></g>
-    {space.type === 'railroad' && <g transform="translate(198 66)"><path d="M-24 31H84M-24 37H84" stroke="#dfc8a1" strokeWidth="3" /><path d="M0 21V2H28V21M28 9H56V22H-7V15H0" fill="#253e63" stroke="#eac46f" strokeWidth="2" /><path d="M44 9V-2H51V9" fill="#332c46" /><circle cx="7" cy="25" r="6" fill="#2b223a" /><circle cx="40" cy="25" r="6" fill="#2b223a" /><circle cx="57" cy="13" r="5" fill="#ffdc82" /></g>}
-    {space.type === 'utility' && <g transform="translate(242 76)" stroke="#ffe9a8" strokeWidth="2" fill="#3c6c97"><circle r="18" />{space.id === 12 ? <path d="M3-12L-7 2H1L-3 12L9-3H2Z" fill="#ffe193" /> : <path d="M0-12Q-17 6 0 12Q17 6 0-12Z" fill="#90dbea" />}</g>}
+  const color = tileEnamel(space);
+  return <svg className="deed-artwork" viewBox="0 0 320 110" aria-hidden="true">
+    <defs><linearGradient id={id} x2="0" y2="1"><stop stopColor="#fff3df" /><stop offset="1" stopColor="#e9d4b4" /></linearGradient></defs>
+    <rect width="320" height="110" fill={'url(#' + id + ')'} />
+    <path d="M12 19L21 9H299L308 19V91L299 101H21L12 91Z" fill="none" stroke="#b78b45" />
+    <path d="M20 25L29 17H291L300 25V85L291 93H29L20 85Z" fill="none" stroke="#d2ae72" />
+    <path d="M20 55H117M203 55H300M44 44L55 55L44 66L33 55ZM276 44L287 55L276 66L265 55Z" fill="none" stroke={color} />
+    <circle cx="160" cy="55" r="37" fill={color} stroke="#a97739" strokeWidth="2" />
+    <circle cx="160" cy="55" r="31" fill="none" stroke="#f9dfad" strokeOpacity=".7" />
+    <path d={BOARD_EMBLEMS[space.id]} transform="translate(160 55)" fill="none" stroke="#fff0ca"
+      strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" />
   </svg>;
 }
 
@@ -37,16 +37,16 @@ export function PropertyCard({ space, owner, facts, rentRows, rentNote, mortgage
   children?: React.ReactNode;
 }) {
   const reduced = useReducedMotion();
-  const group = space.colorGroup === 'none' ? space.type.replace(/_/g, ' ') :
-    space.colorGroup === 'railroad' ? 'Railroad' : space.colorGroup === 'utility' ? 'Utility' : `${space.colorGroup.replace(/_/g, ' ')} group`;
+  const group = boardSpaceSubtitle(space);
+  const kind = space.price === undefined ? 'Board space' : 'Title deed';
   const Icon = space.type === 'railroad' ? TrainFront : space.type === 'utility' ? (space.id === 12 ? Zap : Droplets) : Castle;
-  return <motion.section className="fantasy-deed" aria-label={`${space.name} title deed`}
-    style={{ '--property-color': space.colorHex } as React.CSSProperties}
+  return <motion.section className="fantasy-deed" aria-label={space.name + ' ' + kind.toLowerCase()}
+    style={{ '--property-color': tileEnamel(space) } as React.CSSProperties}
     initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : 8 }}
     transition={{ duration: reduced ? 0 : 0.18 }} onKeyDown={event => { if (event.key === 'Escape') onClose(); }}>
     <div className="deed-crown" aria-hidden="true"><Crown size={21} /></div>
     <button className="deed-close royal-icon" aria-label="Close property card" onClick={() => { sounds.playClick(); onClose(); }}><X size={20} /></button>
-    <header className="deed-header"><span>Title deed</span><h2>{space.name}</h2></header>
+    <header className="deed-header"><span>{kind}</span><h2>{space.name}</h2></header>
     <div className="deed-scroll">
       <div className="deed-group"><i />{group}</div>
       <div className="deed-illustration"><PropertyArtwork space={space} /></div>

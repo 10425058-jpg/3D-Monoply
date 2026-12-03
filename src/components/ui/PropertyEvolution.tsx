@@ -4,6 +4,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronRight, Coins, Crown, Hammer, MapPin, X } from 'lucide-react';
 import { ARCADE_STAGES, arcadeLevel, arcadeNextLevel, arcadeRent, arcadeUpgradeCost } from '../../game/arcadeRules';
 import type { ArcadeLevel, BoardSpace, Player, PropertyState } from '../../types/game';
+import { boardSpaceSubtitle } from '../../data/boardData';
+import { tileEnamel } from '../../data/boardHeraldry';
 import './property-evolution.css';
 
 const stages = [0, 1, 2, 3] as const;
@@ -20,14 +22,14 @@ export function PropertyEvolution({ space, state, owner, onClose, status, rent, 
   const next = arcadeNextLevel(level);
   const cost = next === undefined ? 0 : arcadeUpgradeCost(space, next);
   const reduced = useReducedMotion();
-  return <motion.section className="fantasy-deed property-evolution" aria-label={`Property Evolution for ${space.name}`} style={{ '--property-color': space.colorHex } as React.CSSProperties}
+  return <motion.section className="fantasy-deed property-evolution" aria-label={`Property Evolution for ${space.name}`} style={{ '--property-color': tileEnamel(space) } as React.CSSProperties}
     initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : 8 }}
     transition={{ duration: reduced ? 0 : .18 }} onKeyDown={event => { if (event.key === 'Escape') onClose(); }}>
     <span className="deed-crown" aria-hidden="true"><Crown size={21} /></span>
     <button type="button" className="deed-close royal-icon" aria-label="Close property evolution" onClick={onClose}><X size={20} /></button>
     <header className="deed-header evolution-header">
-      <h2>Property Evolution</h2>
-      <div><span><MapPin size={17} aria-hidden="true" />{space.name}</span><strong>{owner ? stageLabel(level) : 'Unowned'}</strong></div>
+      <h2>{space.name}</h2>
+      <div><span><MapPin size={17} aria-hidden="true" />{boardSpaceSubtitle(space)}</span><strong>{owner ? stageLabel(level) : 'Unowned'}</strong></div>
     </header>
     <div className="deed-scroll evolution-scroll">
       <ol className="evolution-stages">
@@ -36,7 +38,7 @@ export function PropertyEvolution({ space, state, owner, onClose, status, rent, 
           const current = !!owner && stage === level;
           return <li key={stage} aria-current={current ? 'step' : undefined} data-stage={entry.name.toLowerCase()}>
             {i > 0 && <ChevronRight className="evolution-arrow" size={16} aria-hidden="true" />}
-            <img src={`${import.meta.env.BASE_URL}assets/models/arcade-properties/${entry.name.toLowerCase()}.png`} alt="" width={320} height={280} />
+            <img src={`${import.meta.env.BASE_URL}assets/royal-developments/${space.colorGroup}-${stage}.webp`} alt="" width={320} height={280} />
             <div className="evolution-stage-name"><small>Level {stage}</small><strong>{entry.name}</strong></div>
             <p>{entry.description}</p>
             <span className="evolution-stage-rent">{money(arcadeRent(space, stage))} rent</span>

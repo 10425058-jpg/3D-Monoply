@@ -1,3 +1,4 @@
+import { BOARD_SPACES } from '../data/boardData';
 import type { CashTransfer } from '../types/game';
 import type { CommittedEvent, PresentationLabels } from './committedPresentation';
 import type { EventPayloads } from './types';
@@ -64,9 +65,10 @@ export function committedLedger(events: readonly CommittedEvent[], labels: Prese
         }
         continue;
       }
+      const taxSpace = positions.get(playerId);
       const kinds = {
-        GO_SALARY: { category: 'salary', reason: 'GO salary', spaceId: 0 },
-        TAX: { category: 'tax', reason: 'Tax', spaceId: positions.get(playerId) },
+        GO_SALARY: { category: 'salary', reason: BOARD_SPACES[0].name + ' salary', spaceId: 0 },
+        TAX: { category: 'tax', reason: taxSpace === undefined ? 'Tax' : labels.spaceName(taxSpace), spaceId: taxSpace },
         JAIL_BAIL: { category: 'jail', reason: 'Jail bail', spaceId: 10 },
         CARD: { category: 'card', reason: cardLabel ?? 'Card payment' },
       } as const;
