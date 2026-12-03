@@ -20,6 +20,8 @@ const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH
 const observations = new Map(); const errors = []; const results = [];
 const allowPreloads = { allowScenePreloads: true };
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+// Hosted SwiftShader can take over two minutes to render after a cold reconnect.
+const sceneTimeoutMs = process.env.CI ? 180000 : 30000;
 async function until(fn, message, timeout = 30000) {
   const end = Date.now() + timeout;
   while (Date.now() < end) { if (await fn()) return; await pause(150); }
@@ -81,13 +83,10 @@ async function register(page, label) {
 }
 async function matchReady(page) {
   await page.bringToFront();
-  // GitHub's software WebGL renderer can take substantially longer to mount
-  // the real Three.js scene after a page reload. Keep the full 3D assertion;
-  // never bypass it just because the React HUD already says "Connected".
-  const timeout = process.env.CI ? 120000 : 30000;
-  await page.waitForSelector('.online-match:not([inert])', { timeout });
-  await page.waitForSelector('.online-connection[data-connected="true"]', { timeout });
+  const timeout = sceneTimeoutMs;
   try {
+    await page.waitForSelector('.online-match:not([inert])', { timeout });
+    await page.waitForSelector('.online-connection[data-connected="true"]', { timeout });
     await page.waitForFunction(() => !!window.__graphicsAudit?.game()?.players.length, { timeout });
     await page.waitForFunction(() => window.__phase2Environment?.ready, { timeout });
   } catch (error) {
@@ -99,6 +98,8 @@ async function matchReady(page) {
       canvasCount: document.querySelectorAll('canvas').length,
       connection: document.querySelector('.online-connection')?.textContent,
       renderState: document.querySelector('.online-match')?.getAttribute('class'),
+      loadingPhase: document.querySelector('.kingdom-loading')?.getAttribute('data-phase'),
+      loadingStatus: document.querySelector('.kingdom-loading-status')?.textContent,
     })).catch(() => ({ browser: 'unresponsive' }));
     throw new Error('3D renderer did not initialize in time: ' + JSON.stringify(diagnostics) + '; ' + error);
   }
@@ -293,9 +294,14 @@ try {
   await click(b, 'Forfeit'); await click(b, 'Forfeit');
   await until(() => observations.get(a).match?.status === 'FINISHED' && observations.get(b).match?.status === 'FINISHED', 'server declares a common result');
   const standings = 'dialog[open] [aria-label="Final standings"]';
+  await a.bringToFront();
   await a.waitForSelector(standings); await shot(a, '07-results');
-  await a.reload({ waitUntil: 'domcontentloaded' }); await a.waitForSelector(standings);
+  observations.get(a).match = null;
+  await a.reload({ waitUntil: 'domcontentloaded' });
+  await matchReady(a);
+  await a.waitForSelector(standings);
   const hostStandings = await a.$$eval(`${standings} li`, rows => rows.map(row => row.textContent));
+  await b.bringToFront();
   await b.waitForSelector(standings);
   assert.equal(hostStandings.length, 2);
   assert.deepEqual(await b.$$eval(`${standings} li`, rows => rows.map(row => row.textContent)), hostStandings);
@@ -340,7 +346,7 @@ try {
   await rejectedMatch.close(); await a.bringToFront();
   // Seed only the existing Solo RNG: 1 + 2 lands on a purchasable property at space 3.
   await a.goto(`${origin}/?graphicsAudit&soloTest#solo`, { waitUntil: 'domcontentloaded' });
-  await a.waitForSelector('.monopoly-app:not([inert]) button[aria-label="Roll dice"]');
+  await a.waitForSelector('.monopoly-app:not([inert]) button[aria-label="Roll dice"]', { timeout: sceneTimeoutMs });
   await a.evaluate(() => {
     const original = Math.random; let n = 0; Math.random = () => n++ % 2 ? .2 : 0;
     document.querySelector('button[aria-label="Roll dice"]').click(); Math.random = original;
