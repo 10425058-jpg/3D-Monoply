@@ -53,6 +53,8 @@ The backend unit and PostgreSQL integration suites cover dice synchronization, p
 
 The Solo board and rules browser suites exercised rendered dice, tile interaction, purchases, rent, Classic building counts, mortgages, both decks, debt, auctions, Jail, bankruptcy, and restart. A separate authenticated Online check verified a restored nearest-utility card, a property purchase, action replay, and reload. The unit runs passed 148 frontend TypeScript tests, 93 frontend JavaScript tests, and 71 backend tests.
 
+Two authenticated Classic Online clients also completed the opening, trade, committed roll, and turn synchronization flow. The board atlas recovered after WebGL context loss at Low, Balanced, and High. Dice, token movement, and rent settlement passed with the optional 3D font blocked.
+
 ## Performance
 
 The board batches repeated architecture by primitive and material. Cascades share one instanced mesh and a 32 × 64 scrolling texture, with static water under reduced motion. Development models share geometry and materials across districts and levels. Their geometry is built locally, and the panel loads four small WebP previews when opened.
@@ -68,6 +70,8 @@ The paired frame samples use production builds in Chrome at 1440 × 900, Balance
 | Triangles per idle frame | 894,989 | 993,161 |
 
 The median paired FPS change was −9.5%. The idle figures include the full scene, with the surrounding islands, city, skies, and four tokens. The 32 development previews add 180 KiB to the static assets.
+
+The four-stage development gallery used 16 batched model draws and 4,004 triangles at all three quality presets. The browser verified each development level, its tile orientation, and the owner color read back from the pennant instance.
 
 ## Reproduce
 
