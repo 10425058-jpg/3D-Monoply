@@ -159,14 +159,18 @@ try {
     assert.equal(trade.players.find(row => row.userId === receiver.user.id).money, 1525);
     assert.equal(trade.players.reduce((sum, row) => sum + row.money, 0), count * 1500);
 
-    if (mode !== 'quick') {
-      await rival.page.reload({ waitUntil: 'domcontentloaded' });
-      await ready(rival.page, count);
-      assert.deepEqual((await snapshot(rival)).parity.openingRolls, trade.parity.openingRolls);
-    }
-    const committedVersion = trade.stateVersion;
-    await click(active.page, 'Roll dice');
-    const rolled = await until(async () => { const state = await snapshot(); return state.stateVersion > committedVersion && state.dice && state; }, 'gameplay dice');
+    const [rollResponse] = await Promise.all([
+      active.page.waitForResponse(response => response.request().method() === 'POST' &&
+        response.url().endsWith(`/matches/${matchId}/actions/roll-dice`)),
+      click(active.page, 'Roll dice'),
+    ]);
+    assert(rollResponse.ok(), `Manual roll returned HTTP ${rollResponse.status()}`);
+    const { data: receipt } = await rollResponse.json();
+    assert.equal(receipt.stateVersion, trade.stateVersion + 1);
+    const rolled = await until(async () => {
+      const state = await snapshot();
+      return state.stateVersion >= receipt.stateVersion && state.dice && state;
+    }, 'gameplay dice');
     await active.page.waitForFunction(expected => window.__graphicsAudit?.game().players.every(player =>
       player.position === expected.find(row => row.seatOrder === player.id).position), { timeout: 30_000 }, rolled.players);
     const mirrored = await snapshot(rival);
@@ -195,6 +199,12 @@ try {
       await click(active.page, 'Confirm');
       await until(async () => (await snapshot(active)).stateVersion >= rolled.stateVersion + 2, 'manual card committed');
       landing = 'CARD_CONFIRMED';
+    }
+    if (mode !== 'quick') {
+      // Reloading the rival's 3D scene can take longer than the active seat's decision window.
+      await rival.page.reload({ waitUntil: 'domcontentloaded' });
+      await ready(rival.page, count);
+      assert.deepEqual((await snapshot(rival)).parity.openingRolls, trade.parity.openingRolls);
     }
     results.push({ mode, rules, count, viewport: format, manualRolls, seats: originalSeats, order, clock: view.parity.clock,
       tradeBalances: trade.players.map(row => row.money), gameplayDice: rolled.dice.values, landing });
