@@ -90,9 +90,9 @@ jobs:
               for (const name of expected) if (!existing.has(name)) throw Error("Missing table: " + name);
               const rows = await db.$queryRawUnsafe("SELECT conname FROM pg_constraint WHERE contype = '\''c'\''");
               const actual = new Set(rows.map(row => row.conname));
-              const checks = ["rooms_max_players_check", "room_members_seat_order_check", "match_players_position_check", "match_players_money_check", "property_ownerships_houses_check", "property_ownerships_is_mortgaged_check"];
+              const checks = ["rooms_max_players_check", "room_members_seat_order_check", "match_players_position_check", "match_players_money_check", "property_ownerships_houses_check", "rooms_duration_mode_check", "matches_duration_mode_check"];
               for (const name of checks) if (!actual.has(name)) throw Error("Missing CHECK: " + name);
-              console.log("Verified ten application tables and six CHECK constraints");
+              console.log(`Verified ${expected.length} application tables and ${checks.length} CHECK constraints`);
             } finally {
               await db.$disconnect();
             }
@@ -131,6 +131,30 @@ jobs:
       - name: HTTP and Socket.IO integration tests
         run: npm run test:integration
 
+      - name: V15 gameplay integration on a disposable database
+        shell: bash
+        env:
+          POSTGRES_CONTAINER_ID: ${{ job.services.postgres.id }}
+          DATABASE_URL: postgresql://monopoly:change-me@localhost:5432/monopoly_v15_ci?schema=public
+          PORT: '5197'
+          V15_TEST_URL: http://127.0.0.1:5197
+        run: |
+          docker exec "$POSTGRES_CONTAINER_ID" createdb -U monopoly monopoly_v15_ci
+          npx prisma migrate deploy
+          node dist/main > "$RUNNER_TEMP/v15-backend.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS "$V15_TEST_URL/api/v1/health"; then
+              npm run test:v15-integration
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+
       - name: Print server output if failed
         if: failure()
-        run: cat /tmp/backend-ci-server.log || true
+        run: |
+          cat /tmp/backend-ci-server.log || true
+          if [ -f "$RUNNER_TEMP/v15-backend.log" ]; then cat "$RUNNER_TEMP/v15-backend.log"; fi

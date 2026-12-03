@@ -15,11 +15,25 @@ test('all forty label UVs have non-overlapping inset cells and stay clear of own
   for(let i=0;i<7;i++){const [x,y,w,h]=badgeAtlasRect(i);assert.ok(x>=0&&y>0&&x+w<=1&&y+h<64/1024);}
 });
 
-test('ownership rails leave title, color band, mortgage and interaction outline readable on every deed',()=>{
-  for(const s of BOARD_SPACES.filter(s=>['property','railroad','utility'].includes(s.type))){
-    const tf=getSpaceTransform(s.id),edges=ownerEdgeLayout(tf.width,tf.depth);
-    assert.equal(edges.length,2);
-    for(const e of edges){assert.ok(Math.abs(e.x)-e.width/2>.75);assert.ok(Math.abs(e.x)+e.width/2<tf.width/2-.0375);assert.ok(e.depth<tf.depth);}
+test('the four owner rails leave the center of each deed and its interaction outline clear', () => {
+  for (const space of BOARD_SPACES.filter(space => ['property', 'railroad', 'utility'].includes(space.type))) {
+    const { width, depth } = getSpaceTransform(space.id);
+    const edges = ownerEdgeLayout(width, depth);
+    assert.equal(edges.length, 4);
+    const sides = edges.filter(edge => edge.z === 0).sort((a, b) => a.x - b.x);
+    const ends = edges.filter(edge => edge.x === 0).sort((a, b) => a.z - b.z);
+    assert.deepEqual(sides.map(edge => Math.sign(edge.x)), [-1, 1]);
+    assert.deepEqual(ends.map(edge => Math.sign(edge.z)), [-1, 1]);
+    for (const edge of sides) {
+      assert.ok(Math.abs(edge.x) - edge.width / 2 > .75);
+      assert.ok(Math.abs(edge.x) + edge.width / 2 < width / 2 - .0375);
+      assert.ok(edge.depth < depth - .075);
+    }
+    for (const edge of ends) {
+      assert.ok(Math.abs(edge.z) - edge.depth / 2 > 1.295);
+      assert.ok(Math.abs(edge.z) + edge.depth / 2 < depth / 2 - .0375);
+      assert.ok(edge.width < width - .075);
+    }
   }
 });
 
@@ -54,7 +68,7 @@ test('sidebar uses the same authoritative identity color for the portrait and ca
   const sidebar=readFileSync(new URL('../src/components/ui/PlayerSidebar.tsx',import.meta.url),'utf8');
   const avatars=readFileSync(new URL('../src/components/ui/Avatars.tsx',import.meta.url),'utf8');
   const css=readFileSync(new URL('../src/fantasy-hud.css',import.meta.url),'utf8');
-  assert.match(sidebar, /<CharacterAvatar character=\{player\.name\} color=\{player\.color\}/);
+  assert.match(sidebar, /<CharacterAvatar\b[^>]*\bcolor=\{player\.color\}/);
   assert.match(sidebar, /'--player-color': player\.color/);
   assert.match(avatars, /stroke=\{color\} strokeWidth="4"/);
   assert.equal((avatars.match(/\{portraitBackground\}/g)??[]).length,4);

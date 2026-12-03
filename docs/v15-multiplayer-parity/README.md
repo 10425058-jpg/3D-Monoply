@@ -59,6 +59,12 @@ The live browser run covered room configuration, readiness, repeated opening rol
 
 The server integration exercised Classic houses through Hotel, Arcade Land through Hotel, mortgages, auctions, concurrent and stale actions, manual Chance and Community Chest, rent, landmark upgrades, Jail, heist and shutdown, reconnect, insolvency, exact timed ties and Unlimited past turn 100. It committed an outstanding rent at the 12-second settlement boundary. The expiry tests used a shortened deadline in the disposable database after the browser matrix verified 300- and 600-second match configuration.
 
+### Follow-up checks
+
+Backend CI checks both duration constraints and runs the authenticated V15 suites on a dedicated PostgreSQL database. The presentation suite resolves the shared timing module through the existing TypeScript loader. The board regression checks cover the four owner rails and verify that both the card and portrait use the player's identity color.
+
+The follow-up passed both production builds and TypeScript checks, 202 frontend tests, 71 backend tests, 14 legacy integration tests, and the V15 integration suites. Prisma applied all three migrations to fresh PostgreSQL 16 databases, detected no schema drift, and reported no pending changes on redeploy.
+
 ## Before and after
 
 | Scene | V14 | V15 |

@@ -1,17 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import ts from 'typescript';
 import { Euler, Quaternion, Vector3 } from 'three';
+import { tsImport } from 'tsx/esm/api';
 
-// Exercise the real pure TS adapters with the repository's existing compiler.
-async function loadTS(path) {
-  const source = readFileSync(new URL(path, import.meta.url), 'utf8');
-  const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext } });
-  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
-}
-const math = await loadTS('../src/presentation/animationMath.ts');
-const { collectEffectChanges: diff, effectKey, isGameReset, primaryEffect, tilePulseEvents } = await loadTS('../src/presentation/effectEvents.ts');
+const math = await tsImport('../src/presentation/animationMath.ts', import.meta.url);
+const { collectEffectChanges: diff, effectKey, isGameReset, primaryEffect, tilePulseEvents } =
+  await tsImport('../src/presentation/effectEvents.ts', import.meta.url);
 const snapshot = () => ({
   players: [{ id: 0, name: 'You', money: 1500, position: 0, isAI: false, inJail: false, isBankrupt: false },
     { id: 1, name: 'Rival', money: 1500, position: 0, isAI: true, inJail: false, isBankrupt: false }],
@@ -222,7 +216,7 @@ test('audio requires a gesture, obeys mute/volume, caps voices and disconnects',
   globalThis.window = { AudioContext: FakeAudioContext };
   globalThis.document = { hidden: false };
   try {
-    const { SoundSystem } = await loadTS('../src/utils/audio.ts');
+    const { SoundSystem } = await tsImport('../src/utils/audio.ts', import.meta.url);
     const audio = new SoundSystem(); audio.playDiceRoll(); assert.equal(starts, 0);
     audio.unlock(); audio.playDiceRoll(); audio.playUpgrade(); audio.playPurchase(); audio.playCash();
     assert.equal(starts, 12);
