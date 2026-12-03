@@ -65,6 +65,10 @@ Backend CI checks both duration constraints and runs the authenticated V15 suite
 
 The follow-up passed both production builds and TypeScript checks, 202 frontend tests, 71 backend tests, 14 legacy integration tests, and the V15 integration suites. Prisma applied all three migrations to fresh PostgreSQL 16 databases, detected no schema drift, and reported no pending changes on redeploy.
 
+Chrome 158 passed Standard Classic with two players, Quick Arcade with three, Unlimited Arcade with four, and Solo Quick session restore. All 11 Mini browser scenarios passed with hardware rendering and with SwiftShader. An accelerated Quick Match showed the 60-, 30-, and 10-second warnings and both final financial breakdowns after settling outstanding rent.
+
+Two cold NestJS restarts preserved the opening dice, the original action receipt, the Standard deadline, and a pending trade. A Mini match created on the V14 schema kept its committed dice, positions, balances, and properties after the V15 migration.
+
 ## Before and after
 
 | Scene | V14 | V15 |
