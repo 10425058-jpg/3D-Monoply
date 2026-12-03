@@ -60,7 +60,7 @@ const closeEvolution = async () => {
   await moveMouseOffBoard();
 };
 const waitForStage = level => wait(value => window.__graphicsAudit.arcade().buildings.some(model =>
-  model.spaceId === 6 && model.level === value && model.source === 'gltf'), level);
+  model.spaceId === 6 && model.level === value && model.source === 'procedural'), level);
 const summarize = ({ samples, metadata }) => {
   assert.ok(samples.length >= 5, 'Measured real rendered frames');
   const p = (field, percentile) => {
@@ -98,7 +98,7 @@ try {
   await wait(() => window.__graphicsAudit.game().hoveredSpaceId === 3);
   assert.equal(await page.$eval('.fantasy-deed h2', heading => heading.textContent), 'Chance');
   await page.mouse.click(baltic.x, baltic.y);
-  await page.waitForSelector('.fantasy-deed[aria-label="Baltic Avenue title deed"]', { visible: true });
+  await page.waitForSelector('.fantasy-deed[aria-label="Oakwood Village title deed"]', { visible: true });
   await page.click('[aria-label="Close property card"]');
   await page.waitForSelector('.fantasy-deed', { hidden: true });
   await moveMouseOffBoard();
@@ -205,7 +205,7 @@ try {
   await dock('End Turn');
   await wait(() => window.__soloTest.state().activity.some(event => event.card?.id === 'cc_2' && event.actor?.name === 'Victoria'));
   await showNotice('card');
-  await wait(() => document.querySelector('[data-activity-notice="card"]')?.textContent.includes('Bank Error in Your Favor'));
+  await wait(() => document.querySelector('[data-activity-notice="card"]')?.textContent.includes('Treasury Ledger Correction'));
   await capture('09-community-chest-ai');
   await dismiss();
   await showNotice('rent');
@@ -241,13 +241,13 @@ try {
   await fixture('go-to-jail');
   await roll(1, 2, 'END_TURN');
   await showNotice('jail');
-  assert.match(await page.$eval('.match-notice--center[data-activity-notice="jail"]', notice => notice.textContent), /You went directly to Jail/);
+  assert.match(await page.$eval('.match-notice--center[data-activity-notice="jail"]', notice => notice.textContent), /You went directly to the Royal Dungeon/);
 
   await fixture('arcade-gallery-empty');
   const empty = await sample();
   await fixture('arcade-gallery');
   await wait(() => window.__graphicsAudit.arcade().buildings.length === 4 &&
-    window.__graphicsAudit.arcade().buildings.every(model => model.source === 'gltf'));
+    window.__graphicsAudit.arcade().buildings.every(model => model.source === 'procedural'));
   assert.equal((await stage()).construction.length, 0, 'A restored scene renders without reconstructing the properties');
   const gallery = await stage();
   const populated = await sample();

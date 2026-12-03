@@ -1,4 +1,7 @@
 import { appendMatchActivity, isCenterActivityNotice, type ActivityActor, type ActivityTransfer, type MatchActivityEvent } from '../game/matchActivity';
+import { BOARD_SPACES, DECK_NAMES } from '../data/boardData';
+import { PARDON_CARD_TITLE } from '../data/cardsData';
+import { currentBoardActivity } from '../game/boardHistory';
 import type { PresentationLabels } from './committedPresentation';
 import { committedLedger, type CommittedCash } from './committedLedger';
 import type { EventPayloads, Match, PublicActivityEvent } from './types';
@@ -18,13 +21,13 @@ function cardEntry(card: EventPayloads['game:card_resolved'], actor: ActivityAct
   followups: readonly PublicActivityEvent[], cash: readonly CommittedCash[], actorFor: ActorLookup,
   labels: PresentationLabels): ActivityEntry {
   const content = labels.card(card.cardId);
-  const deck = card.deck === 'chest' ? 'Community Chest' : 'Chance';
+  const deck = DECK_NAMES[card.deck];
   const title = content?.title ?? card.cardId;
   const movement = followups.find(event => event.type === 'game:player_moved' && event.payload.playerId === actor.id);
   const destination = movement?.payload.toPosition as number | undefined;
   const effect = card.effects?.[0];
   const details: string[] = [];
-  if (effect?.type === 'go_to_jail') details.push(`${actor.name} was sent to Jail.`);
+  if (effect?.type === 'go_to_jail') details.push(`${actor.name} was sent to the ${BOARD_SPACES[10].name}.`);
   else if (destination !== undefined) details.push(`${actor.name} moved to ${labels.spaceName(destination)}.`);
   const transfers = cash.filter(item => item.category === 'card').flatMap(item => activityTransfer(item, actorFor) ?? []);
   const participants: ActivityActor[] = [];
@@ -44,7 +47,7 @@ function cardEntry(card: EventPayloads['game:card_resolved'], actor: ActivityAct
       details.push(`${player.name} went bankrupt.`);
     }
   }
-  if (effect?.type === 'get_out_of_jail') details.push(`${actor.name} kept a Get Out of Jail Free card.`);
+  if (effect?.type === 'get_out_of_jail') details.push(`${actor.name} kept a ${PARDON_CARD_TITLE} card.`);
   if (effect?.type === 'repairs' && effect.amount === 0) details.push('Repairs cost $0 in mini-v1.');
   if (!transfers.length && !details.length && ['pay_each_player', 'collect_from_each_player'].includes(effect?.type ?? '')) {
     details.push('No player payments were made.');
@@ -100,8 +103,8 @@ function commitEntries(events: readonly PublicActivityEvent[], actorFor: ActorLo
         return;
       case 'game:money_changed':
         if (!actor || !cash) return;
-        if (cash.category === 'salary') return { kind: 'go', title: `${actor.name} passed GO and collected ${dollars(cash.amount)}`, actor, spaceId, amount, transfers };
-        if (cash.category === 'tax') return { kind: 'tax', title: `${actor.name} paid ${dollars(cash.amount)} in tax`, actor, spaceId, amount, transfers };
+        if (cash.category === 'salary') return { kind: 'go', title: `${actor.name} passed ${BOARD_SPACES[0].name} and collected ${dollars(cash.amount)}`, actor, spaceId, amount, transfers };
+        if (cash.category === 'tax') return { kind: 'tax', title: `${actor.name} paid ${dollars(cash.amount)} for ${spaceId === undefined ? 'tax' : labels.spaceName(spaceId)}`, actor, spaceId, amount, transfers };
         if (cash.category === 'jail') return { kind: 'bail', title: `${actor.name} paid ${dollars(cash.amount)} bail`, actor, spaceId, amount, transfers };
         return;
       case 'game:card_resolved': {
@@ -116,9 +119,9 @@ function commitEntries(events: readonly PublicActivityEvent[], actorFor: ActorLo
       case 'game:jail_changed': {
         if (!actor) return;
         const { inJail, jailTurns, releaseReason } = payload as EventPayloads['game:jail_changed'];
-        const released = { DOUBLES: 'Rolled doubles.', BAIL: 'Paid bail.', CARD: 'Used a Get Out of Jail Free card.' };
+        const released = { DOUBLES: 'Rolled doubles.', BAIL: 'Paid bail.', CARD: 'Used a ' + PARDON_CARD_TITLE + ' card.' };
         return { kind: 'jail', actor, spaceId: 10,
-          title: `${actor.name} ${inJail ? jailTurns ? 'stayed in Jail' : 'was sent to Jail' : 'left Jail'}`,
+          title: `${actor.name} ${inJail ? jailTurns ? 'stayed in' : 'was sent to' : 'left'} the ${BOARD_SPACES[10].name}`,
           details: inJail && jailTurns ? [`Attempt ${jailTurns} of 3.`] : releaseReason ? [released[releaseReason]] : undefined,
           emphasis: inJail && jailTurns === 0 ? 'important' : undefined };
       }
@@ -167,7 +170,7 @@ export function committedActivity(match: Match, rows: readonly PublicActivityEve
         return legacy.map(event => ({ ...event, sequence: row.sequence * 256 }));
       }
       const trace = row.payload as unknown as EventPayloads['game:parity'];
-      const records = trace.activity.map((event, index) => ({ ...event, matchId: match.matchId,
+      const records = trace.activity.map((event, index) => ({ ...currentBoardActivity(event), matchId: match.matchId,
         id: `${match.matchId}:${event.id}`, sequence: row.sequence * 256 + index,
         silent: silent || !!event.silent || (row.stateVersion < match.stateVersion && !isCenterActivityNotice(event)) }));
       if (trace.notice === 'TIME_EXPIRED') records.push({ id: `${match.matchId}:time-expired`, matchId: match.matchId,

@@ -1,5 +1,7 @@
 import { createStore } from 'zustand/vanilla';
 import type { SceneState } from '../presentation/SceneStore';
+import { currentBoardActivity } from '../game/boardHistory';
+import { withCurrentCardText } from '../data/cardsData';
 import type { Match } from './types';
 import { DICE_ROLL_MS, TOKEN_STEP_MS } from '../presentation/animationMath';
 import { committedFeedback, committedMove, type CommittedEvent, type PresentationLabels } from './committedPresentation';
@@ -32,7 +34,7 @@ export function mapMatch(snapshot: Match): Pick<SceneState, 'players' | 'propert
     dice: snapshot.dice?.values ?? [1, 1], turnPhase: snapshot.turnPhase,
     winner: players.find(p => p.id === ids.get(snapshot.winnerPlayerId ?? '')) ?? null,
     ruleset: snapshot.parity?.ruleset,
-    activeCard: snapshot.parity?.activeCard ?? null,
+    activeCard: snapshot.parity?.activeCard ? withCurrentCardText(snapshot.parity.activeCard) : null,
     auction: snapshot.parity?.auction ?? null,
     pendingDebt: snapshot.parity?.pendingDebt ?? null,
     railroadRaid: snapshot.parity?.railroadRaid ?? null,
@@ -88,7 +90,7 @@ export class MatchPresenter {
     const scene = this.store.getState();
     const effects = trace ? collectEffectChanges(
       { ...scene, ...mapMatch(before), committedEffects: undefined, activity: [], logs: [] },
-      { ...scene, ...mapped, committedEffects: undefined, activity: trace.activity, logs: trace.logs },
+      { ...scene, ...mapped, committedEffects: undefined, activity: trace.activity.map(currentBoardActivity), logs: trace.logs },
     ).filter(effect => !['move', 'roll', 'dice-land'].includes(effect.kind)).map((effect, index) => ({
       ...effect, activityId: `${snapshot.matchId}:${effect.activityId ?? `${snapshot.stateVersion}:${index}`}`,
     })) : committedFeedback(before, snapshot, events, mapped.players, this.labels);

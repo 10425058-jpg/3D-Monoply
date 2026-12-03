@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { RoyalArt, RoyalButton, RoyalModal } from './RoyalUI';
 import { ArrowRight, Banknote, CircleHelp, DoorClosed, Hammer, KeyRound, PackageOpen, Signpost, Sparkles, Users } from 'lucide-react';
 import type { CardActionType, DeckCard } from '../../types/game';
+import { BOARD_SPACES, DECK_NAMES } from '../../data/boardData';
 import { useMotionPreferences } from '../../presentation/useMotionPreferences';
 
 const effects: Record<CardActionType, { label: string; Icon: typeof Banknote }> = {
@@ -11,8 +12,8 @@ const effects: Record<CardActionType, { label: string; Icon: typeof Banknote }> 
   move_relative: { label: 'Change position', Icon: Signpost },
   nearest_utility: { label: 'Nearest utility', Icon: Signpost },
   nearest_railroad: { label: 'Nearest railroad', Icon: Signpost },
-  go_to_jail: { label: 'Go directly to Jail', Icon: DoorClosed },
-  get_out_of_jail: { label: 'Keep this Jail card', Icon: KeyRound },
+  go_to_jail: { label: 'Go to the ' + BOARD_SPACES[10].name, Icon: DoorClosed },
+  get_out_of_jail: { label: 'Keep this pardon for later', Icon: KeyRound },
   repairs: { label: 'Property repairs', Icon: Hammer },
   pay_each_player: { label: 'Pay the other players', Icon: Users },
   collect_from_each_player: { label: 'Collect from the other players', Icon: Users },
@@ -41,7 +42,7 @@ export function CardReveal({ deck, card, onDraw, onResolve, disabled, feedback }
   const flipping = !!card && !revealed;
   const chance = deck === 'chance';
   const DeckIcon = chance ? CircleHelp : PackageOpen;
-  return <RoyalModal title={chance ? 'Chance' : 'Community Chest'} icon={chance ? CircleHelp : PackageOpen}
+  return <RoyalModal title={DECK_NAMES[deck]} icon={chance ? CircleHelp : PackageOpen}
     priority="decision" tone={chance ? 'gold' : 'teal'} className={`card-reveal card-reveal-backdrop deck-${deck}`}
     description={revealed ? undefined : 'Draw a card to continue your turn.'}
     footer={<RoyalButton key={revealed ? 'confirm' : 'draw'} variant="primary" className="modal-primary"

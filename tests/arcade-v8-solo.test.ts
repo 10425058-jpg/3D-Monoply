@@ -351,8 +351,8 @@ test('card-directed movement records its destination and the actual landmark GO 
   assert.equal(store.getState().players[0].position, 0);
   assert.equal(store.getState().players[0].money, 1750);
   assert.equal(events('card')[0].spaceId, 0);
-  assert.match(events('card')[0].details?.[0] ?? '', /moved to GO/);
-  assert.match(events('card')[0].details?.[1] ?? '', /The Bank paid \$250 to You.*GO salary/);
+  assert.match(events('card')[0].details?.[0] ?? '', /moved to Royal Gateway/);
+  assert.match(events('card')[0].details?.[1] ?? '', /The Bank paid \$250 to You.*Royal Gateway salary/);
   assert.deepEqual(events('card')[0].transfers, []);
   assert.deepEqual(events('go').map(entry => entry.transfers?.[0].amount), [250]);
   assert.deepEqual(store.getState().activity.flatMap(entry => entry.transfers?.map(payment => payment.amount) ?? []), [250]);

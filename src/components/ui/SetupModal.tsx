@@ -1,3 +1,4 @@
+import { BOARD_SPACES } from '../../data/boardData';
 import React, { useState } from 'react';
 import { GameSettings, TokenId } from './types';
 
@@ -241,7 +242,7 @@ export const SetupModal: React.FC<SetupModalProps> = ({ isOpen, onStartGame, onC
                   }
                   className="accent-[#D4AF37] w-4 h-4"
                 />
-                <span className="text-slate-200">Free Parking Tax Jackpot</span>
+                <span className="text-slate-200">{BOARD_SPACES[20].name} Tax Jackpot</span>
               </label>
             </div>
           </div>

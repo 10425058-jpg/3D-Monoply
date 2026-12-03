@@ -1,5 +1,6 @@
 import type { SceneState } from './SceneStore';
-import type { ArcadeLevel, CashTransfer, Player } from '../types/game';
+import { BOARD_SPACES } from '../data/boardData';
+import type { ArcadeLevel, CardActionType, CashTransfer, Player } from '../types/game';
 
 export type GameSnapshot = SceneState;
 export type EffectKind = 'roll' | 'dice-land' | 'move' | 'money' | 'ownership' | 'build' | 'construction' |
@@ -16,6 +17,7 @@ export interface EffectChange {
   to?: number;
   label: string;
   cash?: CashReceipt;
+  cardAction?: CardActionType;
   detail?: string;
   developmentLevel?: ArcadeLevel;
   dice?: readonly [number, number];
@@ -96,7 +98,7 @@ export function collectEffectChanges(previous: GameSnapshot, next: GameSnapshot)
     if (before.position !== player.position) events.push({ kind: 'move', playerId: player.id, spaceId: player.position, from: before.position, to: player.position, label: player.name });
     if (online) continue;
     if (before.money !== player.money) events.push({ kind: 'money', playerId: player.id, spaceId: player.position, amount: player.money - before.money, label: player.name, detail: `$${player.money.toLocaleString('en-US')} balance` });
-    if (!before.inJail && player.inJail) events.push({ kind: 'jail', playerId: player.id, spaceId: player.position, label: `${player.name} · Sent to Jail` });
+    if (!before.inJail && player.inJail) events.push({ kind: 'jail', playerId: player.id, spaceId: player.position, label: `${player.name} · Sent to the ${BOARD_SPACES[10].name}` });
     if (!before.isBankrupt && player.isBankrupt) {
       const debt = previous.pendingDebt;
       const creditor = next.players.find(p => p.id === debt?.creditorId);
@@ -106,12 +108,12 @@ export function collectEffectChanges(previous: GameSnapshot, next: GameSnapshot)
     } else if (before.inJail && !player.inJail) {
       const method = player.getOutOfJailCards < before.getOutOfJailCards ? 'Jail card used' :
         before.money > player.money ? 'Bail paid' : 'Escaped with doubles';
-      events.push({ kind: 'jail', playerId: player.id, label: `${player.name} left Jail`, detail: method });
+      events.push({ kind: 'jail', playerId: player.id, label: `${player.name} left the ${BOARD_SPACES[10].name}`, detail: method });
     } else if (player.inJail && player.jailTurns > before.jailTurns) {
-      events.push({ kind: 'jail', playerId: player.id, label: `${player.name} · Still in Jail`, detail: `Attempt ${player.jailTurns} of 3 · Doubles required` });
+      events.push({ kind: 'jail', playerId: player.id, label: `${player.name} · Still in the ${BOARD_SPACES[10].name}`, detail: `Attempt ${player.jailTurns} of 3 · Doubles required` });
     }
     if (player.landmarkLevel > before.landmarkLevel) events.push({ kind: 'landmark', playerId: player.id,
-      label: `${player.name} upgraded their Landmark`, detail: `Level ${player.landmarkLevel} · +$${player.landmarkLevel * 50} when passing GO` });
+      label: `${player.name} upgraded their Landmark`, detail: `Level ${player.landmarkLevel} · +$${player.landmarkLevel * 50} when passing the ${BOARD_SPACES[0].name}` });
   }
   if (online) return events;
   for (const property of previous.properties === next.properties ? [] : Object.values(next.properties)) {
@@ -140,7 +142,7 @@ export function collectEffectChanges(previous: GameSnapshot, next: GameSnapshot)
   if (active && !active.isBankrupt && previous.players[previous.currentPlayerIndex]?.id !== active.id) {
     events.push(turnEffect(active, previous.players[previous.currentPlayerIndex]));
   }
-  if (next.activeCard && next.activeCard !== previous.activeCard) events.push({ kind: 'card', label: next.activeCard.title });
+  if (next.activeCard && next.activeCard !== previous.activeCard) events.push({ kind: 'card', label: next.activeCard.title, cardAction: next.activeCard.actionType });
   if (next.auction && !previous.auction) events.push({ kind: 'auction', spaceId: next.auction.spaceId, label: 'Auction started' });
   if (previous.auction && !next.auction && next.properties[previous.auction.spaceId]?.ownerId === null) events.push({ kind: 'auction',
     spaceId: previous.auction.spaceId, label: 'Everyone passed' });
@@ -177,7 +179,6 @@ export function collectEffectChanges(previous: GameSnapshot, next: GameSnapshot)
       if (log.transfers) events.push(...log.transfers.map((transfer, index) => transactionEffect(transfer, next.players, undefined, `${log.id}:${index}`)));
       else if (log.type === 'money') events.push({kind:'transaction',label:log.message});
       else if (log.message.includes(' passed on buying ')) events.push({ kind: 'auction', label: log.message });
-      else if (log.message.includes(' kept a "Get Out of Jail Free" card')) events.push({ kind: 'card', label: log.message });
     }
   }
   return events;

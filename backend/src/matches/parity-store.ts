@@ -64,7 +64,7 @@ export function projectParity(match: LoadedMatch, state: ParityCheckpoint, userI
       auction: game.auction,
       pendingTrade: game.pendingTrade,
       railroadRaid: game.railroadRaid ? { attackerId: game.railroadRaid.attackerId, mode: game.railroadRaid.mode } : null,
-      activeCard: game.activeCard,
+      activeCard: rules.activeCard,
       pendingDeck: game.turnPhase === 'CARD_PENDING' ? BOARD_SPACES[active.position].type as 'chance' | 'chest' : null,
       cardDrawId: game.cardDrawId,
       arcadeLanding: game.arcadeLanding,

@@ -271,7 +271,7 @@ async function run(label, round) {
       // before React commits the fixture, with one developed lot per street.
       ids.forEach((id, i) => Object.assign(snapshot.properties[id], { ownerId: i % 4, developmentLevel: i % 3 + 1 }));
     }, streets);
-    await when(count => window.__graphicsAudit.arcade().buildings.filter(building => building.source === 'gltf').length === count, streets.length);
+    await when(count => window.__graphicsAudit.arcade().buildings.filter(building => building.source !== 'fallback').length === count, streets.length);
     await render();
     workloads.lateGame = await measure();
 
@@ -307,11 +307,11 @@ async function run(label, round) {
         .find(button => button.textContent.trim() === 'Build').click());
       await when(() => document.querySelector('.evolution-footer button')?.textContent.includes('Buy'));
       await page.click('.evolution-footer button');
-      await when(() => window.__graphicsAudit.arcade().buildings.some(building => building.level === 0 && building.source === 'gltf'));
+      await when(() => window.__graphicsAudit.arcade().buildings.some(building => building.level === 0 && building.source !== 'fallback'));
       await when(() => document.querySelector('.evolution-footer button')?.textContent.includes('House'));
       upgrades.push(await measure(async () => {
         await page.click('.evolution-footer button');
-        await when(() => window.__graphicsAudit.arcade().buildings.some(building => building.level === 1 && building.source === 'gltf'));
+        await when(() => window.__graphicsAudit.arcade().buildings.some(building => building.level === 1 && building.source !== 'fallback'));
       }, 1300));
       assert.equal(await page.evaluate(() => window.__soloTest.state().players[0].money), 1350);
     }

@@ -1,7 +1,8 @@
 import {useEffect,useLayoutEffect,useMemo,useRef} from 'react';
 import {useFrame,useThree} from '@react-three/fiber';
 import * as THREE from 'three';
-import {BOARD_SPACES,getSpaceTransform} from '../../data/boardData';
+import {BOARD_SPACES,boardSpaceSubtitle,getSpaceTransform} from '../../data/boardData';
+import {tileEnamel} from '../../data/boardHeraldry';
 import {useSceneState,useSceneStore} from '../../presentation/SceneStore';
 import {usePresentationEvents} from '../../presentation/PresentationProvider';
 import {useMotionPreferences} from '../../presentation/useMotionPreferences';
@@ -22,7 +23,12 @@ export function BoardTileDetails(){
   const ownerBadges=useRef(new Map<number,{index:number;matrix:THREE.Matrix4}>());
   const animated=useRef(new Set<number>());
   const badgePose=useMemo(()=>new THREE.Matrix4(),[]);
-  const anisotropy=useThree(s=>s.gl.capabilities.getMaxAnisotropy());
+  const renderer=useThree(s=>s.gl);
+  const anisotropy=renderer.capabilities.getMaxAnisotropy();
+  useEffect(() => {
+    const space = hovered === null ? undefined : BOARD_SPACES[hovered];
+    renderer.domElement.title = space ? `${space.name} · ${boardSpaceSubtitle(space)}` : '';
+  }, [renderer, hovered]);
   const labels=useRef<THREE.InstancedMesh>(null),bands=useRef<THREE.InstancedMesh>(null),dividers=useRef<THREE.InstancedMesh>(null);
   const badges=useRef<THREE.InstancedMesh>(null),ribbons=useRef<THREE.InstancedMesh>(null),frames=useRef<THREE.InstancedMesh>(null);
   const ownerEdges=useRef<THREE.InstancedMesh>(null),ownerHalos=useRef<THREE.InstancedMesh>(null);
@@ -63,11 +69,11 @@ export function BoardTileDetails(){
         dummy.position.set(tf.position[0]+local.x,y+local.y,tf.position[2]+local.z);dummy.rotation.set(0,tf.rotationY,0);
         dummy.scale.set(width,height,depth);dummy.updateMatrix();mesh?.setMatrixAt(index,dummy.matrix);
       };
-      place(labels.current,id,0,tf.isCorner?0:.27,tf.isCorner?2.65:1.65,1,tf.isCorner?2.65:2.05,.075);
-      labelRects.setXYZW(id,...tileAtlasRect(id) as [number,number,number,number]);
+      place(labels.current,id,0,tf.isCorner?.39:.274,tf.isCorner?2.63:1.68,1,tf.isCorner?1.88:2.07,.075);
+      labelRects.setXYZW(id,...tileAtlasRect(id));
       if(space.type==='property'){
         place(bands.current,bandCount,0,-tf.depth/2+.34,tf.width-.15,.035,.58,.068);
-        bands.current?.setColorAt(bandCount,new THREE.Color(space.colorHex));
+        bands.current?.setColorAt(bandCount,new THREE.Color(tileEnamel(space)));
         place(dividers.current,bandCount,0,-tf.depth/2+.65,tf.width-.15,.014,.025,.086);bandCount++;
       }
       if(owner){
@@ -86,11 +92,11 @@ export function BoardTileDetails(){
         }
         place(badges.current,badgeCount,-.57,tf.depth/2-.24,.31,1,.31,.091);
         ownerBadges.current.set(id,{index:badgeCount,matrix:dummy.matrix.clone()});
-        badgeRects.setXYZW(badgeCount++,...badgeAtlasRect(players.findIndex(p=>p.id===owner.id)) as [number,number,number,number]);
+        badgeRects.setXYZW(badgeCount++,...badgeAtlasRect(players.findIndex(p=>p.id===owner.id)));
       }
       if(property?.isMortgaged){
         place(badges.current,badgeCount,.57,tf.depth/2-.24,.31,1,.31,.092);
-        badgeRects.setXYZW(badgeCount++,...badgeAtlasRect(6) as [number,number,number,number]);
+        badgeRects.setXYZW(badgeCount++,...badgeAtlasRect(6));
       }
       const landed=landedId===id;
       const outline=tileOutline({selected:isSelected,hovered:isHovered,auction:auctionId===id,landed,

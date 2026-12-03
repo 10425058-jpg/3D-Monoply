@@ -103,14 +103,14 @@ async function verifyOptionalFont(){
     window.__fontFallbackReceipt=null;const until=performance.now()+60000,priorGameId=window.__soloTest.state().gameId;
     const observe=()=>{
       const state=window.__soloTest.state(),money=state.players.map(p=>p.money),receipt=document.querySelector('.effect-transaction')?.textContent;
-      if(state.gameId>priorGameId&&money[0]===1496&&receipt?.includes('Rent on Baltic Avenue'))window.__fontFallbackReceipt={money,receipt,canvas:document.querySelectorAll('canvas').length,
+      if(state.gameId>priorGameId&&money[0]===1496&&receipt?.includes('Rent on Oakwood Village'))window.__fontFallbackReceipt={money,receipt,canvas:document.querySelectorAll('canvas').length,
         appVisible:document.querySelector('.monopoly-app')?.getBoundingClientRect().height>0,observedAt:performance.now()};
       else if(performance.now()<until)requestAnimationFrame(observe);
     };requestAnimationFrame(observe);
   });
   await rentRoll();await fault.waitForFunction(()=>window.__fontFallbackReceipt,{timeout:60000});
   const fallback=await fault.evaluate(()=>window.__fontFallbackReceipt);
-  assert.equal(fallback.appVisible,true);assert.equal(fallback.canvas,1);assert.deepEqual(fallback.money,[1496,1500,1500,1500,1504]);assert.match(fallback.receipt,/Rent on Baltic Avenue.*\$4.*1,496.*1,504/);
+  assert.equal(fallback.appVisible,true);assert.equal(fallback.canvas,1);assert.deepEqual(fallback.money,[1496,1500,1500,1500,1504]);assert.match(fallback.receipt,/Rent on Oakwood Village.*\$4.*1,496.*1,504/);
   assert.equal(await fault.$eval('.monopoly-app',e=>e.getBoundingClientRect().height>0),true);
   await fault.screenshot({path:`${out}/optional-font-fallback.png`});results.fontFallback={blocked,warmupTransactions,...fallback};await fault.close();
 }

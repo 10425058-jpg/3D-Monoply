@@ -97,7 +97,7 @@ try {
   await page.click(`${cardDetails} summary`);
   const instructions = await page.$eval(`${cardDetails} p`, element => element.textContent);
   assert.match(instructions, /10 times/);
-  assert.match(instructions, /same two dice.*land on Chance/);
+  assert.match(instructions, /same two dice.*land on Wheel of Fate/);
   assert.match(instructions, /Do not roll again/);
   assert.match(instructions, /unowned.*buy/i);
   await page.setViewport({width: 390, height: 844});
@@ -121,9 +121,9 @@ try {
   await page.reload({waitUntil: 'domcontentloaded'});
   const buy = 'button[aria-label="Buy property"]:enabled';
   await page.waitForSelector(buy, {timeout: 60_000});
-  assert.match(await page.$eval(buy, button => button.title), /Baltic Avenue for \$60/);
+  assert.match(await page.$eval(buy, button => button.title), /Oakwood Village for \$60/);
   await page.click('.turn-cue-action');
-  const deed = '.fantasy-deed[aria-label="Baltic Avenue title deed"]';
+  const deed = '.fantasy-deed[aria-label="Oakwood Village title deed"]';
   await page.waitForSelector(deed);
   assert.equal(await page.$('.turn-cue-action'), null, 'The deed preview is already open');
   assert.match(await page.$eval(deed, element => element.textContent), /Unowned.*Purchase price\$60.*Base rent\$4/);
@@ -140,7 +140,7 @@ try {
   const receipt = (await receiptResponse.json()).data;
   await page.waitForSelector('.receipt-purchase', {timeout: 60_000});
   const purchase = await page.$eval('.receipt-purchase', element => element.textContent);
-  assert.match(purchase, /Purchased Baltic Avenue.*\$60.*1,410.*Bank/);
+  assert.match(purchase, /Purchased Oakwood Village.*\$60.*1,410.*Bank/);
   assert.equal(await page.$$eval('.receipt-purchase', elements => elements.length), 1);
   await page.screenshot({path: `${output}/online-purchase.png`});
   const {samples} = await page.evaluate(() => window.__graphicsAudit.stop());

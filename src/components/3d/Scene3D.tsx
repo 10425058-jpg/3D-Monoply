@@ -17,8 +17,24 @@ import { boardPointerEvents } from './boardPointerEvents';
 import type { GraphicsQuality } from '../../loading/graphicsQuality';
 import type { SceneFrameAttempt } from '../../loading/GameStartup';
 import { SceneFirstFrame } from '../../loading/SceneFirstFrame';
+import { BOARD_SPACES, boardSpaceSubtitle } from '../../data/boardData';
+import { useSceneState } from '../../presentation/SceneStore';
 
 const CAMERA = { position: [0, 29, 27] as [number, number, number], fov: 40, near: .5, far: 400 };
+
+function BoardSpacePicker() {
+  const selected = useSceneState(s => s.selectedSpaceId);
+  const select = useSceneState(s => s.selectSpace);
+  return <select aria-label="Inspect a board space" value={selected ?? ''}
+    className="sr-only focus:not-sr-only focus:absolute focus:left-1/2 focus:top-6 focus:z-50 focus:-translate-x-1/2 focus:rounded-md focus:bg-white focus:p-2 focus:text-slate-900"
+    onChange={event => select(event.target.value === '' ? null : Number(event.target.value))}>
+    <option value="">Inspect a board space</option>
+    {BOARD_SPACES.map(space => <option key={space.id} value={space.id}>
+      {space.name} · {boardSpaceSubtitle(space)}
+      {(space.type === 'chance' || space.type === 'chest') && ` · Space ${space.id}`}
+    </option>)}
+  </select>;
+}
 
 export const Scene3D = React.memo<{ quality?: GraphicsQuality; mount?: boolean; frameAttempt?: SceneFrameAttempt }>(
   ({ quality = 'balanced', mount = true, frameAttempt }) => {
@@ -48,6 +64,7 @@ export const Scene3D = React.memo<{ quality?: GraphicsQuality; mount?: boolean; 
   }, [activeLoop]);
 
   return <div className="relative h-full w-full">
+    {mount && <BoardSpacePicker />}
     <Canvas camera={CAMERA} events={boardPointerEvents}
       shadows={quality === 'low' ? false : 'soft'}
       frameloop={visible ? activeLoop : 'never'}
@@ -64,8 +81,8 @@ export const Scene3D = React.memo<{ quality?: GraphicsQuality; mount?: boolean; 
       <color attach="background" args={['#35244f']} />
       <fog attach="fog" args={['#79668d', 48, 150]} />
       <FantasySkyBackground quality={quality} />
-      <ambientLight intensity={0.18} color="#f2ecdf" />
-      <hemisphereLight args={['#dce6fa', '#716556', 0.55]} />
+      <ambientLight intensity={0.25} color="#f5eddf" />
+      <hemisphereLight args={['#e2edff', '#817071', 0.68]} />
       <BoardShadowLight enabled={quality !== 'low'} size={quality === 'high' ? 2048 : 1024} />
       {/* The key sun owns all directional shadows; sky fill stays restrained. */}
       <directionalLight position={[10, 14, -16]} intensity={0.45} color="#d8e5ff" />

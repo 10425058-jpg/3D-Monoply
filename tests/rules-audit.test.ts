@@ -177,7 +177,7 @@ test('landmark action rejects insufficient cash, stale actor, pending decisions 
 test('Nearest Utility instructions explain the exceptional rent and which dice to use', () => {
   const card = CHANCE_CARDS.find(card => card.id === 'ch_4')!;
   assert.match(card.description, /10 times/i);
-  assert.match(card.description, /same two dice.*land on Chance/i);
+  assert.match(card.description, /same two dice.*land on Wheel of Fate/i);
   assert.match(card.description, /Do not roll again/);
   assert.match(card.description, /unowned.*buy/i);
   assert.match(card.description, /not mortgaged/);

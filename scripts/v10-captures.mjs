@@ -169,12 +169,12 @@ async function captureBuild(label, url) {
     await shot('04-floating-islands-waterfalls');
 
     await page.evaluate(() => window.__soloTest.fixture('arcade-gallery'));
-    await when(() => window.__graphicsAudit.arcade().buildings.filter(model => model.source === 'gltf').length === 4);
+    await when(() => window.__graphicsAudit.arcade().buildings.filter(model => model.source !== 'fallback').length === 4);
     await page.evaluate(ids => {
       const snapshot = window.__soloTest.fixture('arcade-gallery');
       ids.forEach((id, i) => Object.assign(snapshot.properties[id], { ownerId: i % 4, developmentLevel: i % 3 + 1 }));
     }, streets);
-    await when(count => window.__graphicsAudit.arcade().buildings.filter(model => model.source === 'gltf').length === count, streets.length);
+    await when(count => window.__graphicsAudit.arcade().buildings.filter(model => model.source !== 'fallback').length === count, streets.length);
     await camera([0, 32, 32], [0, .5, 0]);
     await shot('08-late-game');
 

@@ -2,11 +2,10 @@ import React, { Suspense, useEffect, useMemo, useSyncExternalStore } from 'react
 import { useGLTF } from '@react-three/drei';
 import { useLoader } from '@react-three/fiber';
 import { TextureLoader } from 'three';
-import { clearArcadeStage, loadArcadeStage } from '../components/3d/arcadePropertyModels';
 import type { GraphicsQuality } from './graphicsQuality';
 import { sharedSceneAssets, type SceneAsset } from './sceneAssets';
 
-// Asset data lives in the existing Drei and Arcade caches. This store records
+// Asset data lives in the existing Drei and Fiber caches. This store records
 // when those same cache keys can be read by the scene without suspending.
 const status = new Map<string, 'decoded' | 'failed'>();
 const listeners = new Set<() => void>();
@@ -37,8 +36,7 @@ export function useSceneAssetStatus(assets: readonly SceneAsset[]) {
 export function retrySceneAssets(failed: readonly SceneAsset[]) {
   for (const asset of failed) {
     if (asset.kind === 'model') useGLTF.clear(asset.url);
-    else if (asset.kind === 'texture') useLoader.clear(TextureLoader, asset.url);
-    else clearArcadeStage(asset.stage);
+    else useLoader.clear(TextureLoader, asset.url);
     status.delete(asset.url);
   }
   if (failed.length) publish();
@@ -70,22 +68,10 @@ function TextureProbe({ asset }: { asset: Extract<SceneAsset, { kind: 'texture' 
   return null;
 }
 
-function ArcadeProbe({ asset }: { asset: Extract<SceneAsset, { kind: 'arcade' }> }) {
-  useEffect(() => {
-    let active = true;
-    void loadArcadeStage(asset.stage).request.then(parts => {
-      if (active) record(asset.url, parts ? 'decoded' : 'failed');
-    });
-    return () => { active = false; };
-  }, [asset.stage, asset.url]);
-  return null;
-}
-
 export function SceneAssetPreloader({ assets }: { assets: readonly SceneAsset[] }) {
   return <>{assets.map(asset => <AssetProbeBoundary key={asset.url} url={asset.url}>
     <Suspense fallback={null}>
-      {asset.kind === 'model' ? <ModelProbe asset={asset} /> :
-        asset.kind === 'texture' ? <TextureProbe asset={asset} /> : <ArcadeProbe asset={asset} />}
+      {asset.kind === 'model' ? <ModelProbe asset={asset} /> : <TextureProbe asset={asset} />}
     </Suspense>
   </AssetProbeBoundary>)}</>;
 }

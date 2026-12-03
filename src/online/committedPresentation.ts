@@ -100,7 +100,7 @@ export function committedFeedback(before: Match, match: Match, events: readonly 
         events.some(event => event.type === 'game:money_changed' && event.payload.reason === 'JAIL_BAIL') ? 'Bail paid' : 'Escaped with doubles';
       effects.push({ kind: 'jail', playerId: actor.seatOrder, spaceId: jail.inJail && !jail.jailTurns ? 10 : undefined,
         activityId,
-        label: jail.inJail ? `${actor.username} ${jail.jailTurns ? 'stays in Jail' : 'was sent to Jail'}` : `${actor.username} left Jail`,
+        label: `${actor.username} ${jail.inJail ? jail.jailTurns ? 'stays in' : 'was sent to' : 'left'} the ${labels.spaceName(10)}`,
         detail: jail.inJail ? jail.jailTurns ? `Attempt ${jail.jailTurns} of 3 · Doubles required` : undefined : release });
     } else if (type === 'game:player_bankrupt' && actor) {
       const creditor = player(payload.creditorPlayerId);

@@ -16,8 +16,8 @@ import {
   TradeOffer,
   TurnPhase,
 } from '../types/game';
-import { BOARD_SPACES, COLOR_GROUP_TOTALS } from '../data/boardData';
-import { CHANCE_CARDS, COMMUNITY_CHEST_CARDS } from '../data/cardsData';
+import { BOARD_SPACES, COLOR_GROUP_TOTALS, DECK_NAMES } from '../data/boardData';
+import { CHANCE_CARDS, COMMUNITY_CHEST_CARDS, PARDON_CARD_TITLE, withCurrentCardText } from '../data/cardsData';
 import { DAILY_MISSIONS, DAILY_REWARD_CYCLE, LUCKY_WHEEL_REWARDS, STICKER_COLLECTION, type MissionId, type MissionStat, type WheelReward } from '../data/metaGameData';
 import { groupHasBuildings, landmarkCost, unmortgageCost } from '../game/soloRules';
 import { ARCADE_STAGES, arcadeDevelopmentValue, arcadeLevel, arcadeNextLevel, arcadePreviousLevel, arcadeRent, arcadeRepairCharge, arcadeSellRefund, arcadeUpgradeCost } from '../game/arcadeRules';
@@ -415,7 +415,7 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
     if (!result) return;
     const { card, drawId, playerId, spaceId, transfers, destinationId } = result;
     const player = state.players.find(candidate => candidate.id === playerId)!;
-    const deckName = card.deck === 'chance' ? 'Chance' : 'Community Chest';
+    const deckName = DECK_NAMES[card.deck];
     const participants = new Map((result.participants ?? []).map(actor => [actor.id, actor]));
     for (const transfer of transfers) {
       for (const actor of [transfer.from, transfer.to]) if (actor) participants.set(actor.id, actor);
@@ -500,8 +500,8 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
       const goReward = direction > 0 && nextPos === 0 ? 200 + player.landmarkLevel * 50 : 0;
       players[playerIndex] = { ...player, position: nextPos, money: player.money + goReward };
       set({ players });
-      if (goReward) addLog(`${player.name} passed GO and collected $${goReward} (including landmark income)!`, 'money',
-        { fromId: null, toId: player.id, amount: goReward, reason: 'GO salary', category: 'salary', spaceId: 0 });
+      if (goReward) addLog(`${player.name} passed ${BOARD_SPACES[0].name} and collected $${goReward} (including landmark income)!`, 'money',
+        { fromId: null, toId: player.id, amount: goReward, reason: BOARD_SPACES[0].name + ' salary', category: 'salary', spaceId: 0 });
       remaining -= 1;
       cancelAnimation = schedule(tick, TOKEN_STEP_MS / get().gameSpeed);
     };
@@ -542,7 +542,7 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
         };
         return { players, doublesCount: 0, turnPhase: 'END_TURN' };
       });
-      addLog(`${player.name} went directly to Jail!`, 'alert', undefined,
+      addLog(`${player.name} went directly to the ${BOARD_SPACES[10].name}!`, 'alert', undefined,
         { kind: 'jail', actorId: player.id, spaceId: 10, emphasis: 'important' });
       return;
     }
@@ -616,7 +616,7 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
   };
 
   return {
-    ...(checkpoint ?? {
+    ...(checkpoint ? { ...checkpoint, activeCard: checkpoint.activeCard && withCurrentCardText(checkpoint.activeCard) } : {
     gameId: 0,
     ruleset: 'arcade',
     arcadeLanding: null,
@@ -891,7 +891,7 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
               };
               return { players, doublesCount: 0, turnPhase: 'MOVING' };
             });
-            addLog(`${activePlayer.name} rolled doubles (${d1} & ${d2}) and escaped Jail!`, 'info', undefined,
+            addLog(`${activePlayer.name} rolled doubles (${d1} & ${d2}) and escaped the ${BOARD_SPACES[10].name}!`, 'info', undefined,
               { kind: 'jail', actorId: activePlayer.id, spaceId: 10 });
             stepMovePlayer(currentState.currentPlayerIndex, total, evaluateLandedSpace);
             return;
@@ -910,11 +910,11 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
                 };
                 return { players, turnPhase: 'MOVING' };
               });
-              addLog(`${activePlayer.name} spent 3 turns in Jail, paid $50 bail, and moves ${total} spaces.`, 'alert',
+              addLog(`${activePlayer.name} spent 3 turns in the ${BOARD_SPACES[10].name}, paid $50 bail, and moves ${total} spaces.`, 'alert',
                 { fromId: activePlayer.id, toId: null, amount: 50, reason: 'Jail bail', category: 'jail', spaceId: 10 });
               stepMovePlayer(currentState.currentPlayerIndex, total, evaluateLandedSpace);
             } else {
-              addLog(`${activePlayer.name} must raise $50 to leave Jail after the third failed roll.`, 'alert');
+              addLog(`${activePlayer.name} must raise $50 to leave the ${BOARD_SPACES[10].name} after the third failed roll.`, 'alert');
               set({
                 pendingDebt: { amount: 50, creditorId: null, reason: 'Jail release after third failed roll', category: 'jail', spaceId: 10 },
                 turnPhase: 'DEBT_RESOLUTION',
@@ -929,7 +929,7 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
               };
               return { players, turnPhase: 'END_TURN' };
             });
-            addLog(`${activePlayer.name} rolled ${d1} & ${d2} (no doubles) and stays in Jail (Turn ${nextJailTurns}/3).`, 'info', undefined,
+            addLog(`${activePlayer.name} rolled ${d1} & ${d2} (no doubles) and stays in the ${BOARD_SPACES[10].name} (Turn ${nextJailTurns}/3).`, 'info', undefined,
               { kind: 'jail', actorId: activePlayer.id, spaceId: 10, silent: true });
           }
           return;
@@ -948,7 +948,7 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
             };
             return { players, doublesCount: 0, turnPhase: 'END_TURN' };
           });
-          addLog(`${activePlayer.name} rolled 3 consecutive doubles and goes directly to Jail!`, 'alert', undefined,
+          addLog(`${activePlayer.name} rolled 3 consecutive doubles and goes directly to the ${BOARD_SPACES[10].name}!`, 'alert', undefined,
             { kind: 'jail', actorId: activePlayer.id, spaceId: 10, emphasis: 'important' });
           return;
         }
@@ -1214,7 +1214,7 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
         };
         return { players };
       });
-      addLog(`${player.name} paid $50 bail and is released from Jail.`, 'money',
+      addLog(`${player.name} paid $50 bail and is released from the ${BOARD_SPACES[10].name}.`, 'money',
         { fromId: player.id, toId: null, amount: 50, reason: 'Jail bail', category: 'jail', spaceId: 10 });
     },
 
@@ -1239,8 +1239,8 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
         return { players, heldJailCards: {...s.heldJailCards, [player.id]: held.slice(1)},
           ...(card.deck === 'chance' ? {chanceDeck: [...s.chanceDeck, card]} : {chestDeck: [...s.chestDeck, card]}) };
       });
-      addLog(`${player.name} used a "Get Out of Jail Free" card!`, 'card', undefined, {
-        kind: 'jail', actorId: player.id, spaceId: 10, details: [`${player.name} was released from Jail.`],
+      addLog(`${player.name} used a "${PARDON_CARD_TITLE}" card!`, 'card', undefined, {
+        kind: 'jail', actorId: player.id, spaceId: 10, details: [`${player.name} was released from the ${BOARD_SPACES[10].name}.`],
       });
     },
 
@@ -1448,10 +1448,11 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
       if (type !== 'chance' && type !== 'chest') return;
 
       const deckKey = type === 'chance' ? 'chanceDeck' : 'chestDeck';
-      const [card, ...deck] = state[deckKey];
+      const [drawn, ...deck] = state[deckKey];
+      const card = withCurrentCardText(drawn);
       if (card.actionType !== 'get_out_of_jail') deck.push(card);
       set({ [deckKey]: deck, activeCard: card, turnPhase: 'CARD_DRAWN' });
-      addLog(`${player.name} drew ${type === 'chance' ? 'Chance' : 'Community Chest'}: "${card.title}"`, 'card');
+      addLog(`${player.name} drew ${DECK_NAMES[type]}: "${card.title}"`, 'card');
     },
 
     applyActiveCard: (expectedDrawId) => {
@@ -1517,7 +1518,7 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
             };
             return { players, heldJailCards: {...s.heldJailCards, [player.id]: [...(s.heldJailCards[player.id] ?? []), card]}, turnPhase: 'END_TURN' };
           });
-          addLog(`${player.name} kept a "Get Out of Jail Free" card.`, 'card');
+          addLog(`${player.name} kept a "${PARDON_CARD_TITLE}" card.`, 'card');
           finishCard(`${player.name} kept the card for a future Jail release.`);
           break;
         }
@@ -1532,9 +1533,9 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
             };
             return { players, doublesCount: 0, turnPhase: 'END_TURN' };
           });
-          addLog(`${player.name} was sent to Jail!`, 'alert', undefined,
+          addLog(`${player.name} was sent to the ${BOARD_SPACES[10].name}!`, 'alert', undefined,
             { kind: 'jail', actorId: player.id, spaceId: 10, emphasis: 'important' });
-          finishCard(`${player.name} was sent directly to Jail.`);
+          finishCard(`${player.name} was sent directly to the ${BOARD_SPACES[10].name}.`);
           break;
         }
         case 'move_to': {
@@ -1948,13 +1949,13 @@ export function createGameRules(set: SetGame, get: () => GameStore, runtime: Gam
               .map(toId => ({ fromId: player.id, toId, amount: debt.distribution!.amountPerPlayer, reason: debt.reason, category: 'debt' as const }))
             : { fromId: player.id, toId: debt.creditorId, amount: debt.amount, reason: debt.reason, category, spaceId },
             category === 'tax' ? { kind: 'tax', title: `${player.name} paid $${debt.amount} for ${space.name}.` }
-              : jailRelease ? { kind: 'bail', title: `${player.name} paid $${debt.amount} bail and was released from Jail.` }
+              : jailRelease ? { kind: 'bail', title: `${player.name} paid $${debt.amount} bail and was released from the ${BOARD_SPACES[10].name}.` }
               : undefined),
         };
       });
 
       if (jailRelease) {
-        addLog(`${player.name} is released from Jail and moves ${jailMoveTotal} spaces.`, 'info');
+        addLog(`${player.name} is released from the ${BOARD_SPACES[10].name} and moves ${jailMoveTotal} spaces.`, 'info');
         stepMovePlayer(state.currentPlayerIndex, jailMoveTotal, evaluateLandedSpace);
       } else if (debt.remainingPayments) {
         resolvePayments(debt.remainingPayments);

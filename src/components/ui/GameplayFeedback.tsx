@@ -54,7 +54,7 @@ export function GameplayFeedback({ online = false, activityNotices = false, loca
   const receipts = events.filter(event => event.cash).slice(-2);
   const notice = latest.find(event => event.kind === 'bankrupt') ?? latest.find(event => {
     if (!['ownership', 'build', 'trade', 'mortgage', 'auction', 'jail', 'raid', 'landmark', 'transaction', 'card'].includes(event.kind) || event.cash) return false;
-    if (event.kind === 'card' && !online && !event.label.includes('Get Out of Jail Free')) return false;
+    if (event.kind === 'card' && !online && event.cardAction !== 'get_out_of_jail') return false;
     if (event.kind === 'trade' && receipts.some(receipt => receipt.cash?.category === 'trade')) return false;
     return !['build', 'ownership', 'mortgage'].includes(event.kind) ||
       !receipts.some(receipt => receipt.spaceId === event.spaceId);
