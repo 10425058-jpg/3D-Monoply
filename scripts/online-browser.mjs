@@ -81,13 +81,11 @@ async function register(page, label) {
 }
 async function matchReady(page) {
   await page.bringToFront();
-  // GitHub's software WebGL renderer can take substantially longer to mount
-  // the real Three.js scene after a page reload. Keep the full 3D assertion;
-  // never bypass it just because the React HUD already says "Connected".
-  const timeout = process.env.CI ? 120000 : 30000;
-  await page.waitForSelector('.online-match:not([inert])', { timeout });
-  await page.waitForSelector('.online-connection[data-connected="true"]', { timeout });
+  // Hosted SwiftShader can take over two minutes to render after a cold reconnect.
+  const timeout = process.env.CI ? 180000 : 30000;
   try {
+    await page.waitForSelector('.online-match:not([inert])', { timeout });
+    await page.waitForSelector('.online-connection[data-connected="true"]', { timeout });
     await page.waitForFunction(() => !!window.__graphicsAudit?.game()?.players.length, { timeout });
     await page.waitForFunction(() => window.__phase2Environment?.ready, { timeout });
   } catch (error) {
@@ -99,6 +97,8 @@ async function matchReady(page) {
       canvasCount: document.querySelectorAll('canvas').length,
       connection: document.querySelector('.online-connection')?.textContent,
       renderState: document.querySelector('.online-match')?.getAttribute('class'),
+      loadingPhase: document.querySelector('.kingdom-loading')?.getAttribute('data-phase'),
+      loadingStatus: document.querySelector('.kingdom-loading-status')?.textContent,
     })).catch(() => ({ browser: 'unresponsive' }));
     throw new Error('3D renderer did not initialize in time: ' + JSON.stringify(diagnostics) + '; ' + error);
   }
