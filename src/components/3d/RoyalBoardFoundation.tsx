@@ -33,7 +33,7 @@ export function RoyalBoardFoundation() {
       <meshStandardMaterial vertexColors roughness={.78} />
     </mesh>
     <mesh name="royal-terrace-gilding" geometry={solids.gilding} raycast={noPicking}>
-      <meshStandardMaterial vertexColors metalness={.26} roughness={.43} />
+      <meshStandardMaterial vertexColors metalness={.23} roughness={.37} emissive="#a36027" emissiveIntensity={.12} />
     </mesh>
     <mesh name="royal-aqueducts" geometry={water} raycast={noPicking}>
       <meshBasicMaterial map={flow} vertexColors transparent alphaTest={.035} depthWrite={false} toneMapped={false}

@@ -8,7 +8,9 @@ const origins = {
   before: process.env.V16_FOUNDATION_BEFORE ?? 'http://127.0.0.1:4330',
   after: process.env.V16_FOUNDATION_AFTER ?? 'http://127.0.0.1:4331',
 };
-const output = process.env.V16_FOUNDATION_OUT ?? 'docs/v16-board-foundation/evidence';
+const terraces = process.argv.includes('--terraces');
+const output = process.env.V16_FOUNDATION_OUT ??
+  (terraces ? 'docs/v17-board-foundation/evidence' : 'docs/v16-board-foundation/evidence');
 const rounds = Number(process.env.V16_FOUNDATION_ROUNDS ?? 3);
 const sampleMs = Number(process.env.V16_FOUNDATION_FRAME_MS ?? 4500);
 const capturesOnly = process.argv.includes('--captures-only');
@@ -26,7 +28,14 @@ function rotate([x, y, z], quarterTurn) {
   return [x * Math.cos(yaw) + z * Math.sin(yaw), y, z * Math.cos(yaw) - x * Math.sin(yaw)];
 }
 
-const poses = [
+const poses = terraces ? [
+  ['front', [3.1, 10.6, 35.8], [.4, -.50, 2.5]],
+  ['left-front', [-24, 15.1, 32], [0, -.41, 0]],
+  ['right-front', [23, 14.5, 31.5], [0, -.59, .5]],
+  ['lower', [-19.2, -3.3, 27.5], [0, -4.32, 3.4]],
+  ['keel', [-15, -10.4, 25], [0, -11, 2]],
+  ['cascade', [8.6, 1.0, 20.6], [5.9, -2.89, 12.9]],
+] : [
   ['corner', [-22, 15, 30.5], [0, .5, 0]],
   ...['front', 'right', 'back', 'left'].map((name, direction) =>
     [name, rotate([7.6, 8.7, 28.3], direction), rotate([.9, -.35, 4], direction)]),

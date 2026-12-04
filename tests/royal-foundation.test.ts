@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
-import { ISLAND_BOARD_DOCK, ISLAND_BOARD_DOCK_Y } from '../src/components/3d/playerIslandLayout';
-import { basinWater, createFoundationBedrock, createFoundationMasonry } from '../src/components/3d/royalFoundationGeometry';
-import { aqueductFlow, createFoundationWater, overflowFlow } from '../src/components/3d/royalFoundationWater';
+import { ISLAND_BOARD_DOCK, ISLAND_BOARD_DOCK_Y, ISLAND_DISTANCE, ISLAND_RADIUS } from '../src/components/3d/playerIslandLayout';
+import {
+  basinWater, createFoundationBedrock, createFoundationMasonry, lowerBasinWater, lowerTerrace,
+  spillways, terraceGardens, terraceRim, upperTerrace,
+} from '../src/components/3d/royalFoundationGeometry';
+import { aqueductFlow, createFoundationWater, lowerOverflow, overflowFlow } from '../src/components/3d/royalFoundationWater';
 import { fantasyWorldFiles } from '../src/components/environment/environmentAssets';
 
 test('the historic crown base is absent from every live scenery and preload tier', () => {
@@ -45,8 +48,8 @@ test('the foundation bedrock is one closed surface with outward-facing triangles
     assert.ok(volume > 0);
     assert.ok([...edges.values()].every(({ count, winding }) => count === 2 && winding === 0));
     rock.computeBoundingBox();
-    assert.ok(rock.boundingBox!.min.y >= -5.22);
-    assert.ok(rock.boundingBox!.max.x < 11.74);
+    assert.ok(rock.boundingBox!.min.y >= -6.65 && rock.boundingBox!.min.y < -6.60);
+    assert.ok(rock.boundingBox!.max.x < 11.80);
   } finally {
     rock.dispose();
   }
@@ -72,14 +75,36 @@ test('the remodeled dock meets every unchanged player-island chain plate', () =>
   }
 });
 
-test('the upper water lands in the basin and overflow comes from its rim on all four sides', () => {
-  const [landingY, landingZ] = aqueductFlow[aqueductFlow.length - 1];
-  assert.ok(landingY < basinWater.y + .061);
-  assert.ok(landingZ > basinWater.center && landingZ < basinWater.rim);
-  const [exitY, exitZ] = overflowFlow[2];
-  assert.ok(Math.abs(exitY - basinWater.y) < .09 && Math.abs(exitZ - basinWater.rim) < .09);
-  const [bottomY, , , opacity] = overflowFlow[overflowFlow.length - 1];
-  assert.ok(bottomY < -4.3);
+test('both curved terrace banks support the planted ground and leave clearance at the player islands', () => {
+  const { masonry, gilding } = createFoundationMasonry();
+  const mesh = new THREE.Mesh(masonry);
+  try {
+    for (const { x, z, terrace } of terraceGardens) {
+      const ray = new THREE.Raycaster(new THREE.Vector3(x, terrace.y + .007, z), new THREE.Vector3(0, -1, 0));
+      const hit = ray.intersectObject(mesh)[0];
+      assert.ok(hit && Math.abs(hit.point.y - terrace.y) < .014, 'Planting rests above the terrace deck');
+    }
+    for (const terrace of [upperTerrace, lowerTerrace]) {
+      assert.ok(terraceRim(terrace, 0) < ISLAND_DISTANCE - ISLAND_RADIUS - 1);
+      for (const x of spillways) assert.ok(terraceRim(terrace, x) > terraceRim(terrace, 0) + 1.12);
+    }
+  } finally {
+    mesh.material.dispose();
+    masonry.dispose();
+    gilding.dispose();
+  }
+});
+
+test('three waterfall levels meet both landings and spill over their carved lips', () => {
+  for (const [basin, entry, exit] of [[basinWater, aqueductFlow, overflowFlow], [lowerBasinWater, overflowFlow, lowerOverflow]] as const) {
+    const [landingY, landingZ, , , landingShift = 0] = entry[entry.length - 1];
+    assert.ok(Math.abs(landingY - basin.y) < .018 && landingShift === basin.shift);
+    assert.ok(landingZ > basin.center && landingZ < basin.rim);
+    const [exitY, exitZ] = exit[2];
+    assert.ok(Math.abs(exitY - basin.y) < .065 && Math.abs(exitZ - basin.rim) < .09);
+  }
+  const [bottomY, , , opacity] = lowerOverflow[lowerOverflow.length - 1];
+  assert.ok(bottomY < -6.1);
   assert.equal(opacity, 0);
 
   const water = createFoundationWater();
@@ -87,7 +112,7 @@ test('the upper water lands in the basin and overflow comes from its rim on all 
     water.computeBoundingBox();
     const { min, max } = water.boundingBox!;
     assert.ok(Math.abs(min.x + max.x) < .00001 && Math.abs(min.z + max.z) < .00001);
-    assert.ok(Math.abs(max.x - max.z) < .00001 && max.x < 13.3);
-    assert.ok(water.getIndex()!.count / 3 < 3200);
+    assert.ok(Math.abs(max.x - max.z) < .00001 && max.x < 14.90);
+    assert.ok(water.getIndex()!.count / 3 < 8500);
   } finally { water.dispose(); }
 });
