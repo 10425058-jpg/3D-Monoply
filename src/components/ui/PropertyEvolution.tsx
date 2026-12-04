@@ -22,7 +22,9 @@ export function PropertyEvolution({ space, state, owner, onClose, status, rent, 
   const next = arcadeNextLevel(level);
   const cost = next === undefined ? 0 : arcadeUpgradeCost(space, next);
   const reduced = useReducedMotion();
-  return <motion.section className="fantasy-deed property-evolution" aria-label={`Property Evolution for ${space.name}`} style={{ '--property-color': tileEnamel(space) } as React.CSSProperties}
+  const previewPath = new URL(`${import.meta.env.BASE_URL}assets/royal-developments/${space.colorGroup}`, document.baseURI).href;
+  const colors = { '--property-color': tileEnamel(space), '--development-owner': owner?.color } as React.CSSProperties;
+  return <motion.section className="fantasy-deed property-evolution" aria-label={`Property Evolution for ${space.name}`} style={colors}
     initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : 8 }}
     transition={{ duration: reduced ? 0 : .18 }} onKeyDown={event => { if (event.key === 'Escape') onClose(); }}>
     <span className="deed-crown" aria-hidden="true"><Crown size={21} /></span>
@@ -38,7 +40,11 @@ export function PropertyEvolution({ space, state, owner, onClose, status, rent, 
           const current = !!owner && stage === level;
           return <li key={stage} aria-current={current ? 'step' : undefined} data-stage={entry.name.toLowerCase()}>
             {i > 0 && <ChevronRight className="evolution-arrow" size={16} aria-hidden="true" />}
-            <img src={`${import.meta.env.BASE_URL}assets/royal-developments/${space.colorGroup}-${stage}.webp`} alt="" width={320} height={280} />
+            <span className="evolution-stage-art" style={owner ? {
+              '--development-mask': `url("${previewPath}-${stage}-owner.webp")`,
+            } as React.CSSProperties : undefined}>
+              <img src={`${previewPath}-${stage}.webp`} alt="" width={320} height={280} />
+            </span>
             <div className="evolution-stage-name"><small>Level {stage}</small><strong>{entry.name}</strong></div>
             <p>{entry.description}</p>
             <span className="evolution-stage-rent">{money(arcadeRent(space, stage))} rent</span>

@@ -1,0 +1,130 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "sampleMs": 4700,
+  "samples": [
+    {
+      "build": "before",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "balanced",
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "runs": [
+        {
+          "frames": 176,
+          "calls": 304,
+          "triangles": 1370876,
+          "medianFrameMs": 25.899999976158142,
+          "p95FrameMs": 30.5,
+          "medianRenderCpuMs": 3,
+          "medianGpuMs": 24.02105
+        }
+      ]
+    },
+    {
+      "build": "after",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "balanced",
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "runs": [
+        {
+          "frames": 206,
+          "calls": 309,
+          "triangles": 1374636,
+          "medianFrameMs": 21.90000009536743,
+          "p95FrameMs": 26.199999928474426,
+          "medianRenderCpuMs": 2.600000023841858,
+          "medianGpuMs": 20.37049
+        }
+      ]
+    },
+    {
+      "build": "after",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "balanced",
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "runs": [
+        {
+          "frames": 213,
+          "calls": 309,
+          "triangles": 1374636,
+          "medianFrameMs": 21.399999976158142,
+          "p95FrameMs": 24.5,
+          "medianRenderCpuMs": 2.5999999046325684,
+          "medianGpuMs": 19.77828
+        }
+      ]
+    },
+    {
+      "build": "before",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "balanced",
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "runs": [
+        {
+          "frames": 199,
+          "calls": 304,
+          "triangles": 1370876,
+          "medianFrameMs": 21.5,
+          "p95FrameMs": 26.899999976158142,
+          "medianRenderCpuMs": 2.5,
+          "medianGpuMs": 19.78796
+        }
+      ]
+    },
+    {
+      "build": "before",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "balanced",
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "runs": [
+        {
+          "frames": 216,
+          "calls": 304,
+          "triangles": 1370876,
+          "medianFrameMs": 21.100000023841858,
+          "p95FrameMs": 24.40000009536743,
+          "medianRenderCpuMs": 2.299999952316284,
+          "medianGpuMs": 19.68252
+        }
+      ]
+    },
+    {
+      "build": "after",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "balanced",
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "runs": [
+        {
+          "frames": 165,
+          "calls": 309,
+          "triangles": 1374636,
+          "medianFrameMs": 22.699999928474426,
+          "p95FrameMs": 55.200000047683716,
+          "medianRenderCpuMs": 3.299999952316284,
+          "medianGpuMs": 20.60618
+        }
+      ]
+    }
+  ]
+}

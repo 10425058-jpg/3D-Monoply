@@ -1,0 +1,29 @@
+{
+  "arcade-v2": {
+    "clients": 2,
+    "stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ownerColors": [
+      "#f59e0b",
+      "#ec4899"
+    ]
+  },
+  "classic-v2": {
+    "clients": 2,
+    "stages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ownerColors": [
+      "#f59e0b",
+      "#ec4899"
+    ]
+  }
+}
