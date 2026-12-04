@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
 import { ISLAND_BOARD_DOCK, ISLAND_BOARD_DOCK_Y, ISLAND_DISTANCE, ISLAND_RADIUS } from '../src/components/3d/playerIslandLayout';
+import { createFoundationBedrock, createFoundationMasonry } from '../src/components/3d/royalFoundationGeometry';
 import {
-  basinWater, createFoundationBedrock, createFoundationMasonry, lowerBasinWater, lowerTerrace,
-  spillways, terraceGardens, terraceRim, upperTerrace,
-} from '../src/components/3d/royalFoundationGeometry';
-import { aqueductFlow, createFoundationWater, lowerOverflow, overflowFlow } from '../src/components/3d/royalFoundationWater';
+  basinLip, cascades, keelFloor, lowerTerrace, terraceGardens, terraceRim, upperTerrace,
+} from '../src/components/3d/royalFoundationPlan';
+import { createFoundationWater, foundationFalls } from '../src/components/3d/royalFoundationWater';
 import { fantasyWorldFiles } from '../src/components/environment/environmentAssets';
 
 test('the historic crown base is absent from every live scenery and preload tier', () => {
@@ -48,8 +48,8 @@ test('the foundation bedrock is one closed surface with outward-facing triangles
     assert.ok(volume > 0);
     assert.ok([...edges.values()].every(({ count, winding }) => count === 2 && winding === 0));
     rock.computeBoundingBox();
-    assert.ok(rock.boundingBox!.min.y >= -6.65 && rock.boundingBox!.min.y < -6.60);
-    assert.ok(rock.boundingBox!.max.x < 11.80);
+    assert.ok(Math.abs(rock.boundingBox!.min.y - keelFloor) < .02);
+    assert.ok(rock.boundingBox!.max.x < 14.55);
   } finally {
     rock.dispose();
   }
@@ -75,19 +75,32 @@ test('the remodeled dock meets every unchanged player-island chain plate', () =>
   }
 });
 
-test('both curved terrace banks support the planted ground and leave clearance at the player islands', () => {
+test('both terraces support their basins and gardens and leave clearance at the player islands', () => {
   const { masonry, gilding } = createFoundationMasonry();
   const mesh = new THREE.Mesh(masonry);
   try {
-    for (const { x, z, terrace } of terraceGardens) {
-      const ray = new THREE.Raycaster(new THREE.Vector3(x, terrace.y + .007, z), new THREE.Vector3(0, -1, 0));
+    const deck = (x: number, y: number, z: number) => {
+      const ray = new THREE.Raycaster(new THREE.Vector3(x, y + .007, z), new THREE.Vector3(0, -1, 0));
       const hit = ray.intersectObject(mesh)[0];
-      assert.ok(hit && Math.abs(hit.point.y - terrace.y) < .014, 'Planting rests above the terrace deck');
+      assert.ok(hit && Math.abs(hit.point.y - y) < .026, `Expected a terrace under (${x}, ${y}, ${z})`);
+    };
+    for (const { x, z, terrace, width } of terraceGardens) {
+      for (const across of [-.72, 0, .72]) deck(x + width * across, terrace.y, z);
+    }
+    for (const { upper, lower } of cascades) for (const basin of [upper, lower]) {
+      const terrace = basin === upper ? upperTerrace : lowerTerrace;
+      for (let step = 0; step < 20; step++) {
+        const angle = step * Math.PI / 10;
+        deck(basin.x + Math.cos(angle) * basin.width * .93, terrace.y, basin.z + Math.sin(angle) * basin.depth * .93);
+      }
     }
     for (const terrace of [upperTerrace, lowerTerrace]) {
-      assert.ok(terraceRim(terrace, 0) < ISLAND_DISTANCE - ISLAND_RADIUS - 1);
-      for (const x of spillways) assert.ok(terraceRim(terrace, x) > terraceRim(terrace, 0) + 1.12);
+      for (let x = -10; x <= 10; x += .25) {
+        assert.ok(Math.hypot(x, ISLAND_DISTANCE - terraceRim(terrace, x)) > ISLAND_RADIUS + .35);
+      }
     }
+    masonry.computeBoundingBox();
+    assert.ok(masonry.boundingBox!.max.y < 0, 'The masonry stays below every playable tile');
   } finally {
     mesh.material.dispose();
     masonry.dispose();
@@ -95,24 +108,32 @@ test('both curved terrace banks support the planted ground and leave clearance a
   }
 });
 
-test('three waterfall levels meet both landings and spill over their carved lips', () => {
-  for (const [basin, entry, exit] of [[basinWater, aqueductFlow, overflowFlow], [lowerBasinWater, overflowFlow, lowerOverflow]] as const) {
-    const [landingY, landingZ, , , landingShift = 0] = entry[entry.length - 1];
-    assert.ok(Math.abs(landingY - basin.y) < .018 && landingShift === basin.shift);
-    assert.ok(landingZ > basin.center && landingZ < basin.rim);
-    const [exitY, exitZ] = exit[2];
-    assert.ok(Math.abs(exitY - basin.y) < .065 && Math.abs(exitZ - basin.rim) < .09);
+test('the paired aqueducts share a basin and every waterfall meets the intended bank or landing', () => {
+  assert.equal(foundationFalls.filter(fall => fall.landing === cascades[0].upper).length, 2);
+  for (const { source, landing, path } of foundationFalls) {
+    if (source) {
+      const [x, y, z] = path[2];
+      assert.equal(x, source.x);
+      const bank = terraceRim(landing ? upperTerrace : lowerTerrace, source.x);
+      assert.ok(path[0][2] < basinLip(source));
+      assert.ok(y > source.y && z > Math.max(basinLip(source), bank));
+    }
+    const [endX, endY, endZ, , alpha] = path[path.length - 1];
+    if (landing) {
+      assert.ok(Math.abs(endY - landing.y) < .018);
+      assert.ok(((endX - landing.x) / landing.width) ** 2 + ((endZ - landing.z) / landing.depth) ** 2 < .96);
+    } else {
+      assert.ok(endY < -7.5);
+      assert.equal(alpha, 0);
+    }
   }
-  const [bottomY, , , opacity] = lowerOverflow[lowerOverflow.length - 1];
-  assert.ok(bottomY < -6.1);
-  assert.equal(opacity, 0);
 
   const water = createFoundationWater();
   try {
     water.computeBoundingBox();
     const { min, max } = water.boundingBox!;
     assert.ok(Math.abs(min.x + max.x) < .00001 && Math.abs(min.z + max.z) < .00001);
-    assert.ok(Math.abs(max.x - max.z) < .00001 && max.x < 14.90);
+    assert.ok(Math.abs(max.x - max.z) < .00001 && max.x < 16);
     assert.ok(water.getIndex()!.count / 3 < 8500);
   } finally { water.dispose(); }
 });

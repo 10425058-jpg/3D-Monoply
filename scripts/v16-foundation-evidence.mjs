@@ -9,8 +9,9 @@ const origins = {
   after: process.env.V16_FOUNDATION_AFTER ?? 'http://127.0.0.1:4331',
 };
 const terraces = process.argv.includes('--terraces');
+const royalBasin = process.argv.includes('--royal-basin');
 const output = process.env.V16_FOUNDATION_OUT ??
-  (terraces ? 'docs/v17-board-foundation/evidence' : 'docs/v16-board-foundation/evidence');
+  (royalBasin ? 'docs/v17-2-board-foundation/evidence' : terraces ? 'docs/v17-board-foundation/evidence' : 'docs/v16-board-foundation/evidence');
 const rounds = Number(process.env.V16_FOUNDATION_ROUNDS ?? 3);
 const sampleMs = Number(process.env.V16_FOUNDATION_FRAME_MS ?? 4500);
 const capturesOnly = process.argv.includes('--captures-only');
@@ -28,7 +29,13 @@ function rotate([x, y, z], quarterTurn) {
   return [x * Math.cos(yaw) + z * Math.sin(yaw), y, z * Math.cos(yaw) - x * Math.sin(yaw)];
 }
 
-const poses = terraces ? [
+const poses = royalBasin ? [
+  ['left-front', [-23.2, 15.3, 32.3], [0, -.77, .10]],
+  ['right-front', [23, 14.2, 31.8], [0, -.83, .40]],
+  ['front', [2.5, 10.4, 36.3], [0, -1.16, 2.45]],
+  ['lower', [-18, -2.90, 28.5], [0, -4.49, 3]],
+  ['basin', [-6.88, 2.65, 23.1], [-4.44, -3.23, 12.91]],
+] : terraces ? [
   ['front', [3.1, 10.6, 35.8], [.4, -.50, 2.5]],
   ['left-front', [-24, 15.1, 32], [0, -.41, 0]],
   ['right-front', [23, 14.5, 31.5], [0, -.59, .5]],

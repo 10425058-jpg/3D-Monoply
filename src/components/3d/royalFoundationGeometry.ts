@@ -1,48 +1,31 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { ISLAND_BOARD_DOCK, ISLAND_BOARD_DOCK_Y } from './playerIslandLayout';
+import {
+  arcadeBays, aqueducts, bankProfile, basinLip, basins, cascades, foundationSides, keelFloor,
+  lowerTerrace, terraceGardens, upperTerrace, type Basin, type Terrace,
+} from './royalFoundationPlan';
+
+export { foundationSides } from './royalFoundationPlan';
 
 type Point = [x: number, z: number];
 type Course = [y: number, width: number, depth: number, corner: number, color: string, centerZ?: number, swell?: number];
-type Terrace = { y: number; span: number; corner: number; swell: number };
-
-export const foundationSides = [0, Math.PI / 2, Math.PI, -Math.PI / 2] as const;
-export const arcadeBays = [-8.94, -5.96, -2.98, 0, 2.98, 5.96, 8.94] as const;
 export const palaceStone = {
-  ivory: '#f6dfb7',
-  bevel: '#d8b48e',
-  wall: '#b69288',
-  shadow: '#826977',
-  marble: '#fff0d2',
-  gold: '#f1b64c',
-  goldShadow: '#b87a35',
-  goldLight: '#ffe195',
+  ivory: '#f7e4c2',
+  bevel: '#d6b291',
+  wall: '#b49a97',
+  shadow: '#8a707e',
+  marble: '#fff4df',
+  gold: '#f2b646',
+  goldShadow: '#ae692f',
+  goldLight: '#ffe39c',
 } as const;
 
 const p = palaceStone;
-const archSpring = -1.175;
-export const spillways = [arcadeBays[1], arcadeBays[5]];
-export const upperTerrace: Terrace = { y: -2.22, span: 11.82, corner: 1.43, swell: 1.55 };
-export const lowerTerrace: Terrace = { y: -3.78, span: 11.25, corner: 1.67, swell: 3.26 };
-export const basinWater = { y: upperTerrace.y + .014, center: 12.12, rim: 13.32, width: 1.62, mouth: .52, shift: 0 };
-export const lowerBasinWater = { y: lowerTerrace.y + .014, center: 13.48, rim: 14.46, width: 1.37, mouth: .39, shift: .26 };
+const archSpring = -1.289;
 
-function terraceLobes(edge: number) {
-  const x = Math.abs(edge);
-  const cascade = THREE.MathUtils.smoothstep(x, .12, .42) * (1 - THREE.MathUtils.smoothstep(x, .64, 1));
-  const landing = 1 - THREE.MathUtils.smoothstep(Math.abs(x - .26), .05, .26);
-  return cascade + .28 * landing;
-}
-
-export function terraceRim(terrace: Terrace, x: number) {
-  const run = terrace.span - terrace.corner;
-  const along = Math.abs(x);
-  if (along <= run) return terrace.span + terrace.swell * terraceLobes(along / run);
-  return run + Math.sqrt(Math.max(0, terrace.corner ** 2 - (along - run) ** 2));
-}
-
-/** Trace the four curved corners in order. Long faces get a few broad panels. */
-function roundedFootprint(width: number, depth: number, corner: number, samples: number, panels: number, swell: number) {
+/** Trace a continuous footprint, with room for the basins along each side. */
+function roundedFootprint(width: number, depth: number, corner: number, samples: number, panels: number, swell: number, lower: boolean) {
   const contour: Point[] = [];
   const corners = [[width - corner, depth - corner], [-width + corner, depth - corner],
     [-width + corner, -depth + corner], [width - corner, -depth + corner]];
@@ -56,7 +39,7 @@ function roundedFootprint(width: number, depth: number, corner: number, samples:
     const [nextX, nextZ] = corners[(turn + 1) % 4];
     for (let step = 1; step < panels; step++) {
       const t = step / panels;
-      const lip = corner + swell * terraceLobes(1 - t * 2);
+      const lip = corner + swell * bankProfile(1 - t * 2, lower);
       contour.push([THREE.MathUtils.lerp(x, nextX, t) + Math.cos(angle + Math.PI / 2) * lip,
         THREE.MathUtils.lerp(z, nextZ, t) + Math.sin(angle + Math.PI / 2) * lip]);
     }
@@ -65,12 +48,12 @@ function roundedFootprint(width: number, depth: number, corner: number, samples:
 }
 
 /** Indexed, capped masonry. Each horizontal course has the same vertex order. */
-function carvedCourses(courses: readonly Course[], samples: number, panels = 1, stoneGrain = 0, capEnds = true) {
+function carvedCourses(courses: readonly Course[], samples: number, panels = 1, stoneGrain = 0, capEnds = true, lower = false) {
   const positions: number[] = [], colors: number[] = [], indices: number[] = [];
   const color = new THREE.Color();
   const count = (samples + panels) * 4;
   courses.forEach(([y, width, depth, corner, tint, centerZ = 0, swell = 0]) => {
-    const outline = roundedFootprint(width, depth, corner, samples, panels, swell);
+    const outline = roundedFootprint(width, depth, corner, samples, panels, swell, lower);
     const rounding = Math.min(1, (courses[0][0] - y) / .55, (y - courses[courses.length - 1][0]) / .43);
     outline.forEach(([x, z], index) => {
       // Repeat the broad mineral contours across courses and keep the crown level under the terrace.
@@ -78,7 +61,10 @@ function carvedCourses(courses: readonly Course[], samples: number, panels = 1, 
       const brightness = 1 + stoneGrain * (Math.cos(contour * 4 + .4) + .55 * Math.sin(contour * 7 - .9));
       const weathering = stoneGrain * (Math.sin(contour * 5 + .8) + .45 * Math.cos(contour * 3 - .62));
       const fault = weathering * rounding;
-      positions.push(x * (1 + fault * .105), y + fault * .75, z * (1 + fault * .105) + centerZ);
+      const seam = stoneGrain * rounding * Math.cos(contour * 4 + y * .29);
+      const shard = stoneGrain * rounding * Math.sin(contour * 9 - y * .35);
+      const scale = 1 + fault * .105 + shard * .139;
+      positions.push(x * scale, y + fault * .88 + seam * 1.09, z * scale + centerZ);
       colors.push(...color.set(tint).multiplyScalar(brightness).toArray());
     });
   });
@@ -110,22 +96,22 @@ function carvedCourses(courses: readonly Course[], samples: number, panels = 1, 
 
 export function createFoundationBedrock() {
   return carvedCourses([
-    [-2.46, 11.40, 11.40, 1.33, '#ba9eb0'],
-    [-2.78, 11.51, 11.51, 1.58, '#a48aa7'],
-    [-3.06, 11.28, 11.28, 1.83, '#8b758f'],
-    [-3.19, 11.20, 11.20, 1.87, '#ab96b3'],
-    [-3.62, 11.12, 11.12, 2.04, '#9e86a5'],
-    [-4.03, 10.96, 10.96, 2.16, '#b79eaf'],
-    [-4.49, 10.69, 10.69, 2.36, '#97829c'],
-    [-4.59, 10.50, 10.50, 2.46, '#7b6887'],
-    [-4.91, 10.25, 10.25, 2.68, '#a58bb0'],
-    [-5.28, 9.85, 9.85, 2.83, '#957b9f'],
-    [-5.43, 9.39, 9.39, 2.94, '#745f84'],
-    [-5.79, 8.58, 8.58, 3.08, '#9a83aa'],
-    [-6.21, 6.61, 6.61, 3.06, '#877098'],
-    [-6.55, 4.33, 4.33, 2.57, '#79648f'],
-    [-6.64, 2.91, 2.91, 2.46, '#6e5a82'],
-  ], 6, 7, .14);
+    [-2.91, 11.36, 11.36, 1.41, '#b7a2b5'],
+    [-3.27, 11.44, 11.44, 1.36, '#9d88a2', 0, .38],
+    [-3.64, 11.47, 11.47, 1.47, '#806d91', 0, .47],
+    [-3.78, 11.30, 11.30, 1.52, '#b8a1b5', 0, .42],
+    [-4.29, 11.22, 11.22, 1.72, '#9f8cac', 0, .54],
+    [-4.62, 11.20, 11.20, 1.73, '#d3b6bd', 0, 1.69],
+    [-5.08, 11.37, 11.37, 1.75, '#b199b1', 0, 2.76],
+    [-5.33, 11.43, 11.43, 1.83, '#947f9c', 0, 2.32],
+    [-5.62, 11.19, 11.19, 2.02, '#79678b', 0, 2.17],
+    [-5.74, 11.12, 11.12, 2.08, '#bda6ba', 0, 1.85],
+    [-6.33, 10.83, 10.83, 2.39, '#a08bab', 0, 1.40],
+    [-6.68, 10.09, 10.09, 2.43, '#897394', 0, 1.02],
+    [-7.36, 8.68, 8.68, 2.71, '#a391b3', 0, .49],
+    [-7.85, 6.52, 6.52, 2.83, '#8c799b'],
+    [keelFloor, 3.02, 3.02, 2.51, '#756285'],
+  ], 4, 9, .205, true, true);
 }
 
 function square(courses: readonly [y: number, halfSpan: number, corner: number, color: string][]) {
@@ -217,21 +203,18 @@ function archTrim(profile: ArchBand[], spring = archSpring) {
   });
 }
 
-type Basin = typeof basinWater | typeof lowerBasinWater;
-
-function basinFloor(x: number, basin: Basin) {
-  const positions = [x, basin.y, basin.center], indices: number[] = [];
-  const deep = new THREE.Color('#1688ac'), edge = new THREE.Color('#7acdc5');
-  const tint = new THREE.Color();
-  const colors = deep.toArray();
-  const rings = [.38, .70, 1.016], steps = 30;
+function basinFloor(basin: Basin) {
+  const positions = [basin.x, basin.y, basin.z], indices: number[] = [];
+  const deep = new THREE.Color('#14799e'), edge = new THREE.Color('#83dcd0');
+  const color = new THREE.Color(), colors = deep.toArray();
+  const rings = [.40, .72, 1.012], steps = 36;
   rings.forEach((radius, ring) => {
     const from = 1 + ring * steps;
     for (let step = 0; step < steps; step++) {
       const angle = -step / steps * 2 * Math.PI;
       const u = Math.cos(angle), v = Math.sin(angle);
-      positions.push(x + basin.width * radius * u, basin.y, basin.center + (basin.rim - basin.center) * radius * v);
-      colors.push(...tint.copy(deep).lerp(edge, radius * radius * (.73 + .16 * v + .07 * Math.sin(angle * 5))).toArray());
+      positions.push(basin.x + basin.width * radius * u, basin.y, basin.z + basin.depth * radius * v);
+      colors.push(...color.copy(deep).lerp(edge, radius * radius * (.72 + .14 * v + .09 * Math.sin(angle * 4))).toArray());
       const a = from + step, b = from + (step + 1) % steps;
       if (ring === 0) indices.push(0, a, b);
       else indices.push(a - steps, a, b - steps, b - steps, a, b);
@@ -245,81 +228,77 @@ function basinFloor(x: number, basin: Basin) {
   return water;
 }
 
-function basinRim(x: number, basin: Basin, profile: [radius: number, lift: number, color: string][]) {
+function basinRim(basin: Basin, profile: [radius: number, lift: number, color: string][]) {
   const cut = Math.asin(basin.mouth / basin.width);
-  return moulding(27, profile.length, (t, band) => {
+  return moulding(32, profile.length, (t, band) => {
     const [radius, lift, tint] = profile[band];
     const angle = Math.PI * .5 - cut - t * (2 * Math.PI - 2 * cut);
-    return [x + Math.cos(angle) * basin.width * radius, basin.y + lift,
-      basin.center + Math.sin(angle) * (basin.rim - basin.center) * radius, tint];
+    return [basin.x + Math.cos(angle) * basin.width * radius, basin.y + lift,
+      basin.z + Math.sin(angle) * basin.depth * radius, tint];
   });
 }
 
-function landingPool(stone: THREE.BufferGeometry[], gold: THREE.BufferGeometry[], x: number, basin: Basin) {
-  const center = x + Math.sign(x) * basin.shift;
-  stone.push(basinFloor(center, basin));
-  stone.push(basinRim(center, basin, [[1.078, -.033, p.bevel], [1.077, .040, p.bevel],
-    [1.050, .092, p.marble], [.986, .083, p.ivory], [.965, .016, p.bevel]]));
-  gold.push(basinRim(center, basin, [[1.075, .046, p.goldShadow], [1.070, .068, p.gold],
-    [1.047, .089, p.goldLight]]));
-  // The unclosed end of the coping is the mouth of the spillway.
-  stone.push(sideBand([[basin.y - .018, basin.mouth + .09, .153, .112, p.marble],
-    [basin.y - .079, basin.mouth + .12, .177, .112, p.ivory],
-    [basin.y - .186, basin.mouth + .095, .163, .112, p.bevel]], center, basin.rim - .065));
+function landingPool(stone: THREE.BufferGeometry[], gold: THREE.BufferGeometry[], basin: Basin) {
+  stone.push(basinFloor(basin));
+  stone.push(basinRim(basin, [[1.071, -.064, p.bevel], [1.070, .033, p.ivory], [1.046, .101, p.marble],
+    [.997, .091, p.ivory], [.970, .062, '#b69781'], [.966, .010, '#a18b78']]));
+  gold.push(basinRim(basin, [[1.065, .056, p.goldShadow], [1.060, .073, p.gold], [1.035, .093, p.goldLight]]));
+  // The low sill supports the sheet of water across the open end of the coping.
+  stone.push(sideBand([
+    [basin.y - .017, basin.mouth + .108, .17, .09, p.marble],
+    [basin.y - .072, basin.mouth + .122, .186, .10, p.ivory],
+    [basin.y - .192, basin.mouth + .091, .166, .09, p.bevel],
+  ], basin.x, basinLip(basin) - .055));
 }
 
-export const terraceGardens = [
-  { x: -9.01, z: 11.82, terrace: upperTerrace, width: .96, depth: .43 },
-  { x: 8.89, z: 11.85, terrace: upperTerrace, width: .96, depth: .45 },
-  { x: -2.87, z: 12.16, terrace: upperTerrace, width: .98, depth: .47 },
-  { x: 2.80, z: 11.92, terrace: upperTerrace, width: .78, depth: .35 },
-  { x: -7.64, z: 12.37, terrace: lowerTerrace, width: .66, depth: .59 },
-  { x: 7.64, z: 12.39, terrace: lowerTerrace, width: .66, depth: .58 },
-  { x: -3.29, z: 13.02, terrace: lowerTerrace, width: .94, depth: .61 },
-  { x: 4.12, z: 13.58, terrace: lowerTerrace, width: .57, depth: .33 },
-] as const;
-
 function gardenVerge(stone: THREE.BufferGeometry[], { x, z, terrace, width, depth }: typeof terraceGardens[number]) {
+  const y = terrace.y, corner = Math.min(width * .75, depth * .84);
   stone.push(sideBand([
-    [terrace.y + .037, width, depth, depth * .82, '#86a650'],
-    [terrace.y + .015, width + .04, depth + .025, depth * .83, '#748e46'],
-    [terrace.y - .017, width + .052, depth + .028, depth * .83, p.bevel],
+    [y + .111, width, depth, corner, '#80a64e'],
+    [y + .074, width + .033, depth + .043, corner, '#5f8645'],
+    [y + .055, width + .068, depth + .065, corner + .027, p.marble],
+    [y + .003, width + .077, depth + .075, corner + .028, '#cbae85'],
+    [y - .058, width + .024, depth + .024, corner, p.bevel],
   ], x, z));
 }
 
 function terraceCourses(terrace: Terrace, profile: [height: number, span: number, flare: number, color: string][], capEnds = true) {
   return carvedCourses(profile.map(([height, span, flare, color]) => [
     terrace.y + height, terrace.span + span, terrace.span + span, terrace.corner, color, 0, terrace.swell * flare,
-  ]), 7, 44, 0, capEnds);
+  ]), 6, 38, 0, capEnds, terrace.lower);
 }
 
 function landingButtress(stone: THREE.BufferGeometry[], gold: THREE.BufferGeometry[], x: number) {
   stone.push(sideBand([
-    [-2.39, .51, .88, .44, p.ivory],
-    [-2.62, .47, .76, .41, p.marble],
-    [-2.79, .42, .71, .37, p.bevel],
-    [-3.43, .38, .69, .32, p.ivory],
-    [-3.62, .48, .82, .34, p.marble],
-    [-3.92, .56, .77, .38, p.bevel],
-  ], x, 11.70));
+    [-2.87, .61, .90, .48, p.ivory],
+    [-3.14, .57, .85, .45, p.marble],
+    [-3.24, .48, .77, .40, p.bevel],
+    [-3.96, .45, .77, .36, p.ivory],
+    [-4.15, .55, .83, .39, p.marble],
+    [-4.58, .67, .86, .44, p.bevel],
+    [-4.90, .58, .68, .42, p.wall],
+  ], x, 11.84));
   gold.push(sideBand([
-    [-3.55, .45, .79, .34, p.goldLight],
-    [-3.59, .46, .82, .34, p.gold],
-    [-3.632, .47, .82, .34, p.goldShadow],
-  ], x, 11.71));
+    [-4.04, .49, .805, .37, p.goldLight],
+    [-4.10, .54, .843, .38, p.gold],
+    [-4.153, .552, .843, .39, p.goldShadow],
+  ], x, 11.85));
 }
 
 const cornerCourses: Course[] = [
-  [-1.93, .89, .74, .52, p.marble, 15.28],
-  [-2.22, 1.13, .95, .59, p.ivory, 15.13],
-  [-2.46, 1.32, 1.02, .65, p.marble, 15.06],
-  [-2.58, 1.29, .97, .60, p.bevel, 15.06],
-  [-2.84, 1.18, .89, .57, p.ivory, 15.02],
-  [-3.35, .99, .82, .51, p.ivory, 15.07],
-  [-3.83, .75, .72, .43, p.bevel, 14.89],
-  [-4.35, .43, .61, .36, p.ivory, 14.54],
-  [-4.57, .26, .48, .23, p.bevel, 14.38],
-  [-4.72, .13, .34, .12, p.wall, 14.13],
+  [-1.88, .91, .77, .53, p.marble, 15.23],
+  [-2.21, 1.16, .90, .55, p.ivory, 15.20],
+  [-2.64, 1.40, 1.07, .57, p.marble, 15.08],
+  [-2.77, 1.44, 1.09, .58, p.bevel, 15.08],
+  [-3.12, 1.28, 1.17, .57, p.ivory, 15.00],
+  [-3.68, 1.13, 1.34, .52, p.ivory, 14.98],
+  [-4.19, 1.01, 1.39, .51, p.marble, 14.87],
+  [-4.36, .998, 1.38, .50, p.bevel, 14.80],
+  [-4.81, .91, 1.38, .46, p.ivory, 14.60],
+  [-5.38, .69, 1.30, .40, p.ivory, 14.32],
+  [-5.99, .44, 1.22, .34, p.bevel, 13.89],
+  [-6.46, .22, 1.11, .20, p.ivory, 13.48],
+  [-6.70, .115, .80, .105, p.wall, 13.25],
 ];
 
 export function cornerFacing(x: number, y: number) {
@@ -333,12 +312,22 @@ export function cornerFacing(x: number, y: number) {
 }
 
 function cornerFillet(side: number) {
-  return moulding(18, 3, (t, band) => {
-    const x = side * (1.03 * (1 - t) ** .94 + .018) + (band - 1) * .033;
-    const y = -2.60 - t * 1.66 - Math.sin(t * Math.PI) * .17;
-    // Stand slightly proud of the bevel so the inlay reads across triangulated stone faces.
-    return [x, y, cornerFacing(x, y) + (band === 1 ? .055 : .034),
+  return moulding(20, 3, (t, band) => {
+    const x = side * (.877 * (1 - t) ** .82 + .026) + (band - 1) * .045;
+    const y = -4.27 - t * 2.07 - Math.sin(t * Math.PI) * .15;
+    return [x, y, cornerFacing(x, y) + (band === 1 ? .062 : .041),
       band === 0 ? p.goldShadow : band === 1 ? p.goldLight : p.gold];
+  });
+}
+
+function cornerCartouche() {
+  const profile = [[.412, .614, .028, p.goldShadow], [.376, .565, .062, p.goldLight], [.337, .517, .045, p.gold]] as const;
+  return moulding(30, profile.length, (t, band) => {
+    const angle = t * 2 * Math.PI;
+    const [width, rise, lift, tint] = profile[band];
+    const x = Math.cos(angle) * width * (.74 + .26 * Math.abs(Math.cos(angle)));
+    const y = -3.486 + Math.sin(angle) * rise;
+    return [x, y, cornerFacing(x, y) + lift, tint];
   });
 }
 
@@ -352,17 +341,17 @@ export function createFoundationMasonry() {
   const stone = [
     square([
       [-.344, 11.44, .98, p.marble], [-.398, 11.48, 1.01, p.ivory], [-.50, 11.42, 1.16, p.bevel],
-      [-.606, 11.01, 1.28, p.shadow], [-2.26, 11.02, 1.25, p.wall],
+      [-.606, 11.01, 1.28, p.shadow], [-2.75, 11.04, 1.25, p.wall],
     ]),
     terraceCourses(upperTerrace, [
-      [0, 0, 1, p.marble], [-.080, .061, 1.016, p.ivory], [-.16, .079, 1.02, p.bevel],
-      [-.23, .032, 1.00, p.ivory], [-.41, -.11, .88, p.bevel], [-.58, -.29, .68, p.wall],
-      [-.78, -.44, .37, p.shadow],
+      [0, 0, 1, p.marble], [-.075, .061, 1.012, p.ivory], [-.155, .070, 1.015, p.bevel],
+      [-.221, .036, .998, p.ivory], [-.339, -.076, .946, p.ivory], [-.507, -.20, .83, p.bevel],
+      [-.74, -.40, .56, p.shadow],
     ]),
     terraceCourses(lowerTerrace, [
-      [0, 0, 1, p.marble], [-.079, .07, 1, p.ivory], [-.18, .10, 1.02, p.bevel],
-      [-.25, .04, .98, p.ivory], [-.51, -.17, .78, p.bevel], [-.81, -.32, .58, p.wall],
-      [-1.12, -.51, .26, p.shadow],
+      [0, 0, 1, p.marble], [-.08, .068, 1.007, p.ivory], [-.156, .09, 1.015, p.bevel],
+      [-.233, .045, .995, p.ivory], [-.41, -.12, .930, p.ivory], [-.66, -.25, .813, p.bevel],
+      [-.98, -.45, .556, p.wall],
     ]),
   ];
   const gold = [
@@ -370,25 +359,25 @@ export function createFoundationMasonry() {
       [-.391, 11.46, 1.0, p.goldLight], [-.421, 11.506, 1.03, p.gold], [-.456, 11.453, 1.06, p.goldShadow],
     ]),
     terraceCourses(upperTerrace, [
-      [-.101, .075, 1.024, p.goldLight], [-.136, .095, 1.024, p.gold], [-.170, .074, 1.022, p.goldShadow],
+      [-.085, .072, 1.018, p.goldLight], [-.132, .097, 1.022, p.gold], [-.175, .068, 1.018, p.goldShadow],
     ], false),
     terraceCourses(lowerTerrace, [
-      [-.102, .082, 1.012, p.goldLight], [-.152, .112, 1.019, p.gold], [-.192, .095, 1.017, p.goldShadow],
+      [-.089, .083, 1.015, p.goldLight], [-.139, .121, 1.022, p.gold], [-.191, .080, 1.013, p.goldShadow],
     ], false),
     terraceCourses(lowerTerrace, [
-      [-.284, .017, .952, p.goldLight], [-.321, -.008, .93, p.gold], [-.349, -.052, .905, p.goldShadow],
+      [-.272, .028, .99, p.goldLight], [-.308, -.006, .968, p.gold], [-.343, -.039, .952, p.goldShadow],
     ], false),
   ];
   const sideStone: THREE.BufferGeometry[] = [], sideGold: THREE.BufferGeometry[] = [];
-  const wall = archWall({ span: 1.493, opening: 1.075, rise: .67, spring: archSpring, crown: -.385, foot: -2.236, back: 11.125 });
+  const wall = archWall({ span: 1.49, opening: 1.087, rise: .769, spring: archSpring, crown: -.39, foot: -2.76, back: 11.115 });
   const trim = archTrim([
-    [1.294, .800, 11.409, p.bevel], [1.288, .796, 11.477, p.marble],
-    [1.199, .751, 11.477, p.ivory], [1.148, .724, 11.512, p.bevel],
-    [1.056, .665, 11.520, p.marble], [1.012, .635, 11.456, p.bevel],
+    [1.307, .873, 11.403, p.bevel], [1.298, .867, 11.477, p.marble],
+    [1.230, .838, 11.480, p.ivory], [1.143, .789, 11.530, p.bevel],
+    [1.042, .722, 11.539, p.marble], [1.013, .702, 11.455, p.bevel],
   ]);
   const archGold = archTrim([
-    [1.229, .767, 11.483, p.goldShadow], [1.205, .757, 11.495, p.goldLight],
-    [1.159, .732, 11.512, p.gold],
+    [1.257, .851, 11.487, p.goldShadow], [1.227, .833, 11.510, p.goldLight],
+    [1.172, .807, 11.536, p.gold],
   ]);
   for (const x of arcadeBays) {
     sideStone.push(wall.clone().translate(x, 0, 0), trim.clone().translate(x, 0, 0));
@@ -397,45 +386,55 @@ export function createFoundationMasonry() {
   wall.dispose();
   trim.dispose();
   archGold.dispose();
+
   dock(sideStone, sideGold);
   sideStone.push(sideBand([
-    [-1.63, .58, .77, .46, p.ivory], [-2.21, .73, .87, .54, p.bevel],
-    [-2.48, .90, .91, .55, p.marble], [-2.63, .82, .89, .47, p.ivory],
-    [-3.27, .65, .75, .44, p.bevel], [-3.64, .49, .66, .41, p.ivory],
-    [-3.88, .60, .67, .43, p.wall], [-4.21, .38, .50, .32, p.shadow],
+    [-1.66, .62, .77, .46, p.ivory], [-2.24, .66, .89, .51, p.bevel],
+    [-2.69, .78, .91, .55, p.marble], [-2.91, .78, .88, .47, p.ivory],
+    [-3.49, .61, .75, .44, p.bevel], [-4.08, .51, .64, .41, p.ivory],
+    [-4.48, .72, .71, .43, p.wall], [-4.87, .38, .52, .32, p.shadow],
   ], 0, 11.49));
-  const lowerSpring = -3.36;
-  const lowerWall = archWall({ span: 1.78, opening: 1.38, rise: .49, spring: lowerSpring, crown: -2.57, foot: -3.83, back: 11.90 });
-  const lowerTrim = archTrim([
-    [1.61, .653, 12.184, p.bevel], [1.62, .656, 12.241, p.marble],
-    [1.53, .574, 12.256, p.ivory], [1.35, .474, 12.263, p.marble], [1.31, .449, 12.193, p.bevel],
-  ], lowerSpring);
-  const lowerGold = archTrim([
-    [1.562, .601, 12.254, p.goldShadow], [1.524, .571, 12.279, p.goldLight], [1.484, .544, 12.272, p.gold],
-  ], lowerSpring);
-  for (const x of spillways) {
-    landingPool(sideStone, sideGold, x, basinWater);
-    landingPool(sideStone, sideGold, x, lowerBasinWater);
+  for (const basin of basins) landingPool(sideStone, sideGold, basin);
+  for (const { x, width } of aqueducts) {
+    const half = width * .5;
     sideStone.push(sideBand([
-      [-.873, .66, .42, .24, p.marble], [-.976, .76, .47, .30, p.ivory],
-      [-1.070, .70, .43, .25, p.bevel], [-1.27, .55, .43, .31, p.wall],
+      [-.913, half + .12, .46, .21, p.marble], [-.991, half + .18, .52, .32, p.ivory],
+      [-1.100, half + .124, .49, .27, p.bevel], [-1.35, half - .04, .43, .25, p.wall],
     ], x, 11.47));
-    sideStone.push(lowerWall.clone().translate(x, 0, 0), lowerTrim.clone().translate(x, 0, 0));
-    sideGold.push(lowerGold.clone().translate(x, 0, 0));
   }
-  lowerWall.dispose();
-  lowerTrim.dispose();
-  lowerGold.dispose();
-  for (const x of [-7.72, -4.22, 4.22, 7.72]) landingButtress(sideStone, sideGold, x);
+
+  for (const { upper } of cascades) {
+    const spring = -3.92, opening = upper.width * .82;
+    sideStone.push(archWall({
+      span: upper.width + .26, opening, rise: .59, spring, crown: -2.99, foot: -4.47, back: 11.84,
+    }).translate(upper.x, 0, 0));
+    sideStone.push(archTrim([
+      [opening + .25, .76, 12.13, p.bevel], [opening + .27, .77, 12.22, p.marble],
+      [opening + .16, .68, 12.24, p.ivory], [opening - .04, .57, 12.26, p.marble], [opening - .08, .54, 12.13, p.bevel],
+    ], spring).translate(upper.x, 0, 0));
+    sideGold.push(archTrim([
+      [opening + .20, .72, 12.234, p.goldShadow], [opening + .16, .68, 12.258, p.goldLight],
+      [opening + .095, .65, 12.266, p.gold],
+    ], spring).translate(upper.x, 0, 0));
+    for (const delta of [-1, 1]) landingButtress(sideStone, sideGold, upper.x + delta * (opening + .28));
+  }
   for (const garden of terraceGardens) gardenVerge(sideStone, garden);
   const masonrySide = mergeParts(sideStone), gildingSide = mergeParts(sideGold);
+
   const buttress = carvedCourses(cornerCourses, 7);
-  const collar = carvedCourses([
-    [-2.463, 1.32, 1.025, .65, p.goldLight, 15.066],
-    [-2.502, 1.35, 1.032, .64, p.gold, 15.070],
-    [-2.541, 1.31, 1.01, .64, p.goldShadow, 15.066],
-  ], 7);
-  const fillets = mergeParts([collar, cornerFillet(-1), cornerFillet(1)]);
+  const fillets = mergeParts([
+    carvedCourses([
+      [-2.642, 1.408, 1.082, .58, p.goldLight, 15.085],
+      [-2.701, 1.453, 1.108, .59, p.gold, 15.084],
+      [-2.767, 1.435, 1.091, .57, p.goldShadow, 15.081],
+    ], 7, 1, 0, false),
+    carvedCourses([
+      [-4.209, 1.017, 1.398, .51, p.goldLight, 14.871],
+      [-4.252, 1.028, 1.409, .51, p.gold, 14.868],
+      [-4.312, 1.009, 1.388, .50, p.goldShadow, 14.832],
+    ], 7, 1, 0, false),
+    cornerFillet(-1), cornerFillet(1), cornerCartouche(),
+  ]);
   for (const yaw of foundationSides) {
     stone.push(masonrySide.clone().rotateY(yaw), buttress.clone().rotateY(yaw + Math.PI / 4));
     gold.push(gildingSide.clone().rotateY(yaw), fillets.clone().rotateY(yaw + Math.PI / 4));
