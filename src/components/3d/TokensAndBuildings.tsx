@@ -1,47 +1,17 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import { AnimatedToken, type TokenEffectGeometry } from './AnimatedToken';
 import { RoyalToken } from './RoyalToken';
 import { ArcadePropertyLots } from './ArcadePropertyLots';
-import { districtRoofColor } from './royalDistricts';
-import type { District } from '../../data/boardData';
+import { ClassicBuildings } from './ClassicBuildings';
 import { useMotionPreferences } from '../../presentation/useMotionPreferences';
 import { usePresentationEvents } from '../../presentation/PresentationProvider';
-import type { PresentationEvent } from '../../presentation/effectEvents';
 import * as THREE from 'three';
-import { useSceneState as useGameStore, useSceneStore } from '../../presentation/SceneStore';
-import { BOARD_SPACES, getSpaceTransform } from '../../data/boardData';
+import { useSceneState as useGameStore } from '../../presentation/SceneStore';
 import { royalTokenAsset } from '../../data/royalTokenAssets';
 import { TokenType } from '../../types/game';
-import { tileActorHeight, TOKEN_RING_OUTER_RADIUS } from '../../presentation/animationMath';
+import { TOKEN_RING_OUTER_RADIUS } from '../../presentation/animationMath';
 import { useInvalidateBoardShadow } from './BoardShadowLight';
 
-const PopInGroup: React.FC<{
-  position: [number, number, number]; reduced: boolean; event?: PresentationEvent; children: React.ReactNode;
-}> = ({ position, reduced, event, children }) => {
-  const store = useSceneStore();
-  const groupRef = useRef<THREE.Group>(null);
-  const finished = useRef<string>();
-  const duration = 440 / store.getState().gameSpeed;
-  useFrame(({ gl }) => {
-    const group = groupRef.current;
-    if (!group || !event || finished.current === event.id || document.hidden) return;
-    const progress = reduced ? 1 : Math.min(1, (performance.now() - event.createdAt) / duration);
-    const build = Math.max(0, (progress - .12) / .88);
-    const eased = 1 - (1 - build) ** 3;
-    group.scale.set(.18 + eased * .82, .12 + eased * .88 + Math.sin(build * Math.PI) * .12, .18 + eased * .82);
-    group.position.y = position[1] * eased;
-    gl.shadowMap.needsUpdate = true;
-    if (progress === 1) finished.current = event.id;
-  });
-  useLayoutEffect(() => {
-    if (!event && groupRef.current) {
-      groupRef.current.scale.setScalar(1);
-      groupRef.current.position.y = position[1];
-    }
-  }, [event, position]);
-  return <group ref={groupRef} position={position}>{children}</group>;
-};
 const TokenMesh = React.memo(function TokenMesh({ token, color }: { token: TokenType; color: string }) {
   const invalidateShadow = useInvalidateBoardShadow();
   useLayoutEffect(() => {
@@ -295,128 +265,6 @@ const PlayerTokens = React.memo(function PlayerTokens({ quality, reducedMotion, 
     </>
   );
 });
-
-const HOUSE_WINDOWS = [-.085, .085].map(x => new THREE.Matrix4().makeTranslation(x, .055, .15));
-const HOTEL_WINDOWS = [-.19, .19].map(x => new THREE.Matrix4().makeTranslation(x, .04, .218));
-
-function BuildingWindows({ geometry, material, matrices }: {
-  geometry: THREE.BoxGeometry; material: THREE.MeshStandardMaterial; matrices: readonly THREE.Matrix4[];
-}) {
-  const mesh = useRef<THREE.InstancedMesh>(null);
-  useLayoutEffect(() => {
-    const windows = mesh.current!;
-    matrices.forEach((matrix, index) => windows.setMatrixAt(index, matrix));
-    windows.instanceMatrix.needsUpdate = true;
-    windows.computeBoundingSphere();
-  }, [matrices]);
-  return <instancedMesh ref={mesh} args={[geometry, material, matrices.length]} matrixAutoUpdate={false} />;
-}
-
-function ClassicBuildings({ reduced }: { reduced: boolean }) {
-  const properties = useGameStore(s => s.properties);
-  const events = usePresentationEvents();
-  const hovered = useGameStore(s => s.hoveredSpaceId);
-  const selected = useGameStore(s => s.selectedSpaceId);
-  const invalidateShadow = useInvalidateBoardShadow();
-  useLayoutEffect(() => {
-    invalidateShadow();
-    return invalidateShadow;
-  }, [properties, hovered, selected, invalidateShadow]);
-  const windows = useMemo(() => ({
-    house: { geometry: new THREE.BoxGeometry(.055, .07, .018),
-      material: new THREE.MeshStandardMaterial({ color: '#9bd7ea', emissive: '#5ab5dd', emissiveIntensity: .45 }) },
-    hotel: { geometry: new THREE.BoxGeometry(.09, .12, .018),
-      material: new THREE.MeshStandardMaterial({ color: '#bce8f5', emissive: '#7fc9e8', emissiveIntensity: .55 }) },
-  }), []);
-  useEffect(() => () => {
-    for (const { geometry, material } of Object.values(windows)) {
-      geometry.dispose();
-      material.dispose();
-    }
-  }, [windows]);
-
-  return (
-    <>
-      {BOARD_SPACES.map((space) => {
-        const prop = properties[space.id];
-        if (!prop || prop.houses <= 0) return null;
-        const tf = getSpaceTransform(space.id);
-        const roof = districtRoofColor(space.colorGroup as District);
-        const construction = events.find(event => event.kind === 'build' && event.spaceId === space.id &&
-          event.buildingCount === prop.houses && (event.amount ?? 0) > 0 && events.some(receipt =>
-            receipt.spaceId === space.id && receipt.createdAt === event.createdAt && receipt.cash?.category === 'construction'));
-
-        return (
-          <group
-            key={`bld-${space.id}`}
-            name={`buildings-${space.id}`}
-            position={[tf.position[0], tileActorHeight(space.id,hovered,selected)+.025, tf.position[2]]}
-            rotation={[0, tf.rotationY, 0]}
-          >
-            {prop.houses === 5 ? (
-              <PopInGroup reduced={reduced} event={construction} position={[0, 0.19, -tf.depth / 2 + 0.34]}>
-                <mesh castShadow receiveShadow>
-                  <boxGeometry args={[0.58, 0.38, 0.42]} />
-                  <meshPhysicalMaterial color="#f1dbb8" metalness={0.1} roughness={0.46} clearcoat={0.4} />
-                </mesh>
-                <mesh position={[0, -0.065, 0.214]}>
-                  <boxGeometry args={[0.18, 0.23, 0.025]} />
-                  <meshStandardMaterial color="#f1d89b" emissive="#c28b45" emissiveIntensity={0.22} />
-                </mesh>
-                <mesh position={[0, -0.085, 0.235]}>
-                  <boxGeometry args={[0.065, 0.19, 0.012]} />
-                  <meshStandardMaterial color="#5c2432" roughness={0.35} />
-                </mesh>
-                <BuildingWindows {...windows.hotel} matrices={HOTEL_WINDOWS} />
-                <mesh position={[0, 0.205, 0]}>
-                  <boxGeometry args={[0.64, 0.045, 0.48]} />
-                  <meshStandardMaterial color="#e9c36d" metalness={0.86} roughness={0.2} />
-                </mesh>
-                <mesh position={[0, 0.325, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
-                  <coneGeometry args={[0.42, 0.2, 4]} />
-                  <meshPhysicalMaterial color={roof} metalness={0.26} roughness={0.37} />
-                </mesh>
-                <mesh position={[0, .43, 0]} rotation={[0, Math.PI / 4, 0]}>
-                  <octahedronGeometry args={[.069]} /><meshStandardMaterial color="#efc16c" />
-                </mesh>
-              </PopInGroup>
-            ) : (
-              Array.from({ length: prop.houses }).map((_, hIdx) => {
-                const spacing = 0.38;
-                const startX = -((prop.houses - 1) * spacing) / 2;
-                return (
-                  <PopInGroup reduced={reduced}
-                    event={hIdx >= prop.houses - (construction?.amount ?? 0) ? construction : undefined}
-                    key={hIdx}
-                    position={[startX + hIdx * spacing, 0.13, -tf.depth / 2 + 0.34]}
-                  >
-                    <mesh castShadow receiveShadow>
-                      <boxGeometry args={[0.28, 0.25, 0.28]} />
-                      <meshPhysicalMaterial color="#e9dfc6" roughness={0.3} metalness={0.08} clearcoat={0.7} />
-                    </mesh>
-                    <mesh position={[0, 0.035, 0.145]}>
-                      <boxGeometry args={[0.065, 0.15, 0.018]} />
-                      <meshStandardMaterial color="#64452f" roughness={0.48} />
-                    </mesh>
-                    <BuildingWindows {...windows.house} matrices={HOUSE_WINDOWS} />
-                    <mesh position={[0, 0.19, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
-                      <coneGeometry args={[0.23, 0.2, 4]} />
-                      <meshPhysicalMaterial color={roof} metalness={0.22} roughness={0.42} clearcoat={0.4} />
-                    </mesh>
-                    <mesh position={[0, 0.085, 0.16]}>
-                      <boxGeometry args={[0.31, 0.035, 0.025]} />
-                      <meshStandardMaterial color="#e9c36d" metalness={0.75} roughness={0.24} />
-                    </mesh>
-                  </PopInGroup>
-                );
-              })
-            )}
-          </group>
-        );
-      })}
-    </>
-  );
-}
 
 export const TokensAndBuildings: React.FC<{ quality?: string }> = ({ quality = 'balanced' }) => {
   const arcade = useGameStore(s => s.ruleset === 'arcade');

@@ -1,0 +1,27 @@
+{
+  "purchases": [
+    {
+      "level": 1,
+      "amount": 50
+    },
+    {
+      "level": 2,
+      "amount": 100
+    },
+    {
+      "level": 3,
+      "amount": 150
+    }
+  ],
+  "balance": 1100,
+  "houseAnimation": [
+    {
+      "active": true,
+      "scale": 0.2178229158744216
+    },
+    {
+      "active": false,
+      "scale": 0.9999999776482582
+    }
+  ]
+}

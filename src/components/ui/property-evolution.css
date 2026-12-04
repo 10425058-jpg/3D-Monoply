@@ -48,6 +48,16 @@
   box-shadow: inset 0 0 0 1px #ffda86;
 }
 .evolution-stages img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 7; object-fit: contain; }
+.evolution-stage-art { position: relative; display: block; }
+.evolution-stage-art[style]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--development-owner);
+  opacity: .93;
+  mask: var(--development-mask) center / contain no-repeat;
+}
 .evolution-arrow { position: absolute; top: 27%; left: -13px; z-index: 1; color: var(--ui-bright); }
 .evolution-stage-name {
   display: grid;

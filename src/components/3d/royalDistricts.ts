@@ -1,5 +1,3 @@
-import { type District } from '../../data/boardData';
-import type { ArcadeLevel } from '../../types/game';
 import { BoardModel, royalStone as s } from './royalBoardKit';
 import { archway, column, finial, flag, flowerbed, fountain, lancet, lantern, pavilion, pond, stair, topiary, turret } from './royalArchitecture';
 
@@ -259,72 +257,3 @@ export const districtLandmarks: Record<number, Landmark> = {
     flag(m, .68, .01, .31, s.sapphire, .67);
   },
 };
-
-const districtRoof: Record<District, string> = {
-  brown: '#37598f', light_blue: cerulean, pink: grape, orange: '#bf7646',
-  red: crimson, yellow: '#c08d38', green: evergreen, dark_blue: s.sapphire,
-};
-
-export function districtRoofColor(district: District) {
-  return districtRoof[district];
-}
-
-const residences: Record<District, (m: BoardModel, level: Exclude<ArcadeLevel, 0>) => void> = {
-  brown: (m, level) => {
-    const height = .26 + level * .16;
-    cottage(m, .58 + level * .15, height, .49, districtRoof.brown);
-    if (level > 1) lancet(m, 0, height + .04, .292, .122, .147, s.lamp);
-    if (level === 3) {
-      m.box(s.ivory, -.36, height + .14, -.13, .13, .30, .151);
-      m.box(s.wood, -.36, height + .30, -.13, .18, .049, .181);
-    }
-  },
-  light_blue: (m, level) => {
-    pond(m, 0, 0, .19, .91, .58);
-    pavilion(m, 0, .12, -.09, .47 + level * .16, .15 + level * .13, cerulean);
-    if (level === 3) fountain(m, .43, 0, .255, .35, .30);
-  },
-  pink: (m, level) => pagoda(m, .76 + level * .14, level, .59),
-  orange: (m, level) => {
-    if (level > 1) civicHall(m, .70 + level * .15, .24 + level * .16, .60, bronze, level + 1);
-    const awning = new BoardModel();
-    stall(awning, .77 + level * .14, .41 + level * .054, .42, rosewood);
-    m.place(awning, [0, 0, level > 1 ? .25 : .02]);
-  },
-  red: (m, level) => keep(m, .60 + level * .20, .22 + level * .18, .57, crimson, level === 3),
-  yellow: (m, level) => {
-    const height = .22 + level * .17;
-    civicHall(m, .62 + level * .20, height, .56, districtRoof.yellow, level + 1);
-    if (level === 3) {
-      m.add('dome', s.sapphire, [0, height + .21, -.018], [.55, .43, .53]);
-      finial(m, 0, height + .68, -.018, .111);
-    }
-  },
-  green: (m, level) => {
-    pavilion(m, 0, .02, 0, .48 + level * .17, .15 + level * .13, evergreen);
-    if (level > 1) m.light('gem', '#b8ffb7', [0, .25, .14], [.12, .32, .13]);
-    if (level === 3) for (const side of [-1, 1]) topiary(m, side * .53, 0, .19, .77, true);
-  },
-  dark_blue: (m, level) => {
-    palace(m, .67 + level * .18, .26 + level * .18, .58, level > 1);
-    if (level === 3) turret(m, 0, .93, -.09, .149, .36);
-  },
-};
-
-export function districtDevelopment(district: District, level: ArcadeLevel, owner: string) {
-  const m = new BoardModel();
-  m.add('plinth', s.limestone, [0, .040, 0], [1.46, .080, .74]);
-  m.gold('plinth', [0, .078, 0], [1.37, .023, .68]);
-  m.add('plinth', level ? s.marble : orchard, [0, .091, 0], [1.30, .025, .61]);
-  if (level) {
-    const house = new BoardModel();
-    residences[district](house, level);
-    m.place(house, [.09, .101, -.035], 0, [.82, .81, .70]);
-  } else {
-    for (const z of [-.18, -.032, .115, .232]) m.box(s.marble, .20, .112, z, .30, .024, .117);
-    flowerbed(m, .30, .102, -.19, .44, district === 'pink' ? s.petal : '#f1d08b');
-    topiary(m, .53, .10, .11, .61, district === 'pink' || district === 'green');
-  }
-  flag(m, -.55, .104, .18, owner, .58);
-  return m;
-}

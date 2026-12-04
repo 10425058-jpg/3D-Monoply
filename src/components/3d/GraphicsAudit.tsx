@@ -119,9 +119,9 @@ export function GraphicsAudit({ quality }: { quality: string }) {
     };
     const audit = {
       quality,
-      async districtPreviews() {
+      async districtPreviews(mode?: 'arcade' | 'classic') {
         const { renderDistrictPreviews } = await import('./renderDistrictPreviews');
-        return renderDistrictPreviews();
+        return renderDistrictPreviews(mode);
       },
       environmentLayer(name: string, visible: boolean) {
         const object = scene.getObjectByName(name);

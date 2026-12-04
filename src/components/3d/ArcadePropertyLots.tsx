@@ -7,8 +7,8 @@ import { usePresentationEvents } from '../../presentation/PresentationProvider';
 import type { PresentationEvent } from '../../presentation/effectEvents';
 import { useSceneState } from '../../presentation/SceneStore';
 import { releaseInstanceBuffers } from '../environment/instanceResources';
-import { districtDevelopment } from './royalDistricts';
-import { createRoyalBoardKit, groupBoardPieces } from './royalBoardKit';
+import { arcadeDevelopment, unassignedDevelopmentColor } from './propertyDevelopments';
+import { createPropertyDevelopmentKit, groupDevelopmentPieces } from './propertyDevelopmentKit';
 import { useInvalidateBoardShadow } from './BoardShadowLight';
 import { smoothStep } from '../../presentation/animationMath';
 import {
@@ -30,15 +30,20 @@ const NO_RAYCAST = () => {};
 const settledPose = arcadeConstructionPose(CONSTRUCTION_MS, CONSTRUCTION_MS);
 
 function compileDevelopments(sites: readonly Site[]) {
+  const mortgageOwner = new THREE.Color('#848394');
+  const mortgageStone = new THREE.Color('#aaa6ad');
+  const pigment = new THREE.Color();
   const pieces = sites.flatMap(site => {
     const owner = new THREE.Color(site.color);
-    if (site.mortgaged) owner.lerp(new THREE.Color('#848394'), .6);
+    if (site.mortgaged) owner.lerp(mortgageOwner, .6);
+    const ownerColor = `#${owner.getHexString()}`;
     const district = BOARD_SPACES[site.spaceId].colorGroup as District;
-    return districtDevelopment(district, site.level, '#' + owner.getHexString()).pieces.map(piece => ({
-      ...piece, site, color: site.mortgaged ? '#' + new THREE.Color(piece.color).lerp(new THREE.Color('#aaa6ad'), .26).getHexString() : piece.color,
-    }));
+    return arcadeDevelopment(district, site.level).pieces.map(piece => {
+      const color = piece.color ?? ownerColor;
+      return { ...piece, site, color: site.mortgaged ? `#${pigment.set(color).lerp(mortgageStone, .26).getHexString()}` : color };
+    });
   });
-  const batches = [...groupBoardPieces(pieces)];
+  const batches = [...groupDevelopmentPieces(pieces)];
   const slots = new Map<number, { name: string; index: number; local: THREE.Matrix4 }[]>();
   for (const [name, batch] of batches) batch.forEach(({ site, matrix }, index) => {
     const list = slots.get(site.spaceId) ?? [];
@@ -52,7 +57,7 @@ function PropertyBatch({ sites, quality, active, hovered, selected }: {
   sites: readonly Site[]; quality: string; active: ReadonlyMap<number, Construction>;
   hovered: number | null; selected: number | null;
 }) {
-  const kit = useMemo(createRoyalBoardKit, []);
+  const kit = useMemo(createPropertyDevelopmentKit, []);
   const { batches, slots } = useMemo(() => compileDevelopments(sites), [sites]);
   const meshes = useRef(new Map<string, THREE.InstancedMesh>());
   const animated = useRef(new Set<number>());
@@ -199,7 +204,7 @@ export function ArcadePropertyLots({ quality, reduced, visible }: { quality: str
       const property = properties[spaceId];
       if (!property || property.ownerId === null || property.developmentLevel === undefined) return [];
       return [{
-        color: ownerColors.get(String(property.ownerId)) ?? '#e9c36d',
+        color: ownerColors.get(String(property.ownerId)) ?? unassignedDevelopmentColor,
         ownerId: property.ownerId,
         mortgaged: property.isMortgaged,
         level: property.developmentLevel,
