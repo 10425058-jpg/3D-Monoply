@@ -22,18 +22,18 @@ export function RoyalBoardFoundation() {
     flow.dispose();
   }, [solids, bedrock, water, flow]);
   useFrame((_, delta) => {
-    if (!reducedMotion) flow.offset.y = (flow.offset.y - delta * .51) % 1;
+    if (!reducedMotion) flow.offset.y = (flow.offset.y - delta * .39) % 1;
   });
 
   return <group name="royal-board-foundation">
     <mesh name="royal-carved-bedrock" geometry={bedrock} raycast={noPicking}>
-      <meshStandardMaterial vertexColors roughness={.88} emissive="#433855" emissiveIntensity={.35} />
+      <meshStandardMaterial vertexColors flatShading roughness={.90} emissive="#5a486f" emissiveIntensity={.40} />
     </mesh>
     <mesh name="royal-underlying-masonry" geometry={solids.masonry} raycast={noPicking}>
       <meshStandardMaterial vertexColors roughness={.78} />
     </mesh>
     <mesh name="royal-terrace-gilding" geometry={solids.gilding} raycast={noPicking}>
-      <meshStandardMaterial vertexColors metalness={.23} roughness={.37} emissive="#a36027" emissiveIntensity={.12} />
+      <meshStandardMaterial vertexColors metalness={.25} roughness={.32} emissive="#b4772a" emissiveIntensity={.16} />
     </mesh>
     <mesh name="royal-aqueducts" geometry={water} raycast={noPicking}>
       <meshBasicMaterial map={flow} vertexColors transparent alphaTest={.035} depthWrite={false} toneMapped={false}

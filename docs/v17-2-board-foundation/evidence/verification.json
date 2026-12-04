@@ -1,0 +1,872 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "rounds": 4,
+  "sampleMs": 5600,
+  "frames": [
+    {
+      "side": "before",
+      "round": 1,
+      "shot": "idle",
+      "frames": 70,
+      "elapsed": 5461.899999976158,
+      "fps": 12.81605302189816,
+      "p50FrameMs": 79,
+      "p95FrameMs": 102.60000002384186,
+      "p50RenderCpuMs": 3,
+      "p50GpuMs": 58.28293,
+      "gpuTimerAvailable": true,
+      "calls": 254,
+      "triangles": 1074319,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 1,
+      "shot": "orbit",
+      "frames": 68,
+      "elapsed": 5543.300000071526,
+      "fps": 12.267061136709648,
+      "p50FrameMs": 73.60000002384186,
+      "p95FrameMs": 229,
+      "p50RenderCpuMs": 2.299999952316284,
+      "p50GpuMs": 62.74802,
+      "gpuTimerAvailable": true,
+      "calls": 272,
+      "triangles": 1066310,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 1,
+      "shot": "idle",
+      "frames": 72,
+      "elapsed": 5428.399999976158,
+      "fps": 13.263576744587029,
+      "p50FrameMs": 72.60000002384186,
+      "p95FrameMs": 103.89999997615814,
+      "p50RenderCpuMs": 2.700000047683716,
+      "p50GpuMs": 59.47012,
+      "gpuTimerAvailable": true,
+      "calls": 254,
+      "triangles": 1099031,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 1,
+      "shot": "orbit",
+      "frames": 61,
+      "elapsed": 5712.899999976158,
+      "fps": 10.677589315453547,
+      "p50FrameMs": 80.09999990463257,
+      "p95FrameMs": 245.29999995231628,
+      "p50RenderCpuMs": 2.5,
+      "p50GpuMs": 70.19056,
+      "gpuTimerAvailable": true,
+      "calls": 272,
+      "triangles": 1090376,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 2,
+      "shot": "idle",
+      "frames": 70,
+      "elapsed": 5470.699999928474,
+      "fps": 12.795437512734239,
+      "p50FrameMs": 79,
+      "p95FrameMs": 101,
+      "p50RenderCpuMs": 3.100000023841858,
+      "p50GpuMs": 62.72939,
+      "gpuTimerAvailable": true,
+      "calls": 254,
+      "triangles": 1099031,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 2,
+      "shot": "orbit",
+      "frames": 61,
+      "elapsed": 5520.899999976158,
+      "fps": 11.048923182862112,
+      "p50FrameMs": 85,
+      "p95FrameMs": 197.70000004768372,
+      "p50RenderCpuMs": 2.299999952316284,
+      "p50GpuMs": 72.9802,
+      "gpuTimerAvailable": true,
+      "calls": 272,
+      "triangles": 1094718,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 2,
+      "shot": "idle",
+      "frames": 68,
+      "elapsed": 5490.199999928474,
+      "fps": 12.385705438943189,
+      "p50FrameMs": 73.09999990463257,
+      "p95FrameMs": 105.5,
+      "p50RenderCpuMs": 3.0999999046325684,
+      "p50GpuMs": 58.8426,
+      "gpuTimerAvailable": true,
+      "calls": 254,
+      "triangles": 1074319,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 2,
+      "shot": "orbit",
+      "frames": 65,
+      "elapsed": 5624.5,
+      "fps": 11.556582807360654,
+      "p50FrameMs": 77.89999997615814,
+      "p95FrameMs": 178.90000009536743,
+      "p50RenderCpuMs": 2.299999952316284,
+      "p50GpuMs": 66.32747,
+      "gpuTimerAvailable": true,
+      "calls": 272,
+      "triangles": 1058582,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 3,
+      "shot": "idle",
+      "frames": 77,
+      "elapsed": 5513.299999952316,
+      "fps": 13.966227123622144,
+      "p50FrameMs": 72.5,
+      "p95FrameMs": 95.39999997615814,
+      "p50RenderCpuMs": 2.899999976158142,
+      "p50GpuMs": 59.2507,
+      "gpuTimerAvailable": true,
+      "calls": 254,
+      "triangles": 1074319,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 3,
+      "shot": "orbit",
+      "frames": 69,
+      "elapsed": 5559.699999928474,
+      "fps": 12.410741586935929,
+      "p50FrameMs": 67.10000002384186,
+      "p95FrameMs": 238.10000002384186,
+      "p50RenderCpuMs": 2.3000000715255737,
+      "p50GpuMs": 66.11974,
+      "gpuTimerAvailable": true,
+      "calls": 272,
+      "triangles": 1055404,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 3,
+      "shot": "idle",
+      "frames": 75,
+      "elapsed": 5421.799999952316,
+      "fps": 13.833044376528019,
+      "p50FrameMs": 72.39999997615814,
+      "p95FrameMs": 94.09999990463257,
+      "p50RenderCpuMs": 2.700000047683716,
+      "p50GpuMs": 58.55542,
+      "gpuTimerAvailable": true,
+      "calls": 254,
+      "triangles": 1099031,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 3,
+      "shot": "orbit",
+      "frames": 65,
+      "elapsed": 5642.600000023842,
+      "fps": 11.519512281523651,
+      "p50FrameMs": 79.69999992847443,
+      "p95FrameMs": 204,
+      "p50RenderCpuMs": 2.100000023841858,
+      "p50GpuMs": 65.97949,
+      "gpuTimerAvailable": true,
+      "calls": 272,
+      "triangles": 1083324,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 4,
+      "shot": "idle",
+      "frames": 73,
+      "elapsed": 5449,
+      "fps": 13.396953569462287,
+      "p50FrameMs": 73.20000004768372,
+      "p95FrameMs": 93.29999995231628,
+      "p50RenderCpuMs": 2.600000023841858,
+      "p50GpuMs": 58.86921,
+      "gpuTimerAvailable": true,
+      "calls": 254,
+      "triangles": 1099031,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 4,
+      "shot": "orbit",
+      "frames": 64,
+      "elapsed": 5481.299999952316,
+      "fps": 11.676062248108433,
+      "p50FrameMs": 79.20000004768372,
+      "p95FrameMs": 183.20000004768372,
+      "p50RenderCpuMs": 2.200000047683716,
+      "p50GpuMs": 65.46586,
+      "gpuTimerAvailable": true,
+      "calls": 272,
+      "triangles": 1080104,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 4,
+      "shot": "idle",
+      "frames": 72,
+      "elapsed": 5400.800000071526,
+      "fps": 13.331358317109775,
+      "p50FrameMs": 72.79999995231628,
+      "p95FrameMs": 96.89999997615814,
+      "p50RenderCpuMs": 2.9000000953674316,
+      "p50GpuMs": 57.98519,
+      "gpuTimerAvailable": true,
+      "calls": 254,
+      "triangles": 1074319,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 4,
+      "shot": "orbit",
+      "frames": 69,
+      "elapsed": 5548.699999928474,
+      "fps": 12.435345216156838,
+      "p50FrameMs": 79.20000004768372,
+      "p95FrameMs": 171.5,
+      "p50RenderCpuMs": 2.5,
+      "p50GpuMs": 65.37939,
+      "gpuTimerAvailable": true,
+      "calls": 272,
+      "triangles": 1057378,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    }
+  ],
+  "poses": {
+    "before": {
+      "left-front": {
+        "position": [
+          -23.200000000000003,
+          15.3,
+          32.3
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          -0.77,
+          0.1
+        ]
+      },
+      "right-front": {
+        "position": [
+          22.999999999999996,
+          14.200000000000001,
+          31.799999999999997
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          -0.83,
+          0.4
+        ]
+      },
+      "front": {
+        "position": [
+          2.499999999999999,
+          10.400000000000002,
+          36.29999999999999
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          -1.16,
+          2.45
+        ]
+      },
+      "lower": {
+        "position": [
+          -18,
+          -2.9000000000000012,
+          28.500000000000004
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          -4.49,
+          3
+        ]
+      },
+      "basin": {
+        "position": [
+          -6.88,
+          2.649999999999998,
+          23.1
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          -4.44,
+          -3.23,
+          12.91
+        ]
+      }
+    },
+    "after": {
+      "left-front": {
+        "position": [
+          -23.200000000000003,
+          15.3,
+          32.3
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          -0.77,
+          0.1
+        ]
+      },
+      "right-front": {
+        "position": [
+          22.999999999999996,
+          14.200000000000001,
+          31.799999999999997
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          -0.83,
+          0.4
+        ]
+      },
+      "front": {
+        "position": [
+          2.499999999999999,
+          10.400000000000002,
+          36.29999999999999
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          -1.16,
+          2.45
+        ]
+      },
+      "lower": {
+        "position": [
+          -18,
+          -2.9000000000000012,
+          28.500000000000004
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          -4.49,
+          3
+        ]
+      },
+      "basin": {
+        "position": [
+          -6.88,
+          2.649999999999998,
+          23.1
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          -4.44,
+          -3.23,
+          12.91
+        ]
+      }
+    }
+  },
+  "picking": {
+    "before": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        21,
+        21
+      ],
+      [
+        22,
+        22
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        26,
+        26
+      ],
+      [
+        27,
+        27
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        29,
+        29
+      ],
+      [
+        30,
+        30
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        33,
+        33
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        35,
+        35
+      ],
+      [
+        36,
+        36
+      ],
+      [
+        37,
+        37
+      ],
+      [
+        38,
+        38
+      ],
+      [
+        39,
+        39
+      ]
+    ],
+    "after": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        21,
+        21
+      ],
+      [
+        22,
+        22
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        26,
+        26
+      ],
+      [
+        27,
+        27
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        29,
+        29
+      ],
+      [
+        30,
+        30
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        33,
+        33
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        35,
+        35
+      ],
+      [
+        36,
+        36
+      ],
+      [
+        37,
+        37
+      ],
+      [
+        38,
+        38
+      ],
+      [
+        39,
+        39
+      ]
+    ]
+  },
+  "legacyAssets": {
+    "before": [],
+    "after": []
+  },
+  "errors": []
+}
