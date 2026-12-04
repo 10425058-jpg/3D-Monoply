@@ -35,7 +35,7 @@ function pagoda(m: BoardModel, width: number, tiers: number, depth = width * .6)
       m.light('box', '#fbd79c', [side * width * size * .22, y + .10, depth * size * .423], [.075, .13, .028]);
     }
     m.gold('box', [0, y + .25, 0], [width * size, .032, depth * size]);
-    m.add('pagoda', tier % 2 ? s.lapis : s.sapphire, [0, y + .34, 0], [width * size * 1.1, .19, depth * size * 1.13]);
+    m.add('pagoda', rosewood, [0, y + .34, 0], [width * size * 1.1, .19, depth * size * 1.13]);
     m.box(grape, 0, y + .265, depth * size * .45, width * size, .026, .064);
   }
   finial(m, 0, tiers * .32 + .24, 0, .09);
@@ -209,7 +209,7 @@ export const districtLandmarks: Record<number, Landmark> = {
     for (const side of [-1, 1]) m.gold('roof', [side * .116, .98, .385], [.21, .15, .04], [0, 0, side * -.62]);
   },
   26: m => {
-    civicHall(m, 1.18, .48, .62);
+    civicHall(m, 1.18, .48, .62, '#bd8332');
     m.add('plinth', s.limestone, [0, .14, .42], [.45, .28, .25]);
     for (const side of [-1, 1]) m.add('box', s.ivory, [side * .104, .325, .42], [.21, .027, .18], [-.2, 0, side * .19]);
   },
