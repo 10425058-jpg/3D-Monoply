@@ -15,7 +15,7 @@ export function makeMascotWater() {
   for (const island of mascotIslands) {
     const [x, y, z] = islandPosition(PLAYER_ISLANDS[island.seat]);
     for (const spillway of island.spillways) {
-      const { angle, rim, center, width, depth, drop } = outletBench(island, spillway);
+      const { angle, rim, source, center, width, depth, drop } = outletBench(island, spillway);
       const sin = Math.sin(angle), cos = Math.cos(angle);
       const vertex = (lateral: number, height: number, radius: number, u: number, v: number, color: string, alpha: number) => {
         positions.push(x + (sin * radius + cos * lateral) * ISLAND_SCALE, y + height,
@@ -29,8 +29,9 @@ export function makeMascotWater() {
         rows.forEach(([radius, height, span, opacity], row) => {
           if (row) distance += Math.hypot(radius - rows[row - 1][0], height - rows[row - 1][1]);
           for (let column = 0; column <= columns; column++) {
-            const u = column / columns, bow = .025 * Math.sin(u * Math.PI);
-            vertex(span * (u - .5), height, radius + bow, u * curtainU, distance * .49, '#e7f7ff', opacity);
+            const u = column / columns, bow = .027 * Math.sin(u * Math.PI) + .013 * Math.sin(u * 18 + row * .7);
+            vertex(span * (u - .5), height + .008 * Math.sin(u * 19 + row), radius + bow,
+              u * curtainU, distance * .49, row > 2 ? '#d9f3ff' : '#f4fbff', opacity);
             if (row && column) {
               const lower = start + row * (columns + 1) + column - 1, upper = lower - columns - 1;
               indices.push(upper, lower, upper + 1, upper + 1, lower, lower + 1);
@@ -50,19 +51,19 @@ export function makeMascotWater() {
         }
       };
 
-      const landing = rim + .058, lip = center + depth;
+      const landing = rim + .096, lip = center + depth;
       disk(basinY + .008, center, 0, width * .92, depth * .91, true);
       curtain([
-        [rim - .285, -.129, width * .87, .95],
-        [rim + .043, -.127, width * .86, 1],
-        [rim + .067, -.172, width * .84, 1],
-        [rim + .075, -.260, width * .83, .99],
-        [rim + .072, -.410, width * .79, .97],
+        [source - .13, -.154, width * .80, .95],
+        [rim + .052, -.153, width * .90, 1],
+        [rim + .090, -.205, width * .88, 1],
+        [rim + .113, -.359, width * .83, .99],
+        [rim + .108, -.635, width * .81, .97],
         [landing, basinY + .012, width * .83, .95],
       ]);
       for (const [index, offset] of [-.27, -.095, .09, .265].entries()) {
-        disk(basinY + .019 + index * .0008, landing + .012 * Math.sin(index), width * offset,
-          width * .244, depth * (.21 + .04 * (index % 2)), false);
+        disk(basinY + .019 + index * .0008, landing + .018 * Math.sin(index), width * offset,
+          width * .235, depth * (.26 + .04 * (index % 2)), false);
       }
 
       curtain([

@@ -8,14 +8,21 @@ const origins = {
   before: process.env.V17_ISLANDS_BEFORE ?? 'http://127.0.0.1:4330',
   after: process.env.V17_ISLANDS_AFTER ?? 'http://127.0.0.1:4331',
 };
-const output = process.env.V17_ISLANDS_OUT ?? 'docs/v17-mascot-islands/evidence';
+const architecture = process.argv.includes('--architecture');
+const output = process.env.V17_ISLANDS_OUT ?? (architecture
+  ? 'docs/v17-mascot-island-architecture/evidence' : 'docs/v17-mascot-islands/evidence');
 const rounds = Number(process.env.V17_ISLANDS_ROUNDS ?? 3);
 const sampleMs = Number(process.env.V17_ISLANDS_FRAME_MS ?? 5200);
 const framesOnly = process.argv.includes('--frames-only');
 const capturesOnly = process.argv.includes('--captures-only');
 const candidateOnly = process.argv.includes('--candidate-only');
 const viewport = { width: 1440, height: 900, deviceScaleFactor: 1 };
-const portraits = [
+const portraits = architecture ? [
+  ['griffin', 0, [6.42, 4.7, 11.2]],
+  ['qilin', 1, [9.13, 5.9, 8.8]],
+  ['carriage', 2, [-6.6, 4.6, 11.5]],
+  ['pegasus', 3, [-5.6, 4.9, 11.8]],
+] : [
   ['griffin', 0, [5.8, 4.2, 10.4]],
   ['qilin', 1, [-9.85, 5.45, 7.9]],
   ['carriage', 2, [-4.75, 4.2, 10.9]],
@@ -80,6 +87,12 @@ async function capture(page, side) {
     await nextRender(page);
     await nextRender(page);
     await screenshot(name);
+  }
+  if (architecture) {
+    await page.evaluate(() => window.__graphicsAudit.camera([-21.9, 18.5, 32.5], [0, -.63, .7], true));
+    await nextRender(page);
+    await nextRender(page);
+    await screenshot('board-orbit');
   }
 }
 
@@ -146,12 +159,19 @@ try {
   }
   if (!candidateOnly && !framesOnly) {
     const fixed = ({ islands, tiles }) => ({
-      islands: islands.map(({ seat, edge, statue, position, plaque, displayedBalance, coins, stacks, links, chainBounds,
-        statueTriangles, statueDraws, layout }) => ({ seat, edge, statue, position, plaque, displayedBalance, coins, stacks,
+      islands: islands.map(({ seat, edge, statue, color, position, plaque, displayedBalance, coins, stacks, links, chainBounds,
+        statueTriangles, statueDraws, layout }) => ({ seat, edge, statue, color, position, plaque, displayedBalance, coins, stacks,
         links, chainBounds, statueTriangles, statueDraws, statueHeight: layout.statueHeight, statueScale: layout.statueScale })),
       tiles,
     });
     assert.deepEqual(fixed(report.layouts.after), fixed(report.layouts.before));
+    if (architecture) for (const island of report.layouts.after.islands) {
+      const baseline = report.layouts.before.islands.find(({ seat }) => seat === island.seat);
+      for (const axis of [0, 2]) {
+        assert(Math.abs(island.layout.footprint[axis] - baseline.layout.footprint[axis]) <= .18,
+          island.edge + ' footprint should remain within 0.18 world units on both axes');
+      }
+    }
   }
   assert.deepEqual(report.errors, []);
 } finally {

@@ -5,8 +5,10 @@ import { coinPieces, coinTier, COIN_VALUES, treasuryStacks } from '../src/compon
 import { coinFlightPath, islandFlight, liveIslandFlights, MAX_ISLAND_TRANSFERS,
   TREASURY_LAYOUT } from '../src/components/3d/islandMoneyMotion';
 import { makeIslandChain, makePlayerIsland } from '../src/components/3d/playerIslandGeometry';
+import { makeMascotDetailMeshes, type IslandDetail } from '../src/components/3d/mascotIslandDetails';
+import { forecourtAngle, galleryY, mascotIslands, promenadeRadius, promenadeY, shorePoint } from '../src/components/3d/mascotIslandPlan';
 import { ISLAND_BOARD_DOCK, ISLAND_DISTANCE, ISLAND_DOCK, ISLAND_DOCK_Y, ISLAND_RADIUS, ISLAND_SCALE,
-  PLAYER_ISLAND_OVERVIEW_POINTS, PLAYER_ISLANDS, islandPosition } from '../src/components/3d/playerIslandLayout';
+  PLAYER_ISLAND_OVERVIEW_POINTS, PLAYER_ISLANDS, STATUE_PLINTH_TOP, islandPosition } from '../src/components/3d/playerIslandLayout';
 import { overviewCamera } from '../src/components/3d/overviewCamera';
 import { getSpaceTransform } from '../src/data/boardData';
 import { CHANCE_CARDS } from '../src/data/cardsData';
@@ -90,8 +92,9 @@ test('four distinct islands support the existing mint pockets and chain docks wi
   const material = new MeshBasicMaterial({ side: DoubleSide });
   const ray = new Raycaster();
   const footprints = new Set<string>();
+  const details: IslandDetail[][] = PLAYER_ISLANDS.map(() => []);
   for (const { seat, direction: [x, z] } of PLAYER_ISLANDS) {
-    const assets = makePlayerIsland(seat);
+    const assets = makePlayerIsland(seat, undefined, details[seat]);
     const land = new Mesh(assets.painted, material);
     land.scale.set(ISLAND_SCALE, 1, ISLAND_SCALE);
     land.updateMatrixWorld();
@@ -107,18 +110,41 @@ test('four distinct islands support the existing mint pockets and chain docks wi
     const [dock] = ray.intersectObject(land, false);
     assert.ok(dock && Math.abs(4.2 - dock.distance - ISLAND_DOCK) < .18, `chain backing for seat ${seat}`);
     for (const pocket of Object.values(TREASURY_LAYOUT)) {
-      ray.set(new Vector3(pocket.x * ISLAND_SCALE, 2, pocket.z * ISLAND_SCALE), new Vector3(0, -1, 0));
-      const [surface] = ray.intersectObject(land, false);
-      assert.ok(surface && surface.point.y >= 0 && surface.point.y < .083, `treasury pocket for seat ${seat}`);
+      for (const [dx, dz] of [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]]) {
+        ray.set(new Vector3((pocket.x + .64 * pocket.radius * dx) * ISLAND_SCALE, 2,
+          (pocket.z + .64 * pocket.radius * dz) * ISLAND_SCALE), new Vector3(0, -1, 0));
+        const [surface] = ray.intersectObject(land, false);
+        assert.ok(surface && surface.point.y >= 0 && surface.point.y < .083, `treasury pocket for seat ${seat}`);
+      }
+    }
+    const island = mascotIslands[seat];
+    const angle = forecourtAngle(island) - .068;
+    const [foreX, foreZ] = shorePoint(angle, promenadeRadius(island, angle) - .046);
+    for (const [sampleX, y, sampleZ] of [[0, STATUE_PLINTH_TOP, 0], [0, galleryY, -2.52], [foreX, promenadeY, foreZ]]) {
+      ray.set(new Vector3(sampleX * ISLAND_SCALE, y + .026, sampleZ * ISLAND_SCALE), new Vector3(0, -1, 0));
+      assert.ok(ray.intersectObject(land, false).some(hit => Math.abs(hit.point.y - y) < .007),
+        `surface at height ${y} for seat ${seat}`);
     }
     for (const mesh of Object.values(assets)) {
       const vertices = mesh.getAttribute('position').count;
       assert.equal(mesh.getAttribute('normal').count, vertices);
       assert.equal(mesh.getAttribute('color').count, vertices);
+      assert.ok(mesh.getAttribute('position').array.every(Number.isFinite));
       mesh.dispose();
     }
   }
   assert.equal(footprints.size, 4);
+  const instances = makeMascotDetailMeshes(details);
+  assert.equal(instances.meshes.length, 4);
+  assert.equal(instances.meshes.reduce((total, mesh) => total + mesh.count, 0), details.flat().length);
+  assert.ok(instances.meshes.every(mesh => mesh.count > PLAYER_ISLANDS.length && mesh.instanceColor?.count === mesh.count));
+  let released = 0;
+  for (const mesh of instances.meshes) {
+    Object.defineProperty(mesh, 'dispose', { value: null, configurable: true });
+    mesh.addEventListener('dispose', () => released++);
+  }
+  instances.dispose();
+  assert.equal(released, instances.meshes.length);
   material.dispose();
   const chain = makeIslandChain();
   assert.equal(chain.matrices.length, 5);

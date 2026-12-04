@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { mascotCourt } from './mascotIslandArchitecture';
+import { buildMascotCourt } from './mascotIslandArchitecture';
+import type { IslandDetail } from './mascotIslandDetails';
 import { addMascotLandform } from './mascotIslandLandform';
 import { mascotIslands } from './mascotIslandPlan';
 import { createRoyalBoardKit, type RoyalBoardKit } from './royalBoardKit';
 import {
   ISLAND_BOARD_DOCK, ISLAND_BOARD_DOCK_Y, ISLAND_DISTANCE, ISLAND_DOCK, ISLAND_DOCK_Y,
-  ISLAND_SURFACE_Y, STATUE_PLINTH_TOP,
+  ISLAND_SURFACE_Y,
 } from './playerIslandLayout';
 
 type Point = [number, number, number];
@@ -18,7 +19,6 @@ const ivory = '#ead5ae';
 const disc = (top: number, bottom: number, height: number, sides = 32) => new THREE.CylinderGeometry(top, bottom, height, sides);
 const torus = (radius: number, tube: number, sides = 24) => new THREE.TorusGeometry(radius, tube, 7, sides);
 const bead = (radius: number) => new THREE.SphereGeometry(radius, 8, 5);
-const profile = (points: [number, number][], segments = 40) => new THREE.LatheGeometry(points.map(point => new THREE.Vector2(...point)), segments);
 
 /** Shared finishes keep the monument, landscaping, and decoration in four draws per island. */
 function islandBatch() {
@@ -48,11 +48,6 @@ function islandBatch() {
 
 export type IslandAdd = ReturnType<typeof islandBatch>['add'];
 
-function crown() {
-  return new THREE.Shape().moveTo(-.5, .18).lineTo(-.32, -.39).lineTo(.32, -.39).lineTo(.5, .18)
-    .quadraticCurveTo(.24, -.10, .17, .21).lineTo(0, .49).lineTo(-.17, .21).quadraticCurveTo(-.24, -.10, -.5, .18).closePath();
-}
-
 function fleur() {
   return new THREE.Shape().moveTo(0, .53).bezierCurveTo(-.35, .24, -.13, .14, -.065, -.10)
     .bezierCurveTo(-.23, .21, -.56, .17, -.51, -.12).quadraticCurveTo(-.42, -.22, -.37, -.08)
@@ -67,52 +62,16 @@ function relief(shape: THREE.Shape, depth = .014, bevel = .008) {
     bevelThickness: bevel, bevelSegments: 1, steps: 1, curveSegments: 4 });
 }
 
-function monument(add: IslandAdd) {
-  // Mouldings share their seams so the statue keeps its original grounding height.
-  add('painted', profile([[0, .013], [1.52, .013], [1.592, .038], [1.608, .063], [1.59, .092],
-    [1.52, .106], [1.506, .145], [0, .145]]), '#b0a084');
-  add('metal', profile([[1.49, .101], [1.531, .102], [1.55, .123], [1.551, .145], [1.534, .165], [1.487, .171]]), gild);
-  add('painted', profile([[0, .137], [1.48, .137], [1.485, .166], [1.457, .187], [1.457, .281],
-    [1.49, .303], [1.5, .319], [0, .319]]), '#ad987a');
-  add('metal', profile([[1.49, .296], [1.507, .299], [1.539, .313], [1.546, .34], [1.529, .357], [1.48, .369]]), gild);
-  add('painted', profile([[0, .349], [1.507, .349], [1.5, .379], [1.457, .407], [1.4, .424],
-    [1.372, STATUE_PLINTH_TOP], [0, STATUE_PLINTH_TOP]]), ivory);
-  add('metal', torus(1.298, .010, 44), trim, [0, STATUE_PLINTH_TOP + .003, 0], undefined, [Math.PI / 2, 0, 0]);
-  add('painted', torus(1.185, .009, 40), '#c9b588', [0, STATUE_PLINTH_TOP + .002, 0], undefined, [Math.PI / 2, 0, 0]);
-
-  const panel = new THREE.Shape().moveTo(-.31, -.061).lineTo(-.275, .036).quadraticCurveTo(0, .107, .275, .036)
-    .lineTo(.31, -.061).quadraticCurveTo(0, -.106, -.31, -.061).closePath();
-  for (let index = 0; index < 10; index++) {
-    const angle = (index + .5) * Math.PI / 5;
-    const x = Math.sin(angle), z = Math.cos(angle);
-    const face: Point = [0, angle, 0];
-    add('metal', relief(panel, .009, .010), gold, [x * 1.452, .225, z * 1.452], undefined, face);
-    add('accent', relief(panel, .004, .004), '#d7c8c0', [x * 1.470, .224, z * 1.470], [.88, .77, .83], face);
-    add('metal', relief(index % 2 ? fleur() : crown(), .033, .028), trim, [x * 1.488, .219, z * 1.488], [.104, .111, .31], face);
-    for (const side of [-1, 1]) for (let leaf = 0; leaf < 2; leaf++) {
-      const offset = side * (.088 + leaf * .049);
-      add('metal', bead(.021), leaf ? gild : trim, [x * 1.49 + z * offset, .212 + leaf * .014, z * 1.49 - x * offset],
-        [1.6, .49, .48], [0, angle, side * .34]);
-    }
-    const seam = angle + Math.PI / 10;
-    const dx = Math.sin(seam), dz = Math.cos(seam);
-    add('metal', new THREE.OctahedronGeometry(.053), gild, [dx * 1.478, .225, dz * 1.478], [.84, 1.1, .8]);
-    add('accent', new THREE.OctahedronGeometry(.031), '#ffffff', [dx * 1.516, .225, dz * 1.516], [.82, 1.12, .82]);
-    add('painted', new THREE.BoxGeometry(.018, .006, .108), '#bbab8d', [dx * 1.227, STATUE_PLINTH_TOP + .003, dz * 1.227], undefined, [0, seam, 0]);
-  }
-}
-
 const courtFinishes = { satin: 'painted', gilt: 'metal', luminous: 'light' } as const;
 
-export function makePlayerIsland(seat: number, sharedKit?: RoyalBoardKit) {
+export function makePlayerIsland(seat: number, sharedKit?: RoyalBoardKit, details: IslandDetail[] = []) {
   const { add, finish } = islandBatch();
   const island = mascotIslands[seat];
   addMascotLandform(add, island);
-  monument(add);
 
   const kit = sharedKit ?? createRoyalBoardKit();
   try {
-    for (const piece of mascotCourt(island).pieces) {
+    for (const piece of buildMascotCourt(add, island, details).pieces) {
       const geometry = kit.geometry[piece.shape].clone().applyMatrix4(piece.matrix);
       add(courtFinishes[piece.finish], geometry, piece.color);
     }
