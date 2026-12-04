@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "contexts": [
+    {
+      "quality": "low",
+      "pixelIdentical": true,
+      "meanAbsoluteChannelDelta": 0
+    },
+    {
+      "quality": "balanced",
+      "pixelIdentical": true,
+      "meanAbsoluteChannelDelta": 0
+    },
+    {
+      "quality": "high",
+      "pixelIdentical": true,
+      "meanAbsoluteChannelDelta": 0
+    }
+  ],
+  "dice": {
+    "rollingFrames": 8,
+    "renderedFaces": [
+      3,
+      5
+    ]
+  },
+  "optionalFont": {
+    "blockedRequests": 1,
+    "warmupTransactions": 1,
+    "balances": [
+      1496,
+      1500,
+      1500,
+      1500,
+      1504
+    ],
+    "receiptVisible": true
+  }
+}

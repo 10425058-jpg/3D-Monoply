@@ -38,7 +38,8 @@ const roomIds = [];
 const users = [];
 const pages = [];
 const browserErrors = [];
-const timeout = 90000;
+const timeout = 120000;
+const mobileViewport = { width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true };
 const output = process.env.ONLINE_TEST_OUT ?? 'docs/arcade-v8/evidence';
 let browser;
 
@@ -92,7 +93,7 @@ async function signIn(account) {
   const page = await context.newPage();
   pages.push(page);
   page.on('pageerror', error => browserErrors.push(error.message));
-  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+  await page.setViewport(pages.length > 2 ? mobileViewport : { width: 1080, height: 720, deviceScaleFactor: 1 });
   await page.evaluateOnNewDocument(() => localStorage.setItem('monopoly-graphics-quality', 'low'));
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
   assert.ok(await page.evaluate(async ({ email, password }) => (await fetch('/api/v1/auth/login', {
@@ -105,7 +106,9 @@ async function openMatch(page, matchId) {
   const url = `${origin}/?graphicsAudit&testMatch=${matchId}#online/match/${matchId}`;
   if (page.url() === url) await page.reload({ waitUntil: 'domcontentloaded' });
   else await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => document.querySelector('.city-match-header .city-connection')?.textContent === 'Connected', { timeout });
+  await page.bringToFront();
+  await page.waitForFunction(() => !document.hidden &&
+    document.querySelector('.online-match:not([inert]) .online-connection[data-connected="true"]'), { timeout, polling: 180 });
   assert.equal(await page.$('.match-activity'), null, 'floating Match Activity panel removed from Online game');
 }
 
@@ -129,7 +132,23 @@ async function shot(page, name) {
 async function focusReady(page) {
   await page.bringToFront();
   await page.waitForFunction(() => !document.hidden && !!window.__phase2Environment?.ready &&
-    document.querySelector('.city-match-header .city-connection')?.textContent === 'Connected', { timeout });
+    document.querySelector('.online-match:not([inert]) .online-connection[data-connected="true"]'), { timeout });
+}
+
+async function press(page, label) {
+  await page.bringToFront();
+  const button = await page.waitForFunction(name =>
+    [...(document.querySelector('dialog[open]') ?? document).querySelectorAll('button')].find(element =>
+      !element.disabled && !element.closest('[inert]') && element.getClientRects().length &&
+      (element.getAttribute('aria-label') === name || element.textContent.trim() === name)),
+  { timeout }, label);
+  await button.asElement().click();
+  await button.dispose();
+}
+
+async function expectLocalCash(page, amount) {
+  const value = `$${amount.toLocaleString('en-US')}`;
+  await page.waitForFunction(expected => document.querySelector('.resource-pill .resource-value')?.textContent === expected, { timeout }, value);
 }
 
 async function verifyMatchRemounts(page, matchId) {
@@ -199,9 +218,9 @@ try {
   browser = await puppeteer.launch({
     executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
     headless: true,
-    protocolTimeout: 45_000,
-    args: ['--disable-background-timer-throttling', '--no-sandbox', '--disable-dev-shm-usage',
-      '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+    protocolTimeout: timeout,
+    args: ['--disable-background-timer-throttling', ...(process.env.CI
+      ? ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [])],
   });
   for (const name of ['Ada', 'Ben', 'Cleo', 'Dev']) {
     const username = `${name}_${randomUUID().slice(0, 5)}`;
@@ -259,6 +278,7 @@ try {
     state.decks.chest = ['cc_9', ...state.decks.chest.filter(id => id !== 'cc_9')];
   });
   for (const page of pages) await openMatch(page, four.matchId);
+  console.log('Four authenticated browser clients passed scene readiness.');
   await focusReady(pages[0]);
   await fixture(four.matchId, null, [1, 2]);
   const hostChest = await cardNotice(pages[0], 'chest');
@@ -268,19 +288,101 @@ try {
   assert.ok(chest.some(event => event.payload.cardId === 'cc_9' && event.payload.deck === 'chest'));
   const chestTransfers = await compareCommitted(pages, four.matchId, 'game:money_changed');
   assert.equal(chestTransfers.filter(event => event.payload.amount === -10).length, 3);
+  for (const [index, page] of pages.entries()) {
+    await page.bringToFront();
+    await expectLocalCash(page, index === 0 ? 1530 : 1490);
+    assert.equal(await page.$$eval('.kingdom-player', players => players.length), 4);
+    assert.ok(await page.$('.fantasy-roll:disabled'), 'The server is still on the host’s end-turn phase');
+  }
   await shot(pages[3], 'four-player-clear-view');
-  await pages[3].setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
   assert.equal(await pages[3].evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   assert.equal(await pages[3].$('.match-activity'), null);
   await shot(pages[3], 'clear-view-mobile');
+
+  const hostPage = pages[0];
+  await fixture(four.matchId, state => {
+    state.players[0].position = 10;
+    state.players[0].inJail = true;
+    state.players[0].heldJailCardIds = ['cc_5'];
+    state.decks.chest = state.decks.chest.filter(cardId => cardId !== 'cc_5');
+    state.turnPhase = 'PRE_ROLL';
+  });
+  await openMatch(hostPage, four.matchId);
+  const useCard = hostPage.waitForResponse(response => response.ok() && response.url().endsWith('/actions/use-jail-card'));
+  await press(hostPage, 'Use Jail card');
+  assert.equal(JSON.parse((await useCard).request().postData()).cardId, 'cc_5');
+  await expectLocalCash(hostPage, 1530);
+
+  await fixture(four.matchId, state => {
+    state.players[0].position = 10;
+    state.players[0].inJail = true;
+    state.turnPhase = 'PRE_ROLL';
+  });
+  await openMatch(hostPage, four.matchId);
+  let interruptedBody;
+  let bailAttempts = 0;
+  const interrupt = request => {
+    if (request.url().endsWith('/actions/pay-jail-bail')) {
+      bailAttempts++;
+      interruptedBody = JSON.parse(request.postData());
+      void request.abort();
+    } else void request.continue();
+  };
+  await hostPage.setRequestInterception(true);
+  hostPage.on('request', interrupt);
+  await hostPage.waitForSelector('button[aria-label="Pay $50 bail"]:enabled', { timeout });
+  await hostPage.$eval('button[aria-label="Pay $50 bail"]', button => { button.click(); button.click(); });
+  await hostPage.waitForFunction(() => document.querySelector('.turn-cue-action')?.textContent.includes('Retry pay'), { timeout });
+  assert.equal(bailAttempts, 1);
+  assert.ok(await hostPage.$('.fantasy-roll:disabled'));
+  await hostPage.setRequestInterception(false);
+  hostPage.off('request', interrupt);
+  const bail = hostPage.waitForResponse(response => response.ok() && response.url().endsWith('/actions/pay-jail-bail'));
+  await press(hostPage, 'Retry pay $50 bail');
+  assert.deepEqual(JSON.parse((await bail).request().postData()), interruptedBody);
+  await expectLocalCash(hostPage, 1480);
+  console.log('Verified Online Jail card and bail actions, duplicate blocking and same-request retry.');
+
+  const three = await createMatch(3);
+  await pages[1].setViewport(mobileViewport);
+  for (const page of pages.slice(0, 3)) await openMatch(page, three.matchId);
+  await focusReady(pages[1]);
+  await pages[1].click('.players-collapse');
+  await pages[1].waitForSelector('.fantasy-players.is-expanded .kingdom-player');
+  assert.equal(await pages[1].$$eval('.kingdom-player', players => players.length), 3);
+  await expectLocalCash(pages[1], 1500);
+  await pages[2].evaluate(() => { location.hash = 'home'; });
+  await pages[2].waitForSelector('.main-menu-panel', { timeout });
+  await focusReady(hostPage);
+  await hostPage.waitForFunction(() => document.querySelector('.game-turn-cue')?.textContent.includes('Waiting for players to reconnect'), { timeout });
+  assert.ok(await hostPage.$('.fantasy-roll:disabled'));
+  await press(hostPage, 'Match options');
+  await hostPage.waitForSelector('dialog[open] .online-absent-player select', { timeout });
+  assert.equal(await hostPage.$eval('dialog[open] .online-absent-player select', select => select.selectedOptions[0].text), users[2].username);
+  await press(hostPage, 'Forfeit absent player');
+  const removal = hostPage.waitForResponse(response => response.ok() && response.url().endsWith('/actions/forfeit-player'));
+  await press(hostPage, 'Forfeit absent player');
+  await removal;
+  for (const [index, page] of pages.slice(0, 2).entries()) {
+    const snapshot = await api('GET', `/matches/${three.matchId}`, users[index].accessToken);
+    assert.equal(snapshot.status, 'IN_PROGRESS');
+    assert.equal(snapshot.players.find(player => player.userId === users[2].user.id).isBankrupt, true);
+    await focusReady(page);
+    await page.waitForSelector('.kingdom-player.is-bankrupt', { timeout, visible: true });
+  }
+  console.log('Verified three-player mobile HUD and host removal of a disconnected player through the server.');
+
   // Isolate GPU allocation measurements from the other live 3D contexts.
   await Promise.all(pages.slice(1).map(page => page.close()));
+  await openMatch(hostPage, four.matchId);
   const remounts = await verifyMatchRemounts(pages[0], four.matchId);
   console.log('Verified renderer allocations across three Home-to-Online match remounts.');
   assert.deepEqual(browserErrors, []);
   await writeFile(`${output}/online-results.json`, JSON.stringify({
     twoPlayer: { identicalRows: true, rent: 30, resultingBalances: [1470, 1530], restoredQuietly: true },
-    fourPlayer: { identicalRows: true, playersPaid: 3, amountPerPlayer: 10 },
+    threePlayer: { mobileRoster: true, pausedForDisconnect: true, hostRemovedAbsentPlayer: true },
+    fourPlayer: { identicalRows: true, playersPaid: 3, amountPerPlayer: 10, localCash: true,
+      usedJailCard: true, paidBailOnceOnRetry: true },
     remounts,
     source: 'Actual Chromium, NestJS, Socket.IO and PostgreSQL with deterministic mini-v1 rolls',
     browserErrors,

@@ -17,7 +17,7 @@ export function useSoloAudit(){
       currentPlayerIndex:s.currentPlayerIndex,pendingDebt:s.pendingDebt,pendingTrade:s.pendingTrade,activeCard:s.activeCard,heldJailCards:s.heldJailCards,auction:s.auction,railroadRaid:s.railroadRaid,winner:s.winner,logs:s.logs,
       ruleset:s.ruleset,arcadeLanding:s.arcadeLanding,activity:s.activity};};
     const fixture=(name:string)=>{
-      const names=['opening','rent','building','hotel','jail','go-to-jail','chance','ai-chance','chest','card-chain','debt','bankruptcy','victory','ai','ai-opening','six-players','ownership','debt-trade','birthday-trade','auction-small-bid','utility-unowned','utility-self','utility-opponent',
+      const names=['opening','rent','font-rent','building','hotel','jail','go-to-jail','chance','ai-chance','chest','card-chain','debt','bankruptcy','victory','ai','ai-opening','six-players','ownership','debt-trade','birthday-trade','auction-small-bid','utility-unowned','utility-self','utility-opponent',
         'arcade-evolution','arcade-activity','arcade-gallery','arcade-gallery-empty','royal-tokens','royal-tokens-property',
         'arcade-rent','arcade-rent-short','ai-rent','railroad-rent'];
       if(!names.includes(name))throw new Error('Unknown Solo QA fixture');
@@ -25,7 +25,8 @@ export function useSoloAudit(){
       const royal = name.startsWith('royal-tokens');
       const aiChance = name === 'ai-chance';
       const aiLanding = aiChance || name === 'ai-rent';
-      const count = arcade || royal ? 4 : name === 'victory' || aiLanding ? 2 : name === 'six-players' ? 6 : 3;
+      const count = arcade || royal ? 4 : name === 'victory' || aiLanding ? 2 :
+        name === 'six-players' ? 6 : name === 'font-rent' ? 5 : 3;
       const tokenIds = royal ? ['rubber_duck','cat','racecar','top_hat'] as const
         : ['rubber_duck','cat','racecar','yacht','top_hat','scottie_dog'] as const;
       useGameStore.getState().startNewGame(Array.from({length:count},(_, i) => ({
@@ -39,6 +40,7 @@ export function useSoloAudit(){
       const own=(id:number,ownerId:number,houses=0,isMortgaged=false)=>properties[id]={spaceId:id,ownerId,houses,isMortgaged};
       let selectedSpaceId:number|null=null,chanceDeck=[...CHANCE_CARDS],chestDeck=[...COMMUNITY_CHEST_CARDS],heldJailCards=s.heldJailCards;
       if(name==='rent')own(3,1);
+      if(name==='font-rent')own(3,4);
       if(name==='ai-rent')own(3,0);
       if (name.startsWith('arcade-rent')) {
         players[0].position = 3;

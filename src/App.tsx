@@ -21,17 +21,15 @@ import { BOARD_SPACES } from './data/boardData';
 import { useGameStore } from './store/useGameStore';
 import { DAILY_MISSIONS, DAILY_REWARD_CYCLE, STICKER_COLLECTION } from './data/metaGameData';
 import type { BoardSpace, SoloRuleset, TokenType, TradeOffer } from './types/game';
-import { TopHeader } from './components/ui/TopHeader';
-import { PlayerSidebar } from './components/ui/PlayerSidebar';
-import { RightActivityNav } from './components/ui/RightActivityNav';
-import { BottomActionDock } from './components/ui/BottomActionDock';
-import { PropertyCard } from './components/ui/PropertyCard';
+import { SoloActionDock, SoloActivityNav, SoloPlayerSidebar, SoloStatsModal, SoloTopHeader } from './game/SoloHud';
+import { SoloPropertyCard } from './game/SoloPropertyCard';
+import { RulesModal } from './components/ui/RulesModal';
 import { PropertyEvolution } from './components/ui/PropertyEvolution';
+import { FinalStandings } from './components/ui/FinalStandings';
 import { ActivityLog, MatchActivityNotices } from './components/ui/ActivityLog';
 import { RoyalArt, RoyalButton, RoyalModal, RoyalModalsEnabled, RoyalNotice, RoyalPresence, RoyalTabs } from './components/ui/RoyalUI';
 import { CharacterAvatar } from './components/ui/Avatars';
-import { BookOpen, ClipboardCheck, Disc3, Handshake, Layers, Settings, TrainFront, Vault } from 'lucide-react';
-import { StatsModal } from './components/ui/StatsModal';
+import { ClipboardCheck, Disc3, Handshake, Layers, Settings, TrainFront, Vault } from 'lucide-react';
 import { sounds } from './utils/audio';
 import './app-ui.css';
 import './fantasy-hud.css';
@@ -225,13 +223,13 @@ export const App: React.FC<{
       <SoloDecisions onOpenTrade={openTrade} tradeOpen={showTradeModal}
         onOpenEvolution={openEvolution} evolutionOpen={evolutionOpen} />
       {/* 1. TOP HUD */}
-      <TopHeader onOpenSettings={() => setShowSetup(true)} />
+      <SoloTopHeader onOpenSettings={() => setShowSetup(true)} />
 
       {/* 2. LEFT PLAYER SIDEBAR */}
-      <PlayerSidebar />
+      <SoloPlayerSidebar />
 
       {/* 3. RIGHT ACTIVITY NAVIGATION */}
-      <RightActivityNav
+      <SoloActivityNav
         onOpenDaily={() => { setMetaTab('daily'); setShowMetaHub(true); }}
         onOpenSpin={() => { setMetaTab('spin'); setShowMetaHub(true); }}
         onOpenAlbum={() => { setMetaTab('album'); setShowMetaHub(true); }}
@@ -239,7 +237,7 @@ export const App: React.FC<{
       />
 
       {/* 4. BOTTOM ACTION DOCK */}
-      <BottomActionDock
+      <SoloActionDock
         onOpenStats={() => setShowStats(true)}
         onOpenRules={() => setShowRules(true)}
         onOpenTrade={openTrade}
@@ -253,7 +251,7 @@ export const App: React.FC<{
         <PropertyEvolution key={`evolution-${selectedSpace.id}`} space={selectedSpace} state={selectedState}
           owner={selectedOwner} onClose={closeProperty} />
       ) : (
-        <PropertyCard
+        <SoloPropertyCard
           key={selectedSpace.id}
           space={selectedSpace}
           state={selectedState}
@@ -265,7 +263,7 @@ export const App: React.FC<{
       </AnimatePresence>
 
       {/* 6. STATS & PORTFOLIO MODAL */}
-      <StatsModal isOpen={showStats} onClose={() => setShowStats(false)} />
+      <SoloStatsModal isOpen={showStats} onClose={() => setShowStats(false)} />
 
       {/* ============================================================== */}
       {/* 7. GAME MODALS                                                 */}
@@ -566,29 +564,22 @@ export const App: React.FC<{
         </RoyalModal>
       )}</RoyalPresence>
 
-      {/* Rulebook Modal */}
-      <RoyalPresence>{showRules && (
-        <RoyalModal key="rules" title="How to play" titleId="rules-title" icon={BookOpen} className="rules-modal" onClose={() => setShowRules(false)} closeLabel="Close rules" dismissOnBackdrop
-          description={`Solo · ${arcade ? 'Arcade' : 'Classic'} rules`} footer={<RoyalButton variant="primary" onClick={() => setShowRules(false)}>Back to the board <ArrowRight size={16} /></RoyalButton>}>
-            <div className="rule-list">
-              <div><span>01</span><p><strong>Roll & move</strong>Roll two dice and travel clockwise around the board.</p></div>
-              <div><span>02</span><p><strong>Acquire property</strong>Buy unowned spaces and collect rent when rivals land on your holdings.</p></div>
-              <div><span>03</span><p><strong>{arcade ? 'Develop your streets' : 'Build your district'}</strong>{arcade ?
-                'Buy a street, then choose one upgrade per landing. Land becomes a house, then an apartment, then a hotel. Each stage has its own cost and rent.' :
-                'Own every property in a color group to build houses and hotels evenly.'}</p></div>
-              <div><span>04</span><p><strong>Manage your fortune</strong>Draw and confirm cards, confirm rent payments, and use mortgages to raise cash.</p></div>
-              <div><span>05</span><p><strong>Watch the dice</strong>Rolling doubles grants another turn. Three consecutive doubles send you to jail.</p></div>
-              <div><span>06</span><p><strong>Grow your landmark</strong>Upgrade your city landmark to increase the bonus you collect each time you pass GO.</p></div>
-              <div><span>07</span><p><strong>Railroad bonus</strong>Landing on a railroad unlocks a Bank Heist or a chance to shut down a rival landmark.</p></div>
-              <div><span>08</span><p><strong>Jail options</strong>Before rolling, pay $50 bail or use a held Jail card. Jail doubles release you without an extra roll; after three failed attempts, raise the bail and move using that roll.</p></div>
-              <div><span>09</span><p><strong>Raise funds</strong>{arcade ?
-                'Sell one stage for half its upgrade cost, rounded down. A street can be mortgaged at Land. Unmortgaged deeds carry their development in a trade.' :
-                'Sell buildings evenly for half cost or mortgage eligible deeds. A mortgaged deed blocks construction in its group.'}
-                {' '}Release a mortgage for principal plus 10% interest rounded up to whole dollars.</p></div>
-              <div><span>10</span><p><strong>Local variations</strong>Solo has unlimited building stock, counts unmortgaged companion railroads/utilities for rent, and permits optional property auctions. It is not a strict G0009 Classic mode.</p></div>
-            </div>
-        </RoyalModal>
-      )}</RoyalPresence>
+      <RulesModal isOpen={showRules} onClose={() => setShowRules(false)} description={`Solo · ${arcade ? 'Arcade' : 'Classic'} rules`} rules={[
+        ['Roll & move', 'Roll two dice and travel clockwise around the board.'],
+        ['Acquire property', 'Buy unowned spaces and collect rent when rivals land on your holdings.'],
+        arcade ? ['Develop your streets', 'Buy a street, then choose one upgrade per landing. Land becomes a house, then an apartment, then a hotel. Each stage has its own cost and rent.'] :
+          ['Build your district', 'Own every property in a color group to build houses and hotels evenly.'],
+        ['Manage your fortune', 'Draw and confirm cards, confirm rent payments, and use mortgages to raise cash.'],
+        ['Watch the dice', 'Rolling doubles grants another turn. Three consecutive doubles send you to jail.'],
+        ['Grow your landmark', 'Upgrade your city landmark to increase the bonus you collect each time you pass GO.'],
+        ['Railroad bonus', 'Landing on a railroad unlocks a Bank Heist or a chance to shut down a rival landmark.'],
+        ['Jail options', 'Before rolling, pay $50 bail or use a held Jail card. Jail doubles release you without an extra roll; after three failed attempts, raise the bail and move using that roll.'],
+        ['Raise funds', (arcade ?
+          'Sell one stage for half its upgrade cost, rounded down. A street can be mortgaged at Land. Unmortgaged deeds carry their development in a trade.' :
+          'Sell buildings evenly for half cost or mortgage eligible deeds. A mortgaged deed blocks construction in its group.') +
+          ' Release a mortgage for principal plus 10% interest rounded up to whole dollars.'],
+        ['Local variations', 'Solo has unlimited building stock, counts unmortgaged companion railroads/utilities for rent, and permits optional property auctions. It is not a strict G0009 Classic mode.'],
+      ]} />
 
       {/* Active Card Modal (Chance & Community Chest) */}
         <RoyalPresence key={game.gameId}>{decisionDeck && (
@@ -608,14 +599,11 @@ export const App: React.FC<{
             <p>Last player standing</p>
             {bankruptcyMessage && <RoyalNotice tone="ruby">{bankruptcyMessage}</RoyalNotice>}
             {finalCard && <p><strong>{finalCard.deck === 'chance' ? 'Chance' : 'Community Chest'} · {finalCard.title}</strong><br />{finalCard.instruction}</p>}
-            <ul className="solo-results" aria-label="Final portfolios">
-              {[game.winner, ...game.players.filter(player => player.id !== game.winner?.id)].map(player => {
-                const deeds = Object.values(game.properties).filter(property => property.ownerId === player.id).length;
-                return <li key={player.id}><strong><CharacterAvatar character={player.name} color={player.color} size={32} />{player.name}</strong>
-                  <span>{money(player.money)} · {deeds} {deeds === 1 ? 'deed' : 'deeds'}{player.isBankrupt ? ' · Eliminated' : ''}</span></li>;
-              })}
-            </ul>
-            <ActivityLog matchId={matchId} events={game.activity} layout="results" />
+            <FinalStandings label="Final portfolios" rows={[game.winner, ...game.players.filter(player => player.id !== game.winner?.id)].map(player => {
+              const deeds = Object.values(game.properties).filter(property => property.ownerId === player.id).length;
+              return { ...player, details: `${money(player.money)} · ${deeds} ${deeds === 1 ? 'deed' : 'deeds'}${player.isBankrupt ? ' · Eliminated' : ''}` };
+            })} />
+            <ActivityLog matchId={matchId} events={game.activity} layout="embedded" />
         </RoyalModal>
       )}</RoyalPresence>
       <button className="city-solo-home" onClick={onHome}><ArrowLeft size={14} />Main menu</button>

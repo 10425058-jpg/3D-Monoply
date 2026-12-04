@@ -50,7 +50,6 @@ export class MatchPresenter {
   private labels: PresentationLabels = { spaceName: id => `space ${id}`, card: () => undefined };
   constructor(private readonly animating: (value: boolean) => void) {}
   setLabels(labels: PresentationLabels) { this.labels = labels; }
-  setSpeed(gameSpeed: 1 | 2) { this.store.setState({ gameSpeed }); }
   private setPlaying(value: boolean) {
     if (this.playing === value) return;
     this.playing = value;

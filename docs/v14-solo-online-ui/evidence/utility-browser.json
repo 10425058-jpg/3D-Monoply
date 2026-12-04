@@ -1,0 +1,16 @@
+{
+  "passed": [
+    "UI-01 authenticated Online card instructions and existing-dice 10x rent",
+    "Royal Rules and supported Online mini-v1 controls",
+    "Shared deed preview with Online rent schedule and purchase price",
+    "One committed purchase receipt with exact balance and no replay on reload"
+  ],
+  "purchase": {
+    "amount": 60,
+    "balance": 1410,
+    "version": 3,
+    "frames": 15,
+    "peakDrawCalls": 243
+  },
+  "errors": []
+}

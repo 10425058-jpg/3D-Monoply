@@ -24,10 +24,10 @@ const icons: Record<ActivityKind, typeof Coins> = {
 interface ActivityProps {
   events: readonly MatchActivityEvent[];
   matchId: string;
-  layout?: 'solo' | 'online' | 'results';
+  layout?: 'solo' | 'embedded';
 }
 
-interface NoticeProps extends ActivityProps {
+interface NoticeProps extends Pick<ActivityProps, 'events' | 'matchId'> {
   draw?: { id: number; card: DeckCard; player: Pick<Player, 'id' | 'name' | 'color' | 'isAI'> };
   paused?: boolean;
   animating?: boolean;
@@ -238,7 +238,7 @@ function ActivityNotice({ notice, close, reduced }: { notice: QueuedNotice; clos
   </motion.article>;
 }
 
-function NoticeQueue({ events, layout = 'solo', draw, paused, animating, animatedCardId }: NoticeProps) {
+function NoticeQueue({ events, draw, paused, animating, animatedCardId }: NoticeProps) {
   const frequency = useFrequency();
   const { visible, reducedMotion } = useMotionPreferences();
   const seen = useRef(new Set(events.map(event => event.id)));
@@ -308,7 +308,7 @@ function NoticeQueue({ events, layout = 'solo', draw, paused, animating, animate
 
   const liveNotice = <div aria-live="polite" aria-atomic="true">
     <AnimatePresence mode="wait">
-      {notice && <motion.div key={notice.id} className={`match-notices match-notices--${notice.centered ? 'center' : layout}${host ? ' match-notices--dialog' : ''}`}>
+      {notice && <motion.div key={notice.id} className={`match-notices match-notices--${notice.centered ? 'center' : 'board'}${host ? ' match-notices--dialog' : ''}`}>
         <ActivityNotice notice={notice} reduced={reducedMotion}
           close={() => setQueue(current => current.filter(entry => entry.id !== notice.id))} />
       </motion.div>}

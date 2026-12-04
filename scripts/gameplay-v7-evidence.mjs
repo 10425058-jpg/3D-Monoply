@@ -263,7 +263,7 @@ try {
   await roll([1, 2]);
   assert.ok(await page.evaluate(() => {
     const dice = document.querySelector('.dice-result')?.getBoundingClientRect();
-    const status = document.querySelector('.solo-turn-cue')?.getBoundingClientRect();
+    const status = document.querySelector('.game-turn-cue')?.getBoundingClientRect();
     return !status || !dice || dice.bottom <= status.top;
   }), 'move status and dice result stay separately readable on mobile');
   await delay(220);

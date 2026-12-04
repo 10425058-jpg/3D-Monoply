@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "scenarios": [
+    "opening",
+    "dice-landing",
+    "purchase",
+    "rent-payment",
+    "house-construction",
+    "hotel-upgrade",
+    "ownership-mortgage",
+    "jail-entry",
+    "jail-options",
+    "chance-reveal",
+    "chest-reveal",
+    "card-chain-reveal",
+    "debt-resolution",
+    "auction-won",
+    "bankruptcy",
+    "victory",
+    "six-player-start",
+    "ai-full-round"
+  ],
+  "rendererWarmup": {
+    "renderedFrames": 3,
+    "verifiedRent": 4
+  },
+  "mounts": 4,
+  "errors": []
+}

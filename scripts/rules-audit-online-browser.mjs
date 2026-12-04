@@ -83,18 +83,28 @@ try {
   await signIn.asElement().click(); await signIn.dispose();
   await page.waitForSelector('.city-lobby-actions');
   await page.goto(`${origin}/?graphicsAudit#online/match/${matchId}`);
-  await page.waitForSelector('.city-last-card', {timeout: 120000});
-  const instructions = await page.$eval('.city-last-card p', element => element.textContent);
+  await page.waitForSelector('.online-match:not([inert]) .royal-utility', {timeout: 120000});
+  assert.equal(await page.$('.landmark-upgrade, .fantasy-shortcuts, .resource-pill.stars, [aria-label="Fast playback"]'), null);
+  await page.click('button[title="Monopoly Rules & Guide"]');
+  await page.waitForSelector('dialog[open].rules-modal');
+  assert.match(await page.$eval('dialog[open].rules-modal', element => element.textContent), /Mini-v1 rules.*Pay \$50 bail/);
+  await page.click('dialog[open] button[aria-label="Close rules"]');
+  await page.waitForSelector('dialog[open].rules-modal', {hidden: true});
+  await page.click('button[title="Game Statistics & Portfolio"]');
+  await page.waitForSelector('dialog[open] .match-activity-toggle');
+  await page.click('dialog[open] .match-activity-toggle');
+  const cardDetails = 'dialog[open] [data-activity-kind="card"] .activity-event-details';
+  await page.click(`${cardDetails} summary`);
+  const instructions = await page.$eval(`${cardDetails} p`, element => element.textContent);
   assert.match(instructions, /10 times/);
   assert.match(instructions, /same two dice.*land on Chance/);
   assert.match(instructions, /Do not roll again/);
   assert.match(instructions, /unowned.*buy/i);
-  assert.equal(await page.$('.landmark-upgrade'), null, 'Solo upgrades are absent from Online mini-v1');
   await page.setViewport({width: 390, height: 844});
-  await page.waitForFunction(() => {
-    const bounds = document.querySelector('.city-last-card p')?.getBoundingClientRect();
+  await page.waitForFunction(selector => {
+    const bounds = document.querySelector(selector)?.getBoundingClientRect();
     return bounds && bounds.width > 0 && bounds.left >= 0 && bounds.right <= innerWidth;
-  });
+  }, {}, `${cardDetails} p`);
   assert.deepEqual(errors, []);
   await page.screenshot({path: `${output}/online-utility-mobile.png`});
   await page.setViewport({width: 1440, height: 900});
@@ -109,14 +119,23 @@ try {
     await saveEngineState(tx, before, state, before.stateVersion + 1, new Date());
   });
   await page.reload({waitUntil: 'domcontentloaded'});
-  await page.waitForFunction(() => [...document.querySelectorAll('.city-dock-actions button')].some(button =>
-    !button.disabled && button.textContent.trim() === 'Buy property · $60'), {timeout: 60_000});
+  const buy = 'button[aria-label="Buy property"]:enabled';
+  await page.waitForSelector(buy, {timeout: 60_000});
+  assert.match(await page.$eval(buy, button => button.title), /Baltic Avenue for \$60/);
+  await page.click('.turn-cue-action');
+  const deed = '.fantasy-deed[aria-label="Baltic Avenue title deed"]';
+  await page.waitForSelector(deed);
+  assert.equal(await page.$('.turn-cue-action'), null, 'The deed preview is already open');
+  assert.match(await page.$eval(deed, element => element.textContent), /Unowned.*Purchase price\$60.*Base rent\$4/);
+  assert.doesNotMatch(await page.$eval(deed, element => element.textContent), /Mortgage|With 1 house/);
+  await page.screenshot({path: `${output}/online-deed.png`});
+  await page.click(`${deed} button[aria-label="Close property card"]`);
+  await page.waitForSelector(deed, {hidden: true});
   await page.waitForFunction(() => !!window.__graphicsAudit && !!window.__phase2Environment?.ready, {timeout: 90_000});
   await page.evaluate(() => window.__graphicsAudit.start());
   const [receiptResponse] = await Promise.all([
     page.waitForResponse(response => response.ok() && response.url().endsWith('/actions/buy-property')),
-    page.evaluate(() => [...document.querySelectorAll('.city-dock-actions button')]
-      .find(button => !button.disabled && button.textContent.trim() === 'Buy property · $60')?.click()),
+    page.click(buy),
   ]);
   const receipt = (await receiptResponse.json()).data;
   await page.waitForSelector('.receipt-purchase', {timeout: 60_000});
@@ -131,11 +150,12 @@ try {
   assert.equal(replay.stateVersion, receipt.stateVersion);
   await page.reload({waitUntil: 'domcontentloaded'});
   await page.waitForFunction(() => window.__graphicsAudit?.game().properties[3]?.ownerId === 0 &&
-    document.querySelector('.city-match-header .city-connection')?.textContent === 'Connected', {timeout: 60_000});
+    document.querySelector('.online-match:not([inert]) .online-connection[data-connected="true"]'), {timeout: 60_000});
   assert.equal(await page.$('.receipt-purchase'), null);
   assert.deepEqual(errors, []);
   await writeFile(`${output}/results.json`, JSON.stringify({
-    passed: ['UI-01 authenticated Online card instructions and existing-dice 10x rent', 'Online mini-v1 excludes Solo landmark controls',
+    passed: ['UI-01 authenticated Online card instructions and existing-dice 10x rent', 'Royal Rules and supported Online mini-v1 controls',
+      'Shared deed preview with Online rent schedule and purchase price',
       'One committed purchase receipt with exact balance and no replay on reload'],
     purchase: { amount: 60, balance: 1410, version: receipt.stateVersion, frames: samples.length,
       peakDrawCalls: Math.max(...samples.map(sample => sample.calls)) }, errors,
@@ -144,9 +164,9 @@ try {
 } catch (error) {
   if (page && !page.isClosed()) {
     console.error('Online purchase diagnostics', await page.evaluate(() => ({
-      connection: document.querySelector('.city-connection')?.textContent,
-      actions: [...document.querySelectorAll('.city-dock-actions button')].map(button => [button.textContent, button.disabled]),
-      notice: document.querySelector('.city-error,.city-reconnect')?.textContent,
+      connection: document.querySelector('.online-connection')?.textContent,
+      actions: [...document.querySelectorAll('.action-tray button')].map(button => [button.textContent, button.disabled]),
+      notice: document.querySelector('.city-error,.game-turn-cue')?.textContent,
     })).catch(() => ({})));
     await page.screenshot({path: `${output}/failure.png`}).catch(() => {});
   }
