@@ -14,9 +14,9 @@ export function SunsetKingdoms({ quality, animate }: { quality: EnvironmentQuali
     const file = qualityAsset(id, quality), sites = SUNSET_KINGDOM[id];
     return <EnvironmentAssetBoundary key={file} label={file} fallback={null}>
       <Suspense fallback={null}>
-        <GltfEnvironmentModel file={file} placements={sites} name={id} atmosphere={id === 'crown-foundation' ? 0 : .045} />
+        <GltfEnvironmentModel file={file} placements={sites} name={id} atmosphere={.045} />
         <LanternHalos file={file} placements={sites} />
-        {id !== 'crown-foundation' && id !== 'royal-garden-dressing' && sites.map((site, index) => <group key={index} position={site.position}
+        {id !== 'royal-garden-dressing' && sites.map((site, index) => <group key={index} position={site.position}
           scale={site.scale} rotation={[0, ('rotation' in site ? site.rotation : 0) ?? 0, 0]}>
           <AnimatedWaterfall file={file} variant="left" animate={animate} low={quality === 'low'} name={`cascade-${id}-${index}`} />
         </group>)}

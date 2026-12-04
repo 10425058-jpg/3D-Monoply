@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 type Vector = [number, number, number];
 export type BoardShape = 'box' | 'plinth' | 'column' | 'spire' | 'dome' | 'roof' |
-  'pagoda' | 'arch' | 'door' | 'banner' | 'round' | 'leaf' | 'gem' | 'ring';
+  'pagoda' | 'arch' | 'door' | 'banner' | 'round' | 'bead' | 'leaf' | 'gem' | 'ring';
 type Finish = 'satin' | 'gilt' | 'luminous';
 export type BoardPiece = { shape: BoardShape; finish: Finish; color: string; matrix: THREE.Matrix4 };
 
@@ -84,6 +84,7 @@ export function createRoyalBoardKit() {
     door: archedDoor(),
     banner: profile([[-.5, .5], [.5, .5], [.5, -.29], [0, -.5], [-.5, -.29]]),
     round: new THREE.SphereGeometry(.5, 8, 5),
+    bead: new THREE.SphereGeometry(.5, 6, 3),
     leaf: new THREE.IcosahedronGeometry(.5, 1),
     gem: new THREE.OctahedronGeometry(.64),
     ring: new THREE.TorusGeometry(.43, .05, 5, 24),

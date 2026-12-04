@@ -10,7 +10,6 @@ export const LOW_FAR_LEFT = FAR_LEFT.slice(0, 1);
 /** Fixed scenery around the full orbit. The distant upper tier makes a skyline;
  * the lower gardens frame the board without crossing its playable column. */
 export const SUNSET_KINGDOM = {
-  'crown-foundation': [{ position: [0, 0, 0], scale: 1 }],
   'royal-garden-dressing': [LEFT_ISLAND,RIGHT_ISLAND],
   'royal-island-citadel': [
     { position: [-36, -24.5, -65], scale: 1.52, rotation: .13 },
