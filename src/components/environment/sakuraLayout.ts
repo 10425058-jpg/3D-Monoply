@@ -5,11 +5,10 @@ import type { SakuraPlacement } from './SakuraTree3D';
 import { ARCHIPELAGO } from './archipelagoLayout';
 import { FAR_LEFT, FAR_RIGHT, LEFT_ISLAND, LOW_FAR_LEFT, RIGHT_ISLAND, SUNSET_KINGDOM } from './sunsetKingdomLayout';
 
-// Taller specimens sit on the open lawn. The two plaza-side trees leave
-// room for the fountain, benches and footpaths.
+// Two garden groves, with smaller trees framing the entrance and rear walks.
 const BOARD_SITES = [
-  [-6.02, .28, -2.58, .56], [-6.03, .28, 2.77, .52], [-6.03, .28, 6.25, .445], [-3.08, .28, 5.20, .405],
-  [5.97, .28, -2.50, .51], [6.03, .28, 2.86, .56], [5.99, .28, 6.29, .47], [3.03, .28, 5.05, .435],
+  [-6.22, .28, -5.37, .44], [-3.10, .28, .04, .52], [-5.71, .28, 2.03, .41], [-2.35, .28, 5.78, .43],
+  [6.26, .28, -5.26, .41], [3.09, .28, .10, .49], [5.65, .28, 1.97, .43], [2.40, .28, 5.90, .39],
 ] as const;
 const FALLBACK_SITES = [
   [4.8, .46, -2.6, .58], [2.8, .46, -1.8, .47], [3.2, .37, 2, .49], [5.4, .34, 5.8, .53],

@@ -1,0 +1,275 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "sampleMs": 5200,
+  "frames": [
+    {
+      "side": "before",
+      "round": 1,
+      "view": "overview",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 133,
+      "fps": 25.985190394885294,
+      "p50FrameMs": 37.5,
+      "p95FrameMs": 47.5,
+      "p50RenderCpuMs": 2.0999999046325684,
+      "p50GpuMs": 32.13551,
+      "calls": 262,
+      "triangles": 1328573
+    },
+    {
+      "side": "before",
+      "round": 1,
+      "view": "orbit",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 99,
+      "fps": 19.090593543645056,
+      "p50FrameMs": 49.200000047683716,
+      "p95FrameMs": 150.39999997615814,
+      "p50RenderCpuMs": 1.899999976158142,
+      "p50GpuMs": 44.17831,
+      "calls": 282,
+      "triangles": 1333960
+    },
+    {
+      "side": "after",
+      "round": 1,
+      "view": "overview",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 145,
+      "fps": 28.40519521265338,
+      "p50FrameMs": 31.100000023841858,
+      "p95FrameMs": 73.69999992847443,
+      "p50RenderCpuMs": 5.300000071525574,
+      "p50GpuMs": 24.04628,
+      "calls": 261,
+      "triangles": 1339543
+    },
+    {
+      "side": "after",
+      "round": 1,
+      "view": "orbit",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 217,
+      "fps": 42.13264989146562,
+      "p50FrameMs": 16.199999928474426,
+      "p95FrameMs": 64,
+      "p50RenderCpuMs": 3,
+      "p50GpuMs": 19.93395,
+      "calls": 281,
+      "triangles": 1348622
+    },
+    {
+      "side": "after",
+      "round": 2,
+      "view": "overview",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 300,
+      "fps": 58.11363152137053,
+      "p50FrameMs": 15.800000071525574,
+      "p95FrameMs": 24.100000023841858,
+      "p50RenderCpuMs": 2.799999952316284,
+      "p50GpuMs": 14.17323,
+      "calls": 261,
+      "triangles": 1339543
+    },
+    {
+      "side": "after",
+      "round": 2,
+      "view": "orbit",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 98,
+      "fps": 18.868287799235613,
+      "p50FrameMs": 48.60000002384186,
+      "p95FrameMs": 149.69999992847443,
+      "p50RenderCpuMs": 3.5,
+      "p50GpuMs": 43.66686,
+      "calls": 281,
+      "triangles": 1348622
+    },
+    {
+      "side": "before",
+      "round": 2,
+      "view": "overview",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 187,
+      "fps": 36.494213617831406,
+      "p50FrameMs": 24.600000023841858,
+      "p95FrameMs": 37,
+      "p50RenderCpuMs": 3.899999976158142,
+      "p50GpuMs": 22.55492,
+      "calls": 262,
+      "triangles": 1328573
+    },
+    {
+      "side": "before",
+      "round": 2,
+      "view": "orbit",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 174,
+      "fps": 33.28996709222066,
+      "p50FrameMs": 26.5,
+      "p95FrameMs": 71.30000007152557,
+      "p50RenderCpuMs": 4.100000023841858,
+      "p50GpuMs": 26.11669,
+      "calls": 280,
+      "triangles": 1335404
+    },
+    {
+      "side": "before",
+      "round": 3,
+      "view": "overview",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 188,
+      "fps": 37.4352847471127,
+      "p50FrameMs": 24.299999952316284,
+      "p95FrameMs": 56.800000071525574,
+      "p50RenderCpuMs": 4.5,
+      "p50GpuMs": 21.06446,
+      "calls": 262,
+      "triangles": 1328573
+    },
+    {
+      "side": "before",
+      "round": 3,
+      "view": "orbit",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 108,
+      "fps": 21.008812029782455,
+      "p50FrameMs": 26.899999976158142,
+      "p95FrameMs": 125.30000007152557,
+      "p50RenderCpuMs": 3.899999976158142,
+      "p50GpuMs": 26.0647,
+      "calls": 280,
+      "triangles": 1330962
+    },
+    {
+      "side": "after",
+      "round": 3,
+      "view": "overview",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 127,
+      "fps": 24.95823916674855,
+      "p50FrameMs": 28.899999976158142,
+      "p95FrameMs": 84,
+      "p50RenderCpuMs": 4.799999952316284,
+      "p50GpuMs": 24.53743,
+      "calls": 261,
+      "triangles": 1339543
+    },
+    {
+      "side": "after",
+      "round": 3,
+      "view": "orbit",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "quality": "balanced",
+      "gpuTimerAvailable": true,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "frames": 90,
+      "fps": 17.35274269738745,
+      "p50FrameMs": 55.200000047683716,
+      "p95FrameMs": 148.19999992847443,
+      "p50RenderCpuMs": 4,
+      "p50GpuMs": 49.20629,
+      "calls": 279,
+      "triangles": 1322806
+    }
+  ],
+  "errors": []
+}

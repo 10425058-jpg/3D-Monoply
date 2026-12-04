@@ -31,12 +31,14 @@ function fountainGeometry(quality:Quality){
 
 /** Four small shared-program draws: actual water surfaces/jets, spray points,
  * warm lantern halos and waving flags. No local lights or refraction passes. */
-export function RoyalCityEffects({anchors,level,quality,animate}:{anchors:Anchor[];level:number;quality:Quality;animate:boolean}){
+export function RoyalCityEffects({anchors,level,quality,animate,time}:{
+  anchors:Anchor[];level:number;quality:Quality;animate:boolean;time:THREE.IUniform<number>;
+}){
   const flags=useRef<THREE.InstancedMesh>(null),lamps=useRef<THREE.InstancedMesh>(null);
   const fountain=anchors.find(a=>a.role==='fountain')?.position||new THREE.Vector3(0,.3,2.85);
   const visibleFlags=useMemo(()=>anchors.filter(a=>a.role==='flag'&&a.level<=level),[anchors,level]);
   const lights=useMemo(()=>anchors.filter(a=>a.role==='lantern'),[anchors]);
-  const uniforms=useMemo(()=>({uTime:{value:0}}),[]);
+  const uniforms=useMemo(()=>({uTime:time}),[time]);
   const water=useMemo(()=>fountainGeometry(quality),[quality]);
   const spray=useMemo(()=>{
     const count=quality==='low'?28:quality==='balanced'?52:80;
