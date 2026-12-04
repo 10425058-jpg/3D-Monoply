@@ -1,8 +1,11 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js';
+import { mascotCourt } from './mascotIslandArchitecture';
+import { addMascotLandform } from './mascotIslandLandform';
+import { mascotIslands } from './mascotIslandPlan';
+import { createRoyalBoardKit, type RoyalBoardKit } from './royalBoardKit';
 import {
-  ISLAND_BASE_RADIUS, ISLAND_BOARD_DOCK, ISLAND_BOARD_DOCK_Y, ISLAND_DISTANCE, ISLAND_DOCK, ISLAND_DOCK_Y,
+  ISLAND_BOARD_DOCK, ISLAND_BOARD_DOCK_Y, ISLAND_DISTANCE, ISLAND_DOCK, ISLAND_DOCK_Y,
   ISLAND_SURFACE_Y, STATUE_PLINTH_TOP,
 } from './playerIslandLayout';
 
@@ -43,70 +46,7 @@ function islandBatch() {
   return { add, finish };
 }
 
-function terrain(seat: number, grass: boolean) {
-  const sectors = grass ? 44 : 26;
-  const rings: [number, number, string][] = grass ? [
-    [0, .013, '#719c36'], [.55, .013, '#79a63d'], [.88, .002, '#6a982f'],
-    [.98, -.063, '#618e2b'], [1, -.16, '#527922'], [.96, -.28, '#45691d'], [.89, -.35, '#345522'],
-  ] : [
-    [.918, -.22, '#665968'], [.94, -.49, '#81758e'], [.874, -.98, '#746b84'],
-    [.825, -1.28, '#6c637c'], [.713, -1.94, '#66627b'], [.572, -2.45, '#5a546f'],
-    [.367, -3.05, '#53506a'], [.18, -3.61, '#4c4660'], [.035, -3.80, '#464059'], [0, -3.83, '#464059'],
-  ];
-  const positions: number[] = [], colors: number[] = [], indices: number[] = [];
-  const tint = new THREE.Color();
-  const phase = seat * 1.27;
-  rings.forEach(([radius, height, material], ring) => {
-    for (let i = 0; i < sectors; i++) {
-      const theta = i * Math.PI * 2 / sectors;
-      const scallop = .025 * Math.sin(5 * theta) + .023 * Math.cos(9 * theta);
-      const joint = .049 * Math.sin(9 * theta + phase) + .038 * Math.cos(4 * theta - phase);
-      const skirt = Math.min(.956 * ISLAND_BASE_RADIUS, ISLAND_BASE_RADIUS * radius * (1 + scallop + joint));
-      const r = grass ? ISLAND_BASE_RADIUS * radius * (1 + scallop) : skirt;
-      const yVariation = grass ? Math.max(0, ring - 3) * (.024 + .028 * Math.sin(8 * theta)) :
-        Math.sin(Math.PI * ring / (rings.length - 1)) * (.16 * Math.sin(theta * 5 + phase) + .13 * Math.cos(theta * 3 + ring));
-      const offset = grass ? 0 : .41 * (ring / (rings.length - 1)) ** 1.2;
-      const skew = grass ? 0 : .030 * ring * Math.cos(theta * 3 + phase);
-      positions.push(r * Math.cos(theta + skew) + offset * Math.cos(phase), height - yVariation,
-        r * Math.sin(theta + skew) + offset * Math.sin(phase));
-      tint.set(material).multiplyScalar(1 + .14 * Math.cos(3 * theta + phase) + .13 * Math.cos(11 * theta) + (grass ? 0 : .13 * Math.sin(i * 2.17 + ring * .38)));
-      colors.push(tint.r, tint.g, tint.b);
-      if (ring === rings.length - 1) continue;
-      const a = ring * sectors + i, b = ring * sectors + (i + 1) % sectors;
-      if (!grass && (i + ring) % 2) indices.push(a, b, b + sectors, a, b + sectors, a + sectors);
-      else indices.push(a, b, a + sectors, b, b + sectors, a + sectors);
-    }
-  });
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  geometry.setIndex(indices);
-  if (grass) { geometry.computeVertexNormals(); return geometry; }
-  const facets = geometry.toNonIndexed();
-  geometry.dispose();
-  facets.computeVertexNormals();
-  return facets;
-}
-
-function cliffButtresses(add: ReturnType<typeof islandBatch>['add'], seat: number) {
-  const slate = ['#80748d', '#71677f', '#88808e', '#756277', '#675e7b'];
-  for (let index = 0; index < 11; index++) {
-    const direction = index * Math.PI * 2 / 11 + seat * .43;
-    const length = .84 + .23 * Math.sin(index * 2.31 + seat);
-    const width = .19 + .047 * Math.cos(index * 2.43);
-    const point = (span: number, y: number, r: number) => new THREE.Vector3(
-      ISLAND_BASE_RADIUS * r * Math.cos(direction + span * width), y,
-      ISLAND_BASE_RADIUS * r * Math.sin(direction + span * width));
-    // The inner points sink into the main cliff. Broad outer faces form staggered, tapering ledges.
-    const stone = new ConvexGeometry([
-      point(-.90, -.31, .85), point(.91, -.27, .81), point(-.79, -.60, .952), point(.70, -.44, .956),
-      point(-.94, -.96 - length * .38, .917), point(.82, -.68 - length * .36, .938),
-      point(-.61, -1.48 - length * .56, .74), point(.73, -1.29 - length * .7, .78),
-      point((index % 3 - 1) * .42, -1.71 - length * 1.05, .48), point(0, -.88, .65),
-    ]);
-    add('painted', stone, slate[(index + seat) % slate.length]);
-  }
-}
+export type IslandAdd = ReturnType<typeof islandBatch>['add'];
 
 function crown() {
   return new THREE.Shape().moveTo(-.5, .18).lineTo(-.32, -.39).lineTo(.32, -.39).lineTo(.5, .18)
@@ -127,7 +67,7 @@ function relief(shape: THREE.Shape, depth = .014, bevel = .008) {
     bevelThickness: bevel, bevelSegments: 1, steps: 1, curveSegments: 4 });
 }
 
-function monument(add: ReturnType<typeof islandBatch>['add']) {
+function monument(add: IslandAdd) {
   // Mouldings share their seams so the statue keeps its original grounding height.
   add('painted', profile([[0, .013], [1.52, .013], [1.592, .038], [1.608, .063], [1.59, .092],
     [1.52, .106], [1.506, .145], [0, .145]]), '#b0a084');
@@ -162,29 +102,22 @@ function monument(add: ReturnType<typeof islandBatch>['add']) {
   }
 }
 
-export function makePlayerIsland(seat: number) {
+const courtFinishes = { satin: 'painted', gilt: 'metal', luminous: 'light' } as const;
+
+export function makePlayerIsland(seat: number, sharedKit?: RoyalBoardKit) {
   const { add, finish } = islandBatch();
-  add('painted', terrain(seat, false));
-  cliffButtresses(add, seat);
-  add('painted', terrain(seat, true));
+  const island = mascotIslands[seat];
+  addMascotLandform(add, island);
   monument(add);
 
-  for (const x of [-1.82, 1.82]) {
-    const z = -1.035;
-    add('painted', disc(.169, .231, .16, 12), ivory, [x, .079, z]);
-    add('metal', disc(.034, .048, 1.66, 10), gold, [x, .94, z]);
-    add('metal', new THREE.OctahedronGeometry(.099), trim, [x, 1.826, z], [.61, 1.13, .61]);
-    add('accent', bead(.071), '#ffffff', [x, 1.72, z]);
-    add('metal', disc(.033, .033, .757, 10), gold, [x, 1.54, z], undefined, [0, 0, Math.PI / 2]);
-    for (const tip of [-.39, .39]) add('metal', bead(.052), trim, [x + tip, 1.54, z]);
-    const banner = new THREE.Shape().moveTo(-.306, 1.505).quadraticCurveTo(-.335, 1.11, -.285, .802)
-      .lineTo(0, .948).lineTo(.285, .802).quadraticCurveTo(.318, 1.11, .306, 1.505).closePath();
-    add('metal', relief(banner, .008, .012), gild, [x, 0, z]);
-    for (const side of [-1, 1]) {
-      add('accent', new THREE.ShapeGeometry(banner, 10), '#ffffff', [x, .1, z + side * .021], [.871, .919, 1]);
-      const crest = side === 1 ? crown() : fleur();
-      add('metal', relief(crest, .017, .02), trim, [x, 1.207, z + side * .037], [.28, .245, .5]);
+  const kit = sharedKit ?? createRoyalBoardKit();
+  try {
+    for (const piece of mascotCourt(island).pieces) {
+      const geometry = kit.geometry[piece.shape].clone().applyMatrix4(piece.matrix);
+      add(courtFinishes[piece.finish], geometry, piece.color);
     }
+  } finally {
+    if (!sharedKit) kit.dispose();
   }
 
   // Three shallow stone trays separate the mint's material families.
@@ -196,32 +129,6 @@ export function makePlayerIsland(seat: number) {
     add('metal', new THREE.ShapeGeometry(fleur(), 4), '#c4ae84', [x, .066, z], [.295, .288, 1], [-Math.PI / 2, 0, 0]);
   }
 
-  for (const x of [-2.46, 2.38]) {
-    const z = x < 0 ? .91 : .32;
-    add('painted', disc(.135, .174, .091, 12), ivory, [x, .056, z]);
-    add('metal', profile([[.089, .093], [.071, .14], [.054, .19], [.048, .325], [.064, .389], [.103, .416]], 12), gold, [x, 0, z]);
-    add('metal', disc(.158, .101, .064, 6), gild, [x, .445, z]);
-    add('light', disc(.146, .109, .223, 6), '#ffdaa0', [x, .584, z]);
-    add('metal', disc(.055, .181, .117, 6), gild, [x, .751, z]);
-    add('accent', new THREE.OctahedronGeometry(.062), '#ffffff', [x, .848, z]);
-    for (let step = 0; step < 6; step++) {
-      const theta = Math.PI / 6 + step * Math.PI / 3;
-      add('metal', disc(.015, .017, .23, 5), gild, [x + .116 * Math.cos(theta), .582, z + .116 * Math.sin(theta)]);
-    }
-  }
-
-  const leaves = ['#6b9437', '#4f7e2d', '#779b43', '#8a954e'];
-  for (const [index, [x, z, size]] of [[-1.25, -2.18, .29], [1.24, -2.13, .28], [-2.33, -1.21, .18],
-    [2.16, -.89, .26], [-.91, 2.39, .16], [1.01, 2.28, .17], [.25, -2.53, .23]].entries()) {
-    add('painted', new THREE.DodecahedronGeometry(size * .58), '#8b8187', [x - .13, size * .24, z + .13], [1.12, .56, .86]);
-    for (let leaf = 0; leaf < 3; leaf++) {
-      const spread = leaf - 1;
-      add('painted', bead(size), leaves[(seat + leaf + index) % leaves.length],
-        [x + .15 * spread, size * .53, z + .053 * Math.cos(leaf * 2)], [1, .81 + .16 * leaf, .80]);
-      if (index % 3 === 1) add('painted', bead(size * .18), leaf === 1 ? '#f9e7a0' : '#f7ecd3',
-        [x + .13 * spread, size * (1.02 + .15 * leaf), z + .079], [1, .71, 1]);
-    }
-  }
   return { painted: finish('painted'), metal: finish('metal'), light: finish('light'), accent: finish('accent') };
 }
 

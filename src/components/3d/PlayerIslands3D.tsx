@@ -7,10 +7,13 @@ import { EnvironmentAssetBoundary } from '../environment/EnvironmentAssetBoundar
 import { releaseInstanceBuffers } from '../environment/instanceResources';
 import { formatIslandMoney, IslandPlaque } from './IslandPlaque';
 import { IslandTreasury } from './IslandTreasury';
+import { makeMascotWater } from './mascotIslandWater';
 import { PlayerIslandMoney } from './PlayerIslandMoney';
 import { makeIslandChain, makePlayerIsland } from './playerIslandGeometry';
 import { ISLAND_SCALE, islandPosition, PLAYER_ISLANDS, STATUE_PLINTH_TOP, type PlayerIslandSite } from './playerIslandLayout';
+import { createRoyalBoardKit } from './royalBoardKit';
 import { makeRoyalCoins } from './royalCoinMeshes';
+import { createCascadeTexture } from './royalFoundationWater';
 import { useIslandTreasuryMotion, type TreasuryBalance } from './useIslandTreasuryMotion';
 import { playerStatueUrl } from '../../loading/sceneAssetUrls';
 
@@ -87,13 +90,16 @@ function IslandStatue({ statue, facing }: PlayerIslandSite) {
 type Resources = ReturnType<typeof islandResources>;
 
 function islandResources() {
-  const islands = PLAYER_ISLANDS.map(site => makePlayerIsland(site.seat));
+  const kit = createRoyalBoardKit();
+  const islands = PLAYER_ISLANDS.map(site => makePlayerIsland(site.seat, kit));
+  kit.dispose();
   const paint = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .83, side: THREE.DoubleSide,
     emissive: '#4b4158', emissiveIntensity: .12 });
   const metal = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .52, roughness: .33, side: THREE.DoubleSide });
   const chainMetal = new THREE.MeshStandardMaterial({ color: '#e4aa53', metalness: .54, roughness: .29 });
   const glow = new THREE.MeshBasicMaterial({ vertexColors: true });
-  return { islands, paint, metal, chainMetal, glow, chain: makeIslandChain(), coins: makeRoyalCoins() };
+  return { islands, paint, metal, chainMetal, glow, chain: makeIslandChain(), coins: makeRoyalCoins(),
+    water: makeMascotWater(), waterAtlas: createCascadeTexture() };
 }
 
 const IslandChain = memo(function IslandChain({ assets, site, accent }: { assets: Resources; site: PlayerIslandSite; accent: THREE.MeshStandardMaterial }) {
@@ -158,14 +164,21 @@ export function PlayerIslands3D({ reducedMotion, quality }: { reducedMotion: boo
   for (const flight of flights) if (flight.toId !== null) {
     flashes.set(flight.toId, Math.max(flashes.get(flight.toId) ?? 0, flight.arrivesAt));
   }
+  useFrame((_, delta) => {
+    if (!reducedMotion) assets.waterAtlas.offset.y = (assets.waterAtlas.offset.y - delta * .27) % 1;
+  });
   useEffect(() => () => {
-    const { islands, paint, metal, chainMetal, glow, chain, coins } = assets;
+    const { islands, paint, metal, chainMetal, glow, chain, coins, water, waterAtlas } = assets;
     islands.forEach(island => Object.values(island).forEach(geometry => geometry.dispose()));
-    [paint, metal, chainMetal, glow, chain.mounts, chain.jewels, chain.link].forEach(resource => resource.dispose());
+    [paint, metal, chainMetal, glow, chain.mounts, chain.jewels, chain.link, water, waterAtlas].forEach(resource => resource.dispose());
     coins.dispose();
   }, [assets]);
 
   return <group name="player-islands">
+    <mesh name="mascot-island-cascades" geometry={assets.water} raycast={noRaycast}>
+      <meshBasicMaterial map={assets.waterAtlas} vertexColors transparent alphaTest={.032} depthWrite={false}
+        toneMapped={false} side={THREE.DoubleSide} forceSinglePass />
+    </mesh>
     {PLAYER_ISLANDS.map(site => <IslandLandmark key={site.seat} site={site} assets={assets} reduced={reducedMotion}
       balance={balances.get(site.seat)} flash={flashes.get(site.seat)} />)}
     <IslandTreasury coins={assets.coins} balances={balances} />

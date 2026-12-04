@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { PerspectiveCamera, Vector3 } from 'three';
+import { DoubleSide, Mesh, MeshBasicMaterial, PerspectiveCamera, Raycaster, Vector3 } from 'three';
 import { coinPieces, coinTier, COIN_VALUES, treasuryStacks } from '../src/components/3d/royalCoinValues';
-import { coinFlightPath, islandFlight, liveIslandFlights, MAX_ISLAND_TRANSFERS } from '../src/components/3d/islandMoneyMotion';
+import { coinFlightPath, islandFlight, liveIslandFlights, MAX_ISLAND_TRANSFERS,
+  TREASURY_LAYOUT } from '../src/components/3d/islandMoneyMotion';
 import { makeIslandChain, makePlayerIsland } from '../src/components/3d/playerIslandGeometry';
-import { ISLAND_BOARD_DOCK, ISLAND_DISTANCE, ISLAND_DOCK, ISLAND_RADIUS, ISLAND_SCALE,
+import { ISLAND_BOARD_DOCK, ISLAND_DISTANCE, ISLAND_DOCK, ISLAND_DOCK_Y, ISLAND_RADIUS, ISLAND_SCALE,
   PLAYER_ISLAND_OVERVIEW_POINTS, PLAYER_ISLANDS, islandPosition } from '../src/components/3d/playerIslandLayout';
 import { overviewCamera } from '../src/components/3d/overviewCamera';
 import { getSpaceTransform } from '../src/data/boardData';
@@ -85,17 +86,40 @@ test('direct coin routes clear the board and expired or excess flights are remov
   assert.deepEqual(islandFlight(transfer, 1, 1000, true, false)?.pieces, []);
 });
 
-test('refined islands keep the old shoreline and five links around a deeper slate base', () => {
-  for (const { seat } of PLAYER_ISLANDS) {
+test('four distinct islands support the existing mint pockets and chain docks within the board clearance', () => {
+  const material = new MeshBasicMaterial({ side: DoubleSide });
+  const ray = new Raycaster();
+  const footprints = new Set<string>();
+  for (const { seat, direction: [x, z] } of PLAYER_ISLANDS) {
     const assets = makePlayerIsland(seat);
+    const land = new Mesh(assets.painted, material);
+    land.scale.set(ISLAND_SCALE, 1, ISLAND_SCALE);
+    land.updateMatrixWorld();
     assets.painted.computeBoundingBox();
     const box = assets.painted.boundingBox!;
     const size = box.getSize(new Vector3());
-    assert.ok(Math.abs(size.x * ISLAND_SCALE - 7.507152929306031) < .008);
-    assert.ok(Math.abs(size.z * ISLAND_SCALE - 7.501699275970459) < .008);
-    assert.ok(-box.min.y / 2.54 >= 1.4 && -box.min.y / 2.54 <= 1.6);
-    Object.values(assets).forEach(mesh => mesh.dispose());
+    footprints.add(`${size.x.toFixed(3)},${size.z.toFixed(3)}`);
+    assert.ok(size.x * ISLAND_SCALE < 8.15 && size.z * ISLAND_SCALE < 8.15);
+    assert.ok(box.min.y < -3.30 && box.min.y > -3.87);
+    const clearance = Math.min(x * box.min.x, x * box.max.x) + Math.min(z * box.min.z, z * box.max.z);
+    assert.ok(ISLAND_DISTANCE + clearance * ISLAND_SCALE > 13.2);
+    ray.set(new Vector3(-x * 4.2, ISLAND_DOCK_Y, -z * 4.2), new Vector3(x, 0, z));
+    const [dock] = ray.intersectObject(land, false);
+    assert.ok(dock && Math.abs(4.2 - dock.distance - ISLAND_DOCK) < .18, `chain backing for seat ${seat}`);
+    for (const pocket of Object.values(TREASURY_LAYOUT)) {
+      ray.set(new Vector3(pocket.x * ISLAND_SCALE, 2, pocket.z * ISLAND_SCALE), new Vector3(0, -1, 0));
+      const [surface] = ray.intersectObject(land, false);
+      assert.ok(surface && surface.point.y >= 0 && surface.point.y < .083, `treasury pocket for seat ${seat}`);
+    }
+    for (const mesh of Object.values(assets)) {
+      const vertices = mesh.getAttribute('position').count;
+      assert.equal(mesh.getAttribute('normal').count, vertices);
+      assert.equal(mesh.getAttribute('color').count, vertices);
+      mesh.dispose();
+    }
   }
+  assert.equal(footprints.size, 4);
+  material.dispose();
   const chain = makeIslandChain();
   assert.equal(chain.matrices.length, 5);
   assert.ok(chain.link.parameters.tube / .052 >= 1.15 && chain.link.parameters.tube / .052 <= 1.20);
