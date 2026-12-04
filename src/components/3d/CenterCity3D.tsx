@@ -38,6 +38,55 @@ export function CenterCity3D({quality='balanced'}:{quality?:Quality}){
   </Suspense></CityAssetBoundary>;
 }
 
+/** The exported city batches share blossom material with the florist's flowers.
+ * Select only the ten authored pink canvas quads (20 triangles) using their
+ * exact shop-local coordinates; keep the existing cream stripes and geometry.
+ * Source: central_city_layout.py MARKET / central_city_architecture.py striped_awning.
+ */
+function recolorFloristAwning(object: THREE.Mesh, material: THREE.Material) {
+  const source = object.material;
+  if (Array.isArray(source) || !/^Sakura blossom clusters(?:\.\d{3})?$/.test(source.name) ||
+      !(material instanceof THREE.MeshStandardMaterial)) return null;
+  const geometry = object.geometry;
+  const position = geometry.getAttribute('position');
+  if (!position) return null;
+  const index = geometry.getIndex();
+  const count = index?.count ?? position.count;
+  if (count % 3 !== 0) return null;
+  const point = new THREE.Vector3();
+  const cos = Math.cos(-1.20), sin = Math.sin(-1.20);
+  const eps = 0.002;
+  const isCanvas = (vertex: number) => {
+    point.fromBufferAttribute(position, vertex).applyMatrix4(object.matrixWorld);
+    // Blender (X,Y,Z) -> glTF (X,Z,-Y); invert florist's placement.
+    const dx = point.x - 4.31, dy = -point.z + 5.93;
+    const x = (dx * cos + dy * sin) / .76;
+    const y = (-dx * sin + dy * cos) / .76;
+    const z = (point.y - .415) / .76;
+    if (Math.abs(x) > .76 + eps || y < -1.12 - eps || y > -.709 + eps) return false;
+    const roof = Math.abs(z - (1.24 + (y + 1.12) * .27 / .411)) < eps;
+    const fringe = Math.abs(y + 1.12) < eps && z >= 1.14 - eps && z <= 1.24 + eps;
+    return roof || fringe;
+  };
+  const unchanged: number[] = [], canvas: number[] = [];
+  for (let i = 0; i < count; i += 3) {
+    const triangle = [0, 1, 2].map(j => index ? index.getX(i + j) : i + j);
+    (triangle.every(isCanvas) ? canvas : unchanged).push(...triangle);
+  }
+  // Fail closed if the authored topology ever changes.
+  if (canvas.length !== 60 || !unchanged.length) return null;
+  const recolored = geometry.clone();
+  recolored.setIndex([...unchanged, ...canvas]);
+  recolored.clearGroups();
+  recolored.addGroup(0, unchanged.length, 0);
+  recolored.addGroup(unchanged.length, canvas.length, 1);
+  const blue = material.clone();
+  blue.name = 'Florist sapphire canvas';
+  blue.map = null;
+  blue.color.set('#244d9f');
+  return {geometry: recolored, material: [material, blue], ownedMaterial: blue};
+}
+
 function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;animate:boolean}){
   const url=centralCityUrl(quality),{scene}=useGLTF(url);
   const root=useRef<THREE.Group>(null);
@@ -49,7 +98,8 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
     scene.updateMatrixWorld(true);
     const materials=new Map<THREE.Material,THREE.Material>();
     const recoloredGeometries:THREE.BufferGeometry[]=[];
-    const parts:{geometry:THREE.BufferGeometry;material:THREE.Material;matrix:THREE.Matrix4;level:number;shadow:boolean;name:string}[]=[];
+    const recoloredMaterials:THREE.Material[]=[];
+    const parts:{geometry:THREE.BufferGeometry;material:THREE.Material|THREE.Material[];matrix:THREE.Matrix4;level:number;shadow:boolean;name:string}[]=[];
     const anchors:{name:string;position:THREE.Vector3;scale:number;level:number;radius:number;role:string}[]=[];
     scene.traverse(object=>{
       let required=1;for(let p:THREE.Object3D|null=object;p;p=p.parent)required=Math.max(required,Number(p.userData.unlock_level)||1);
@@ -63,11 +113,18 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
       const material=materials.get(source)??finishCastleMaterial(source,cityTime);
       if(!materials.has(source)){material.name=source.name;materials.set(source,material);}
       const shadow=['Ivory limestone','Carved sandstone','Royal blue glazed slate','Warm carved timber','Brushed antique gold'].includes(material.name);
+      const florist=recolorFloristAwning(object,material);
+      if(florist){
+        recoloredGeometries.push(florist.geometry);
+        recoloredMaterials.push(florist.ownedMaterial);
+        parts.push({geometry:florist.geometry,material:florist.material,matrix:object.matrixWorld.clone(),level:required,shadow,name:object.name});
+        return;
+      }
       const colorOnlyGeometry=recolorCafeRedToBlue(object);
       if(colorOnlyGeometry)recoloredGeometries.push(colorOnlyGeometry);
       parts.push({geometry:colorOnlyGeometry??object.geometry,material,matrix:object.matrixWorld.clone(),level:required,shadow,name:object.name});
     });
-    return {parts,anchors,materials:[...materials.values()],recoloredGeometries};
+    return {parts,anchors,materials:[...materials.values(),...recoloredMaterials],recoloredGeometries};
   },[scene,cityTime]);
   useLayoutEffect(() => {
     invalidateShadow();
