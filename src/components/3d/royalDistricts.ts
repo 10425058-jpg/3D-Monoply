@@ -123,7 +123,7 @@ export const districtLandmarks: Record<number, Landmark> = {
     }
   },
   3: m => {
-    cottage(m, .70, .44, .62);
+    cottage(m, .70, .44, .62, bronze);
     topiary(m, -.54, 0, -.16, .85);
     topiary(m, .56, 0, -.20, .69, true);
     for (const z of [-.10, .13, .34]) m.box(s.wood, .50, .082, z, .27, .164, .17);
