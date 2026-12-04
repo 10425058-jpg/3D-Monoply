@@ -55,6 +55,43 @@ export function heraldry(court: Court, seat: number, x: number, y: number, z: nu
   }
 }
 
+export function celestialCrest(court: Court, x: number, y: number, z: number) {
+  for (const side of [-1, 1]) {
+    court.add('metal', relief(wing()), gilt, [x + side * .118, y - .071, z - .013], [side * .764, .532, .711]);
+    court.add('painted', relief(wing(), .011), ivory, [x + side * .123, y - .057, z + .009],
+      [side * .682, .461, .594]);
+  }
+  heraldry(court, 3, x, y, z, .548);
+  court.model.gold('gem', [x, y + .247, z + .016], [.109, .142, .071]);
+}
+
+function clothSwag(court: Court, angle: number) {
+  const count = 14, positions: number[] = [], indices: number[] = [], colors: number[] = [];
+  const border: [number, number, number][] = [];
+  const tint = new THREE.Color('#1a4294');
+  const shade = new THREE.Color();
+  for (let row = 0; row <= 4; row++) for (let column = 0; column <= count; column++) {
+    const t = column / count, v = row / 4, wave = Math.sin(Math.PI * t);
+    const radius = 1.521 + .026 * wave + .009 * Math.cos(t * 37 + v * 2) * wave;
+    const [x, z] = shorePoint(angle + .028 + t * .727, radius);
+    const y = .306 - wave * (.052 + .168 * v);
+    positions.push(x, y, z);
+    colors.push(...shade.copy(tint).multiplyScalar(.84 + .26 * v + .19 * Math.cos(t * 37 + v * 2)).toArray());
+    if (row === 4) border.push([x, y + .006, z]);
+    if (row && column) {
+      const current = row * (count + 1) + column;
+      indices.push(current - count - 2, current - 1, current, current - count - 2, current, current - count - 1);
+    }
+  }
+  const cloth = new THREE.BufferGeometry();
+  cloth.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  cloth.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  cloth.setIndex(indices);
+  cloth.computeVertexNormals();
+  court.add('painted', cloth);
+  moulding(court, 'metal', gilt, border, .010);
+}
+
 export function buildMonument(court: Court, seat: number) {
   const origin: [number, number, number] = [0, 0, 0], y = STATUE_PLINTH_TOP;
   const stoneSides = [12, 36, 44, 32][seat];
@@ -83,7 +120,7 @@ export function buildMonument(court: Court, seat: number) {
     const theta = (panel + .45) * Math.PI / 4;
     const [x, z] = shorePoint(theta, 1.494);
     if (panel % 2 === 0) {
-      heraldry(court, seat, x - .011 * Math.sin(theta), .229, z - .011 * Math.cos(theta), .329, theta, true);
+      heraldry(court, seat, x - .006 * Math.sin(theta), .229, z - .006 * Math.cos(theta), .377, theta, true);
       for (const side of [-1, 1]) for (let leaf = 0; leaf < 3; leaf++) {
         const a = theta + side * (.092 + leaf * .023);
         const [lx, lz] = shorePoint(a, 1.497);
@@ -94,11 +131,7 @@ export function buildMonument(court: Court, seat: number) {
       court.model.add('plinth', '#e5caab', [x, .229, z], [.132, .177, .049], [0, theta, 0]);
       court.model.gold('gem', [x * 1.015, .229, z * 1.015], [.109, .143, .034], [0, theta, 0]);
     }
-    const drape = Array.from({ length: 5 }, (_, step) => {
-      const offset = step / 4, [px, pz] = shorePoint(theta + offset * Math.PI / 4, 1.502);
-      return [px, .291 - .104 * Math.sin(offset * Math.PI), pz] as [number, number, number];
-    });
-    moulding(court, 'metal', '#eab766', drape, .009);
+    if (panel % 2 === 0) clothSwag(court, theta);
     court.model.gold('bead', [x, .296, z], [.077, .058, .045]);
   }
   const stairAngle = [-.38, -.38, 0, .34][seat];

@@ -4,10 +4,40 @@ import { ISLAND_SCALE, islandPosition, PLAYER_ISLANDS } from './playerIslandLayo
 
 type WaterRow = [radius: number, height: number, span: number, opacity: number];
 
-// Atlas coordinates match createCascadeTexture, shared with the main board's aqueduct.
-const curtainU = .692;
+const curtainU = .675;
 const glintU = [.721, .917] as const;
 const foamU = .957;
+
+export function createMascotWaterAtlas() {
+  const width = 192, height = 128;
+  const pixels = new Uint8Array(width * height * 4);
+  for (let row = 0; row < height; row++) for (let column = 0; column < width; column++) {
+    const v = row * 2 * Math.PI / height, u = column / (width - 1);
+    const index = (row * width + column) * 4;
+    if (u < .701) {
+      const s = u / curtainU;
+      const boundary = THREE.MathUtils.clamp(Math.min(s, 1 - s) * 19, 0, 1);
+      const stream = .5 + .5 * Math.sin(s * 33 + .7 * Math.sin(2 * v + s * 14));
+      const threads = (.5 + .5 * Math.sin(s * 82 + .73 * Math.sin(3 * v - s * 11))) ** 5;
+      const ripple = (.5 + .5 * Math.cos(3 * v + s * 23)) ** 3;
+      const pearl = .34 * stream + .43 * threads + .23 * ripple;
+      pixels.set([78 + 151 * pearl, 161 + 78 * pearl, 215 + 40 * pearl, (190 + 60 * pearl) * boundary], index);
+    } else if (u < .934) {
+      const ripples = (.5 + .5 * Math.sin(v * 3 + u * 152 + .8 * Math.cos(v * 2 + u * 62))) ** 9;
+      pixels.set([112 + 130 * ripples, 206 + 43 * ripples, 229 + 26 * ripples, 30 + ripples * 108], index);
+    } else {
+      const spray = .5 + .5 * Math.cos(v * 7 + u * 431);
+      pixels.set([227 + 28 * spray, 246 + 9 * spray, 255, 187 + 64 * spray], index);
+    }
+  }
+  const atlas = new THREE.DataTexture(pixels, width, height);
+  atlas.name = 'royal-island-water-and-foam';
+  atlas.colorSpace = THREE.SRGBColorSpace;
+  atlas.wrapT = THREE.RepeatWrapping;
+  atlas.minFilter = atlas.magFilter = THREE.LinearFilter;
+  atlas.needsUpdate = true;
+  return atlas;
+}
 
 export function makeMascotWater() {
   const positions: number[] = [], coordinates: number[] = [], colors: number[] = [], indices: number[] = [];
@@ -15,7 +45,7 @@ export function makeMascotWater() {
   for (const island of mascotIslands) {
     const [x, y, z] = islandPosition(PLAYER_ISLANDS[island.seat]);
     for (const spillway of island.spillways) {
-      const { angle, rim, source, center, width, depth, drop } = outletBench(island, spillway);
+      const { angle, rim, head, headStart, headY, center, width, depth, drop } = outletBench(island, spillway);
       const sin = Math.sin(angle), cos = Math.cos(angle);
       const vertex = (lateral: number, height: number, radius: number, u: number, v: number, color: string, alpha: number) => {
         positions.push(x + (sin * radius + cos * lateral) * ISLAND_SCALE, y + height,
@@ -24,12 +54,12 @@ export function makeMascotWater() {
         colors.push(...tint.set(color).toArray(), alpha);
       };
       const curtain = (rows: WaterRow[]) => {
-        const start = positions.length / 3, columns = 8;
+        const start = positions.length / 3, columns = 12;
         let distance = angle * .091;
         rows.forEach(([radius, height, span, opacity], row) => {
           if (row) distance += Math.hypot(radius - rows[row - 1][0], height - rows[row - 1][1]);
           for (let column = 0; column <= columns; column++) {
-            const u = column / columns, bow = .027 * Math.sin(u * Math.PI) + .013 * Math.sin(u * 18 + row * .7);
+            const u = column / columns, bow = .035 * Math.sin(u * Math.PI) + .018 * Math.sin(u * 18 + row * .7);
             vertex(span * (u - .5), height + .008 * Math.sin(u * 19 + row), radius + bow,
               u * curtainU, distance * .49, row > 2 ? '#d9f3ff' : '#f4fbff', opacity);
             if (row && column) {
@@ -51,19 +81,26 @@ export function makeMascotWater() {
         }
       };
 
-      const landing = rim + .096, lip = center + depth;
+      const landing = rim + .083, lip = center + depth;
       disk(basinY + .008, center, 0, width * .92, depth * .91, true);
+      if (head) disk(headY - .004, rim - (head === 'pond' ? .547 : .241), 0,
+        head === 'pond' ? .547 : width * .59, head === 'pond' ? .42 : .27, true);
       curtain([
-        [source - .13, -.154, width * .80, .95],
-        [rim + .052, -.153, width * .90, 1],
-        [rim + .090, -.205, width * .88, 1],
-        [rim + .113, -.359, width * .83, .99],
-        [rim + .108, -.635, width * .81, .97],
-        [landing, basinY + .012, width * .83, .95],
+        [headStart, headY, width * .76, head ? .48 : .84],
+        [rim - .063, headY, width * .96, .98],
+        [rim + .047, headY - .013, width * 1.01, 1],
+        [rim + .092, headY - .086, width * .97, 1],
+        [rim + .108, headY - .267, width * .86, .99],
+        [rim + .103, basinY + .22, width * .81, .96],
+        [landing, basinY + .012, width * .87, .96],
       ]);
       for (const [index, offset] of [-.27, -.095, .09, .265].entries()) {
         disk(basinY + .019 + index * .0008, landing + .018 * Math.sin(index), width * offset,
           width * .235, depth * (.26 + .04 * (index % 2)), false);
+      }
+      for (const [index, offset] of [-.405, -.30, .29, .40].entries()) {
+        disk(basinY + .023, landing - .063 * Math.sin(index * 1.87), width * offset,
+          width * .113, depth * .12, false);
       }
 
       curtain([

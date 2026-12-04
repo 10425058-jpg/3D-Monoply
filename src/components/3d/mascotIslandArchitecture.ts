@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import {
-  carvedColumn, detail, garden, gilt, greens, ivory, lantern, mouldedArch, moulding, navy, portico,
+  carvedColumn, detail, garden, gilt, ivory, lantern, mouldedArch, moulding, navy, portico,
   profile, rail, sapphire, sapphireRoof, stair, turret, type Court,
 } from './mascotIslandCraft';
-import { buildMonument, heraldry } from './mascotIslandMonument';
+import { flowerMound, royalGardens } from './mascotIslandGardens';
+import { buildMonument, celestialCrest, heraldry } from './mascotIslandMonument';
 import {
-  courtRadius, forecourtAngle, galleryY, islandDeckY, islandShore, promenadeRadius, promenadeY, shorePoint,
+  courtRadius, forecourtAngle, galleryY, islandDeckY, islandShore, outletBench, promenadeRadius, promenadeY, shorePoint,
   type MascotIsland,
 } from './mascotIslandPlan';
 import type { IslandDetail, IslandVector } from './mascotIslandDetails';
@@ -26,7 +27,7 @@ function plaza(court: Court, island: MascotIsland) {
     for (let index = 0; index < tiles; index++) {
       const start = (index + row * .5) * arc + .004, end = (index + 1 + row * .5) * arc - .004;
       const inner = row ? 2.035 : 1.549;
-      const edge = (angle: number) => row ? Math.min(2.77, courtRadius(island, angle) - .07) : 2.019;
+      const edge = (angle: number) => Math.min(row ? 2.77 : 2.019, courtRadius(island, angle) - .036);
       const farA = edge(start), farB = edge(end);
       if (Math.min(farA, farB) - inner < .056) continue;
       const points = [shorePoint(start, inner), shorePoint(start, farA), shorePoint(end, farB), shorePoint(end, inner)];
@@ -35,32 +36,29 @@ function plaza(court: Court, island: MascotIsland) {
         [0, islandDeckY + .004, 0], undefined, [-Math.PI / 2, 0, 0]);
     }
   }
-  for (const r of [1.784, 2.015]) {
-    court.add('painted', new THREE.TorusGeometry(r, .0095, 4, 48), '#bea379',
-      [0, islandDeckY + .006, 0], undefined, [Math.PI / 2, 0, 0]);
+  for (const radius of [1.744, 1.927]) {
+    const points = Array.from({ length: 45 }, (_, index) => {
+      const theta = index * Math.PI * 2 / 44;
+      const [x, z] = shorePoint(theta, Math.min(radius, courtRadius(island, theta) - .075));
+      return [x, islandDeckY + .010, z] as IslandVector;
+    });
+    moulding(court, 'painted', '#d9a963', points, .009);
   }
+  const width = [1.085, .901, 1.088, 1.075][island.seat];
   const theta = forecourtAngle(island);
   const [footX, footZ] = shorePoint(theta, promenadeRadius(island, theta) - .195);
   const [topX, topZ] = shorePoint(theta, courtRadius(island, theta) + .029);
-  stair(court, [footX, promenadeY, footZ], [topX, islandDeckY, topZ], 7,
-    island.seat === 2 ? .918 : .75, island.seat !== 1);
-  stair(court, [-.03, islandDeckY, -1.414], [-.03, galleryY, -1.921], 6, .646, island.seat !== 1);
+  stair(court, [footX, promenadeY, footZ], [topX, islandDeckY, topZ], 7, width, true);
+  stair(court, [-.03, islandDeckY, -1.414], [-.03, galleryY, -1.921], 6, .766, true);
 
   const motifRadius = promenadeRadius(island, theta) - .148;
   const [markX, markZ] = shorePoint(theta, motifRadius);
-  m.add('plinth', island.seat === 1 ? '#6b9a61' : navy,
-    [markX, promenadeY + .012, markZ], [.50, .021, .188], [0, theta, 0]);
-  m.gold('gem', [markX, promenadeY + .034, markZ], [.133, .019, .067], [0, theta, 0]);
+  m.gold('plinth', [markX, promenadeY + .008, markZ], [width * .88, .020, .223], [0, theta, 0]);
+  m.add('plinth', '#1c4699', [markX, promenadeY + .020, markZ], [width * .812, .012, .202], [0, theta, 0]);
+  for (const side of [-1, 0, 1]) m.gold('gem', [markX + side * .113 * Math.cos(theta), promenadeY + .033,
+    markZ - side * .113 * Math.sin(theta)], [side ? .076 : .123, .014, .054], [0, theta, 0]);
   const [crestX, crestZ] = shorePoint(theta, promenadeRadius(island, theta) - .013);
-  heraldry(court, island.seat, crestX, -.670, crestZ, .353, theta);
-
-  for (const side of [-1, 1]) {
-    const angle = theta + side * .382;
-    const [x, z] = shorePoint(angle, promenadeRadius(island, angle) - .268);
-    if (island.spillways.every(outlet => Math.abs(outlet.angle - angle) > .15)) {
-      garden(court, x, promenadeY, z, .381, .198, island.seat === 1 ? violets : pearl, .8 + side * .21);
-    }
-  }
+  heraldry(court, island.seat, crestX, -.690, crestZ, .452, theta);
 }
 
 function arcRail(court: Court, island: MascotIsland, start: number, end: number, y: number, radius: number) {
@@ -77,30 +75,30 @@ function rotunda(court: Court, x: number, y: number, z: number, r: number, dome:
     [r * .83, y * .31], [r * .93, y * .81], [r, y - .014]], undefined, 18);
   profile(court, 'painted', s.limestone, [x, y, z], [[0, -.028], [r * 1.06, -.028],
     [r * 1.12, .046], [r * 1.03, .102], [0, .102]], undefined, 20);
-  const columnY = y + .094;
+  const columnY = y + .094, crownY = columnY + .649;
   for (const [dx, dz] of [[-.60, -.50], [.60, -.50], [-.60, .50], [.60, .50]]) {
-    carvedColumn(court, x + dx * r, columnY, z + dz * r, .572, .113);
+    carvedColumn(court, x + dx * r, columnY, z + dz * r, .646, .117);
   }
   for (const side of [-1, 1]) {
-    mouldedArch(court, x, columnY + .442, z + side * r * .52, r * 1.30, .208, .080);
+    mouldedArch(court, x, columnY + .486, z + side * r * .52, r * 1.30, .225, .080);
   }
   const rim = dome ? 0 : r * .623;
-  profile(court, 'painted', ivory, [x, columnY + .575, z], [[r * .73, -.012], [r * 1.021, .036],
+  profile(court, 'painted', ivory, [x, crownY, z], [[r * .73, -.012], [r * 1.021, .036],
     [r * 1.044, .09], [r * .95, .136], [rim, .136], [rim, .032]], undefined, 24);
-  if (dome) sapphireRoof(court, x, columnY + .705, z, r * .96, .342);
+  if (dome) sapphireRoof(court, x, crownY + .130, z, r * .96, .423);
   else {
-    profile(court, 'metal', gilt, [x, columnY + .708, z],
+    profile(court, 'metal', gilt, [x, crownY + .133, z],
       [[r * .96, -.016], [r * .967, .010], [r * .947, .022]], undefined, 24);
-    heraldry(court, 3, x, columnY + .719, z + r * .92, .172);
+    heraldry(court, 3, x, crownY + .144, z + r * .92, .209);
     for (const [dx, dz] of [[-.60, -.50], [.60, -.50], [-.60, .50], [.60, .50]]) {
       const px = x + dx * r, pz = z + dz * r;
-      m.add('plinth', ivory, [px, columnY + .753, pz], [.102, .096, .103]);
-      finial(m, px, columnY + .824, pz, .058);
+      m.add('plinth', ivory, [px, crownY + .178, pz], [.102, .096, .103]);
+      finial(m, px, crownY + .249, pz, .058);
     }
   }
   const lanternZ = dome ? z : z + r * .64;
-  m.gold('column', [x, columnY + .575, lanternZ], [.038, .202, .038]);
-  m.light('gem', '#ffe7ad', [x, columnY + .462, lanternZ], [.102, .161, .103]);
+  m.gold('column', [x, crownY - .054, lanternZ], [.038, .234, .038]);
+  m.light('gem', '#ffe7ad', [x, crownY - .191, lanternZ], [.122, .202, .122]);
 }
 
 function drapes(court: Court, x: number, z: number, top: number, width: number) {
@@ -124,28 +122,8 @@ function drapes(court: Court, x: number, z: number, top: number, width: number) 
   }
 }
 
-function blossomTree(court: Court, x: number, y: number, z: number, scale: number) {
-  const { model: m } = court;
-  m.add('plinth', s.limestone, [x, y + .040, z], [.38 * scale, .086 * scale, .37 * scale]);
-  for (let branch = 0; branch < 5; branch++) {
-    const theta = branch * 2.39996, height = (.64 + .105 * Math.sin(2.46 * branch)) * scale;
-    const px = x + .29 * Math.cos(theta) * scale, pz = z + .26 * Math.sin(theta) * scale;
-    moulding(court, 'painted', '#906242', [[x, y + .040, z], [x + .04, y + height * .62, z + .065],
-      [px, y + height, pz]], (branch ? .021 : .061) * scale);
-    m.add('round', branch % 2 ? '#eba6ca' : '#e196b7', [px, y + height + .112 * scale, pz],
-      [.44 * scale, .289 * scale, .43 * scale]);
-    for (let blossom = 0; blossom < 4; blossom++) {
-      const a = blossom * 2.39996 + theta, r = (.064 + blossom * .042) * scale;
-      detail(court, 'bloom', blossom % 2 ? '#fbc4da' : '#ffe5f3',
-        [px + Math.cos(a) * r, y + height + (.22 - blossom * .021) * scale, pz + Math.sin(a) * r],
-        [.17 * scale, .132 * scale, .17 * scale], [.34, a, .28]);
-    }
-  }
-}
-
 function terraceGarden(court: Court, island: MascotIsland, start: number, end: number, y: number,
   flowers: readonly string[]) {
-  const { model: m } = court;
   const outline = (t: number, span: number, lift: number): IslandVector => {
     const a = THREE.MathUtils.lerp(start, end, t);
     const width = .512 * Math.sin(Math.PI * t) ** .67;
@@ -164,12 +142,7 @@ function terraceGarden(court: Court, island: MascotIsland, start: number, end: n
   for (let cluster = 0; cluster < 7; cluster++) {
     const t = .123 + cluster * .125, span = .53 + .16 * Math.cos(cluster * 2.81);
     const [x, h, z] = outline(t, span, .141);
-    m.add('round', greens[cluster % greens.length], [x, h, z], [.198, .149, .193]);
-    for (let leaf = 0; leaf < 3; leaf++) {
-      detail(court, 'leaf', greens[(cluster + leaf) % greens.length], [x, h + .045, z], [.143, .187, .129],
-        [.92, cluster + leaf * 2.1, 0]);
-    }
-    detail(court, 'bloom', flowers[cluster % flowers.length], [x, h + .078, z], [.176, .162, .167]);
+    flowerMound(court, [x, h - .046, z], .202 + .034 * Math.sin(cluster * 1.9), flowers, cluster + start);
   }
 }
 
@@ -184,17 +157,28 @@ function cypress(court: Court, x: number, y: number, z: number, height: number) 
 
 function carriage(court: Court, island: MascotIsland) {
   const { model: m } = court;
-  portico(court, -.04, galleryY, -2.24, 1.94, .990, .61, .272);
-  drapes(court, -.04, -2.083, 1.938, .685);
-  heraldry(court, 2, -.04, 2.005, -1.997, .448);
+  const gate = { x: -.04, z: -2.24, spring: 1.49, rise: .766 };
+  const crest = galleryY + gate.spring + gate.rise + .063;
+  portico(court, gate.x, galleryY, gate.z, 2.03, gate.spring, gate.rise, .308);
+  drapes(court, gate.x, gate.z + .17, crest - .11, .754);
+  heraldry(court, 2, gate.x, crest, gate.z + .210, .620);
+  finial(m, gate.x, crest + .30, gate.z + .225, .119);
+  m.gold('column', [gate.x, crest - .34, gate.z + .082], [.038, .275, .037]);
+  m.light('gem', '#ffe5a1', [gate.x, crest - .49, gate.z + .081], [.157, .226, .155]);
   for (const side of [-1, 1]) {
-    turret(court, -.04 + side * 1.105, galleryY, -2.105, .275, 1.391);
-    rotunda(court, side * 2.062, galleryY, -1.146, .409, true);
+    const sweep = (dx: number, dy: number): IslandVector => [gate.x + side * dx, crest + dy, gate.z + .198];
+    const carving = [sweep(.16, -.022), sweep(.31, -.022), sweep(.52, -.100), sweep(.65, -.086),
+      sweep(.69, -.008), sweep(.65, .033), sweep(.596, .019)];
+    moulding(court, 'painted', ivory, carving, .057);
+    moulding(court, 'metal', gilt, carving.map(([x, y, z]) => [x, y, z + .043]), .020);
+    m.gold('bead', sweep(.596, .019), [.070, .067, .112]);
+    turret(court, gate.x + side * 1.152, galleryY, -2.101, .280, 2.05);
+    rotunda(court, side * 2.062, galleryY, -1.176, .431, true);
     garden(court, side * 1.766, galleryY, -1.513, .333, .263, rose, 2.2);
     lantern(court, side * .504, .018, -1.671, .565);
-    flag(m, side * .717, galleryY, -2.040, sapphire, .87);
+    flag(m, side * .751, galleryY + .063, -1.983, sapphire, 1.16);
   }
-  terraceGarden(court, island, 1.172, 1.693, islandDeckY, pearl);
+  terraceGarden(court, island, 1.305, 1.693, islandDeckY, pearl);
   cypress(court, 2.44, .085, .369, .91);
   cypress(court, -1.57, galleryY, -1.522, .88);
   garden(court, -1.154, .018, 2.035, .298, .213, rose, .63);
@@ -202,57 +186,92 @@ function carriage(court: Court, island: MascotIsland) {
   arcRail(court, island, 4.03, 4.32, galleryY, .137);
 }
 
+function sweptRoof(court: Court, x: number, y: number, z: number, width: number, rise: number) {
+  const depth = width * .521;
+  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const;
+  const { model: m } = court;
+  const rows = 5, columns = 8;
+  for (const [side, [ax, az]] of corners.entries()) {
+    const [bx, bz] = corners[(side + 1) % corners.length];
+    const point = (t: number, slope: number): IslandVector => {
+      const spread = THREE.MathUtils.lerp(1, .27, slope);
+      const cornerLift = .123 * Math.abs(t * 2 - 1) ** 3 * (1 - slope) ** 2;
+      return [x + THREE.MathUtils.lerp(ax, bx, t) * width * spread / 2,
+        y + rise * slope ** 1.68 + cornerLift,
+        z + THREE.MathUtils.lerp(az, bz, t) * depth * spread / 2];
+    };
+    const positions: number[] = [], indices: number[] = [], colors: number[] = [];
+    const tint = new THREE.Color(sapphire), shade = new THREE.Color();
+    for (let row = 0; row <= rows; row++) for (let column = 0; column <= columns; column++) {
+      positions.push(...point(column / columns, row / rows));
+      colors.push(...shade.copy(tint).multiplyScalar(.79 + .32 * row / rows + (column % 2) * .10).toArray());
+      if (row && column) {
+        const index = row * (columns + 1) + column;
+        indices.push(index - columns - 2, index - 1, index, index - columns - 2, index, index - columns - 1);
+      }
+    }
+    const roof = new THREE.BufferGeometry();
+    roof.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    roof.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    roof.setIndex(indices);
+    roof.computeVertexNormals();
+    court.add('painted', roof);
+    moulding(court, 'metal', gilt, Array.from({ length: columns + 1 }, (_, index) => point(index / columns, 0)), .025);
+    moulding(court, 'metal', gilt, Array.from({ length: rows + 1 }, (_, index) => point(0, index / rows)), .015);
+  }
+  m.add('plinth', navy, [x, y - .021, z], [width * .794, .088, depth * .812]);
+  m.add('plinth', sapphire, [x, y + rise - .021, z], [width * .306, .076, depth * .306]);
+}
+
 function sacredPavilion(court: Court, x: number, z: number) {
   const { model: m } = court;
   m.add('plinth', s.limestone, [x, galleryY + .053, z], [1.51, .113, .746]);
   for (const dx of [-.513, .513]) for (const dz of [-.23, .23]) {
-    carvedColumn(court, x + dx, galleryY + .10, z + dz, .832, .152);
+    carvedColumn(court, x + dx, galleryY + .10, z + dz, 1.034, .162);
   }
-  mouldedArch(court, x, galleryY + .709, z + .243, 1.015, .249, .130);
-  m.gold('ring', [x, galleryY + .620, z + .32], [.585, .560, .235]);
-  m.add('gem', '#8bd3cd', [x, galleryY + .620, z + .337], [.125, .171, .100]);
-  m.gold('column', [x, galleryY + .81, z + .335], [.018, .212, .022]);
-  for (const [top, size] of [[galleryY + .96, 1.53], [galleryY + 1.28, 1.13]]) {
-    m.add('pagoda', sapphire, [x, top + .173, z], [size, .36, size * .514]);
-    m.gold('box', [x, top + .018, z], [size * 1.036, .046, size * .543]);
-    m.box(navy, x, top + .063, z, size * .93, .053, size * .493);
-  }
-  finial(m, x, galleryY + 1.69, z, .116);
-  heraldry(court, 1, x, galleryY + .976, z + .358, .323);
+  mouldedArch(court, x, galleryY + .841, z + .243, 1.211, .293, .150);
+  m.gold('ring', [x, galleryY + .787, z + .32], [.646, .628, .246]);
+  m.add('gem', '#82d4d2', [x, galleryY + .787, z + .337], [.163, .211, .113]);
+  m.gold('column', [x, galleryY + 1.01, z + .335], [.019, .259, .026]);
+  sweptRoof(court, x, galleryY + 1.17, z, 1.64, .354);
+  sweptRoof(court, x, galleryY + 1.53, z, 1.218, .413);
+  m.gold('spire', [x, galleryY + 1.968, z], [.199, .104, .191]);
+  finial(m, x, galleryY + 2.044, z, .135);
+  heraldry(court, 1, x, galleryY + 1.188, z + .407, .388);
 }
 
-function lotusBridge(court: Court) {
+function lotusBridge(court: Court, island: MascotIsland) {
   const { model: m } = court;
-  const x = 2.078, z = -.720, y = islandDeckY;
-  profile(court, 'painted', ivory, [x, y, z],
-    [[0, -.019], [1.02, -.019], [1.022, .072], [.944, .186], [.84, .169], [.82, .112], [0, .112]], [.536, 1, .618], 30);
-  profile(court, 'metal', gilt, [x, y, z], [[.965, .139], [.968, .161], [.945, .174]], [.536, 1, .618], 30);
-  m.light('column', '#3fabc2', [x, y + .124, z], [.982, .026, 1.133]);
-  for (let lily = 0; lily < 4; lily++) {
-    const px = x + (lily - 1.5) * .187, pz = z + .338 + (lily % 2) * -.063;
-    m.add('plinth', '#78a454', [px, y + .141, pz], [.183, .011, .134]);
-    detail(court, 'bloom', lily % 2 ? '#ffdcee' : '#f49dcc', [px, y + .157, pz], [.166, .18, .160], [0, lily, 0]);
+  const lotus = island.spillways.find(outlet => outlet.head === 'pond')!;
+  const { angle, rim, headY } = outletBench(island, lotus);
+  const radius = rim - .547;
+  const at = (u: number, y: number, r: number): IslandVector =>
+    [Math.sin(angle) * r + Math.cos(angle) * u, y, Math.cos(angle) * r - Math.sin(angle) * u];
+  for (const [u, radial, tone] of [
+    [-.38, .209, '#f5aada'], [-.16, .283, '#ffd0e4'], [.31, .232, '#f69ed2'], [.418, -.227, '#ffc9e5'],
+    [-.337, -.275, '#ffc5e4'],
+  ] as const) {
+    m.add('plinth', '#6d9d4b', at(u, headY + .003, radius + radial), [.178, .013, .141], [0, u * 3, 0]);
+    detail(court, 'bloom', tone, at(u, headY + .032, radius + radial), [.167, .189, .161], [0, u * 2, 0]);
   }
-  const bridgeZ = z - .147, archRise = .245;
-  const points = Array.from({ length: 11 }, (_, step) => {
-    const t = step / 10;
-    const px = x + (t - .5) * 1.142, top = y + .12 + archRise * Math.sin(Math.PI * t);
-    m.box(step % 2 ? s.marble : ivory, px, top - .026, bridgeZ, .116, .057, .283);
-    return [px, top, bridgeZ] as IslandVector;
+  const rise = .266, spring = headY + .023, center = radius - .066, width = 1.246;
+  const planks = Array.from({ length: 13 }, (_, step) => {
+    const t = step / 12;
+    const u = (t - .5) * width, deck = spring + rise * Math.sin(Math.PI * t);
+    m.add('box', step % 2 ? s.marble : ivory, at(u, deck - .029, center), [.105, .060, .254], [0, angle, 0]);
+    return { u, deck };
   });
   for (const side of [-1, 1]) {
-    const dz = side * .157;
-    rail(court, points.map(([px, top, pz]) => [px, top, pz + dz]), .156);
-    mouldedArch(court, x, y + .119, bridgeZ + dz, 1.134, archRise, .060);
+    const [x, y, z] = at(0, spring, center + side * .126);
+    rail(court, planks.map(({ u, deck }) => at(u, deck, center + side * .131)), .186);
+    mouldedArch(court, x, y, z, width, rise, .058, angle);
+    m.add('plinth', s.limestone, at(side * (width / 2 + .078), .065, center), [.243, .155, .328], [0, angle, 0]);
   }
 }
-
 function qilin(court: Court, island: MascotIsland) {
   const { model: m } = court;
   sacredPavilion(court, -.261, -2.169);
-  blossomTree(court, -1.757, galleryY, -1.512, 1.08);
-  blossomTree(court, 1.50, galleryY, -1.747, .84);
-  lotusBridge(court);
+  lotusBridge(court, island);
   garden(court, -2.416, .018, -.952, .413, .248, violets, 1.56);
   garden(court, -.986, galleryY, -2.42, .365, .278, pearl, .69);
   garden(court, 1.226, galleryY, -2.053, .420, .264, rose, .37);
@@ -275,16 +294,16 @@ function qilin(court: Court, island: MascotIsland) {
 
 function pegasus(court: Court, island: MascotIsland) {
   const { model: m } = court;
-  portico(court, 0, galleryY, -2.23, 1.27, .851, .475, .210);
-  heraldry(court, 3, 0, 1.693, -2.066, .380);
-  m.gold('column', [0, 1.400, -2.04], [.028, .301, .028]);
+  portico(court, -.048, galleryY, -2.19, 1.484, 1.267, .654, .244);
+  celestialCrest(court, -.048, 2.419, -2.015);
+  m.gold('column', [-.048, 1.999, -2.066], [.030, .427, .030]);
   for (const roll of [0, .83, -.83]) {
-    m.gold('ring', [0, 1.148, -2.040], [.319, .316, .165], [0, roll, roll * .63]);
+    m.gold('ring', [-.048, 1.706, -2.066], [.415, .409, .174], [0, roll, roll * .63]);
   }
-  m.light('gem', '#bbeaf9', [0, 1.145, -2.036], [.094, .136, .082]);
+  m.light('gem', '#cff7ff', [-.048, 1.706, -2.062], [.117, .168, .102]);
   for (const side of [-1, 1]) {
-    portico(court, side * 1.021, galleryY, -1.969, .979, .641, .29, .171, side * -.437);
-    rotunda(court, side * 2.163, galleryY, -1.031, .415, false);
+    portico(court, side * 1.123, galleryY, -1.992, 1.01, .826, .336, .171, side * -.448);
+    rotunda(court, side * 2.139, galleryY, -1.088, .431, side < 0);
     garden(court, side * 1.536, galleryY, -1.61, .413, .277, pearl, .34 + side * .18);
     lantern(court, side * 1.639, .018, -.901, .543);
     for (let feather = 0; feather < 4; feather++) {
@@ -301,9 +320,13 @@ function pegasus(court: Court, island: MascotIsland) {
 
 function griffin(court: Court, island: MascotIsland) {
   const { model: m } = court;
-  turret(court, -1.125, galleryY, -2.063, .365, 1.397);
-  const x = 1.35, z = -1.78, top = galleryY + 1.108;
-  turret(court, x, galleryY, z, .427, 1.108, false);
+  turret(court, -1.128, galleryY, -2.043, .352, 1.826);
+  const x = 1.316, z = -1.82, wall = 1.432, top = galleryY + wall;
+  turret(court, x, galleryY, z, .439, wall, false);
+  const drum = (y: number) => profile(court, 'painted', '#e6c6a4', [x, y, z], [[.423, -.019], [.44, 0],
+    [.43, .026], [.419, .032]], undefined, 12);
+  drum(galleryY + .441);
+  drum(top - .232);
   for (let corner = 0; corner < 8; corner++) {
     const theta = corner * Math.PI / 4;
     const [dx, dz] = shorePoint(theta, .432);
@@ -311,19 +334,19 @@ function griffin(court: Court, island: MascotIsland) {
     m.gold('box', [x + dx, top + .117, z + dz], [.162, .030, .152], [0, theta, 0]);
   }
   m.add('column', s.brass, [x, top + .116, z], [.122, .223, .122]);
-  const lens: IslandVector[] = [[x - .30, top + .211, z + .081], [x + .415, top + .478, z - .193]];
+  const lens: IslandVector[] = [[x - .355, top + .212, z + .089], [x + .522, top + .518, z - .244]];
   moulding(court, 'painted', navy, lens, .079);
   moulding(court, 'metal', gilt, [lens[0], [x - .198, top + .249, z + .042]], .091);
-  moulding(court, 'metal', gilt, [[x + .307, top + .437, z - .149], lens[1]], .109);
-  m.light('bead', '#85c9dc', [x + .420, top + .491, z - .197], [.131, .120, .131]);
-  heraldry(court, 0, x, galleryY + .63, z + .412, .509);
-  portico(court, -.176, galleryY, -2.212, 1.516, .831, .489, .238);
-  heraldry(court, 0, -.176, 1.741, -2.032, .436);
+  moulding(court, 'metal', gilt, [[x + .385, top + .469, z - .190], lens[1]], .115);
+  m.light('bead', '#85c9dc', [x + .527, top + .527, z - .248], [.135, .125, .135]);
+  heraldry(court, 0, x, galleryY + .84, z + .429, .537);
+  portico(court, -.176, galleryY, -2.212, 1.672, 1.198, .609, .268);
+  heraldry(court, 0, -.176, 2.286, -2.012, .543);
   for (const side of [-1, 1]) {
-    const px = -.172 + side * .762, wallZ = -2.473;
-    m.box(s.limestone, px, galleryY + .198, wallZ, .448, .411, .242);
-    m.gold('box', [px, galleryY + .389, wallZ], [.468, .038, .232]);
-    for (const dx of [-.128, .127]) m.box(ivory, px + dx, galleryY + .476, wallZ, .128, .186, .213);
+    const px = -.122 + side * .993, wallZ = -2.473;
+    m.box(s.limestone, px, galleryY + .239, wallZ, .722, .491, .242);
+    m.gold('box', [px, galleryY + .482, wallZ], [.725, .038, .246]);
+    for (const dx of [-.264, 0, .264]) m.box(ivory, px + dx, galleryY + .572, wallZ, .148, .182, .213);
     flag(m, side * .491 - .170, galleryY + .033, -2.016, navy, 1.01);
   }
   garden(court, 2.267, .018, -.689, .407, .339, pearl, .74);
@@ -335,30 +358,6 @@ function griffin(court: Court, island: MascotIsland) {
   arcRail(court, island, 1.82, 2.15, galleryY, .14);
 }
 
-function trailingPlants(court: Court, island: MascotIsland) {
-  for (const [index, outlet] of island.spillways.entries()) {
-    const angle = outlet.angle + (index % 2 ? -.235 : .235);
-    for (const side of [-1, 1]) {
-      const theta = angle + side * .036;
-      const rim = promenadeRadius(island, theta);
-      const path = Array.from({ length: 8 }, (_, step) => {
-        const t = step / 7;
-        const a = theta + .029 * Math.sin(t * 5 + side);
-        const [x, z] = shorePoint(a, rim - .116 + Math.min(t * .49, .155));
-        return [x, promenadeY + .045 - t * (side > 0 ? 1.03 : .76), z] as IslandVector;
-      });
-      moulding(court, 'painted', '#548045', path, .014);
-      for (const [step, [x, y, z]] of path.entries()) {
-        for (const direction of [-1, 1]) detail(court, 'leaf', greens[(step + index + (direction > 0 ? 1 : 0)) % greens.length],
-          [x + direction * .062 * Math.cos(theta), y + .030, z - direction * .062 * Math.sin(theta)],
-          [.136, .193 - step * .010, .105], [.30, theta, direction * .65]);
-      }
-      const [x, y, z] = path[0];
-      detail(court, 'bloom', rose[2 + index % 2], [x, y + .040, z], [.108, .098, .108]);
-    }
-  }
-}
-
 const courts = [griffin, qilin, carriage, pegasus];
 
 export function buildMascotCourt(add: IslandAdd, island: MascotIsland, details: IslandDetail[]) {
@@ -366,6 +365,6 @@ export function buildMascotCourt(add: IslandAdd, island: MascotIsland, details: 
   plaza(court, island);
   buildMonument(court, island.seat);
   courts[island.seat](court, island);
-  trailingPlants(court, island);
+  royalGardens(court, island);
   return court.model;
 }

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {
-  angularDistance, basinY, courtRadius, galleryInner, gallerySweep, galleryY, islandDeckY, islandShore,
-  outletBench, promenadeRadius, promenadeY, shorePoint, type MascotIsland,
+  basinY, courtRadius, galleryInner, gallerySweep, galleryY, islandDeckY, islandShore,
+  outletBench, promenadeEdge, promenadeY, shorePoint, type MascotIsland,
 } from './mascotIslandPlan';
 import type { IslandAdd } from './playerIslandGeometry';
 
@@ -67,13 +67,13 @@ function strata(island: MascotIsland) {
   const rings: Band[] = [
     [-.54, .91, upper], [-.942, .86, middle], [-1.23, .84, upper],
     [-1.49, .884, middle], [-1.69, .849, upper], [-1.99, .801, middle],
-    [-2.23, .681, bottom], [-2.38, .604, middle], [-2.71, .460, middle],
-    [-2.94, .294, bottom], [keel + .28, .162, middle], [keel, .047, bottom],
+    [-2.18, .743, upper], [-2.49, .629, middle], [-2.79, .456, bottom],
+    [-3.13, .296, middle], [keel + .33, .164, bottom], [keel, .052, bottom],
   ];
   const geometry = courses(rings, (theta, ring) => {
     const [y, scale] = rings[ring];
-    const pitch = theta + .035 * Math.sin(ring * 1.16 + theta * 6);
-    const folded = .051 * Math.cos(theta * 5 + island.seat) + .036 * Math.sin(theta * 8 - ring * .64);
+    const pitch = theta + .052 * Math.sin(ring * 1.16 + theta * 6);
+    const folded = .060 * Math.cos(theta * 5 + island.seat) + .036 * Math.sin(theta * 8 - ring * .64);
     const [x, z] = shorePoint(pitch, islandShore(island, theta) * (scale + folded * scale));
     const drift = ((-.54 - y) / (-.54 - keel)) ** 1.25;
     return [x + dx * drift, z + dz * drift];
@@ -102,6 +102,10 @@ function arcade(add: IslandAdd, island: MascotIsland, radius: (theta: number) =>
       const [x, z] = outline(t, [-.011, .008, -.008][row]);
       return [x, arch(t) + [.086, .056, .016][row], z, [gold, highlight, gold][row]];
     }));
+    add('painted', panel(11, 3, (t, row) => {
+      const [x, z] = outline(t, [-.109, -.181, -.236][row]);
+      return [x, arch(t) + [.004, -.044, -.052][row], z, [ivory, limestone, shade][row]];
+    }));
     for (const t of [.18, .34, .66, .82]) {
       const theta = start + t * sweep;
       const [x, z] = outline(t, -.004);
@@ -118,13 +122,14 @@ function arcade(add: IslandAdd, island: MascotIsland, radius: (theta: number) =>
       z + .088 * Math.cos(start)], undefined, [0, start, 0]);
     const [footX, footZ] = outline(0, -.173);
     add('painted', new THREE.CylinderGeometry(.159, .032, .224, 6), limestone, [footX, -1.468, footZ], undefined, [0, start, 0]);
+    add('metal', new THREE.CylinderGeometry(.093, .011, .161, 6), highlight, [footX, -1.609, footZ], undefined, [0, start, 0]);
     const [keyX, keyZ] = outline(.5, .003);
     add('metal', new THREE.OctahedronGeometry(.068), highlight, [keyX, -.705, keyZ], [.75, 1, .46], [0, start + sweep * .5, 0]);
   }
 }
 
 function rearGallery(add: IslandAdd, island: MascotIsland) {
-  const [start, end] = gallerySweep;
+  const [start, end] = gallerySweep(island);
   const position = (t: number, span: number) => {
     const theta = THREE.MathUtils.lerp(start, end, t);
     const edge = courtRadius(island, theta) - .074;
@@ -159,8 +164,38 @@ function ellipse(angle: number, center: number, width: number, depth: number, th
   return [x * Math.cos(angle) + z * Math.sin(angle), z * Math.cos(angle) - x * Math.sin(angle)];
 }
 
+function springBasin(add: IslandAdd, island: MascotIsland, outlet: MascotIsland['spillways'][number]) {
+  const { angle, rim, head, headY, headStart, width } = outletBench(island, outlet);
+  const pond = head === 'pond';
+  const opening = pond ? .69 : .76;
+  const radius = pond ? rim - .547 : rim - .241;
+  const span = pond ? .595 : width * .67;
+  const reach = pond ? .476 : .307;
+  const contour = (theta: number, factor: number) => ellipse(angle, radius, span * factor, reach * factor, theta);
+  const tiers: Band[] = [[headY - .042, 1.008, ivory], [headY - .092, 1.033, limestone],
+    [headY - .126, .972, island.stone], [headY - .197, .79, shade]];
+  add('painted', courses(tiers, (theta, row) => contour(theta, tiers[row][1]), 30));
+  add('light', courses([[headY - .011, 1, '#348eab'], [headY - .041, .99, '#317f9b']], theta => contour(theta, .956), 30));
+  const bank = (t: number, factor: number) => contour(opening + t * (2 * Math.PI - 2 * opening), factor);
+  add('painted', panel(28, 4, (t, row) => {
+    const [x, z] = bank(t, [1.011, 1.012, .909, .891][row]);
+    return [x, headY + [-.059, .034, .034, -.033][row], z, [limestone, ivory, ivory, shade][row]];
+  }));
+  add('metal', panel(28, 2, (t, row) => {
+    const [x, z] = bank(t, row ? .947 : 1.008);
+    return [x, headY + .037, z, row ? gold : highlight];
+  }));
+  if (!pond) return;
+  // The lotus basin spills through an open bank into the channel above the lower pool.
+  const start = Math.max(headStart, radius + reach * .69);
+  const finish = rim + .047;
+  const [x, z] = shorePoint(angle, (start + finish) / 2);
+  add('painted', new THREE.BoxGeometry(width * 1.06, .091, finish - start), ivory,
+    [x, headY - .058, z], undefined, [0, angle, 0]);
+}
+
 function basin(add: IslandAdd, island: MascotIsland, outlet: MascotIsland['spillways'][number]) {
-  const { angle, center, width, depth, rim, source } = outletBench(island, outlet);
+  const { angle, center, width, depth, rim, head, headY, headStart } = outletBench(island, outlet);
   const outline = (theta: number, scale: number) => ellipse(angle, center, width * scale, depth * scale, theta);
   const body: Band[] = [
     [basinY - .045, .994, ivory], [basinY - .110, 1.039, limestone], [basinY - .222, .912, island.stone],
@@ -171,27 +206,32 @@ function basin(add: IslandAdd, island: MascotIsland, outlet: MascotIsland['spill
   add('metal', courses(ring, (theta, row) => outline(theta, ring[row][1]), 24, false));
   add('light', courses([[basinY, .947, '#399db9'], [basinY - .048, .947, '#2e8eaa']],
     theta => outline(theta, .947), 24));
-  const cut = .60;
+  const cut = .638;
   add('painted', panel(23, 4, (t, row) => {
     const [x, z] = outline(cut + t * (2 * Math.PI - 2 * cut), [1.014, 1.001, .917, .913][row]);
     return [x, basinY + [-.042, .038, .039, -.009][row], z, [limestone, ivory, ivory, shade][row]];
   }));
-  const channelStart = source - .14, channelEnd = rim + .065;
+  add('metal', panel(23, 2, (t, row) => {
+    const [x, z] = outline(cut + t * (2 * Math.PI - 2 * cut), row ? .94 : .999);
+    return [x, basinY + .042, z, row ? gold : highlight];
+  }));
+  if (head) springBasin(add, island, outlet);
+  const channelEnd = rim + .061;
+  const channelStart = head ? rim - .151 : headStart;
   const run = channelEnd - channelStart;
   const [x, z] = shorePoint(angle, (channelEnd + channelStart) / 2);
-  add('painted', new THREE.BoxGeometry(width * .99, .094, run), ivory, [x, -.208, z], undefined, [0, angle, 0]);
+  add('painted', new THREE.BoxGeometry(width * 1.10, head ? .134 : .094, run), ivory,
+    [x, headY - (head ? .077 : .057), z], undefined, [0, angle, 0]);
   for (const side of [-1, 1]) {
-    const lateral = side * width * .52;
-    const at: [number, number, number] = [x + Math.cos(angle) * lateral, -.156, z - Math.sin(angle) * lateral];
-    add('painted', new THREE.BoxGeometry(.084, .101, run * .92), limestone, at, undefined, [0, angle, 0]);
-    add('metal', new THREE.BoxGeometry(.084, .018, run * .82), highlight, [at[0], -.104, at[2]], undefined, [0, angle, 0]);
+    const lateral = side * width * .55;
+    const at: [number, number, number] = [x + Math.cos(angle) * lateral, headY - .034, z - Math.sin(angle) * lateral];
+    add('painted', new THREE.BoxGeometry(.092, .112, run * .91), limestone, at, undefined, [0, angle, 0]);
+    add('metal', new THREE.BoxGeometry(.10, .022, run * .82), highlight, [at[0], headY + .025, at[2]], undefined, [0, angle, 0]);
   }
 }
 
 export function addMascotLandform(add: IslandAdd, island: MascotIsland) {
-  const outer = (theta: number) => promenadeRadius(island, theta);
-  const promenade = (theta: number) => outer(theta) - .38 * Math.max(0, ...island.spillways.map(outlet =>
-    1 - THREE.MathUtils.smoothstep(angularDistance(theta, outlet.angle), .093, .26)));
+  const promenade = (theta: number) => promenadeEdge(island, theta);
   const court = (theta: number) => courtRadius(island, theta);
   const shell = (radius: (theta: number) => number, layers: Band[], caps = true) =>
     courses(layers, (theta, row) => shorePoint(theta, radius(theta) * layers[row][1]), 56, caps);

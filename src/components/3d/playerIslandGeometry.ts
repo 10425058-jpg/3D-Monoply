@@ -79,13 +79,18 @@ export function makePlayerIsland(seat: number, sharedKit?: RoyalBoardKit, detail
     if (!sharedKit) kit.dispose();
   }
 
-  // Three shallow stone trays separate the mint's material families.
-  for (const [x, z, sx, sz, tint] of [[-1.95, 1.47, .63, .41, '#ad856f'], [-2.25, -.04, .40, .63, '#9698ac'],
-    [2.105, 1.17, .56, .46, '#ae946a']] as const) {
-    add('painted', disc(.95, 1, .051, 20), '#c4b391', [x, .031, z], [sx, 1, sz]);
+  // Keep the original mint pockets inset in the same three masonry medallions.
+  for (const [x, z, sx, sz, tint] of [[-1.95, 1.47, .63, .41, '#d2ab90'], [-2.25, -.04, .40, .63, '#b6bcd7'],
+    [2.105, 1.17, .56, .46, '#ddc38c']] as const) {
+    add('painted', disc(.95, 1, .051, 20), '#dfc6a2', [x, .031, z], [sx, 1, sz]);
     add('painted', disc(.90, .90, .012, 20), tint, [x, .057, z], [sx, 1, sz]);
     add('metal', torus(.938, .027, 22), gild, [x, .064, z], [sx, sz, .70], [Math.PI / 2, 0, 0]);
-    add('metal', new THREE.ShapeGeometry(fleur(), 4), '#c4ae84', [x, .066, z], [.295, .288, 1], [-Math.PI / 2, 0, 0]);
+    add('painted', torus(.704, .012, 22), '#f0e1bb', [x, .064, z], [sx, sz, .36], [Math.PI / 2, 0, 0]);
+    add('metal', new THREE.ShapeGeometry(fleur(), 5), '#ffe1a2', [x, .066, z], [.378, .361, 1], [-Math.PI / 2, 0, 0]);
+    for (const angle of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
+      add('painted', new THREE.OctahedronGeometry(.036), '#fff0cf',
+        [x + Math.sin(angle) * sx * .70, .065, z + Math.cos(angle) * sz * .70], [.73, .12, .93], [0, angle, 0]);
+    }
   }
 
   return { painted: finish('painted'), metal: finish('metal'), light: finish('light'), accent: finish('accent') };
