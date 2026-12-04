@@ -233,6 +233,7 @@ class GLB:
         central = profile == "central-city"
         royal_master = profile == "royal-token-master"
         royal_token = royal_master or profile == "royal-token-game"
+        v19 = profile == "royal-islands-v19"
         final_background = profile == "final-background" or '-final-v1' in self.path.stem
         require(not final_background or self.path.stem.split('-final-v1')[0] in
                 {'royal-island-left','royal-island-right','royal-island-citadel','sky-garden','sky-windmill'},
@@ -240,6 +241,7 @@ class GLB:
         require(not central or self.path.name.startswith("central-royal-district"), "central profile is restricted to the authored district family")
         require(not royal_token or self.path.stem in ("RoyalCarriage", "RoyalUnicorn", "RoyalPegasus", "RoyalGriffin"),
                 "royal token profile requires one of the four authored miniatures")
+        require(not v19 or self.path.name.startswith("royal-island-v19-"), "V19 profile requires a V19 scenic island")
         doc = self.doc
         require(doc.get("asset", {}).get("version") == "2.0", "glTF version must be 2.0")
         require(len(doc.get("buffers", [])) == 1 and "uri" not in doc["buffers"][0], "GLB must embed its single geometry buffer")
@@ -300,8 +302,8 @@ class GLB:
                 vertices = self.accessor(attributes["POSITION"])
                 normals = self.accessor(attributes["NORMAL"])
                 require(len(vertices) == len(normals), "normal count mismatch")
-                if royal_token:
-                    require(all(abs(sum(c*c for c in normal)-1) < .02 for normal in normals), "token has non-unit normals")
+                if royal_token or v19:
+                    require(all(abs(sum(c*c for c in normal)-1) < .02 for normal in normals), "mesh has non-unit normals")
                 for attribute in attributes.values():
                     require(len(self.accessor(attribute)) == len(vertices), "vertex attribute count mismatch")
                 material = materials[primitive["material"]]
@@ -404,6 +406,11 @@ class GLB:
             require(all(abs(bounds_min[i]) <= 7.651 and abs(bounds_max[i]) <= 7.651 for i in (0, 2)), "central district escapes the existing lawn footprint")
             require(-.5 <= bounds_min[1] < .3 and bounds_max[1] < 10.8, "central district exceeds camera-safe vertical bounds")
             require(len(images) == 1, "central district requires one shared embedded atlas")
+        elif v19:
+            budget = 5500 if "distant" in name else 17500 if "low" in name else 30000 if "balanced" in name else 39000
+            require(len(images) == 1 and images[0]["width"] == images[0]["height"], "V19 requires one square embedded atlas")
+            require(9 <= extent[0] <= 23 and 7 <= extent[2] <= 16, "V19 landmark exceeds the island footprint")
+            require(-8.5 < bounds_min[1] < -4.6 and 2.75 < bounds_max[1] < 10, "V19 landmark exceeds the height envelope")
         elif name.startswith("royal-island"):
             budget = (24000 if "low" in name else 38000 if "balanced" in name else 55000) if final_background else (8000 if "distant" in name else 16000 if "low" in name else 25000 if "balanced" in name else 40000)
             require(8 <= extent[0] <= 40 and 5 <= extent[2] <= 40 and 3 <= extent[1] <= 32,
@@ -421,7 +428,7 @@ class GLB:
             budget = (12000 if "low" in name else 15000 if "balanced" in name else 18000) if final_background else 12000
             require(.1 <= max(extent) <= 30, "prop has incorrect metre scale")
         require(instance_triangles <= budget, f"triangle budget exceeded: {instance_triangles} > {budget}")
-        draw_budget = 360 if royal_master else 12 if royal_token else 64 if central else 24
+        draw_budget = 4 if v19 else 360 if royal_master else 12 if royal_token else 64 if central else 24
         require(drawn_primitives <= draw_budget, "asset exceeds selected primitive draw budget")
         return {
             "file": self.path.name, "bytes": len(self.raw), "sha256": hashlib.sha256(self.raw).hexdigest(),
@@ -442,10 +449,21 @@ def main():
     parser.add_argument("files", type=Path, nargs="*", help="GLB files, defaults to generated environment directory")
     parser.add_argument("--output", type=Path, help="write the complete inspection JSON")
     parser.add_argument("--manifest", type=Path, help="verify generation receipt names, byte counts, triangles, hashes and bounds")
-    parser.add_argument("--profile", choices=["environment", "central-city", "final-background", "royal-token-master", "royal-token-game"],
+    parser.add_argument("--profile", choices=["environment", "central-city", "final-background", "royal-token-master", "royal-token-game", "royal-islands-v19"],
                         default="environment", help="explicit bounded asset policy")
     args = parser.parse_args()
-    files = args.files or sorted(DEFAULT_DIRECTORY.glob("*.glb"))
+    files = args.files
+    receipts = None
+    if args.manifest:
+        try:
+            receipts = json.loads(args.manifest.read_text(encoding="utf-8"))["assets"]
+            require(isinstance(receipts, list) and all(isinstance(asset["file"], str) for asset in receipts),
+                    "manifest assets must list GLB filenames")
+        except (ValueError, KeyError, TypeError, OSError) as error:
+            print(json.dumps({"valid": False, "error": str(error)}))
+            return 1
+    if not files:
+        files = [args.manifest.parent / asset["file"] for asset in receipts] if receipts is not None else sorted(DEFAULT_DIRECTORY.glob("*.glb"))
     require(files, f"no generated GLB artifacts found in {DEFAULT_DIRECTORY}")
     results, failures = [], []
     for filename in files:
@@ -453,10 +471,8 @@ def main():
             results.append(GLB(filename).inspect(args.profile))
         except (ValueError, KeyError, TypeError, IndexError, struct.error, zlib.error, OSError) as error:
             failures.append({"file": str(filename), "error": str(error), "valid": False})
-    if args.manifest:
+    if receipts is not None:
         try:
-            manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-            receipts = manifest["assets"]
             require(len({receipt["file"] for receipt in receipts}) == len(receipts), "manifest has duplicate filenames")
             inspected = {asset["file"]: asset for asset in results}
             for receipt in receipts:

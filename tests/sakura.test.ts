@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
 import { blossomMipmaps } from '../src/components/environment/sakuraAtlas';
-import { BOARD_SAKURA, FALLBACK_SAKURA, scenicSakura } from '../src/components/environment/sakuraLayout';
+import { BOARD_SAKURA, FALLBACK_SAKURA } from '../src/components/environment/sakuraLayout';
 import { expandBlossomSprays, widenSakuraTrunk } from '../src/components/environment/sakuraModel';
 
 const folder = new URL('../public/assets/models/sakura/', import.meta.url);
@@ -108,13 +108,10 @@ test('blossom mipmaps retain petal color and apply a bounded coverage gain', () 
   assert.deepEqual(levels.slice(2).map(level => level.data[3]), [16, 17, 18, 19]);
 });
 
-test('each existing quality and fallback retain their Sakura planting sites', () => {
-  assert.equal(BOARD_SAKURA.length, 8);
-  assert.equal(FALLBACK_SAKURA.length, 8);
-  for (const [quality, count] of [['low', 48], ['balanced', 53], ['high', 58]] as const) {
-    const sites = [...BOARD_SAKURA, ...scenicSakura(quality)];
-    assert.equal(sites.length, count);
-    assert.equal(new Set(sites.map(site => site.id)).size, count);
+test('board and fallback retain their Sakura planting sites', () => {
+  for (const sites of [BOARD_SAKURA, FALLBACK_SAKURA]) {
+    assert.equal(sites.length, 8);
+    assert.equal(new Set(sites.map(site => site.id)).size, 8);
     assert.ok(sites.every(site => site.position.every(Number.isFinite) && site.scale > 0));
   }
 });

@@ -1,0 +1,3783 @@
+{
+  "schema": "monopoly.environment-glb-inspection.v1",
+  "valid": true,
+  "assets": [
+    {
+      "file": "royal-island-v19-westgate.glb",
+      "bytes": 1846592,
+      "sha256": "db490049ed7c55d62b7aa01b2fcd255a0701bf9eb0250cf4c4ee3feb9d532d80",
+      "triangles": 29993,
+      "triangleBudget": 39000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 29993,
+          "primitives": 4
+        }
+      ],
+      "nodes": 6,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 369
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -9.476866722106934,
+          -6.6797566413879395,
+          -5.461034297943115
+        ],
+        "max": [
+          10.092707633972168,
+          8.354229927062988,
+          6.465431213378906
+        ],
+        "extent": [
+          19.5695743560791,
+          15.033986568450928,
+          11.926465511322021
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-westgate",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -6.860000133514404,
+            -0.07500000298023224,
+            -0.7599999904632568
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            6.050000190734863,
+            -0.07500000298023224,
+            -1.440000057220459
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_2.001",
+          "translation": [
+            -3.8399999141693115,
+            -0.07500000298023224,
+            3.609999895095825
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -1.9497933387756348,
+            -7.269999980926514,
+            7.796863555908203
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -1.537367820739746,
+            0.10199999809265137,
+            6.147650241851807
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-eastcourt.glb",
+      "bytes": 1618492,
+      "sha256": "62ba96bc2fd6106ec1895bd8bb8b51471d1d93122f11f0643b44fa1c2d399ff5",
+      "triangles": 25637,
+      "triangleBudget": 39000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 25637,
+          "primitives": 4
+        }
+      ],
+      "nodes": 6,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 366
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -8.017101287841797,
+          -7.185431480407715,
+          -7.031612873077393
+        ],
+        "max": [
+          9.403947830200195,
+          9.385069847106934,
+          7.578177452087402
+        ],
+        "extent": [
+          17.421049118041992,
+          16.57050132751465,
+          14.609790325164795
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-eastcourt",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -6.059999942779541,
+            -0.07500000298023224,
+            -1.059999942779541
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            5.019999980926514,
+            -0.07500000298023224,
+            2.930000066757202
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_2.001",
+          "translation": [
+            -3.990000009536743,
+            -0.07500000298023224,
+            4.639999866485596
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_right.001",
+          "translation": [
+            1.8128827810287476,
+            -7.820000171661377,
+            8.123108863830566
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_right.001",
+          "translation": [
+            1.4425932168960571,
+            0.10199999809265137,
+            6.463926792144775
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-citadel.glb",
+      "bytes": 1531664,
+      "sha256": "5cf9dd5550bf0c629b686d8833d5d7b169c117aec74b6f738a2dc0db82001b4c",
+      "triangles": 24567,
+      "triangleBudget": 39000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 24567,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 357
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -8.732466697692871,
+          -5.635946750640869,
+          -6.065087795257568
+        ],
+        "max": [
+          9.338383674621582,
+          8.952549934387207,
+          5.527200222015381
+        ],
+        "extent": [
+          18.070850372314453,
+          14.588496685028076,
+          11.59228801727295
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-citadel",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -5.789999961853027,
+            -0.07500000298023224,
+            -0.6200000047683716
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            5.670000076293945,
+            1.0299999713897705,
+            -2.190000057220459
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -1.2267290353775024,
+            -6.21999979019165,
+            6.733572483062744
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -0.9220364093780518,
+            0.10199999809265137,
+            5.061100482940674
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-windmill.glb",
+      "bytes": 1765344,
+      "sha256": "eff43d8977aae89096e99f04f3513c06ffa725184c676b6ae8ad17f35a75b5b3",
+      "triangles": 25007,
+      "triangleBudget": 39000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 25007,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 365
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -8.657435417175293,
+          -6.719961643218994,
+          -4.486645221710205
+        ],
+        "max": [
+          9.122130393981934,
+          5.503200054168701,
+          5.369328498840332
+        ],
+        "extent": [
+          17.779565811157227,
+          12.223161697387695,
+          9.855973720550537
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-windmill",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -6.489999771118164,
+            -0.07500000298023224,
+            -0.47999998927116394
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            3.9000000953674316,
+            -0.07500000298023224,
+            -2.8299999237060547
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -3.903893232345581,
+            -7.320000171661377,
+            6.089228630065918
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -2.98637056350708,
+            0.10199999809265137,
+            4.658092021942139
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-hamlet.glb",
+      "bytes": 1484236,
+      "sha256": "24981afd7696558f4810fc312439c5fa03142219d395c04ec198f827680019ec",
+      "triangles": 20197,
+      "triangleBudget": 39000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 20197,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 333
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -7.4184417724609375,
+          -6.1063551902771,
+          -4.917004585266113
+        ],
+        "max": [
+          7.71731424331665,
+          2.826291561126709,
+          4.2712626457214355
+        ],
+        "extent": [
+          15.135756015777588,
+          8.932646751403809,
+          9.188267230987549
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-hamlet",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -5.130000114440918,
+            -0.07500000298023224,
+            0.36000001430511475
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            2.630000114440918,
+            -0.07500000298023224,
+            -2.509999990463257
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            0.2953396737575531,
+            -6.71999979019165,
+            5.463374614715576
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            0.20357488095760345,
+            0.10199999809265137,
+            3.765852928161621
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-sakura.glb",
+      "bytes": 1572460,
+      "sha256": "5058feec05971250fe0be6864f952c2b4542d2b9e1f41d0ed57def5092594857",
+      "triangles": 25913,
+      "triangleBudget": 39000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 25913,
+          "primitives": 4
+        }
+      ],
+      "nodes": 6,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 359
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -7.997976779937744,
+          -6.178435325622559,
+          -5.666290760040283
+        ],
+        "max": [
+          6.868575096130371,
+          4.559999942779541,
+          5.662365436553955
+        ],
+        "extent": [
+          14.866551876068115,
+          10.7384352684021,
+          11.328656196594238
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-sakura",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -3.8399999141693115,
+            -0.07500000298023224,
+            -1.6299999952316284
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            3.799999952316284,
+            -0.07500000298023224,
+            -2.0299999713897705
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_2.001",
+          "translation": [
+            3.940000057220459,
+            -0.07500000298023224,
+            2.930000066757202
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -2.6120688915252686,
+            -6.769999980926514,
+            6.192010402679443
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -1.9513179063796997,
+            0.10199999809265137,
+            4.625674247741699
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-aqueduct.glb",
+      "bytes": 1301268,
+      "sha256": "5a181dd6148856fb5c62bbff0019573ab1c62f06c21992230195989cb8fc3c99",
+      "triangles": 19977,
+      "triangleBudget": 39000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 19977,
+          "primitives": 4
+        }
+      ],
+      "nodes": 7,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 333
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -7.002322196960449,
+          -6.220364093780518,
+          -5.3958659172058105
+        ],
+        "max": [
+          6.757040977478027,
+          5.29124641418457,
+          5.058431148529053
+        ],
+        "extent": [
+          13.759363174438477,
+          11.511610507965088,
+          10.454297065734863
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-aqueduct",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -4.550000190734863,
+            -0.07500000298023224,
+            -2.700000047683716
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            3.5299999713897705,
+            -0.07500000298023224,
+            -2.9000000953674316
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -2.157538414001465,
+            -6.820000171661377,
+            6.28435754776001
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_right.001",
+          "translation": [
+            0,
+            0.10999999940395355,
+            1.0199999809265137
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -1.605522871017456,
+            0.10199999809265137,
+            4.676477432250977
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_right.001",
+          "translation": [
+            0,
+            3.619999885559082,
+            -0.6600000262260437
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-harbor.glb",
+      "bytes": 1453116,
+      "sha256": "f50b055be2aae7373abef0bd6caad81d67c28130c7271fae9314baaa88948fc3",
+      "triangles": 22785,
+      "triangleBudget": 39000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 22785,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 354
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -7.436554908752441,
+          -6.355382442474365,
+          -6.140146732330322
+        ],
+        "max": [
+          7.829277992248535,
+          5.575000286102295,
+          5.90000057220459
+        ],
+        "extent": [
+          15.265832901000977,
+          11.93038272857666,
+          12.040147304534912
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-harbor",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            4.489999771118164,
+            0.49000000953674316,
+            -2.390000104904175
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            -3.0999999046325684,
+            -0.07500000298023224,
+            2.950000047683716
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            3.711930751800537,
+            -6.949999809265137,
+            6.163135051727295
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            2.834848165512085,
+            0.10199999809265137,
+            4.706863880157471
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-observatory.glb",
+      "bytes": 1354844,
+      "sha256": "7bd4b0a950af8287471ab1bd1a6471c6b2ec00bbdba9bb836e6f0d94015167fe",
+      "triangles": 22311,
+      "triangleBudget": 39000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 22311,
+          "primitives": 4
+        }
+      ],
+      "nodes": 3,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 361
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -5.953444004058838,
+          -5.971056938171387,
+          -4.912905693054199
+        ],
+        "max": [
+          6.469643592834473,
+          6.3269243240356445,
+          5.568266868591309
+        ],
+        "extent": [
+          12.42308759689331,
+          12.297981262207031,
+          10.481172561645508
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-observatory",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -4.619999885559082,
+            -0.07500000298023224,
+            -1.850000023841858
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            4.900000095367432,
+            -0.07500000298023224,
+            -0.6399999856948853
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-westgate-balanced.glb",
+      "bytes": 1482760,
+      "sha256": "7bfad5e758467a3249f4e5e6d24977b824caa29f782596449ac9238f1cab894a",
+      "triangles": 23745,
+      "triangleBudget": 30000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 23745,
+          "primitives": 4
+        }
+      ],
+      "nodes": 6,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens.001",
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 355
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -9.221176147460938,
+          -6.65641975402832,
+          -5.436653137207031
+        ],
+        "max": [
+          10.092707633972168,
+          8.354229927062988,
+          6.465431213378906
+        ],
+        "extent": [
+          19.313883781433105,
+          15.010649681091309,
+          11.902084350585938
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-westgate",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -6.860000133514404,
+            -0.07500000298023224,
+            -0.7599999904632568
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            6.050000190734863,
+            -0.07500000298023224,
+            -1.440000057220459
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_2.001",
+          "translation": [
+            -3.8399999141693115,
+            -0.07500000298023224,
+            3.609999895095825
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -1.9497933387756348,
+            -7.269999980926514,
+            7.796863555908203
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -1.537367820739746,
+            0.10199999809265137,
+            6.147650241851807
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-eastcourt-balanced.glb",
+      "bytes": 1313500,
+      "sha256": "b94d3f76457840039e0311fea0fed037165ad89975770e1fa27b2e901f0361f6",
+      "triangles": 20463,
+      "triangleBudget": 30000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 20463,
+          "primitives": 4
+        }
+      ],
+      "nodes": 6,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens.001",
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 354
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -7.860917091369629,
+          -7.2029547691345215,
+          -7.08677864074707
+        ],
+        "max": [
+          9.403947830200195,
+          9.385069847106934,
+          7.5749831199646
+        ],
+        "extent": [
+          17.264864921569824,
+          16.588024616241455,
+          14.66176176071167
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-eastcourt",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -6.059999942779541,
+            -0.07500000298023224,
+            -1.059999942779541
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            5.019999980926514,
+            -0.07500000298023224,
+            2.930000066757202
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_2.001",
+          "translation": [
+            -3.990000009536743,
+            -0.07500000298023224,
+            4.639999866485596
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_right.001",
+          "translation": [
+            1.8128827810287476,
+            -7.820000171661377,
+            8.123108863830566
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_right.001",
+          "translation": [
+            1.4425932168960571,
+            0.10199999809265137,
+            6.463926792144775
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-citadel-balanced.glb",
+      "bytes": 1238100,
+      "sha256": "d8388975eb11c9cb4fdaf8536a81acffafdd7bf3c2913e4bbd72ffc04ed9c9da",
+      "triangles": 19551,
+      "triangleBudget": 30000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 19551,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens.001",
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 341
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -8.710100173950195,
+          -5.5984978675842285,
+          -6.01347541809082
+        ],
+        "max": [
+          9.288086891174316,
+          8.952549934387207,
+          5.527200222015381
+        ],
+        "extent": [
+          17.99818706512451,
+          14.551047801971436,
+          11.540675640106201
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-citadel",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -5.789999961853027,
+            -0.07500000298023224,
+            -0.6200000047683716
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            5.670000076293945,
+            1.0299999713897705,
+            -2.190000057220459
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -1.2267290353775024,
+            -6.21999979019165,
+            6.733572483062744
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -0.9220364093780518,
+            0.10199999809265137,
+            5.061100482940674
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-windmill-balanced.glb",
+      "bytes": 1510068,
+      "sha256": "f1ff39fe0c4a0cc550d8cd4a146ef0972dd2781a7a9de2ac4561c05620811647",
+      "triangles": 20851,
+      "triangleBudget": 30000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 20851,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens.001",
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 349
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -8.469552993774414,
+          -6.71720552444458,
+          -4.475957870483398
+        ],
+        "max": [
+          9.148601531982422,
+          5.503200054168701,
+          5.437837600708008
+        ],
+        "extent": [
+          17.618154525756836,
+          12.220405578613281,
+          9.913795471191406
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-windmill",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -6.489999771118164,
+            -0.07500000298023224,
+            -0.47999998927116394
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            3.9000000953674316,
+            -0.07500000298023224,
+            -2.8299999237060547
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -3.903893232345581,
+            -7.320000171661377,
+            6.089228630065918
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -2.98637056350708,
+            0.10199999809265137,
+            4.658092021942139
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-hamlet-balanced.glb",
+      "bytes": 1262204,
+      "sha256": "58a9abf9b431cb35364f3762170e1738fdcc75f88e94f93e5d7a3fe38cef1e53",
+      "triangles": 16795,
+      "triangleBudget": 30000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 16795,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens.001",
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 327
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -7.379847049713135,
+          -6.109120845794678,
+          -4.756986618041992
+        ],
+        "max": [
+          7.63618803024292,
+          2.8318185806274414,
+          4.454904556274414
+        ],
+        "extent": [
+          15.016035079956055,
+          8.94093942642212,
+          9.211891174316406
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-hamlet",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -5.130000114440918,
+            -0.07500000298023224,
+            0.36000001430511475
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            2.630000114440918,
+            -0.07500000298023224,
+            -2.509999990463257
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            0.2953396737575531,
+            -6.71999979019165,
+            5.463374614715576
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            0.20357488095760345,
+            0.10199999809265137,
+            3.765852928161621
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-sakura-balanced.glb",
+      "bytes": 1327864,
+      "sha256": "485d854fe01bd8f942ea524eeea6ed5547a74110d66130e0d5ae62f49bf027d4",
+      "triangles": 21125,
+      "triangleBudget": 30000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 21125,
+          "primitives": 4
+        }
+      ],
+      "nodes": 6,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens.001",
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 344
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -8.038119316101074,
+          -6.167107582092285,
+          -5.831091403961182
+        ],
+        "max": [
+          6.915407657623291,
+          4.559999942779541,
+          5.736037731170654
+        ],
+        "extent": [
+          14.953526973724365,
+          10.727107524871826,
+          11.567129135131836
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-sakura",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -3.8399999141693115,
+            -0.07500000298023224,
+            -1.6299999952316284
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            3.799999952316284,
+            -0.07500000298023224,
+            -2.0299999713897705
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_2.001",
+          "translation": [
+            3.940000057220459,
+            -0.07500000298023224,
+            2.930000066757202
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -2.6120688915252686,
+            -6.769999980926514,
+            6.192010402679443
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -1.9513179063796997,
+            0.10199999809265137,
+            4.625674247741699
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-aqueduct-balanced.glb",
+      "bytes": 1170656,
+      "sha256": "562d701afd7deaa269b164af224f414bdd66d53ba58ab333fa0d12ab77a43b4e",
+      "triangles": 17765,
+      "triangleBudget": 30000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 17765,
+          "primitives": 4
+        }
+      ],
+      "nodes": 7,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens.001",
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 320
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -7.002322196960449,
+          -6.198304653167725,
+          -5.3521952629089355
+        ],
+        "max": [
+          6.806021690368652,
+          5.29124641418457,
+          5.058431148529053
+        ],
+        "extent": [
+          13.808343887329102,
+          11.489551067352295,
+          10.410626411437988
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-aqueduct",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -4.550000190734863,
+            -0.07500000298023224,
+            -2.700000047683716
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            3.5299999713897705,
+            -0.07500000298023224,
+            -2.9000000953674316
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -2.157538414001465,
+            -6.820000171661377,
+            6.28435754776001
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_right.001",
+          "translation": [
+            0,
+            0.10999999940395355,
+            1.0199999809265137
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -1.605522871017456,
+            0.10199999809265137,
+            4.676477432250977
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_right.001",
+          "translation": [
+            0,
+            3.619999885559082,
+            -0.6600000262260437
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-harbor-balanced.glb",
+      "bytes": 1250568,
+      "sha256": "aae2ee677d02939a4497f32572459602a1d368b328e47398ea4a6aff1ed56049",
+      "triangles": 19271,
+      "triangleBudget": 30000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 19271,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens.001",
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 340
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -7.485502243041992,
+          -6.335300445556641,
+          -6.252604007720947
+        ],
+        "max": [
+          7.789061546325684,
+          5.575000286102295,
+          5.867071628570557
+        ],
+        "extent": [
+          15.274563789367676,
+          11.910300731658936,
+          12.119675636291504
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-harbor",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            4.489999771118164,
+            0.49000000953674316,
+            -2.390000104904175
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            -3.0999999046325684,
+            -0.07500000298023224,
+            2.950000047683716
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            3.711930751800537,
+            -6.949999809265137,
+            6.163135051727295
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            2.834848165512085,
+            0.10199999809265137,
+            4.706863880157471
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-observatory-balanced.glb",
+      "bytes": 1163460,
+      "sha256": "5315234a0d608272ac96b9c548351edd7c3a4bf209e2318781dfb15391acff84",
+      "triangles": 18785,
+      "triangleBudget": 30000,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 18785,
+          "primitives": 4
+        }
+      ],
+      "nodes": 3,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens.001",
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 256",
+          "width": 256,
+          "height": 256,
+          "bytes": 64754,
+          "pixels": {
+            "uniqueColors": 449,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 352
+        }
+      ],
+      "textureRgbaBytes": 262144,
+      "textureRgbaMipBytes": 349526,
+      "bounds": {
+        "min": [
+          -5.978971481323242,
+          -5.98929500579834,
+          -4.877338409423828
+        ],
+        "max": [
+          6.5600690841674805,
+          6.330047607421875,
+          5.568266868591309
+        ],
+        "extent": [
+          12.539040565490723,
+          12.319342613220215,
+          10.445605278015137
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-observatory",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -4.619999885559082,
+            -0.07500000298023224,
+            -1.850000023841858
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            4.900000095367432,
+            -0.07500000298023224,
+            -0.6399999856948853
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-westgate-low.glb",
+      "bytes": 914316,
+      "sha256": "70527799c347f23b997f04921715703b2128631ef116ef5ad6c472b1656552df",
+      "triangles": 14367,
+      "triangleBudget": 17500,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 14367,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 128",
+          "width": 128,
+          "height": 128,
+          "bytes": 17467,
+          "pixels": {
+            "uniqueColors": 431,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 318
+        }
+      ],
+      "textureRgbaBytes": 65536,
+      "textureRgbaMipBytes": 87382,
+      "bounds": {
+        "min": [
+          -9.190109252929688,
+          -6.629323959350586,
+          -5.386947154998779
+        ],
+        "max": [
+          10.092305183410645,
+          8.354229927062988,
+          6.465431213378906
+        ],
+        "extent": [
+          19.282414436340332,
+          14.983553886413574,
+          11.852378368377686
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-westgate",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -6.860000133514404,
+            -0.07500000298023224,
+            -0.7599999904632568
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            6.050000190734863,
+            -0.07500000298023224,
+            -1.440000057220459
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -1.9497933387756348,
+            -7.269999980926514,
+            7.796863555908203
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -1.537367820739746,
+            0.10199999809265137,
+            6.147650241851807
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-eastcourt-low.glb",
+      "bytes": 817072,
+      "sha256": "f8047aba4dbff747c5546a04746c3f3eb3c41b8a9a87d605644bc1e7707d2c15",
+      "triangles": 12599,
+      "triangleBudget": 17500,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 12599,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 128",
+          "width": 128,
+          "height": 128,
+          "bytes": 17467,
+          "pixels": {
+            "uniqueColors": 431,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 323
+        }
+      ],
+      "textureRgbaBytes": 65536,
+      "textureRgbaMipBytes": 87382,
+      "bounds": {
+        "min": [
+          -7.869801998138428,
+          -7.19382381439209,
+          -7.004812240600586
+        ],
+        "max": [
+          9.403904914855957,
+          9.385069847106934,
+          7.203573226928711
+        ],
+        "extent": [
+          17.273706912994385,
+          16.578893661499023,
+          14.208385467529297
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-eastcourt",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -6.059999942779541,
+            -0.07500000298023224,
+            -1.059999942779541
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            5.019999980926514,
+            -0.07500000298023224,
+            2.930000066757202
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_right.001",
+          "translation": [
+            1.8128827810287476,
+            -7.820000171661377,
+            8.123108863830566
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_right.001",
+          "translation": [
+            1.4425932168960571,
+            0.10199999809265137,
+            6.463926792144775
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-citadel-low.glb",
+      "bytes": 773588,
+      "sha256": "413f2abb3add2b55ef00183ad108428e592d4459afb1cf786dbaa74864a1ce3a",
+      "triangles": 12093,
+      "triangleBudget": 17500,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 12093,
+          "primitives": 4
+        }
+      ],
+      "nodes": 4,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 128",
+          "width": 128,
+          "height": 128,
+          "bytes": 17467,
+          "pixels": {
+            "uniqueColors": 431,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 315
+        }
+      ],
+      "textureRgbaBytes": 65536,
+      "textureRgbaMipBytes": 87382,
+      "bounds": {
+        "min": [
+          -8.25364875793457,
+          -5.636726379394531,
+          -6.148117542266846
+        ],
+        "max": [
+          9.116239547729492,
+          8.952549934387207,
+          5.516657829284668
+        ],
+        "extent": [
+          17.369888305664062,
+          14.589276313781738,
+          11.664775371551514
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-citadel",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -5.789999961853027,
+            -0.07500000298023224,
+            -0.6200000047683716
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -1.2267290353775024,
+            -6.21999979019165,
+            6.733572483062744
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -0.9220364093780518,
+            0.10199999809265137,
+            5.061100482940674
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-windmill-low.glb",
+      "bytes": 833160,
+      "sha256": "38f826753e1ccf9feb4ed3fdeb14297f19842b240f74a303b28a6909f06966f1",
+      "triangles": 12081,
+      "triangleBudget": 17500,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 12081,
+          "primitives": 4
+        }
+      ],
+      "nodes": 4,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 128",
+          "width": 128,
+          "height": 128,
+          "bytes": 17467,
+          "pixels": {
+            "uniqueColors": 431,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 322
+        }
+      ],
+      "textureRgbaBytes": 65536,
+      "textureRgbaMipBytes": 87382,
+      "bounds": {
+        "min": [
+          -8.486980438232422,
+          -6.727628707885742,
+          -4.394954681396484
+        ],
+        "max": [
+          9.085718154907227,
+          5.503200054168701,
+          5.216809272766113
+        ],
+        "extent": [
+          17.57269859313965,
+          12.230828762054443,
+          9.611763954162598
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-windmill",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -6.489999771118164,
+            -0.07500000298023224,
+            -0.47999998927116394
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -3.903893232345581,
+            -7.320000171661377,
+            6.089228630065918
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -2.98637056350708,
+            0.10199999809265137,
+            4.658092021942139
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-hamlet-low.glb",
+      "bytes": 697880,
+      "sha256": "51cb8b9b78d9ab13ee61ff9f3aeb5fb8b964a701993ceb22aebe03f3ad2df601",
+      "triangles": 9955,
+      "triangleBudget": 17500,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 9955,
+          "primitives": 4
+        }
+      ],
+      "nodes": 4,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 128",
+          "width": 128,
+          "height": 128,
+          "bytes": 17467,
+          "pixels": {
+            "uniqueColors": 431,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 297
+        }
+      ],
+      "textureRgbaBytes": 65536,
+      "textureRgbaMipBytes": 87382,
+      "bounds": {
+        "min": [
+          -7.3325419425964355,
+          -6.1278605461120605,
+          -5.011953353881836
+        ],
+        "max": [
+          7.768662929534912,
+          2.8318185806274414,
+          4.21419620513916
+        ],
+        "extent": [
+          15.101204872131348,
+          8.959679126739502,
+          9.226149559020996
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-hamlet",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -5.130000114440918,
+            -0.07500000298023224,
+            0.36000001430511475
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            0.2953396737575531,
+            -6.71999979019165,
+            5.463374614715576
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            0.20357488095760345,
+            0.10199999809265137,
+            3.765852928161621
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-sakura-low.glb",
+      "bytes": 839888,
+      "sha256": "dea797f338ca306cabdc89a21117c27e07e907b4335e3d7d4f3e44296b56e977",
+      "triangles": 13543,
+      "triangleBudget": 17500,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 13543,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 128",
+          "width": 128,
+          "height": 128,
+          "bytes": 17467,
+          "pixels": {
+            "uniqueColors": 431,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 307
+        }
+      ],
+      "textureRgbaBytes": 65536,
+      "textureRgbaMipBytes": 87382,
+      "bounds": {
+        "min": [
+          -7.64513635635376,
+          -6.168015480041504,
+          -5.605980396270752
+        ],
+        "max": [
+          6.564439296722412,
+          4.559999942779541,
+          5.492635726928711
+        ],
+        "extent": [
+          14.209575653076172,
+          10.728015422821045,
+          11.098616123199463
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-sakura",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -3.8399999141693115,
+            -0.07500000298023224,
+            -1.6299999952316284
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            3.799999952316284,
+            -0.07500000298023224,
+            -2.0299999713897705
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -2.6120688915252686,
+            -6.769999980926514,
+            6.192010402679443
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -1.9513179063796997,
+            0.10199999809265137,
+            4.625674247741699
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-aqueduct-low.glb",
+      "bytes": 730992,
+      "sha256": "584d07f638aebf8bebc0fc52c75c9af10d971f7d75a6b8e3744193ce73d9a609",
+      "triangles": 11129,
+      "triangleBudget": 17500,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 11129,
+          "primitives": 4
+        }
+      ],
+      "nodes": 7,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 128",
+          "width": 128,
+          "height": 128,
+          "bytes": 17467,
+          "pixels": {
+            "uniqueColors": 431,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 297
+        }
+      ],
+      "textureRgbaBytes": 65536,
+      "textureRgbaMipBytes": 87382,
+      "bounds": {
+        "min": [
+          -7.002322196960449,
+          -6.210921287536621,
+          -5.432955265045166
+        ],
+        "max": [
+          6.565823078155518,
+          5.29124641418457,
+          5.058431148529053
+        ],
+        "extent": [
+          13.568145275115967,
+          11.502167701721191,
+          10.491386413574219
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-aqueduct",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -4.550000190734863,
+            -0.07500000298023224,
+            -2.700000047683716
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            3.5299999713897705,
+            -0.07500000298023224,
+            -2.9000000953674316
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            -2.157538414001465,
+            -6.820000171661377,
+            6.28435754776001
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_right.001",
+          "translation": [
+            0,
+            0.10999999940395355,
+            1.0199999809265137
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            -1.605522871017456,
+            0.10199999809265137,
+            4.676477432250977
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_right.001",
+          "translation": [
+            0,
+            3.619999885559082,
+            -0.6600000262260437
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-harbor-low.glb",
+      "bytes": 791540,
+      "sha256": "072d78e13e0b500135845bc7b097fbd6dff997ca51d4ba086fcf1796c9d27ed1",
+      "triangles": 12207,
+      "triangleBudget": 17500,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 12207,
+          "primitives": 4
+        }
+      ],
+      "nodes": 5,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 128",
+          "width": 128,
+          "height": 128,
+          "bytes": 17467,
+          "pixels": {
+            "uniqueColors": 431,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 307
+        }
+      ],
+      "textureRgbaBytes": 65536,
+      "textureRgbaMipBytes": 87382,
+      "bounds": {
+        "min": [
+          -7.234778881072998,
+          -6.32781982421875,
+          -6.234898567199707
+        ],
+        "max": [
+          7.735723972320557,
+          5.575000286102295,
+          5.488968849182129
+        ],
+        "extent": [
+          14.970502853393555,
+          11.902820110321045,
+          11.723867416381836
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-harbor",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            4.489999771118164,
+            0.49000000953674316,
+            -2.390000104904175
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_1.001",
+          "translation": [
+            -3.0999999046325684,
+            -0.07500000298023224,
+            2.950000047683716
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_end_left.001",
+          "translation": [
+            3.711930751800537,
+            -6.949999809265137,
+            6.163135051727295
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "waterfall_origin_left.001",
+          "translation": [
+            2.834848165512085,
+            0.10199999809265137,
+            4.706863880157471
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-observatory-low.glb",
+      "bytes": 749608,
+      "sha256": "b00cd33f8d64b6568d9985d772ab8a3d84a4bbd7e810607bd1e762653bcf68c7",
+      "triangles": 12411,
+      "triangleBudget": 17500,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 12411,
+          "primitives": 4
+        }
+      ],
+      "nodes": 2,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens",
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 128",
+          "width": 128,
+          "height": 128,
+          "bytes": 17467,
+          "pixels": {
+            "uniqueColors": 431,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 313
+        }
+      ],
+      "textureRgbaBytes": 65536,
+      "textureRgbaMipBytes": 87382,
+      "bounds": {
+        "min": [
+          -5.953444004058838,
+          -5.990635395050049,
+          -4.897958278656006
+        ],
+        "max": [
+          6.518255710601807,
+          6.330047607421875,
+          5.804079055786133
+        ],
+        "extent": [
+          12.471699714660645,
+          12.320683002471924,
+          10.702037334442139
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-observatory",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -4.619999885559082,
+            -0.07500000298023224,
+            -1.850000023841858
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-westgate-distant.glb",
+      "bytes": 250496,
+      "sha256": "35d216d44cac8481122f73b7a5ecb1d76eabd945c87843a41ea3ac18f09b8619",
+      "triangles": 3786,
+      "triangleBudget": 5500,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.003",
+          "triangles": 3786,
+          "primitives": 4
+        }
+      ],
+      "nodes": 2,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens.003",
+        "V19 Gilded details.003",
+        "V19 Glazed tile and water.003",
+        "V19 Lantern glass.003"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 128",
+          "width": 128,
+          "height": 128,
+          "bytes": 17467,
+          "pixels": {
+            "uniqueColors": 431,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 166
+        }
+      ],
+      "textureRgbaBytes": 65536,
+      "textureRgbaMipBytes": 87382,
+      "bounds": {
+        "min": [
+          -9.221176147460938,
+          -6.591573238372803,
+          -5.426308631896973
+        ],
+        "max": [
+          10.092305183410645,
+          8.354229927062988,
+          6.233506202697754
+        ],
+        "extent": [
+          19.313481330871582,
+          14.945803165435791,
+          11.659814834594727
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-westgate",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -6.860000133514404,
+            -0.07500000298023224,
+            -0.7599999904632568
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "file": "royal-island-v19-eastcourt-distant.glb",
+      "bytes": 234332,
+      "sha256": "d6f233938b13eebeb04399ae80650ba90de7a4adc89f3a4034288c533193bc73",
+      "triangles": 3546,
+      "triangleBudget": 5500,
+      "drawPrimitives": 4,
+      "meshes": [
+        {
+          "name": "Continuous fractured rock strata.001",
+          "triangles": 3546,
+          "primitives": 4
+        }
+      ],
+      "nodes": 2,
+      "materials": 4,
+      "materialNames": [
+        "V19 Masonry and gardens.003",
+        "V19 Gilded details.003",
+        "V19 Glazed tile and water.003",
+        "V19 Lantern glass.003"
+      ],
+      "images": [
+        {
+          "name": "V19 Royal surfaces 128",
+          "width": 128,
+          "height": 128,
+          "bytes": 17467,
+          "pixels": {
+            "uniqueColors": 431,
+            "channelMin": [
+              14,
+              55,
+              59
+            ],
+            "channelMax": [
+              255,
+              242,
+              240
+            ]
+          },
+          "referencedTexelColors": 173
+        }
+      ],
+      "textureRgbaBytes": 65536,
+      "textureRgbaMipBytes": 87382,
+      "bounds": {
+        "min": [
+          -7.847530841827393,
+          -7.152869701385498,
+          -7.0255913734436035
+        ],
+        "max": [
+          9.403904914855957,
+          9.385069847106934,
+          7.222329616546631
+        ],
+        "extent": [
+          17.25143575668335,
+          16.53793954849243,
+          14.247920989990234
+        ]
+      },
+      "rootTransforms": [
+        {
+          "name": "royal-island-v19-eastcourt",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "sakura_root_0.001",
+          "translation": [
+            -6.059999942779541,
+            -0.07500000298023224,
+            -1.059999942779541
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "valid": true
+    }
+  ],
+  "failures": []
+}
