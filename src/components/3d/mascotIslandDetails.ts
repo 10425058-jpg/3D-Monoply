@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { releaseInstanceBuffers } from '../environment/instanceResources';
 import { ISLAND_SCALE, islandPosition, PLAYER_ISLANDS } from './playerIslandLayout';
 
 export type IslandVector = [number, number, number];
@@ -87,7 +88,10 @@ export function makeMascotDetailMeshes(details: readonly IslandDetail[][]) {
   return {
     meshes,
     dispose() {
-      meshes.forEach(mesh => { mesh.dispose(); mesh.geometry.dispose(); });
+      for (const mesh of meshes) {
+        releaseInstanceBuffers(mesh);
+        mesh.geometry.dispose();
+      }
       material.dispose();
     },
   };

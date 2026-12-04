@@ -26,6 +26,8 @@ The browser comparison matches the statue placement and scale, player colors, ba
 
 Repeated fluted columns, carved balusters, leaves and flowers use four shared instanced meshes. The arcades, monuments and major architectural surfaces use the existing island material batches. The eight spillways use a single draw with the current cascade texture atlas and stop their animation in reduced-motion mode.
 
+Four production Solo mounts and teardowns ran with identical renderer allocations and an empty browser error log. The instance-buffer test also exercises disposal with React Three Fiber's instance method masked.
+
 ## Frame pacing
 
 The table shows medians across three alternating 5.2-second samples per build on Radeon 610M, headless Chrome, Balanced quality and 1440 × 900. [Raw samples](evidence/frame-pacing.json)

@@ -138,7 +138,13 @@ test('four distinct islands support the existing mint pockets and chain docks wi
   assert.equal(instances.meshes.length, 4);
   assert.equal(instances.meshes.reduce((total, mesh) => total + mesh.count, 0), details.flat().length);
   assert.ok(instances.meshes.every(mesh => mesh.count > PLAYER_ISLANDS.length && mesh.instanceColor?.count === mesh.count));
+  let released = 0;
+  for (const mesh of instances.meshes) {
+    Object.defineProperty(mesh, 'dispose', { value: null, configurable: true });
+    mesh.addEventListener('dispose', () => released++);
+  }
   instances.dispose();
+  assert.equal(released, instances.meshes.length);
   material.dispose();
   const chain = makeIslandChain();
   assert.equal(chain.matrices.length, 5);
