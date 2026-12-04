@@ -10,22 +10,24 @@
     "core.py": "491c567688469aabd5722feaba0a3d83c42c26d09f8ed2b4af8e73c7b0d44270",
     "generate_castles.py": "99524bca89ab7c0af56b9d2b55896c10647e2d93f9e22909fec14e27af5b7a23",
     "generate_villages.py": "d67d1eb1be9698e007d755c79dc027522e1f1650e34899aea49bac0f4a59c4a1",
-    "generate_vegetation.py": "d1c72e6f9b70b8197d4d2cb63df8d1906bb3d0dbcae9be5db9010c1f855299ef",
     "generate_gardens.py": "ca42f1f98089c5591edc871081d1369b9d06129424e0d67cacbdbc9c319cc477",
     "generate_lanterns.py": "6e020f85ea28e6685af99c7296e23aede30953e9dfeeeb1ec12489049966ac0e",
-    "generate_central_city.py": "1ffdbf17d3d3f78833f5a4bcd222ff11c6bef4976af337769e32265d6a14ae38"
+    "central_city_layout.py": "bf84598f9934d9f6aeb932100e1dc7bea3b06cdd0e5a58475a241d625a6e4f76",
+    "central_city_architecture.py": "4515dc1252dad22134cfc463650d70b3145318f06f20d90186e22c2823e0a8c7",
+    "central_city_gardens.py": "2610ed031a808e7ba70eb80aee0496a7b53a10af533e88b2352b375a555865d6",
+    "generate_central_city.py": "f70fc98f04b87688025a5d6f8e9a260590b19209f812f102cec91090574841d3"
   },
   "assets": [
     {
       "id": "central-royal-district",
       "file": "central-royal-district.glb",
       "tier": "high",
-      "triangles": 68138,
+      "triangles": 94308,
       "triangleBudget": 100000,
-      "bytes": 4778180,
-      "sha256": "fec62d7e4b0f33711ba7a844a4a41984b9981687662c0f6d7d51d084b5825725",
+      "bytes": 6494520,
+      "sha256": "18b434b618f71b9ff1b2b756985e8a1e7e98396f95693177ac7676fedb432243",
       "levelTriangles": {
-        "1": 56710,
+        "1": 82880,
         "2": 5512,
         "3": 5512,
         "4": 232,
@@ -85,69 +87,69 @@
           -5.6
         ],
         "city_flag_level_3_7": [
-          -3.65,
-          3.56,
-          -0.68
+          -3.45,
+          3.587,
+          -0.73
         ],
         "city_flag_level_3_8": [
-          3.65,
-          3.56,
-          -0.68
+          3.45,
+          3.587,
+          -0.73
         ],
         "city_lantern_0": [
-          -1.8,
-          1.1405,
-          -0.0
+          -1.52,
+          1.085,
+          0.15
         ],
         "city_lantern_1": [
-          1.8,
-          1.1405,
-          -0.0
+          -2.52,
+          1.1152,
+          3.56
         ],
         "city_lantern_2": [
-          -2.1,
-          1.1405,
-          2.85
+          -5.04,
+          1.0699,
+          4.25
         ],
         "city_lantern_3": [
-          2.1,
-          1.1405,
-          2.85
+          -6.83,
+          1.0246,
+          2.48
         ],
         "city_lantern_4": [
-          -3.5,
-          1.1405,
-          5.7
+          -1.17,
+          0.9793,
+          6.91
         ],
         "city_lantern_5": [
-          3.5,
-          1.1405,
-          5.7
+          1.52,
+          1.085,
+          0.15
         ],
         "city_lantern_6": [
-          -5.5,
-          1.0952,
-          -1.4
+          2.52,
+          1.1152,
+          3.56
         ],
         "city_lantern_7": [
-          5.5,
-          1.0952,
-          -1.4
+          5.04,
+          1.0699,
+          4.25
         ],
         "city_lantern_8": [
-          -1.0,
-          1.0046,
-          6.6
+          6.83,
+          1.0246,
+          2.48
         ],
         "city_lantern_9": [
-          1.0,
-          1.0046,
-          6.6
+          1.17,
+          0.9793,
+          6.91
         ],
         "city_fountain": [
           0.0,
           0.3,
-          2.85
+          2.73
         ],
         "city_spire": [
           -0.21,
@@ -160,14 +162,14 @@
       "id": "central-royal-district",
       "file": "central-royal-district-balanced.glb",
       "tier": "balanced",
-      "triangles": 49694,
+      "triangles": 60408,
       "triangleBudget": 68000,
-      "bytes": 3524608,
-      "sha256": "bc2cab1ba7ad8d95bdadd09f07432deb251fa93fc44b53769386f9751e0259d4",
+      "bytes": 4040644,
+      "sha256": "046e50e8d2f9e22f8f5ca947d74ae634becf124384175fd81adfd510282355fc",
       "levelTriangles": {
-        "1": 43738,
-        "2": 2776,
-        "3": 2776,
+        "1": 54708,
+        "2": 2648,
+        "3": 2648,
         "4": 232,
         "5": 172
       },
@@ -225,69 +227,69 @@
           -5.6
         ],
         "city_flag_level_3_7": [
-          -3.65,
-          3.56,
-          -0.68
+          -3.45,
+          3.587,
+          -0.73
         ],
         "city_flag_level_3_8": [
-          3.65,
-          3.56,
-          -0.68
+          3.45,
+          3.587,
+          -0.73
         ],
         "city_lantern_0": [
-          -1.8,
-          1.1405,
-          -0.0
+          -1.52,
+          1.085,
+          0.15
         ],
         "city_lantern_1": [
-          1.8,
-          1.1405,
-          -0.0
+          -2.52,
+          1.1152,
+          3.56
         ],
         "city_lantern_2": [
-          -2.1,
-          1.1405,
-          2.85
+          -5.04,
+          1.0699,
+          4.25
         ],
         "city_lantern_3": [
-          2.1,
-          1.1405,
-          2.85
+          -6.83,
+          1.0246,
+          2.48
         ],
         "city_lantern_4": [
-          -3.5,
-          1.1405,
-          5.7
+          -1.17,
+          0.9793,
+          6.91
         ],
         "city_lantern_5": [
-          3.5,
-          1.1405,
-          5.7
+          1.52,
+          1.085,
+          0.15
         ],
         "city_lantern_6": [
-          -5.5,
-          1.0952,
-          -1.4
+          2.52,
+          1.1152,
+          3.56
         ],
         "city_lantern_7": [
-          5.5,
-          1.0952,
-          -1.4
+          5.04,
+          1.0699,
+          4.25
         ],
         "city_lantern_8": [
-          -1.0,
-          1.0046,
-          6.6
+          6.83,
+          1.0246,
+          2.48
         ],
         "city_lantern_9": [
-          1.0,
-          1.0046,
-          6.6
+          1.17,
+          0.9793,
+          6.91
         ],
         "city_fountain": [
           0.0,
           0.3,
-          2.85
+          2.73
         ],
         "city_spire": [
           -0.21,
@@ -300,12 +302,12 @@
       "id": "central-royal-district",
       "file": "central-royal-district-low.glb",
       "tier": "low",
-      "triangles": 28866,
+      "triangles": 37858,
       "triangleBudget": 38000,
-      "bytes": 2001944,
-      "sha256": "92ef3943e1a2300074d58f4c91ed594d18645c0413c02b86228901f07b717879",
+      "bytes": 2547060,
+      "sha256": "87dc3bca2f1a51ae9d8fd7fb783d94be219258ebbb74f4a5fba78b2727ad4931",
       "levelTriangles": {
-        "1": 25774,
+        "1": 34766,
         "2": 1344,
         "3": 1344,
         "4": 232,
@@ -365,69 +367,69 @@
           -5.6
         ],
         "city_flag_level_3_7": [
-          -3.65,
-          3.56,
-          -0.68
+          -3.45,
+          3.587,
+          -0.73
         ],
         "city_flag_level_3_8": [
-          3.65,
-          3.56,
-          -0.68
+          3.45,
+          3.587,
+          -0.73
         ],
         "city_lantern_0": [
-          -1.8,
-          1.1405,
-          -0.0
+          -1.52,
+          1.085,
+          0.15
         ],
         "city_lantern_1": [
-          1.8,
-          1.1405,
-          -0.0
+          -2.52,
+          1.1152,
+          3.56
         ],
         "city_lantern_2": [
-          -2.1,
-          1.1405,
-          2.85
+          -5.04,
+          1.0699,
+          4.25
         ],
         "city_lantern_3": [
-          2.1,
-          1.1405,
-          2.85
+          -6.83,
+          1.0246,
+          2.48
         ],
         "city_lantern_4": [
-          -3.5,
-          1.1405,
-          5.7
+          -1.17,
+          0.9793,
+          6.91
         ],
         "city_lantern_5": [
-          3.5,
-          1.1405,
-          5.7
+          1.52,
+          1.085,
+          0.15
         ],
         "city_lantern_6": [
-          -5.5,
-          1.0952,
-          -1.4
+          2.52,
+          1.1152,
+          3.56
         ],
         "city_lantern_7": [
-          5.5,
-          1.0952,
-          -1.4
+          5.04,
+          1.0699,
+          4.25
         ],
         "city_lantern_8": [
-          -1.0,
-          1.0046,
-          6.6
+          6.83,
+          1.0246,
+          2.48
         ],
         "city_lantern_9": [
-          1.0,
-          1.0046,
-          6.6
+          1.17,
+          0.9793,
+          6.91
         ],
         "city_fountain": [
           0.0,
           0.3,
-          2.85
+          2.73
         ],
         "city_spire": [
           -0.21,

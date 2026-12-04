@@ -44,6 +44,7 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
   const [preview,setPreview]=useState<number|null>(null);
   const displayedLevel=preview??level;
   const invalidateShadow=useInvalidateBoardShadow();
+  const cityTime=useMemo(()=>({value:0}),[]);
   const model=useMemo(()=>{
     scene.updateMatrixWorld(true);
     const materials=new Map<THREE.Material,THREE.Material>();
@@ -59,7 +60,7 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
       if(!(object instanceof THREE.Mesh))return;
       if(Array.isArray(object.material))throw new Error('Central GLB primitive must contain one material');
       const source=object.material as THREE.Material;
-      const material=materials.get(source)??finishCastleMaterial(source);
+      const material=materials.get(source)??finishCastleMaterial(source,cityTime);
       if(!materials.has(source)){material.name=source.name;materials.set(source,material);}
       const shadow=['Ivory limestone','Carved sandstone','Royal blue glazed slate','Warm carved timber','Brushed antique gold'].includes(material.name);
       const colorOnlyGeometry=recolorCafeRedToBlue(object);
@@ -67,7 +68,7 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
       parts.push({geometry:colorOnlyGeometry??object.geometry,material,matrix:object.matrixWorld.clone(),level:required,shadow,name:object.name});
     });
     return {parts,anchors,materials:[...materials.values()],recoloredGeometries};
-  },[scene]);
+  },[scene,cityTime]);
   useLayoutEffect(() => {
     invalidateShadow();
     return invalidateShadow;
@@ -78,6 +79,7 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
     const audit={ready:true,quality,url,previewLevel(value:number|null){setPreview(value===null?null:Math.max(1,Math.min(5,Math.floor(value))));},
       snapshot(){
         let triangles=0,meshes=0,casters=0,lights=0;const motion:Record<string,number>={};
+        if(model.materials.some(material=>material.name==='Royal district water'))motion['royal-garden-water']=cityTime.value;
         root.current?.traverseVisible(object=>{
           if(object instanceof THREE.Light)lights++;
           if((object instanceof THREE.Mesh||object instanceof THREE.Points)&&object.material instanceof THREE.ShaderMaterial&&object.material.uniforms.uTime)motion[object.name]=object.material.uniforms.uTime.value;
@@ -89,7 +91,7 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
       }};
     (window as any).__centralCityAudit=audit;
     return()=>{if((window as any).__centralCityAudit===audit)delete (window as any).__centralCityAudit;};
-  },[quality,url,displayedLevel]);
+  },[quality,url,displayedLevel,model,cityTime]);
   return <group ref={root} name="center-city">
     {model.parts.map((part,index)=><mesh key={index} name={`royal-city-${part.name}`} geometry={part.geometry} material={part.material}
       matrix={part.matrix} matrixAutoUpdate={false} visible={part.level<=displayedLevel} dispose={null}
@@ -97,7 +99,7 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
     <ContactOcclusion contacts={TREE_CONTACTS} />
     <SakuraTree3D name="board-sakura" placements={quality === 'high' ? LITE_BOARD_TREES : BOARD_SAKURA} shadows={quality === 'high'} />
     {quality === 'high' && <SakuraTree3D name="board-sakura-full" detail="full" placements={FULL_BOARD_TREES} shadows />}
-    <RoyalCityEffects anchors={model.anchors} level={displayedLevel} quality={quality} animate={animate}/>
+    <RoyalCityEffects anchors={model.anchors} level={displayedLevel} quality={quality} animate={animate} time={cityTime}/>
   </group>;
 }
 
