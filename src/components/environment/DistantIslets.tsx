@@ -6,12 +6,13 @@ import { variation } from './environmentLayout';
 
 function createIslets() {
   const positions: number[] = [], colors: number[] = [], opacity: number[] = [], indices: number[] = [];
-  const sides = 11;
+  const sides = 12;
   const strata = [
-    { radius: .76, height: .17, color: '#8ca19c', alpha: .88 },
-    { radius: 1, height: 0, color: '#818da7', alpha: .88 },
-    { radius: .78, height: -.35, color: '#62688e', alpha: .71 },
-    { radius: .33, height: -.83, color: '#77739e', alpha: .30 },
+    { radius: .86, height: .15, color: '#8ca19c', alpha: .88 },
+    { radius: 1, height: -.03, color: '#9695ad', alpha: .88 },
+    { radius: .89, height: -.22, color: '#76778f', alpha: .78 },
+    { radius: .67, height: -.49, color: '#8580a3', alpha: .58 },
+    { radius: .30, height: -.78, color: '#77739e', alpha: .30 },
   ];
   const cap = new Color('#a1aaa8');
   const tint = new Color();
@@ -23,7 +24,7 @@ function createIslets() {
     strata.forEach(({ radius, height, color, alpha }, ring) => {
       for (let side = 0; side < sides; side++) {
         const angle = rotation + side / sides * Math.PI * 2;
-        const rim = .75 + variation(side, seed) * .36 + variation(side, seed + ring) * .13;
+        const rim = .81 + variation(side, seed) * .27 + variation(side, seed + ring) * .13;
         positions.push(x + (Math.cos(angle) * radius * rim + height * .24) * size,
           y + (height + (variation(side, seed + 1) - .5) * .17) * size,
           z + (Math.sin(angle) * radius * rim * stretch - height * .20) * size);
@@ -41,7 +42,7 @@ function createIslets() {
     colors.push(cap.r, cap.g, cap.b);
     opacity.push(.87);
     const tip = positions.length / 3;
-    positions.push(x - size * .29, y - size * 1.07, z + size * .18);
+    positions.push(x - size * .29, y - size * .88, z + size * .18);
     tint.set('#8f85b3');
     colors.push(tint.r, tint.g, tint.b);
     opacity.push(.06);

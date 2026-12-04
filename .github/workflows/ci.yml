@@ -67,6 +67,9 @@ jobs:
       - name: Environment placements and actual Blender GLB receipts
         run: node --test tests/environment.test.mjs tests/atmosphere.test.mjs tests/archipelago.test.mjs tests/environment-assets.test.mjs tests/central-city.test.mjs
 
+      - name: V19 island placement and compressed asset checks
+        run: node --import tsx --test tests/royal-islands-v19.test.ts
+
       - name: Build production bundle
         run: npm run build
 

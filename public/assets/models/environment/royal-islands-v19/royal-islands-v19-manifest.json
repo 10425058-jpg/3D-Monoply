@@ -1,0 +1,2321 @@
+{
+  "schemaVersion": 1,
+  "generator": "tools/blender/generate_royal_islands.py",
+  "phase": "final",
+  "blenderVersion": "5.2.3 LTS",
+  "seed": 10425058,
+  "license": "MIT",
+  "sourceHashes": {
+    "tools/blender/generate_royal_islands.py": "632923c495479caebafefc0215c2007062be2e4fcaf5108ff834dfd48a4ea6f5",
+    "tools/blender/royal_island_landscape.py": "0235ae12b89c7cfed0188545c3a2d916d0ce40a6c8f2c2e8e810eb06543c98c5",
+    "tools/blender/royal_island_architecture.py": "e2235543b7a0312cd7c149cf578859a6c015ad983e4ecd70598a0609f19a113e",
+    "tools/blender/royal_island_gardens.py": "ee7c11ee69786f823d1298efab28ee13777fe45e0a80207a9669ed91d927a0bf",
+    "tools/blender/core.py": "491c567688469aabd5722feaba0a3d83c42c26d09f8ed2b4af8e73c7b0d44270",
+    "tools/blender/export_assets.py": "c8c3f8d4a5df41ad18254cf197ca6271a3d91e3c38fd816f0ac68aeb4cc26706",
+    "tools/blender/pack_royal_islands.mjs": "d988cf755d96ab0bc71b84cd5a9a192129893f271dae612c2af6b183b1c2e3a3"
+  },
+  "scope": "V19 scenic islands only",
+  "assets": [
+    {
+      "id": "royal-island-v19-westgate",
+      "file": "royal-island-v19-westgate.glb",
+      "tier": "high",
+      "triangles": 29993,
+      "bytes": 977804,
+      "sha256": "1fdc14ec5db2efcccf8af04065df34be6a0932802d1424edfaab374efa077628",
+      "bounds": {
+        "min": [
+          -9.476866722106934,
+          -6.6797566413879395,
+          -5.461034297943115
+        ],
+        "max": [
+          10.092707633972168,
+          8.354229927062988,
+          6.465431213378906
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -1.537368,
+          0.102,
+          6.14765
+        ],
+        "waterfall_end_left": [
+          -1.949793,
+          -7.27,
+          7.796864
+        ],
+        "sakura_root_0": [
+          -6.86,
+          -0.075,
+          -0.76
+        ],
+        "sakura_root_1": [
+          6.05,
+          -0.075,
+          -1.44
+        ],
+        "sakura_root_2": [
+          -3.84,
+          -0.075,
+          3.61
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1846592,
+      "uncompressedSha256": "db490049ed7c55d62b7aa01b2fcd255a0701bf9eb0250cf4c4ee3feb9d532d80",
+      "decodedViewHashes": [
+        "d45cffff4752e58eb7e365f45162c28991692e9f468b47694123168e72b17ab1",
+        "3e73112bbf8c1b21af1d8c2b777ead80ee817992c0ffb54737a045fb862425aa",
+        "daa5c4388904a01b8ef410581974fe481800617c2da80eb1265c8acf56ea7f0d",
+        "fc022bc7d76f8eb7840e40b6cc69e945eec78c0e07966ba7a90cabb5816b43b5",
+        "c2c31f8d286d047e0cbc3f2451d425e9b40e60801b6e72b8ceaa211bdeca48fd",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "4baf5e91b461367da9838e650c91dd01bd5cc662a09657564165fdc5a221e098",
+        "6c9a20d6f97d850605d5eaf006342732b629145a3af74cfcbaed50211664b075",
+        "19cb1f7d14e589f5a8fe9bd7dab7f9fd73fe7b92a89f54628cb7c9ddf6f323c4",
+        "778ceeec80fee0ee85e5b48cb3c1f0bc2b1e4c0e93a6a086e3c200bee7f56983",
+        "084c9954803d6b60657d2980e942382550a36eedcc8aee2e79377f063c52c925",
+        "eb03410d17d1385b9fe58b5928c5446bd7ff935e8306c6355c7162bfd58fcf04",
+        "a9e8aa221fddb0066f433989f9d334a1ca4dd40d3b89e61bc9404c482a033106",
+        "b6ac5864b92e1398be87bbf7146bd2366d3cf3e89a2e0186be11a7de36c69b8b",
+        "1b0b9f070e846872ecdf75226314de00ea976a2894b3eef63337ca37e03f90bb",
+        "b356578dfd5bb69c45fccd16827946138cd5ed676389932a3bebec6068fe9f0c",
+        "1358c4b126221acd70f98cab86cfa420f0cc3dc3975d06f8626af19b8ae3982d",
+        "a9767b74c4c0d046eebf9ee73b7bc3ffb5a965a2a4a599de54a71c8433706caf",
+        "9debadd71d275d4cbb8ba269d299f1c0c8330ef70c5e2d632dbaf5693fdbb812",
+        "0de8c4975df6ff827e92f0fde46a9e1c671c673294f5d736637c3f010894fdcc",
+        "c9fc821fe939ebe5ebc04b97a7b4dd7fe3e9d6e07cd01412e39782f65031883c"
+      ]
+    },
+    {
+      "id": "royal-island-v19-eastcourt",
+      "file": "royal-island-v19-eastcourt.glb",
+      "tier": "high",
+      "triangles": 25637,
+      "bytes": 865092,
+      "sha256": "2467d59c9b4abb572e920f65a699be1ffcc0be8766bbbecce77a95e5b07ed46d",
+      "bounds": {
+        "min": [
+          -8.017101287841797,
+          -7.185431480407715,
+          -7.031612873077393
+        ],
+        "max": [
+          9.403947830200195,
+          9.385069847106934,
+          7.578177452087402
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_right": [
+          1.442593,
+          0.102,
+          6.463927
+        ],
+        "waterfall_end_right": [
+          1.812883,
+          -7.82,
+          8.123109
+        ],
+        "sakura_root_0": [
+          -6.06,
+          -0.075,
+          -1.06
+        ],
+        "sakura_root_1": [
+          5.02,
+          -0.075,
+          2.93
+        ],
+        "sakura_root_2": [
+          -3.99,
+          -0.075,
+          4.64
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1618492,
+      "uncompressedSha256": "62ba96bc2fd6106ec1895bd8bb8b51471d1d93122f11f0643b44fa1c2d399ff5",
+      "decodedViewHashes": [
+        "2ecc83e8bca53784de9d9c0497c5f24486b9471f6b88f1643c867053d32dbf7d",
+        "b49f7b491da3484759a2c43e8538b627e6dbee3033dd3ac957707a86c6995eb0",
+        "bb723bece1125ca3969b9086f6329132f95eaa254fdde7c8bb9140f430103ef4",
+        "17168890b493ca4a304c4e2385610941237661c613370b2043e1d5b9ffc0e6bf",
+        "9542acbaaebb46e2950484d2067c9c3baf9b8b569313d7547338f2f13087d932",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "a07893f7fcb04bea0c02d20ad5a9f52bfd56247fb31ae9c34270ea3502e54846",
+        "331073ebdb69f40979a70128d543e5828c691d06c64789423a9569f9fee99a21",
+        "f8856fcaaa6ffd958812d31159553895483d9aca14585b2bf50b233ccfecba6c",
+        "fa864a17bba8e49d0af558497d58f894c2fdba1a465f557f34288733ad85bd5d",
+        "80951cade6e93fc17d0961f968ee26fe70c1a080230549945a03334122864d29",
+        "73f51ce547e5c978deee44a2f357cd82d589972223a68d4533bf8a22c56c27ce",
+        "202fa4b017f6ef64bdfc3143d387231cb9a4649d83628a106ba994f603a27b9b",
+        "8a7e6ff83cb44262cb182a1eeef5f84b78f79494552bd7d585dd145f8c16fd85",
+        "1d0b13d6e5dbf79f265cf967aa8bb3366538505a534e819c9048d12c510294fb",
+        "42328804fbf2fcf24d2290ec4125a782213fae07612b167e5c69c7c710074dec",
+        "811ed1be2310b0c0451d44fe48ee51a6a08fd25a58a6198a94bc733732c03888",
+        "b35b4c08628896fc64df48d6aae0b6a2308044aa5c85fc8cc31c238e3f6482e2",
+        "388e778bf7bab3f110ae4b1e3e2be31893fa1dc1c2304ff3c4a1e0a2757ff641",
+        "c3b19806258e120b81ad2e657e717aa7f5cc7bc7b0710ab5c7a5b8accd022069",
+        "f202d3665b07357fda3cc5ecf6d71395ed1f6e60f8a513e51fc3ffd4b9a54036"
+      ]
+    },
+    {
+      "id": "royal-island-v19-citadel",
+      "file": "royal-island-v19-citadel.glb",
+      "tier": "high",
+      "triangles": 24567,
+      "bytes": 824036,
+      "sha256": "d24838fce03ddc41a65428ab713f0b00fc34f942baad6eb0995fd2a23d8122fd",
+      "bounds": {
+        "min": [
+          -8.732466697692871,
+          -5.635946750640869,
+          -6.065087795257568
+        ],
+        "max": [
+          9.338383674621582,
+          8.952549934387207,
+          5.527200222015381
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -0.922036,
+          0.102,
+          5.0611
+        ],
+        "waterfall_end_left": [
+          -1.226729,
+          -6.22,
+          6.733572
+        ],
+        "sakura_root_0": [
+          -5.79,
+          -0.075,
+          -0.62
+        ],
+        "sakura_root_1": [
+          5.67,
+          1.03,
+          -2.19
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1531664,
+      "uncompressedSha256": "5cf9dd5550bf0c629b686d8833d5d7b169c117aec74b6f738a2dc0db82001b4c",
+      "decodedViewHashes": [
+        "1db1087a43f5e2363ce379defecf6c64eeefd7ed3ec52c614ed8ab8b20fefd56",
+        "7c217429003195202a1850037e9e68e2b562ceb866d2cc2c2b3539b9caa3bf62",
+        "6434b148486faed237e62424e59fd0b06287bd308c7b92d130c1a962aa6d6ac6",
+        "c7ad7566ad86155900ce97d198c3076111a04332fe01173c6fb370017641dfe7",
+        "e7de266363943ba2492286a3dac229e140d78028ae96a700a9a61840702a3361",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "cd751baa86831d548e94df458184748a7c3daa73708318eac921637298e68997",
+        "052c8041450c05395b6d58a5880b199508e120093f89b80877d0d417b1621b5d",
+        "875b680db0e73d9ac9b9877e8a8b5240056987ffaa46888e20aaaf25307d13d5",
+        "0a7e1e22ad5a32fdbcb7853232cd5a733617bd53904b2f20ea3ed517dc6932b1",
+        "16d3915c37a9e802e0c854f7923d369f3321490f30304cd789810970666c6ff0",
+        "0fd3a379ead7a999cb6cbf6b7a3a9c656b40edb53ec686a94136e41180953396",
+        "66e5b9eff32ace9963322f961337d23dcb79a0f38a335afabf6ed0df868cb48e",
+        "4da914a4ae1ee7218db043c294ae76d0324a2137c499933a10867098ddff87da",
+        "663496ae5b81e9382291cdf32c37eb632756b0760953894c4fe3da6926db5c5d",
+        "e01dceb3127eeec4d75e8a5ed99531f1d1ff7d83e0915e5764dbefd915674835",
+        "a5a519f5ed800167566748315158dab474e4333f53965c5b09826919f1dfc528",
+        "30961cd062c081f75e447f5721ef01ea7d037f4ad44c83d72c7599175de68917",
+        "fa94131c207607069351d8d237985a29e906da669babfefdda9225ae02f168b8",
+        "b7cd33522927ce884cf68bc1a8855db67bed8a9fc45edc6066c65970e91bbad4",
+        "794bc582991064244c3ab00baa162910f37364eec92bad496c5a4be3a173e978"
+      ]
+    },
+    {
+      "id": "royal-island-v19-windmill",
+      "file": "royal-island-v19-windmill.glb",
+      "tier": "high",
+      "triangles": 25007,
+      "bytes": 947540,
+      "sha256": "aa80dc6b67621de0c42947ac504a598c943f10f82a933959f0a28b047e0366ed",
+      "bounds": {
+        "min": [
+          -8.657435417175293,
+          -6.719961643218994,
+          -4.486645221710205
+        ],
+        "max": [
+          9.122130393981934,
+          5.503200054168701,
+          5.369328498840332
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -2.986371,
+          0.102,
+          4.658092
+        ],
+        "waterfall_end_left": [
+          -3.903893,
+          -7.32,
+          6.089229
+        ],
+        "sakura_root_0": [
+          -6.49,
+          -0.075,
+          -0.48
+        ],
+        "sakura_root_1": [
+          3.9,
+          -0.075,
+          -2.83
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1765344,
+      "uncompressedSha256": "eff43d8977aae89096e99f04f3513c06ffa725184c676b6ae8ad17f35a75b5b3",
+      "decodedViewHashes": [
+        "8959684cf1e33b6b1b58dba78c68430387c1680e8595930e05b75badc8b899fc",
+        "f7372adf3c5020a42b4352ba4f881169d4133e25cac308798be1a74bcfde8575",
+        "051b8c6ef008f2744eda92cb19833b358d0a00996858e16efa40abdfe1b60429",
+        "f29c5446232904b4b780223b52457f0bed501d65cbdb4365f8cf4a24db354d91",
+        "6938ec151c6ebfd2053589c646cb272e34eaeb96754105bd617d7d2e28e1a3fd",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "cbccae33829656d1bd555be4c04458607af7b57e501c1e8e340f14a83d7255e1",
+        "ad882acaf2560a3256abad02d57fa6ebbe4a8bed56be78d5322d77fe4d6f8d9b",
+        "3c4b56037879e42b27e09078c92e887a6da461149e3de82aaf21fd6e6bdf0e9e",
+        "c67f1bc891fe67380abcb526c276975199759744f8340d34f41605327fbc1d10",
+        "cd76354587415d483c49cc2367c8824b5ecaf639d590214d4c5a018d16802a6b",
+        "9f530821b00aaef276dd5e47e3539469fada49c6ee9e126cbd0e44f817f0c391",
+        "45f797faa5b763f14f7d83430f8fd06b747036da297b45291d786377628d6205",
+        "ece66a89ff88023a64e645e59539628f22f531bdeb8ec714ae3ac57b6959a1ff",
+        "f18f920729b1e3bbd65207423a0df6b96bc828707e816fe19b85bd51de174788",
+        "640bd12ff2b542a82ead5edf3baf6b56688fbf8e558964b4831782f1b1917ddc",
+        "d778901ee97c15c4452c94e03656534c842839f15165356b590fde17398acbe2",
+        "7f96818097fa818967927f09bdd01c06da1a1e11a1fabbbecea90f8fbefcdff4",
+        "df3fe164ea1eb59ee478cd6522b375795902f8f4d8d2f3c1944a913eb591fba0",
+        "cae4e4d2211b0b07dad58b79c2d18860ed8aeaeaa47fb997b6cf2d49a3cc6b2d",
+        "9f00279b6dfc97b13605c59952a7e43b639131169a9d9737f3e083f49c7e079b"
+      ]
+    },
+    {
+      "id": "royal-island-v19-hamlet",
+      "file": "royal-island-v19-hamlet.glb",
+      "tier": "high",
+      "triangles": 20197,
+      "bytes": 805328,
+      "sha256": "2cf72c747d32820755f2e6730534bc8366d9a87da0e861392e3affe647683669",
+      "bounds": {
+        "min": [
+          -7.4184417724609375,
+          -6.1063551902771,
+          -4.917004585266113
+        ],
+        "max": [
+          7.71731424331665,
+          2.826291561126709,
+          4.2712626457214355
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          0.203575,
+          0.102,
+          3.765853
+        ],
+        "waterfall_end_left": [
+          0.29534,
+          -6.72,
+          5.463375
+        ],
+        "sakura_root_0": [
+          -5.13,
+          -0.075,
+          0.36
+        ],
+        "sakura_root_1": [
+          2.63,
+          -0.075,
+          -2.51
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1484236,
+      "uncompressedSha256": "24981afd7696558f4810fc312439c5fa03142219d395c04ec198f827680019ec",
+      "decodedViewHashes": [
+        "2b06ed518ec5f11faf85b9ce6452bcd78301e8948b79ca8161a067f70a3f2c2f",
+        "8eabccdaee055983ac0397a25304d03361ab8b5cdc3ae411e2d125ffaf26a382",
+        "c3cc34cf5b63c5e926b5c1ed3d1935691000815e4d49e7746f2705c175e75f78",
+        "d5b8c97c63e53ce6d6f041ab26fa2ba0011bd88b7d212ba80cf8b75162411259",
+        "e2d75ecd87020aa9d722f6948e7deb26d839770b617cda5ce594aced78c7fe45",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "66fefd9c5e3eb116ce11308d561e5aad9a4ce978061ea1752403ee18b979666d",
+        "fef964d5d61ded64bfec5c468ea54d4d970d5753e76db17f40e1f1647829852c",
+        "c7e84a45dccd46aae0217bb8f84121cb2d6770a15bc4070ea6cb81973047653e",
+        "945db5fb2741f21d683d5918db6189479bdfc39af8538948a1c4bf789db8800d",
+        "cc7af5a8eede88c8ba62a32c3bb27c8eaa659e930ad03c19dc4fd6c40b5ca85b",
+        "09e2e0e87868ae050d8aa59fa55fc33860d7c2541738113b8638ceed85cc322b",
+        "36169afe42fe65e05ca5af182f148a7970d598f226c6e42dbcd9086aeebab347",
+        "5bebfc219e7da6f794d5a84f6785a18f5347fbc377117fd04b6427b972ebfb5a",
+        "f972a4a5539c0b28340f63e4f6b2cef60139713746f92c616407053e3ebab591",
+        "3445b912cbc3e7e374b9b24a38f15c516c61f04f03c4558a4e35ad8604afd98b",
+        "b012d357ae10e9b10dd64f1d8ff689b6f11a79192d9e40253da6d3363315542a",
+        "91efd0fbe48e4ecf227af3cde3fc778c26f26bb3fb4f30b0dd19351d76afab4b",
+        "fd25177139569091853298abfc2f4ccf5dc780d35e1268eec65e5a5a3db6221d",
+        "a895bdb50ef26f16155279503b8d8720b0f5f1babd3c1a77a6520cc1ea8eb172",
+        "71f55d68b218140b732af9559afcfa978823275b6a5526c3ac9186067d015bb6"
+      ]
+    },
+    {
+      "id": "royal-island-v19-sakura",
+      "file": "royal-island-v19-sakura.glb",
+      "tier": "high",
+      "triangles": 25913,
+      "bytes": 857100,
+      "sha256": "7f2ede324f050479fe1a6dee91fed30c4e0b1c0fe08798a3e9a1cbad92b5ba74",
+      "bounds": {
+        "min": [
+          -7.997976779937744,
+          -6.178435325622559,
+          -5.666290760040283
+        ],
+        "max": [
+          6.868575096130371,
+          4.559999942779541,
+          5.662365436553955
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -1.951318,
+          0.102,
+          4.625674
+        ],
+        "waterfall_end_left": [
+          -2.612069,
+          -6.77,
+          6.19201
+        ],
+        "sakura_root_0": [
+          -3.84,
+          -0.075,
+          -1.63
+        ],
+        "sakura_root_1": [
+          3.8,
+          -0.075,
+          -2.03
+        ],
+        "sakura_root_2": [
+          3.94,
+          -0.075,
+          2.93
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1572460,
+      "uncompressedSha256": "5058feec05971250fe0be6864f952c2b4542d2b9e1f41d0ed57def5092594857",
+      "decodedViewHashes": [
+        "42cdc673f4946576c5f53581f4a460e6720df4c22d28893e0f9f8f46087e637f",
+        "e0558d7f0aba90c7903c6f245054e4c1bd4820f63ec4b8658423ea68dd326b0b",
+        "c9757d109f5c9a4b45b5e3cad2dfd4dcc3d7f08440b0b85d91113ec393debf6d",
+        "583cdb830add4db9ae1f78601b3e960b39e8a86c4914c266a595efb44a2351fc",
+        "a600754e1aa6456c51c14702d1d055207d830207b6d7a5b7849409fdea000bd5",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "b2a1a598633195fe6b1b9b31b44ecef16e0adba72be5f56da14ff493e1ccd225",
+        "ae0fc54ba6b8fc575b58b1ed6ad784616d7b091c67e1248f5dd83103d943c8b8",
+        "e4c4659eff8039d15bb468e3759db7717d17bf6251f73f70f3d2521b83643df2",
+        "4b1e908564dcba215fa0508c0cce710e069f79aa4f3abb3ca0f61fb82fd2afc4",
+        "dc3bef04d0692da9f35efb12b058a87bc106c26081593a0608d98d87d1a8d261",
+        "dfa14ae74450274405d8f39490094613d9724fbf43e313fb72d830b0342547a3",
+        "4a7cdbd8814af182200566d9ef97b9d823e2aaaaba4e12a3de3a441c17ef04c5",
+        "0848a7d89edcb19c9a01cccdcf915d6f4b43e29c3272974945b0a752e1d3b289",
+        "e7a37b99a784c1dc43936512bc00ea96d3d4a810cf8d729c1c1593e5f354c40d",
+        "153e554807b660bbb3841b887fb2df16490f8557a32528752e69c3b452d77d6e",
+        "c96a3ad99f4c16703a5fc7a468012a2f56ae4ecdb29b0a5170bb71952fbc7c8b",
+        "a0218e32dc550a8fdc3c8f1a9d19c74019b67a6dda7c74fbcd187fe28298901c",
+        "543d7ff75dea51a8a6e401d15602608165a72363c5badd7bdd2ac24c5902ad51",
+        "e30dbc447e85397bba885a6fa851d6e4ad805c09c6c4425c755d5763dd68925d",
+        "a3af2631f4692a18d2d410220ec77c832cbd7013b7a1aebef4c655d1c9234d5e"
+      ]
+    },
+    {
+      "id": "royal-island-v19-aqueduct",
+      "file": "royal-island-v19-aqueduct.glb",
+      "tier": "high",
+      "triangles": 19977,
+      "bytes": 720992,
+      "sha256": "642069197cf177d874412e936e9c80e8e4c1b38ee746845c459295f1e3547a18",
+      "bounds": {
+        "min": [
+          -7.002322196960449,
+          -6.220364093780518,
+          -5.3958659172058105
+        ],
+        "max": [
+          6.757040977478027,
+          5.29124641418457,
+          5.058431148529053
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -1.605523,
+          0.102,
+          4.676477
+        ],
+        "waterfall_end_left": [
+          -2.157538,
+          -6.82,
+          6.284358
+        ],
+        "waterfall_origin_right": [
+          0,
+          3.62,
+          -0.66
+        ],
+        "waterfall_end_right": [
+          0,
+          0.11,
+          1.02
+        ],
+        "sakura_root_0": [
+          -4.55,
+          -0.075,
+          -2.7
+        ],
+        "sakura_root_1": [
+          3.53,
+          -0.075,
+          -2.9
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1301268,
+      "uncompressedSha256": "5a181dd6148856fb5c62bbff0019573ab1c62f06c21992230195989cb8fc3c99",
+      "decodedViewHashes": [
+        "30bb1211a958900863deb96830bd3eb10c08b64072b97bc899fabfd8ed40c4e3",
+        "112312b5a78524adcbc89616a87c6e8bcbcdd64ca147ea294c64430d4cb8c8dd",
+        "44f21a53afa21143753c2d5bd6dc7a1c77a394c640485ece8f377abe67207566",
+        "47828c7c6d2626c6d95c485fddd528dbe8bc601ea82b376dced2ff1e1be9e4d1",
+        "d0a43ac9084a9b458de4508d24a35899474756660117dcddb4a4df0c23c4dcd2",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "65359d8df2cc734717608a39c4dda2125e8d363fdf1471f3ff005c43ff71b3f2",
+        "9f9bc29611d9366b73aeb4fda0a97361354893283abf29422a00fcb9711b66c7",
+        "4164eeba8e831ae48e31ff4c2d0addfdd438a003269fae70f4e80d080bb5f9dd",
+        "08524d8bf3a4ac756e1638af1e40a313701cc2818d14a05557c1c15f0bf6b34d",
+        "0f82101cae47f630f5ea9380da300061ddbf22299d12038f381304eb1caab91e",
+        "094dc16241511a90ec0139bec3f4d63954a535b17a696ebb89e3922c7a662a17",
+        "d0b669385b30c742f8df0efea514e5b5b72c8fd062bc365af5e41f840a739201",
+        "e28623977b9b5444af4ae3882a3aad86bc2ef06ebf461c78ecca6f44cd88c8a6",
+        "5c478cfb67fa4229fc18520524baf97fc9d8e82d0308352a6af02b00ea9d8f48",
+        "ced92ff9d1fd070479b37e7e8fabfde218a102e570852f691ca73a3c9059623b",
+        "e1de6b0e9a6e864168006c4778bd8ae1e5f3936fd81b2c522f45b35da9341952",
+        "f730a5713b1ab790a81b7683f73a17234b61137dc1a1ac232478a36b595a9aa7",
+        "65d2835089ae6db93248bd3a88e2d5563149d0b4096189f06910d6af2493c5c8",
+        "57d773026e0220fd7348ad05187b0ebc61bc8b233c54c4eb12cf9b92765465ec",
+        "3d653628a791a32483eb07188724998ecc9b10e874eefc2624326dd5e747b968"
+      ]
+    },
+    {
+      "id": "royal-island-v19-harbor",
+      "file": "royal-island-v19-harbor.glb",
+      "tier": "high",
+      "triangles": 22785,
+      "bytes": 790832,
+      "sha256": "8280c47c63edd1a956c03509d75f90a83b7312db1f9df25bdae45ca236977712",
+      "bounds": {
+        "min": [
+          -7.436554908752441,
+          -6.355382442474365,
+          -6.140146732330322
+        ],
+        "max": [
+          7.829277992248535,
+          5.575000286102295,
+          5.90000057220459
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          2.834848,
+          0.102,
+          4.706864
+        ],
+        "waterfall_end_left": [
+          3.711931,
+          -6.95,
+          6.163135
+        ],
+        "sakura_root_0": [
+          4.49,
+          0.49,
+          -2.39
+        ],
+        "sakura_root_1": [
+          -3.1,
+          -0.075,
+          2.95
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1453116,
+      "uncompressedSha256": "f50b055be2aae7373abef0bd6caad81d67c28130c7271fae9314baaa88948fc3",
+      "decodedViewHashes": [
+        "3a45528e31e86e7e5b9948718cad0af57ad8bc105c9c1e4c996b6002ff43fef1",
+        "d7313f89eff89909ab8516104c04d35ef89523a4bd7b722bead8b9481fc566af",
+        "ca8a6ea1926a23ad0471b3281b73d538b1f9299226ecf837edc87a6e1b896ca6",
+        "19fe70f07bf56d783f8f751b09174b822fe203fe258def09f47c0ae23bac969b",
+        "1f4cf3fc72d754bbbc9fffd9129456379ea17048caa985ddc6d4189a52dd4ae0",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "48fad931d9f6c70778b801cb38d70b3b850e8fb43e12409453fe61ce318d577f",
+        "d59ac7454793b5220cd72505a616b95edd218acd0da0f58260234d93f8db65f3",
+        "a5d2a7e46a53726b2ac2a5614125b6161ad30a74bb084ca3b119b3f11c862be5",
+        "b698d472de6eed51d7a4030e3415b058e84b88ae458d7eb020a6245ca3cecc94",
+        "d57bd94f704896639fd1a4c41668c8bd0a30d5fd62bf819550ebf9603588ecc4",
+        "d8301110634d047c6ce8232778e2a2a2c78a40ab8fc87e671514160103720c88",
+        "daa4583a27dc3b2ea91d47f2e89fba6806bfabd4220e9822a77864e3581cb316",
+        "c340ba0796a020ed16100893ded4267f1f552b2ad142ae35cd648d2ef1f3cfe3",
+        "37d3041f16af334695ad05e42344f1f93363f6a97313ecf167a6a28817880572",
+        "076e35d728f2621c95fdc75f7e0e63f826b0fa3709ecf12ac0fbe0c8fd1bcfcf",
+        "d34aea628d61098083bb0ae551ea917b32da88644fdf6313b8a1535b4e9200f4",
+        "341fc94bcde33582ed6ada5102674c82919437c95c1512abaa8f8fbae393339a",
+        "ea9d10838b06a82ee5be776b038246bedb06069984f77589183593a0814fbc9f",
+        "77e0ce7c06d7c022166c73da24ec2aebc4a608e373ceead258b5a6ff2a55f881",
+        "5ccbdada82e402397c9abe5de86cb9000072983834e86ff3b191a8bed9ce0d46"
+      ]
+    },
+    {
+      "id": "royal-island-v19-observatory",
+      "file": "royal-island-v19-observatory.glb",
+      "tier": "high",
+      "triangles": 22311,
+      "bytes": 739832,
+      "sha256": "89b6d1f9d7326993e5781cc2d86c590278e6390cd355e1f9bd93404caa537f38",
+      "bounds": {
+        "min": [
+          -5.953444004058838,
+          -5.971056938171387,
+          -4.912905693054199
+        ],
+        "max": [
+          6.469643592834473,
+          6.3269243240356445,
+          5.568266868591309
+        ]
+      },
+      "anchors": {
+        "sakura_root_0": [
+          -4.62,
+          -0.075,
+          -1.85
+        ],
+        "sakura_root_1": [
+          4.9,
+          -0.075,
+          -0.64
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1354844,
+      "uncompressedSha256": "7bd4b0a950af8287471ab1bd1a6471c6b2ec00bbdba9bb836e6f0d94015167fe",
+      "decodedViewHashes": [
+        "ffc44a03b8f18b87f0b8f8f8f9d30ae47de09271fcfba3298a689534a343921f",
+        "78e25e86c487e06c055fac1451f7aabf78909aff4f5dd4196e144b7d55ea2627",
+        "4e5cb3b07ad1d5453e72251953c8a66853e8e538495012440e162faa8881cee5",
+        "6af49ebf42628e5273a3baaea8cb3a97a80af0487796756c234b481aa33dc6c0",
+        "1ae9b265c1760957be02efcc9ea335aa3cfa36a2752505fde45ea72db79f85be",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "2a1a8d289de80e81d86cb950dd06c174dec2997cbe279663433c1290b8520ee0",
+        "94b9c6d022c67124b3b1ad75377e02786b48cc2cfda013836ea79a02f366abab",
+        "e733555a100da21d053123a035e182d58f3f5057a4de69361999364ac200b668",
+        "31486a1398087440f7c0173c3e23d059a315fd0438935f82dfc6a9707d4bcc20",
+        "210fccb2ffbb7a6702353ee87bb0b69236aa2e7e1599965c79a85ccf1d28cb89",
+        "e4be37893d82297c91582c6217f2ac4639b18d4c163420f2762f92db1ecc7b66",
+        "7be02dec264723a20ab82e8787e25c9c81fac2b0df4a0656c7d519438fbde2ba",
+        "6711dbc391f3a82be8b4ff6e4e118d4e1c733a5f203dc43c9b88db45a50c658a",
+        "a418f23cc5ae4af1e5558134bc7b336f01133c23db896497ab350c9a448073c8",
+        "93c4ae930fa6a03ae13de7e67e990093ee8461f66044d972eebf5c20c4ad6df1",
+        "59c345082d0476c345aaeb5ed78becfb06680c6ff7ea99399b1c2045811b0549",
+        "e8ac2a06425a10ea97a1a28fa1cb495b038475e5896b6a67a808286aee465116",
+        "86bee92f950a973f3b9e269dab5db1adae3637aef8b888a2ddebffd197f978a2",
+        "49875b0f16eda073f2ad2060a61128c41a4349c4f5619fede35ddbacfc2cb370",
+        "23cdaa67add45f280c61f7a8d764f1a20a646bbb437fb51bcb77b7b3bb74aa8d"
+      ]
+    },
+    {
+      "id": "royal-island-v19-westgate",
+      "file": "royal-island-v19-westgate-balanced.glb",
+      "tier": "balanced",
+      "triangles": 23745,
+      "bytes": 798460,
+      "sha256": "083dc3096c22ced13ab9cb086d486f498ba9a116ae45ead3a379e0b95a26a3e7",
+      "bounds": {
+        "min": [
+          -9.221176147460938,
+          -6.65641975402832,
+          -5.436653137207031
+        ],
+        "max": [
+          10.092707633972168,
+          8.354229927062988,
+          6.465431213378906
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -1.537368,
+          0.102,
+          6.14765
+        ],
+        "waterfall_end_left": [
+          -1.949793,
+          -7.27,
+          7.796864
+        ],
+        "sakura_root_0": [
+          -6.86,
+          -0.075,
+          -0.76
+        ],
+        "sakura_root_1": [
+          6.05,
+          -0.075,
+          -1.44
+        ],
+        "sakura_root_2": [
+          -3.84,
+          -0.075,
+          3.61
+        ]
+      },
+      "materials": [
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001",
+        "V19 Masonry and gardens.001"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1482760,
+      "uncompressedSha256": "7bfad5e758467a3249f4e5e6d24977b824caa29f782596449ac9238f1cab894a",
+      "decodedViewHashes": [
+        "2586e43856934d01880fc800b6fde1a49709119594fa49093e4dcf6f42dc3dcf",
+        "9377aff8de486349ce7607a671972779e30e841e6837737def0e51bde35e09ab",
+        "104f18dc7c428cc02573681f85530cf1c8cf2261fbee8189ffb6e422b46588b9",
+        "6f31beaddae656f8bd77781ea90db5cf782e985125f54cac08bd5101b511319d",
+        "9a4e522bdfaa94e198513ebfd14174eadf602e28f15bc471b5e621f46f12b4a9",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "4e1b6808c5c705656aff2c696814bfc2b1efe9dc2e08efc663653d62289578a1",
+        "b6151f36aa0a4ffe0f75e8bf68b3287e676475e315cd12138173032d7f0f3cbf",
+        "e795489e4218eb59dbeae8cee1ddb24a412c55d993d00affee4dd68aea77f6f5",
+        "a616c3d7ebbe60e9cc96b801f169fb5336553448948321f980e6f1a2c198011a",
+        "f1da27a7bb9fbdff2b344078cc1dc2f2e9de9d5cc13e01e8c1ea730b6016d0cc",
+        "fb38629c2a5714a7edda19e176578cf56dd918eb0d1460085cc59b7e1b400fb3",
+        "129b6d9a91e929cd7335cbe2b9d6e28e01b2e3eb6440b26e913940a6b4a1fb06",
+        "4492da0153669989121a85f5a91d96a79578d4b45e7fa7925b49601c1df4b467",
+        "c114dfd973665eb9a0eab5a30422dbc0b362fc6c0cc6141ca4b6dac98eb452cc",
+        "965c5e95e36db6cd98c1256c1a4beac396df3c56618fef16e880a184af444ce1",
+        "1358c4b126221acd70f98cab86cfa420f0cc3dc3975d06f8626af19b8ae3982d",
+        "a9767b74c4c0d046eebf9ee73b7bc3ffb5a965a2a4a599de54a71c8433706caf",
+        "9debadd71d275d4cbb8ba269d299f1c0c8330ef70c5e2d632dbaf5693fdbb812",
+        "0de8c4975df6ff827e92f0fde46a9e1c671c673294f5d736637c3f010894fdcc",
+        "c9fc821fe939ebe5ebc04b97a7b4dd7fe3e9d6e07cd01412e39782f65031883c"
+      ]
+    },
+    {
+      "id": "royal-island-v19-eastcourt",
+      "file": "royal-island-v19-eastcourt-balanced.glb",
+      "tier": "balanced",
+      "triangles": 20463,
+      "bytes": 712172,
+      "sha256": "5fe9990b1772c79b4e96f4d8d32b1286e2f825664105b1f948f7814ec205a3c6",
+      "bounds": {
+        "min": [
+          -7.860917091369629,
+          -7.2029547691345215,
+          -7.08677864074707
+        ],
+        "max": [
+          9.403947830200195,
+          9.385069847106934,
+          7.5749831199646
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_right": [
+          1.442593,
+          0.102,
+          6.463927
+        ],
+        "waterfall_end_right": [
+          1.812883,
+          -7.82,
+          8.123109
+        ],
+        "sakura_root_0": [
+          -6.06,
+          -0.075,
+          -1.06
+        ],
+        "sakura_root_1": [
+          5.02,
+          -0.075,
+          2.93
+        ],
+        "sakura_root_2": [
+          -3.99,
+          -0.075,
+          4.64
+        ]
+      },
+      "materials": [
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001",
+        "V19 Masonry and gardens.001"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1313500,
+      "uncompressedSha256": "b94d3f76457840039e0311fea0fed037165ad89975770e1fa27b2e901f0361f6",
+      "decodedViewHashes": [
+        "e72bdee8a2f54481a4c34b8080d015105523c2085fbe2a014de009a6c1b154b4",
+        "8719932919cb138a2276973230019e8a0fd4aca65b3c620a7bc901f51f448bad",
+        "3c38b327202a4da0325e4cbcf90e1baf9cbdcde8568d838834dfcf15aa63050e",
+        "5b6a73639bebd10bec93ceed111a2bbb56b0a04cf902aa2ce81a6dff45d26e95",
+        "73f08c399db1cf0b5fede23af8bc00e08f202117f74a33b61dddd8abb9c5550f",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "522a6ed953dd5e063b51cc42c79476d7bd5fc75952194fb8279a799465391279",
+        "9f071c1076db852139aedf23ce497af848df627ba8ffe1d98c12b06f78917f28",
+        "64549388411b9e1c1a645ebc43bf2682db06be2680e2d0f30187d7860bbeb87e",
+        "2226e30b05cc2a488a2547bc253852349174aff24cd90d33921fecab69301293",
+        "f2beb78b4035910043d321e8027dc1153bd17bde68dfff01f1edaccb456f7dac",
+        "3ca28654b6685853a220f0bbfcb39850c2d019c485b1211e3c5e821c83c01723",
+        "1406dabca0523c5b47368db49155d8d69e4e9deeaa2a770de53bf2f0a17dcae6",
+        "13cf76f510f7b63e290ffb90513450762d0bc51e8b4a39a03e7bf146be45c4f5",
+        "76294a14f30070df0dcd115c52e23cb4a8cbed909c5cb716a8b7d4dae5b44ae9",
+        "f8e095ce55fdc6bdb0028e1bf607cbcd9a0c93effc6ac7bb2f60e98bc4ccdc36",
+        "811ed1be2310b0c0451d44fe48ee51a6a08fd25a58a6198a94bc733732c03888",
+        "b35b4c08628896fc64df48d6aae0b6a2308044aa5c85fc8cc31c238e3f6482e2",
+        "388e778bf7bab3f110ae4b1e3e2be31893fa1dc1c2304ff3c4a1e0a2757ff641",
+        "c3b19806258e120b81ad2e657e717aa7f5cc7bc7b0710ab5c7a5b8accd022069",
+        "f202d3665b07357fda3cc5ecf6d71395ed1f6e60f8a513e51fc3ffd4b9a54036"
+      ]
+    },
+    {
+      "id": "royal-island-v19-citadel",
+      "file": "royal-island-v19-citadel-balanced.glb",
+      "tier": "balanced",
+      "triangles": 19551,
+      "bytes": 678168,
+      "sha256": "e89acbdd1db465c8ab0afe16e4aff623485566325eb233d5f2d4161143cdd20c",
+      "bounds": {
+        "min": [
+          -8.710100173950195,
+          -5.5984978675842285,
+          -6.01347541809082
+        ],
+        "max": [
+          9.288086891174316,
+          8.952549934387207,
+          5.527200222015381
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -0.922036,
+          0.102,
+          5.0611
+        ],
+        "waterfall_end_left": [
+          -1.226729,
+          -6.22,
+          6.733572
+        ],
+        "sakura_root_0": [
+          -5.79,
+          -0.075,
+          -0.62
+        ],
+        "sakura_root_1": [
+          5.67,
+          1.03,
+          -2.19
+        ]
+      },
+      "materials": [
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001",
+        "V19 Masonry and gardens.001"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1238100,
+      "uncompressedSha256": "d8388975eb11c9cb4fdaf8536a81acffafdd7bf3c2913e4bbd72ffc04ed9c9da",
+      "decodedViewHashes": [
+        "b522e14cdeeaf4fba70cb5cfd1c991a716cd4b4ed92cd9ea2fb744ce47b67a62",
+        "e0ce4bfc3b150304ad824f0b2042e330ac5aa041ba33c931ca7827ce560936aa",
+        "d14fed5ef799c4a875e1c494272f159a4bdfcfb8bee7e83161b849cc8ba0b32f",
+        "b546fa194e90779da3ffd7b130419b70151479365dde53f27dc6812bad287abd",
+        "4397a1c629b04fe8e811f383a2d5492db57f7005512c6f09d7453d4970894b36",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "fc28a4f0732a6792ebbb914449e7e4d675c592cd9b98946406918231989cc690",
+        "0d50c8a237cee03a2ba19117fbef1b33db743a7bef680207db82ba3be06a3a00",
+        "560f38fe030c883d043b6dbef566b93e782c688fdf01740e1f2d0c0af2358a8b",
+        "343d266b9e75db9e6d4426b803a02867bc083e03469ae77dae1b8f5f00d2995b",
+        "81d8032ea7ede66578d75731a294920d0c0662ca4722a0e8e8ad7cadf8d5dcba",
+        "b3a9da67a06df32a18de810b85b27dafb60aa9de947782605903e56683f8ae98",
+        "c0cc1c7e148a15b53210abea895cd2785471bf6640d2ec93d7a750a4a6ae8316",
+        "02980b08c2ab0c1734ec774361ae08555573a8a83923b54e5ecb370b2cc8f8ae",
+        "b845243939c62c01e8a71241827b5654562f560e896820b8186aa3b01404babe",
+        "703902a483d2c485d438397eda25495f263eb6c89d02301b272b5ba6ea774d9a",
+        "a5a519f5ed800167566748315158dab474e4333f53965c5b09826919f1dfc528",
+        "30961cd062c081f75e447f5721ef01ea7d037f4ad44c83d72c7599175de68917",
+        "fa94131c207607069351d8d237985a29e906da669babfefdda9225ae02f168b8",
+        "b7cd33522927ce884cf68bc1a8855db67bed8a9fc45edc6066c65970e91bbad4",
+        "794bc582991064244c3ab00baa162910f37364eec92bad496c5a4be3a173e978"
+      ]
+    },
+    {
+      "id": "royal-island-v19-windmill",
+      "file": "royal-island-v19-windmill-balanced.glb",
+      "tier": "balanced",
+      "triangles": 20851,
+      "bytes": 816972,
+      "sha256": "4bbdb296bc6aaf40109be769c6198434779606743977c1cd32611623e28f8f61",
+      "bounds": {
+        "min": [
+          -8.469552993774414,
+          -6.71720552444458,
+          -4.475957870483398
+        ],
+        "max": [
+          9.148601531982422,
+          5.503200054168701,
+          5.437837600708008
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -2.986371,
+          0.102,
+          4.658092
+        ],
+        "waterfall_end_left": [
+          -3.903893,
+          -7.32,
+          6.089229
+        ],
+        "sakura_root_0": [
+          -6.49,
+          -0.075,
+          -0.48
+        ],
+        "sakura_root_1": [
+          3.9,
+          -0.075,
+          -2.83
+        ]
+      },
+      "materials": [
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001",
+        "V19 Masonry and gardens.001"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1510068,
+      "uncompressedSha256": "f1ff39fe0c4a0cc550d8cd4a146ef0972dd2781a7a9de2ac4561c05620811647",
+      "decodedViewHashes": [
+        "c7090881997cac4e0b2f400f38a81317125b0db3775e250429a9171de033cd88",
+        "6018d8ad3c7dc11ad055d6596f35c406b3fd162af9ec95e9695f67eb7d11a782",
+        "d558ce5159ef7b7a513a63c4ae52f17d4066424e1f06779046c722f6e938952e",
+        "d61ac49f28e5fd6ef5d2214f74084206e14e7c642d194a008c2b6958bce8ae7c",
+        "9db1fb2a0504976cdb2cbd017e21f22e8782f56c42e91ec786cdce8b8a95b292",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "63400a1e8aa92da4cec032ffa962e4f280d67de6c3a88143f295b0beb4535967",
+        "3ac2097c1cfa5023a5c7662807b5f0b7a2c4c3df3ee6167441cc81e819bc98b9",
+        "07c80065a2a197d744722fc5df10cca02c9bca774f07cf0a563ee9014285a570",
+        "a4caff3a4a02b451df4199a8860891c03c65a0c473bb985ba5486daf8042f9db",
+        "ec2340539c7d037a086d36ea998214b2f69de8e873bd060472bffe838a9e333f",
+        "a2817bfa16a65fade6fbbaf6fb270f1f5f4091788655631197121acf96757087",
+        "a0cad1a2d9ef14f486f4bfc2f27242c88dfe1200733f730b671a135894846747",
+        "44eee241ada9585cfadd8f735a65fa296f5c463d129015501d53d1a5e6d49e5f",
+        "5e3b69f2483fcead3236db5f63bc3dfab523bcd8d6010001ed32fcf62ac2506e",
+        "4c09ab3fe255dcef3f06b396f62339375cec977d1274b288c3f96fe498349402",
+        "d778901ee97c15c4452c94e03656534c842839f15165356b590fde17398acbe2",
+        "7f96818097fa818967927f09bdd01c06da1a1e11a1fabbbecea90f8fbefcdff4",
+        "df3fe164ea1eb59ee478cd6522b375795902f8f4d8d2f3c1944a913eb591fba0",
+        "cae4e4d2211b0b07dad58b79c2d18860ed8aeaeaa47fb997b6cf2d49a3cc6b2d",
+        "9f00279b6dfc97b13605c59952a7e43b639131169a9d9737f3e083f49c7e079b"
+      ]
+    },
+    {
+      "id": "royal-island-v19-hamlet",
+      "file": "royal-island-v19-hamlet-balanced.glb",
+      "tier": "balanced",
+      "triangles": 16795,
+      "bytes": 691272,
+      "sha256": "352d3f5531a1ae0a9cc8a15219d17f3344104355b633ceb0d4f80b62d81794f3",
+      "bounds": {
+        "min": [
+          -7.379847049713135,
+          -6.109120845794678,
+          -4.756986618041992
+        ],
+        "max": [
+          7.63618803024292,
+          2.8318185806274414,
+          4.454904556274414
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          0.203575,
+          0.102,
+          3.765853
+        ],
+        "waterfall_end_left": [
+          0.29534,
+          -6.72,
+          5.463375
+        ],
+        "sakura_root_0": [
+          -5.13,
+          -0.075,
+          0.36
+        ],
+        "sakura_root_1": [
+          2.63,
+          -0.075,
+          -2.51
+        ]
+      },
+      "materials": [
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001",
+        "V19 Masonry and gardens.001"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1262204,
+      "uncompressedSha256": "58a9abf9b431cb35364f3762170e1738fdcc75f88e94f93e5d7a3fe38cef1e53",
+      "decodedViewHashes": [
+        "a4e3a26a1a3be54713690143f3649350cd883111413dad3bec9256b89b36a0ec",
+        "bfd74007881b7d0f307505be0d7fab5f72fb32ba26272549d74af50f1a266c16",
+        "6f17b82e1866308592e20a062559f7b750bfdac08ef2933f011736fae717b9f6",
+        "d5b1d8b89fac420eebf7ee430fd30170d3f46f134ade3197e491c9e7b379dbd2",
+        "962567887fd74db421fccd6ca976362058dec9a41ac059634e3351b7e7492c1b",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "c93b7ca66b089642436c7528478b82fe6ac1d86a51fb1117073c3c9022436de2",
+        "ebd632e62512310312168591d933b19ca883f5c1b75fcab448a01b98f6ef42aa",
+        "1fc8a69b0544c11f623927fc8018f9f5260d16e5a9eae91418e42c18684e3f00",
+        "cff0295e4a825786302fe23a14e4fbebee742ffed9c9b17f36b645307eb89653",
+        "b041c09064f85f55de62725b3eb15456296404614d72a5257fb7eb4d66dede25",
+        "93cae3bdde08349831ce077d21b67487afa171b40adf42d8fe078c315b7b6e39",
+        "caab9f7022b1053891dc6c5f107a8d59ebb4ed1259e039dea8e378c7a5a1a30c",
+        "b1abdf6f05ce2e07f17e65cb2232b632aa04a25962227f39b443a9bc202200a5",
+        "52712131a216cb51919e9efa7f8661b396f718eddde61c066ee1ce6b2ab0554e",
+        "9f172bf65c859cb3f62af9e1672ac473a3d57f9408dff34e0488c14298abce60",
+        "b012d357ae10e9b10dd64f1d8ff689b6f11a79192d9e40253da6d3363315542a",
+        "91efd0fbe48e4ecf227af3cde3fc778c26f26bb3fb4f30b0dd19351d76afab4b",
+        "fd25177139569091853298abfc2f4ccf5dc780d35e1268eec65e5a5a3db6221d",
+        "a895bdb50ef26f16155279503b8d8720b0f5f1babd3c1a77a6520cc1ea8eb172",
+        "71f55d68b218140b732af9559afcfa978823275b6a5526c3ac9186067d015bb6"
+      ]
+    },
+    {
+      "id": "royal-island-v19-sakura",
+      "file": "royal-island-v19-sakura-balanced.glb",
+      "tier": "balanced",
+      "triangles": 21125,
+      "bytes": 734964,
+      "sha256": "9ac505097e38752be138820e2f06df2d82f5ee71ef8f1d31ed8618b6b354dfd8",
+      "bounds": {
+        "min": [
+          -8.038119316101074,
+          -6.167107582092285,
+          -5.831091403961182
+        ],
+        "max": [
+          6.915407657623291,
+          4.559999942779541,
+          5.736037731170654
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -1.951318,
+          0.102,
+          4.625674
+        ],
+        "waterfall_end_left": [
+          -2.612069,
+          -6.77,
+          6.19201
+        ],
+        "sakura_root_0": [
+          -3.84,
+          -0.075,
+          -1.63
+        ],
+        "sakura_root_1": [
+          3.8,
+          -0.075,
+          -2.03
+        ],
+        "sakura_root_2": [
+          3.94,
+          -0.075,
+          2.93
+        ]
+      },
+      "materials": [
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001",
+        "V19 Masonry and gardens.001"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1327864,
+      "uncompressedSha256": "485d854fe01bd8f942ea524eeea6ed5547a74110d66130e0d5ae62f49bf027d4",
+      "decodedViewHashes": [
+        "80687e373c755a303dbcfaef8a65bc67c589f2b52be0dadfd6550d66e85b514b",
+        "ba401ff96396e493b95c0da07227fbb734f2f83900b3957b146ae83e3fd2a747",
+        "41dc43da140f83c55ed802f3771549be140ed32a9e8594cf590cc81705758b1b",
+        "4b8274ec03752e25bbc4a8fd6a8f1317614f513a21a0576270a7f1e0cde122ee",
+        "82f60488b922c8866f0cfe46e21059ff924be1a96fca40d32644b86d66e48c31",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "d2d2960585c823201f2a0584cf152fbf0a4a4a0a98afa10d62366988d3d95b00",
+        "ab75214153e20b3af3e001085d539efe8558eef7b9d3bbc6827794eaadb2d4b7",
+        "67d8e80a8a19b9e660de439f6e419d5a17a81c14fe7e71255da86e69a20117cd",
+        "5163d096f63f0afd830676161377c76c2baa4ab1b8c7aa9a06d54b4798855f03",
+        "678beda1041df1bd4110ffc0b61cfefe78bfdf8d176645e3a1644cbbae82398f",
+        "fab8f844b3a4df583feb4b938569956f089076a91e50b1e7e82f11997d6a3fe8",
+        "9f134b4ba79a6c2088ed0e58a54a3ec31d46a081304fb31a5b02d97a9ca2f7cc",
+        "154a60cbd9979bcd066392c93a46e5b56d880e5d8a801487267095f5b1b9a774",
+        "3c885187e16b66928a05d1a277b5ed30646a197a6f2d00d3e85457bfc84a2cd7",
+        "11314b830838d09f59e3a96a3ed01fd9f3b3364b48cdfc04b83d7f7f34a16528",
+        "c96a3ad99f4c16703a5fc7a468012a2f56ae4ecdb29b0a5170bb71952fbc7c8b",
+        "a0218e32dc550a8fdc3c8f1a9d19c74019b67a6dda7c74fbcd187fe28298901c",
+        "543d7ff75dea51a8a6e401d15602608165a72363c5badd7bdd2ac24c5902ad51",
+        "e30dbc447e85397bba885a6fa851d6e4ad805c09c6c4425c755d5763dd68925d",
+        "a3af2631f4692a18d2d410220ec77c832cbd7013b7a1aebef4c655d1c9234d5e"
+      ]
+    },
+    {
+      "id": "royal-island-v19-aqueduct",
+      "file": "royal-island-v19-aqueduct-balanced.glb",
+      "tier": "balanced",
+      "triangles": 17765,
+      "bytes": 655664,
+      "sha256": "679fa6f23bd58a3491851a9b153adafd060e687188abf27f4b6cf0a2d3612724",
+      "bounds": {
+        "min": [
+          -7.002322196960449,
+          -6.198304653167725,
+          -5.3521952629089355
+        ],
+        "max": [
+          6.806021690368652,
+          5.29124641418457,
+          5.058431148529053
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -1.605523,
+          0.102,
+          4.676477
+        ],
+        "waterfall_end_left": [
+          -2.157538,
+          -6.82,
+          6.284358
+        ],
+        "waterfall_origin_right": [
+          0,
+          3.62,
+          -0.66
+        ],
+        "waterfall_end_right": [
+          0,
+          0.11,
+          1.02
+        ],
+        "sakura_root_0": [
+          -4.55,
+          -0.075,
+          -2.7
+        ],
+        "sakura_root_1": [
+          3.53,
+          -0.075,
+          -2.9
+        ]
+      },
+      "materials": [
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001",
+        "V19 Masonry and gardens.001"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1170656,
+      "uncompressedSha256": "562d701afd7deaa269b164af224f414bdd66d53ba58ab333fa0d12ab77a43b4e",
+      "decodedViewHashes": [
+        "35a0d83255b2846d9d3d2af0e01bbeee9d627c4c05dad9d13fcfc2cfee132296",
+        "dd9993e6e60e93c81632e0f436fd3edaca65fc325fab29ae092fe886ca61bbec",
+        "a4e67d1a4d4eee73b3301f4c93abe55e9eeee3f75630e60a8383d6c4dfb54213",
+        "8edae6d7b461f1757472c801fd28cd8b86de49a5d9adad303829fe3a05f57728",
+        "c54b4e756587f6642e79fe2a0e97be70d591f90ba2639c89d3c77401a7e94003",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "81ece5f4037a5b80a5fdc3f576aee81796669c3ba4d373073dd400e0df361cb3",
+        "2895c321ee4ed176b2ff4ad3f65d34137036d738e0572aa4031a3e85082ec0c2",
+        "3029cc25d8655535c2a9c40cc49297775eceee92b3cfb444fe480d457e6b5e5f",
+        "8964df7dba0ffa5955816918aea4899a8a3eddaf4edadc9a60d647366f56f1dc",
+        "dee2799b36dc126ae241bbb20d9d41f260c9761b384423d43b68ed53251a347e",
+        "cee5faa46a5e677ed2fefc8817ebf47e8897772382255e39ca6a8b9d52e620cc",
+        "a5ac6c6941dd7f623501b7c61f50fce5c99e05705bd81f277fbaa51c7217c5b7",
+        "fe14d8ac7c4d7a67fd628e515103f1e95d7732722562347df308246290225b96",
+        "710c2e4cb11f712675eae813e9cc58ea51b8128a1506029c2de24bd8da6f1737",
+        "7df253734aec1177722db756005b6048d896d855ec2dd23dd116e5c18133711f",
+        "e1de6b0e9a6e864168006c4778bd8ae1e5f3936fd81b2c522f45b35da9341952",
+        "f730a5713b1ab790a81b7683f73a17234b61137dc1a1ac232478a36b595a9aa7",
+        "65d2835089ae6db93248bd3a88e2d5563149d0b4096189f06910d6af2493c5c8",
+        "57d773026e0220fd7348ad05187b0ebc61bc8b233c54c4eb12cf9b92765465ec",
+        "3d653628a791a32483eb07188724998ecc9b10e874eefc2624326dd5e747b968"
+      ]
+    },
+    {
+      "id": "royal-island-v19-harbor",
+      "file": "royal-island-v19-harbor-balanced.glb",
+      "tier": "balanced",
+      "triangles": 19271,
+      "bytes": 688332,
+      "sha256": "eca059e063066a7dd3da2de3d6499b9626e4f5d3debd32fb3ef79cfa21501fbe",
+      "bounds": {
+        "min": [
+          -7.485502243041992,
+          -6.335300445556641,
+          -6.252604007720947
+        ],
+        "max": [
+          7.789061546325684,
+          5.575000286102295,
+          5.867071628570557
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          2.834848,
+          0.102,
+          4.706864
+        ],
+        "waterfall_end_left": [
+          3.711931,
+          -6.95,
+          6.163135
+        ],
+        "sakura_root_0": [
+          4.49,
+          0.49,
+          -2.39
+        ],
+        "sakura_root_1": [
+          -3.1,
+          -0.075,
+          2.95
+        ]
+      },
+      "materials": [
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001",
+        "V19 Masonry and gardens.001"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1250568,
+      "uncompressedSha256": "aae2ee677d02939a4497f32572459602a1d368b328e47398ea4a6aff1ed56049",
+      "decodedViewHashes": [
+        "550e7439a281bb74cc7f30deeca7ff0e4c09aed9f79faa8e986df39ea0ef502f",
+        "4a38bde4a07f1752109987a3c574dcd54f532024ac0cef9b353b314b18215dae",
+        "e9ee15e076c5aaa73e339e5bed4b6a6686b7f99e12a475c0501b283140806197",
+        "18973f0bfddf7c6a88399028b47132dfbc2ebd016bb7832d790fdb8a07ad346a",
+        "0b10ce27e3c1f870e9abd36bd37b3eeae77704aad74d45ef3f3460352f7e5787",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "04576a823ed66055af5550c1dc8ed67dcfd44f4a565f18515023a9e3e4baf356",
+        "13a56e36a3c7d42e822da5334cd056779f3169ec11c3605ea913fec30c91023e",
+        "85df9ef5bd997c5db4a89c2afa0d20c60231749e3ce54eb0c8a435cb8b99ce95",
+        "f04328abccf25c2feca99a5c9ce3cdb2a4b783d11967388f3bdfd8526f171c7d",
+        "d054e224237da6cca983b5bc20fe1857db58782c7fe9d35be184e275838ba7e1",
+        "6667a2ae9002661a4331d65fe8cc37e8dad9478a78c28379b7085125ea06ff7b",
+        "6be5441735b3539b021986da223b3d795e15ef21a5f18d7f9d11a05b1919e424",
+        "14aff80e5ef4c95684b94298f953d845caf31108a927d45d3241879298cf0760",
+        "311bf410a97f9e8f720d1df8f6675574108342556730bc1d9d53f08298ced01a",
+        "5ea29957b9ce6d35cfcfc430d68183a8ac22849e3117f441c459917afb77efb3",
+        "d34aea628d61098083bb0ae551ea917b32da88644fdf6313b8a1535b4e9200f4",
+        "341fc94bcde33582ed6ada5102674c82919437c95c1512abaa8f8fbae393339a",
+        "ea9d10838b06a82ee5be776b038246bedb06069984f77589183593a0814fbc9f",
+        "77e0ce7c06d7c022166c73da24ec2aebc4a608e373ceead258b5a6ff2a55f881",
+        "5ccbdada82e402397c9abe5de86cb9000072983834e86ff3b191a8bed9ce0d46"
+      ]
+    },
+    {
+      "id": "royal-island-v19-observatory",
+      "file": "royal-island-v19-observatory-balanced.glb",
+      "tier": "balanced",
+      "triangles": 18785,
+      "bytes": 644084,
+      "sha256": "505d605e8a4021d053d6be1fbed6b83f87798ae6c4da1e95af9cbd1a02daa6d0",
+      "bounds": {
+        "min": [
+          -5.978971481323242,
+          -5.98929500579834,
+          -4.877338409423828
+        ],
+        "max": [
+          6.5600690841674805,
+          6.330047607421875,
+          5.568266868591309
+        ]
+      },
+      "anchors": {
+        "sakura_root_0": [
+          -4.62,
+          -0.075,
+          -1.85
+        ],
+        "sakura_root_1": [
+          4.9,
+          -0.075,
+          -0.64
+        ]
+      },
+      "materials": [
+        "V19 Gilded details.001",
+        "V19 Glazed tile and water.001",
+        "V19 Lantern glass.001",
+        "V19 Masonry and gardens.001"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 1163460,
+      "uncompressedSha256": "5315234a0d608272ac96b9c548351edd7c3a4bf209e2318781dfb15391acff84",
+      "decodedViewHashes": [
+        "ffdd918498b6aed85b65a34c9123ac5e0d63ca10e382432ec8017124140c22d6",
+        "b30b19cbbdc251232307897ab639978cd3f0666feca110e706aba6c37c81f7c8",
+        "6ce877e667ba2ce6c423567d3b4472da0001962a46983ac6679622783d7d63e4",
+        "ef6ea0375e636ba89fdd44ec5ffa3209900954c2533433d937b9a933c41893ed",
+        "bf487dcf1c6db0df31141afb95c1ed10648fe88b8836a9615d81d76354880b66",
+        "d1d5fd3dabae64b511786faa010539340ebc2f167bc8a78f95cc8a41e050026c",
+        "81e0af70fb9c7b17b19862a8695694703d07f36b200e05bba83a61ff9df418c8",
+        "a1d9d5b34340914b5a92b4687ad3aac89ebb0cb70809340aa34ac48406812d00",
+        "e4b5b2d011a63f960988f17c964b99e1dbc2323b30d431c3c25f903e77e91016",
+        "f751f650a4c160a1c76129939cd8ec60bf81d7241f5cc584cf22d817a3d9abb6",
+        "c0fbeefdd552b31628a90e0b686ebf9ccd066b155e9050b593f97e2b02d91c1f",
+        "b26cfbd7f4a74e9723c9a7545bb2ca6b1dba1f88d31a72b23c6a02a29f6244de",
+        "d528df051359d3f20f15c5df0c12ef9a7395ef694555691ec3cf594b62b7241e",
+        "db71793bc005d60f0cd22525229182e8f9f1c8b8587b666a58d49c0438d25349",
+        "d099682d392bbbc316c88ffe288b071243ef7d96a775145717357a6bf50677cd",
+        "cfa256a0957fe5dd145b7d3d3bf7f850951ca7bab591131bf6fde9bf4c59c260",
+        "59c345082d0476c345aaeb5ed78becfb06680c6ff7ea99399b1c2045811b0549",
+        "e8ac2a06425a10ea97a1a28fa1cb495b038475e5896b6a67a808286aee465116",
+        "86bee92f950a973f3b9e269dab5db1adae3637aef8b888a2ddebffd197f978a2",
+        "49875b0f16eda073f2ad2060a61128c41a4349c4f5619fede35ddbacfc2cb370",
+        "23cdaa67add45f280c61f7a8d764f1a20a646bbb437fb51bcb77b7b3bb74aa8d"
+      ]
+    },
+    {
+      "id": "royal-island-v19-westgate",
+      "file": "royal-island-v19-westgate-low.glb",
+      "tier": "low",
+      "triangles": 14367,
+      "bytes": 480980,
+      "sha256": "c6e49a88d183deead275a30acf6e57a8e644333719f4be9f3d9254720be2a229",
+      "bounds": {
+        "min": [
+          -9.190109252929688,
+          -6.629323959350586,
+          -5.386947154998779
+        ],
+        "max": [
+          10.092305183410645,
+          8.354229927062988,
+          6.465431213378906
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -1.537368,
+          0.102,
+          6.14765
+        ],
+        "waterfall_end_left": [
+          -1.949793,
+          -7.27,
+          7.796864
+        ],
+        "sakura_root_0": [
+          -6.86,
+          -0.075,
+          -0.76
+        ],
+        "sakura_root_1": [
+          6.05,
+          -0.075,
+          -1.44
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 914316,
+      "uncompressedSha256": "70527799c347f23b997f04921715703b2128631ef116ef5ad6c472b1656552df",
+      "decodedViewHashes": [
+        "095d516028e4cba97b7e1fae16791f00107bbf79c1f71e1da46474fdd2e69a26",
+        "a71c9cc101809159f30a1859d9c7f66d1bcd44bd0f5c3bb932bc503b9afd82c6",
+        "8a990bd33af9f7efa84422a93e0850d7da675c1e21e8325cac2b44598ca12649",
+        "90c4a1540fd52251e09f56d7a8c23401834cdc01e8e468aa3801fbaac3255f0b",
+        "a1ab25bb8ce49cdb13b90104db2228af57bc0f240db000a1a6cb65a9ea4319d0",
+        "8605f5138c1e3471fa21fab594575e913a6808cabbfb4057b5181649df347690",
+        "0c5232be96b1981f8f2f71c865ae62ccab9466a366b45f21a28d479349b12196",
+        "069f808385ce03c060cd2e74972ccf24f51c42b21e9d0d0d5df6f8c8547ddc93",
+        "6385854cb39775fd64b7f21d633c71f1f91067fcff55c6014ffebdb13c37b41b",
+        "b9e21e617860292b54c9e3a1339d64c24d220058c63cbe86d9690dc1dbaeb57f",
+        "94486b42530c8d9e756cb5aac4640ecd43532db14e173721b455aa6b86b4949e",
+        "671c808bc8b426c74131bf2c3cb18a8fd64acb9310fa4ec1b3a9af74079450a0",
+        "84caf2ffbb1670b376b4d0b4e46ad2e46f5e2aa7d44a1a65b7fdeeb2db5955ca",
+        "4c2c3f69b7b0d650330981bf8a2525b294d94b2ff562521230424ea051f17491",
+        "e9ea1e47f69697424d5b9b54baf14f0c0a08781273b923637792fa39d0e54052",
+        "89a7926e912b247f854db07ce4b472316e76eb19acc055c0048713d60fc0eb42",
+        "a7a98507d16b2bcad159dffbaaa3e661f37325b9943ccf3cd3da2206f75beb7f",
+        "3beae9b07d69814c4c5c2e519cdabae39fd78186e3169880f780a6f3756f06a7",
+        "88a8baed4c0c29a4faa3c07ea15ddb00a7087e58335909ded3b49b1e485082dc",
+        "cfb848ff54e07315306896e91990cf2b39873f74d668ac4fc6a3288c8149a938",
+        "769dbc8188a123bb4b036fdcb9987b6f89c0462c0629b7466acbea469291bdbd"
+      ]
+    },
+    {
+      "id": "royal-island-v19-eastcourt",
+      "file": "royal-island-v19-eastcourt-low.glb",
+      "tier": "low",
+      "triangles": 12599,
+      "bytes": 432448,
+      "sha256": "19f9753e254d76abb0e7b15424be101315e7d204478838745846eb115727caff",
+      "bounds": {
+        "min": [
+          -7.869801998138428,
+          -7.19382381439209,
+          -7.004812240600586
+        ],
+        "max": [
+          9.403904914855957,
+          9.385069847106934,
+          7.203573226928711
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_right": [
+          1.442593,
+          0.102,
+          6.463927
+        ],
+        "waterfall_end_right": [
+          1.812883,
+          -7.82,
+          8.123109
+        ],
+        "sakura_root_0": [
+          -6.06,
+          -0.075,
+          -1.06
+        ],
+        "sakura_root_1": [
+          5.02,
+          -0.075,
+          2.93
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 817072,
+      "uncompressedSha256": "f8047aba4dbff747c5546a04746c3f3eb3c41b8a9a87d605644bc1e7707d2c15",
+      "decodedViewHashes": [
+        "cee82ca3b5f6700214f19212eb0ca067863232aecb0e0e8f2aa030ea22ba9825",
+        "0cee144026a0958e97edcbbce4ca3eafc2c748ab40cfa0228ee9d88b2ec2223c",
+        "a72c4201f5e279956486f56eb7b5d870a8f11be2b7071d3eed171d63c14598f6",
+        "4f0c40365f82dc97dd1922ce045d04c3adb1d6d47a7e40b4aa6be1db649de32e",
+        "0d727a95140d099f6cd4c26a1b9ac2e3d962cd8f0d5ff198051378491a063f7c",
+        "8605f5138c1e3471fa21fab594575e913a6808cabbfb4057b5181649df347690",
+        "5f8240a616fcd0636f8eb701775cf3eef515171bb0f72c431bfe362398833dc5",
+        "2defb7149accde20659fbb8d1ff52e4e9628411a03071892f92aa11985a9fc0f",
+        "473b4a0867e9c42244b086e73c7af787c4e35c97039c2c89f48ff72fc7593efe",
+        "9aef3633cc353991568e01b3a84dea4e1e4c4420db3102248073605b4f9dac6d",
+        "5679304c44fb3685028fcb31c73df72eac63e3d9bf0a202d62a37136e3080c7b",
+        "bda006e6b143495a485620fd801b9cef760570c8502f3e7afa5e6fcd505be938",
+        "e495b10454f9c19fdaeebc31a74146aab4eecb6333fd2211ae29870122f4987d",
+        "67718d222aaa27c7bbdbe790e02bb5bc5fb40992f2cc1a85696d6b235bfe0498",
+        "9b1a86b90d36a5e5cad8137f1ac06fe3ff106d51d76621554080c64b07c90ef5",
+        "16e6eb2afb7cce687ba8953cbd50dde8d7c465871397110a5fdc1be20f9dea9a",
+        "eea47dc5500cd886f15359add1afee8cb35bd6058c965ce1bff0c9227f355221",
+        "43d3c14e7cf5d90f1cf5f31ce94c28816870d74eae505d5e8b9b254c86fce6d5",
+        "a42b21838a269e4b5d809ae4415c5d3de6a27570c167cb5f3d9989cd1884d575",
+        "a8d96d5b7b6a55bc5aca89d899b42c09ad9aa184192c964afcfd1261a33f999d",
+        "e009b93f888b3a07092882e391b0b964939c245ba8586ba5c24f905ef341f536"
+      ]
+    },
+    {
+      "id": "royal-island-v19-citadel",
+      "file": "royal-island-v19-citadel-low.glb",
+      "tier": "low",
+      "triangles": 12093,
+      "bytes": 412216,
+      "sha256": "04b824e72666ac1fefe50d95b7a4962ea9f5ada4bd13d023b3b1d4a568856669",
+      "bounds": {
+        "min": [
+          -8.25364875793457,
+          -5.636726379394531,
+          -6.148117542266846
+        ],
+        "max": [
+          9.116239547729492,
+          8.952549934387207,
+          5.516657829284668
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -0.922036,
+          0.102,
+          5.0611
+        ],
+        "waterfall_end_left": [
+          -1.226729,
+          -6.22,
+          6.733572
+        ],
+        "sakura_root_0": [
+          -5.79,
+          -0.075,
+          -0.62
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 773588,
+      "uncompressedSha256": "413f2abb3add2b55ef00183ad108428e592d4459afb1cf786dbaa74864a1ce3a",
+      "decodedViewHashes": [
+        "5d297260262a317cf83eada47eece2f9027092caba8eb76f417114c7d2db3091",
+        "80df736004888fc58e7c485b9a1e2fa61dd8dd63fb1e581790efdcc1cc4ba2c6",
+        "73cd2b8bb986fffcbd419b809f3b69fdc96273310a31b9c8eb7469a86edc643e",
+        "17e2036532af548886d83b1838d8d70d2317c54715316222cfaa50cf29ecdc79",
+        "606f86c731dee57e12058fc75e9f8567225f022b01c018743bc9bdccb0f43de0",
+        "8605f5138c1e3471fa21fab594575e913a6808cabbfb4057b5181649df347690",
+        "a46553ea43c876ec910ae760374370827d697f273c2ff046c11afc9a6f931bf3",
+        "b8dc69b444e1bbf0fa8c459f6765ac62fd5305dda4daf027c6e9f03659b2bd8c",
+        "06cc4fe320e4a83781316e59694a43eea0f3e4ba435bab8c0e0fa229e00def21",
+        "a820d1d5e7c34f49087f0e7f839b2f530f4c3e13f1d41b505312673328391cba",
+        "dfad5c477c7a25ab3918f26ae1c500eb84989b45fe2dd342780f72ef8ed11cbd",
+        "a7ce193df31e85ffd22ecac6bc7e1c5c8d5c377dc4cf90349a3f87a00e32051e",
+        "a967abdb3b5d66269c94462b070da851750fce03804838dbb9fcb76c561cb6f9",
+        "41fd892db09ec72814e48572678870b44f5faefc50d0aa407ec350368060bc97",
+        "5ec92fb0223ce1b50f02598919ca9e3d4b5c87f209da343e6bed459cd6fdb175",
+        "d10cbcef268fc1cbf81cdcfcdcdffe107ef3360e544f1b130b100b3e5f572c97",
+        "a25eead588e14ff07e3742018ac057408e39f36d6626ea9f587438f0cef4d3a6",
+        "ce7947fa36844fb834d9d7d64cf628873d684e830379cc55bbf16de636bda40d",
+        "be84b0a98788069fc84943bead756f7f3fcce978ad76a3906368386ee2c8491d",
+        "c6eb4d8b178a7e6cf087b39014541d05c6aa45112d83410f5d0f428eddf70f87",
+        "c81474e062add3151256f93b791649c75b15c2a050ef2e9459ba50ff522441a4"
+      ]
+    },
+    {
+      "id": "royal-island-v19-windmill",
+      "file": "royal-island-v19-windmill-low.glb",
+      "tier": "low",
+      "triangles": 12081,
+      "bytes": 444696,
+      "sha256": "610054317ae1b2c4b4501a25bcf1301ad5952bffc9fe89decda2f4dae5d250da",
+      "bounds": {
+        "min": [
+          -8.486980438232422,
+          -6.727628707885742,
+          -4.394954681396484
+        ],
+        "max": [
+          9.085718154907227,
+          5.503200054168701,
+          5.216809272766113
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -2.986371,
+          0.102,
+          4.658092
+        ],
+        "waterfall_end_left": [
+          -3.903893,
+          -7.32,
+          6.089229
+        ],
+        "sakura_root_0": [
+          -6.49,
+          -0.075,
+          -0.48
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 833160,
+      "uncompressedSha256": "38f826753e1ccf9feb4ed3fdeb14297f19842b240f74a303b28a6909f06966f1",
+      "decodedViewHashes": [
+        "8ab7f7625c3e83e821dded6836e0163ee9320de5e49101f46763e4cd863354b9",
+        "72b95bfdb975fbaa51808bfdab941b214498c4bb39ee5ff926acd9c302b75344",
+        "9ed079ba1485c04db2b5e8fd3575ad73ef349b0bfa0e89cba8b5ef404f75ab5c",
+        "28283d75917c651e84b5582d7245a88fd6e4e19e60cbccd580740c4c30366cbc",
+        "e2d859ce9979235f6c940c92bfda37f49244de0942f80e4dc83572e998ce8910",
+        "8605f5138c1e3471fa21fab594575e913a6808cabbfb4057b5181649df347690",
+        "c4875e59c63d21c0e838c5ebfdd07a9ca1b86c68a62410a5be787518198e412b",
+        "829b04f68f67801938b40fab2a5320b72f5ac3848ecd916d9904d21feb6c1f91",
+        "2a9c9f0eb9d03344496c975f526113a1cefacc195e2dd97bdb6933ebceea2981",
+        "fe14b921c5adf55e1ed896f9f6eabd34e0156fa4b37fb4f36e85b3f3a48b1a63",
+        "157bf9d02de76060613a77560bdc89f862ae169dce08fa475a2333f5e7074c34",
+        "2db9ca1620520773a0696d4fff94a1ac3ea4f72d80a0337a656fa2b97f847b26",
+        "507f8730754b36c33b0aadce72910780306d1a2161a2fd22cdbaa14045ceb31f",
+        "e4f3c974a1c53fce4ce8feb9fa12a99c5a50c7468b0b26e23e204107f8171631",
+        "e1e5f337458ef982c1bc46236404887123bec53e5b341b533a9a6651e4a08fcf",
+        "5d5ede08a51d4cc5e9400096210fd3fa5cdfd4fc553e20947765079c8e2e2504",
+        "d8778203d9dcacf5a699e4cc7ca8f2f425bc1ba52876a205997eee068e0be866",
+        "f4ae518643db253af35cda24692631d70f0e97efdd0b5915190dcedf3f04bba7",
+        "219dda746e2551769979e4920ea26e5aa882012e3fbda77096b113253008717b",
+        "28769a5b99c3c671a47c6deff30b03f5b3698b1e120c5445c0b76995cb59f07c",
+        "473ee62c2e06ea4623fc538cee37c991dc59ccb1e63fd917b97ad406ebecf0f2"
+      ]
+    },
+    {
+      "id": "royal-island-v19-hamlet",
+      "file": "royal-island-v19-hamlet-low.glb",
+      "tier": "low",
+      "triangles": 9955,
+      "bytes": 375440,
+      "sha256": "a32460b4188529d247ebe02d998b2c5f5684dfc0e26b4f57be5122117ffb4cf4",
+      "bounds": {
+        "min": [
+          -7.3325419425964355,
+          -6.1278605461120605,
+          -5.011953353881836
+        ],
+        "max": [
+          7.768662929534912,
+          2.8318185806274414,
+          4.21419620513916
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          0.203575,
+          0.102,
+          3.765853
+        ],
+        "waterfall_end_left": [
+          0.29534,
+          -6.72,
+          5.463375
+        ],
+        "sakura_root_0": [
+          -5.13,
+          -0.075,
+          0.36
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 697880,
+      "uncompressedSha256": "51cb8b9b78d9ab13ee61ff9f3aeb5fb8b964a701993ceb22aebe03f3ad2df601",
+      "decodedViewHashes": [
+        "0a69c215775c279f40c15ca56d2b8d503e0095a730d5e172c7fd90108e3a232c",
+        "b9f4b5979eaa40ec94c2fcebe4ce9b0cdf01c38cc981544c786a84c44a75be62",
+        "60781f0ffa2fd8ca75a3cd7c9cf34bcaf45aceac4ae3d98f11b4aebd5562b684",
+        "857ef321c046e88ca0ac1f98199070e75f181e3bb5a746d797c356a32ebe679b",
+        "2a8d157137004ac8a76b72267459c119364919b3291cb65c16fc5e3af801081b",
+        "8605f5138c1e3471fa21fab594575e913a6808cabbfb4057b5181649df347690",
+        "9537765fa970f729c82b0ebfe01a249e632eb347fd9fd6e840361e941fbe12e8",
+        "8c1cb987d34446b20f9922553cdfd3f349dfcf921707396a11461315dcc7d714",
+        "d9be8c36b50263589c0d80fc4478f0c4f6abbfef322891f72274e586e0995571",
+        "1880093d0aac730e4eea8c26fcc3c26d57323f36437b0986b8f8741dee8c0672",
+        "f32246fd2c46315e0a4cbb9446070d10eb20912cd692793d195eb96c0a5fc64c",
+        "3245e8b958833a323ee95124a44c9802e659c4e799c36284125432b58baa7d02",
+        "0ef1ca6a0e1da864826d73fe9971889c28acd09bcfe7f59988b3103a4c9d4db3",
+        "dbc9d5f22ce385f44bd94bf7bce1d2f89d4040e2f804d70db983fdd0cb27bd56",
+        "511387b04cc95030bf9e86539bfc5187acc940fe8f8dfbc5e51eb859916cea64",
+        "23f810a79c269be2acd4cab037846a595508eb31e80229b31a15962c884cb66f",
+        "c8dec8203285903c1531e32fe8d73b8c8981cfff5ebdc7e7078a0ea0c7fd7a17",
+        "cd5b13293fa167aed9f22d12cadff6e4ae2dd98b552e9e4b779bbef0a89b4e42",
+        "f0e32b4dc34978145770705e561b1bfa41aebb63a16f7c0573b9360f6eca3829",
+        "5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2",
+        "9a4801a75fce12c253a032ea47262b422a81a4d9ca6a842ee4d52f88da4a2267"
+      ]
+    },
+    {
+      "id": "royal-island-v19-sakura",
+      "file": "royal-island-v19-sakura-low.glb",
+      "tier": "low",
+      "triangles": 13543,
+      "bytes": 455312,
+      "sha256": "9a923f42963904508024cf7e241026fd59a3534d143bcd87a44118300e849976",
+      "bounds": {
+        "min": [
+          -7.64513635635376,
+          -6.168015480041504,
+          -5.605980396270752
+        ],
+        "max": [
+          6.564439296722412,
+          4.559999942779541,
+          5.492635726928711
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -1.951318,
+          0.102,
+          4.625674
+        ],
+        "waterfall_end_left": [
+          -2.612069,
+          -6.77,
+          6.19201
+        ],
+        "sakura_root_0": [
+          -3.84,
+          -0.075,
+          -1.63
+        ],
+        "sakura_root_1": [
+          3.8,
+          -0.075,
+          -2.03
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 839888,
+      "uncompressedSha256": "dea797f338ca306cabdc89a21117c27e07e907b4335e3d7d4f3e44296b56e977",
+      "decodedViewHashes": [
+        "8572ce5df03e8e8e11994a23adf0131309d71e983578fb7cd16446d02a2ff415",
+        "d2b26f52d521ed11e0f14538c143be6a59ddc2800c38ed3d1677e233adc4568f",
+        "7734e2f7c7bb8a7e7042d6ef407cb03f3841fa7fa013ecd22c6b22902b9c1f90",
+        "b6dfcbd6e098efa4e09e2919e559b199c32730a98f2100426e726219e115e41f",
+        "9352575964dbba0bec7dee16d7c2dbb61a74ab6c90de20c593e636610372c50e",
+        "8605f5138c1e3471fa21fab594575e913a6808cabbfb4057b5181649df347690",
+        "e35b5ed3604b91fda0f6fc8ba6e2a3812ef70c67e07384312ecbdb455de364ed",
+        "c38e179b4458fb13eee9ba1bc6dacf02c7674120a4a7392f39f2b922cc282ebb",
+        "d92779ee4c2cd3e1f255d6700673ed86f4d6479441783f3fd907b8f7111d4c79",
+        "f7932a6b424e6d59d2e15ea6460a950e4cb8e11c2bb9420a5fa683da0e21126e",
+        "73aaabfe9f643132a9adf06ff67bbb1ec06359739a2d456850c1bc2342818ccf",
+        "c2e3904484cdb6d2a7d46a81497bde8933672e799dcd94ad4e190affe999e7db",
+        "e17511fa19398209fa398eb814db0464f69663522f35ff622ef5bf096d732309",
+        "d15491589b7c10864e53cf505ef3a5c7534916682878bb1e498505ef97e0712d",
+        "f251cfaec602d387f35becc7d2d4d32c3d42f3d589c3d5017634ab0443658f8d",
+        "1ba2a2c8d919a67cee23e36520d411f55bf6559af5112dfc2b191af87cba3624",
+        "c96a3ad99f4c16703a5fc7a468012a2f56ae4ecdb29b0a5170bb71952fbc7c8b",
+        "a0218e32dc550a8fdc3c8f1a9d19c74019b67a6dda7c74fbcd187fe28298901c",
+        "543d7ff75dea51a8a6e401d15602608165a72363c5badd7bdd2ac24c5902ad51",
+        "e30dbc447e85397bba885a6fa851d6e4ad805c09c6c4425c755d5763dd68925d",
+        "a3af2631f4692a18d2d410220ec77c832cbd7013b7a1aebef4c655d1c9234d5e"
+      ]
+    },
+    {
+      "id": "royal-island-v19-aqueduct",
+      "file": "royal-island-v19-aqueduct-low.glb",
+      "tier": "low",
+      "triangles": 11129,
+      "bytes": 393800,
+      "sha256": "f0499fa2ecf814bbf40d33a7ef157f75b01bcebd1b5aded23659cc1022acecc7",
+      "bounds": {
+        "min": [
+          -7.002322196960449,
+          -6.210921287536621,
+          -5.432955265045166
+        ],
+        "max": [
+          6.565823078155518,
+          5.29124641418457,
+          5.058431148529053
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          -1.605523,
+          0.102,
+          4.676477
+        ],
+        "waterfall_end_left": [
+          -2.157538,
+          -6.82,
+          6.284358
+        ],
+        "waterfall_origin_right": [
+          0,
+          3.62,
+          -0.66
+        ],
+        "waterfall_end_right": [
+          0,
+          0.11,
+          1.02
+        ],
+        "sakura_root_0": [
+          -4.55,
+          -0.075,
+          -2.7
+        ],
+        "sakura_root_1": [
+          3.53,
+          -0.075,
+          -2.9
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 730992,
+      "uncompressedSha256": "584d07f638aebf8bebc0fc52c75c9af10d971f7d75a6b8e3744193ce73d9a609",
+      "decodedViewHashes": [
+        "9a580d932c36fe6b32e55d021e8c9e4997b562dfe51c211261c64f3c7f1b6fb2",
+        "3839b4f20bbd99b83f0c185ec53578fbc66c86de47873721cb0e8c54d4eaa8a9",
+        "42f385ad00955950ad08492b5c8fe70e854e9d76f80d2e65937ca6aa95c1448a",
+        "23d32c8b4f46aa55e61d5b0f9059eae2d14cf2a3a290fe193e6a92738dab9702",
+        "29ab84d29744155802cedea75c94cdd188eba67c9225c5bf15f19c1d3249bb39",
+        "8605f5138c1e3471fa21fab594575e913a6808cabbfb4057b5181649df347690",
+        "540142a849117ed7eb438ae812fa37cdbbe1bd92b19ee348cfe940671d9a9d6b",
+        "c0a0af2b00b7ac0669911f989483f907b3d15b01927f0609acf420a6d108839c",
+        "02e2cc768a32c313b261425eac6963d01772daff2e875bda643d5a3b1f130fd3",
+        "9f5e9cdfb4050ff15076a5da8fbe1be1639294e39453714fcc00dd6ed2cecc3a",
+        "73a0029010fd17ecb12f05716975f2d9477618038fda57d26f66e6a092347fec",
+        "7f03def4323e97cd5be727ac797e46223fc4ca0a25668c0cd8d4ae192f17dc58",
+        "9f15923092949bda57d238ce37c546f6daeecdc25b9a00fb8328e24413347bfc",
+        "cddaf23506e5e5e629d0825e2721aa9327743c63380a51663c46214806ee7a1a",
+        "d345fbc819ad502cc545063683600646fd91da3a2086e560cc3c5c2a6cd1317f",
+        "1bba0011f0e12567292a8b92bf3d010267e964d9aa3f07407eb01a7ce458a03c",
+        "e1de6b0e9a6e864168006c4778bd8ae1e5f3936fd81b2c522f45b35da9341952",
+        "f730a5713b1ab790a81b7683f73a17234b61137dc1a1ac232478a36b595a9aa7",
+        "65d2835089ae6db93248bd3a88e2d5563149d0b4096189f06910d6af2493c5c8",
+        "57d773026e0220fd7348ad05187b0ebc61bc8b233c54c4eb12cf9b92765465ec",
+        "3d653628a791a32483eb07188724998ecc9b10e874eefc2624326dd5e747b968"
+      ]
+    },
+    {
+      "id": "royal-island-v19-harbor",
+      "file": "royal-island-v19-harbor-low.glb",
+      "tier": "low",
+      "triangles": 12207,
+      "bytes": 423140,
+      "sha256": "fef81b4090cb433b34a46a2cbc8e0e68005100351f2d2de17a8c0ac702d2915c",
+      "bounds": {
+        "min": [
+          -7.234778881072998,
+          -6.32781982421875,
+          -6.234898567199707
+        ],
+        "max": [
+          7.735723972320557,
+          5.575000286102295,
+          5.488968849182129
+        ]
+      },
+      "anchors": {
+        "waterfall_origin_left": [
+          2.834848,
+          0.102,
+          4.706864
+        ],
+        "waterfall_end_left": [
+          3.711931,
+          -6.95,
+          6.163135
+        ],
+        "sakura_root_0": [
+          4.49,
+          0.49,
+          -2.39
+        ],
+        "sakura_root_1": [
+          -3.1,
+          -0.075,
+          2.95
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 791540,
+      "uncompressedSha256": "072d78e13e0b500135845bc7b097fbd6dff997ca51d4ba086fcf1796c9d27ed1",
+      "decodedViewHashes": [
+        "78bac835b8a9e80eec0e09a0333a45652e6f448f0f59541fc47f907052651be6",
+        "1ab9bdbcc75caef38026175b66ffe8f1ea16aa445c06442df61499a9884fbb26",
+        "69114685f1744eb84b7f4964bc8b5bf707c0e06b1163392ca23e334015a29ec6",
+        "87931753c27a958c92674f7a5c3964d22b4b2c43f3a82b7de05097e47c82eddb",
+        "251d5d06db7555c5b1ff820ea3619205b32e58d109aa2f8c746575168f98b6db",
+        "8605f5138c1e3471fa21fab594575e913a6808cabbfb4057b5181649df347690",
+        "b68167ab7d9e654aecaea403c12a2b1f286d628a44340f286388a19ed393bf50",
+        "c1241723ba204a602eb80badcec9c59a79460208fafddaa78ee7441b09f24d13",
+        "ebc05f06f61013b4b3ba1bd8473594981da5e116d4ab3ca3ca8bf6b7a3475e10",
+        "7d6bdf9d6ccb21c3b35626029fb1f071ec8f259571d0c004caf2bdf7b8f1f1a3",
+        "9966d57cc693c007fa2361a6f4b9e0e3974720f3cd9b53ef04b9ef24a4ba0385",
+        "2fc66561f221bf0f6ae9f62aea879330a985df56619ffffcd8e2f342d7d60350",
+        "d606e3fb90067b3b2ef0a122233953a948e483c7b20dc8e794868e29a661a682",
+        "4b72d12e8549d299ce94c9d961c4adfd43a2a7b58f7fef1d6dddaad66e242b62",
+        "3fa92e400a71968040555ffcdeb26f3b9ef06882cc46905c4df210e8b82ceff6",
+        "0d4a994d0d58b36f46c3408ee7ab3ecb37e6296e641e83dcb3ca613777ed59db",
+        "b0d5da780ea065b0a6731c3eba43a9faf2fb1c791310f0380e03169942d3864d",
+        "89ec33861183319a8e6599d6b65d76edfc2efb79ba2580c90212b22ddd5bf634",
+        "c7c7687c9f9d2aa4bf2b012ca3148c84dc4ac60fa641c043eb2cc5a04919d202",
+        "945a30b9eaae2b111aab1a821c117a9a76384842b742160d64cc9bdc958a7d4a",
+        "b488803596d8c958a36e25e12a3289cff08aa251473cb648fe702bf3a4338fef"
+      ]
+    },
+    {
+      "id": "royal-island-v19-observatory",
+      "file": "royal-island-v19-observatory-low.glb",
+      "tier": "low",
+      "triangles": 12411,
+      "bytes": 404236,
+      "sha256": "e2d9f08f6d615d258acaa55b977a17adecb091dfc1da5fd5dd88b1a9a7720ae2",
+      "bounds": {
+        "min": [
+          -5.953444004058838,
+          -5.990635395050049,
+          -4.897958278656006
+        ],
+        "max": [
+          6.518255710601807,
+          6.330047607421875,
+          5.804079055786133
+        ]
+      },
+      "anchors": {
+        "sakura_root_0": [
+          -4.62,
+          -0.075,
+          -1.85
+        ]
+      },
+      "materials": [
+        "V19 Gilded details",
+        "V19 Glazed tile and water",
+        "V19 Lantern glass",
+        "V19 Masonry and gardens"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 749608,
+      "uncompressedSha256": "b00cd33f8d64b6568d9985d772ab8a3d84a4bbd7e810607bd1e762653bcf68c7",
+      "decodedViewHashes": [
+        "c55bbcad796d0697c1ff99fa15716ba796ebd34d6b938d52dc8bf4883f5cbc07",
+        "843439ae1a8c4bfbc4e59208a24151ea688c71cc9933fae849c5ed2f9666157c",
+        "2f5e5f14982b7bdec3a6f9a68e87d46badd4d20d2efb9a563a40dcf816afee7b",
+        "691795590dcf8da9086c93c9a36443777f31595ec57a7a403fd493c657a1a3e7",
+        "0183bf5e5f0bc1dacd3492565a1711e70854d6a3da2267766c5bf2c515b77e05",
+        "8605f5138c1e3471fa21fab594575e913a6808cabbfb4057b5181649df347690",
+        "62641a22e46bafb2304637a34e33c818b3c51266e4f3c281a608ac871c99b0cf",
+        "d687589b83419837110f497d49a1eaa7623522f300d2b5118f7ad8c6c2ca7b0d",
+        "5399db4a78aeea906690f6259f2aded9bb82ead77ec9eaf03dd059659d6bfd45",
+        "539c224026430314a75416a9f0d6ae164661c0c7e01497febfcd7fa521ed598d",
+        "dcefa8ad57856ecdebf5a66624c853244fdc1c1f7f9ea0ee626266753190642f",
+        "968be399a52b7f68c5d57d3328ed3edae5e3560931d88d22798b1d3bfd763c77",
+        "39059295b39b4808c76ae51b743de968b314db968d508b911002350e0b299468",
+        "2554f7687530ea15d3bd757f72d136cfba8e3a76002beaaf021a7d21bcc8a1e5",
+        "27c138048cb92dec2a0935c42f0d975885a84783e0e9a4b594c9e60dd0453e70",
+        "4ef735f2352969515a63beb333eafeee55b2d7d3abef727d281791278763216f",
+        "50aa567b9e4710039a0f55af33c16dbad201d0b2b878606d751842187868b92a",
+        "d5807be299486501498aa807e4b9ebd0b50e1e23d5c655b7d7f46abe5d296979",
+        "98cad32f95fc970d3bdb88d5f4ac8acef5f34a04af7a20b0ae8ddfd1fd9f11b2",
+        "9913c05ef04290525d09f52806e82fa0cb5739782bedc4f7256a900983678418",
+        "d92a23bb6ca8c6db00b7672e0b9caa13d84ffd378144bdb70ec72da08047a173"
+      ]
+    },
+    {
+      "id": "royal-island-v19-westgate",
+      "file": "royal-island-v19-westgate-distant.glb",
+      "tier": "distant",
+      "triangles": 3786,
+      "bytes": 148036,
+      "sha256": "00805a522c864d1370b60e045260dd05f07c59d4bd9a10333a77e8f4d0b7aa79",
+      "bounds": {
+        "min": [
+          -9.221176147460938,
+          -6.591573238372803,
+          -5.426308631896973
+        ],
+        "max": [
+          10.092305183410645,
+          8.354229927062988,
+          6.233506202697754
+        ]
+      },
+      "anchors": {
+        "sakura_root_0": [
+          -6.86,
+          -0.075,
+          -0.76
+        ]
+      },
+      "materials": [
+        "V19 Gilded details.003",
+        "V19 Glazed tile and water.003",
+        "V19 Lantern glass.003",
+        "V19 Masonry and gardens.003"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 250496,
+      "uncompressedSha256": "35d216d44cac8481122f73b7a5ecb1d76eabd945c87843a41ea3ac18f09b8619",
+      "decodedViewHashes": [
+        "1f2bbd96d2736d4c0212c787c61c3cfb440c7a6799baa08ab855ed654a67e3c8",
+        "be8a1f85fde9b3b8ece96243721fd2ad42254e7379f5e3d250e422b614bfd9d3",
+        "2bf417d98dcdf28582d5329d8528cdd3aea6393fd767a06c56d6846ac703ed19",
+        "15232146daea31e35f0add39eb1028942612d9c1074cf5a6183fdc59706092ed",
+        "63fa041740e1361f0ea1fc57c9fc4d1c871bdb65e273b72be9f7e75d34d3ab5b",
+        "8605f5138c1e3471fa21fab594575e913a6808cabbfb4057b5181649df347690",
+        "022259b24faf6c68bad7f5015c4261f6d7f4cac7d5041170122b3e354a806f1c",
+        "c0fade07ec7f33188c931853bd7e530466fd0a7184419ce7682a3cb6ae7f21fb",
+        "eb6c7a3b7dcf37ddda45502c58074b834935ddccf51d70484af788d1dc320c6a",
+        "25baa0bcbceac55f2a8cb2b4690d1cbf93c217f1933a192de74403b670d28594",
+        "b3251f1b55ca5aae1c04e5aa9971c701be932637c5d80ca4f781237602680524",
+        "40c2aa24eddfaf3caeca6850795911f5ce9664ac1fe7327b3b94947bd207a734",
+        "525b8d9da3a31811c96c9fd1e3a7b4eb2893b2e6bcfce315890840a850917313",
+        "3bf3ade586797f396618cf961cb69cc9b4c498b7777b12c51956de0c36852cc2",
+        "80be40be4f12dcb52945ab9f5bc80207ff23a3684ecf45850b2095bf3d734931",
+        "d7b673cd4c1142b056e32f761e93e80307dde3a6141d2a4c599454982ba10cd6",
+        "47531e3b9a3d754fca58883131db46df1142fc10dd4e372032c92df65e221038",
+        "5a3ca380cdf2c804d341a9a1ff2a30f7f1057fdf246aa8f2d028ae44cc2be152",
+        "a30204fcc0d1f4782c735949f7806f8299e43640ac07090b933077ce84fc79aa",
+        "ad948f3d279d42aeebf35cfdca0a9692de056c8286104fc0c96fc728f61a9c07",
+        "4114e35968f15ed25f81368673014b448d87a062bfb5234e1d601dd64fcc893b"
+      ]
+    },
+    {
+      "id": "royal-island-v19-eastcourt",
+      "file": "royal-island-v19-eastcourt-distant.glb",
+      "tier": "distant",
+      "triangles": 3546,
+      "bytes": 139696,
+      "sha256": "249c2f55489ed54bcd53b99bdcd794576a01cb42f4bd9bdcf669ecf5248d320a",
+      "bounds": {
+        "min": [
+          -7.847530841827393,
+          -7.152869701385498,
+          -7.0255913734436035
+        ],
+        "max": [
+          9.403904914855957,
+          9.385069847106934,
+          7.222329616546631
+        ]
+      },
+      "anchors": {
+        "sakura_root_0": [
+          -6.06,
+          -0.075,
+          -1.06
+        ]
+      },
+      "materials": [
+        "V19 Gilded details.003",
+        "V19 Glazed tile and water.003",
+        "V19 Lantern glass.003",
+        "V19 Masonry and gardens.003"
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSystem": "glTF Y-up, metres, semantic front +Z",
+      "seed": 10425058,
+      "uncompressedBytes": 234332,
+      "uncompressedSha256": "d6f233938b13eebeb04399ae80650ba90de7a4adc89f3a4034288c533193bc73",
+      "decodedViewHashes": [
+        "99a2c96573f586aff7b7ff7916a3dc8fc3e157f5f871437e7cd6c40a12fdb1b6",
+        "fc61d7315a4a197e6f30a733e842115cf0881a84755d848bdf6e01ac44ed04f2",
+        "d8fd2714cc108fc391cae0374513fc6dd7c4188efdd60f58e209afe75b0939d2",
+        "816f45b734b2c13dc5bdee376da66ab41a1d25f99249d14e25dbeb387a4c0ed2",
+        "f23c0a9703c3528a43543cb5ceb425034364130bf958b8a3cf367aa0a8e2017e",
+        "8605f5138c1e3471fa21fab594575e913a6808cabbfb4057b5181649df347690",
+        "ebace718c86d7f1040abb2065848731e8bde11472f5f88376d709ecde1087652",
+        "12677326d1fe0714a7b6750c8f517bd8ecb5f6eac6777e64a7511e4f4bde0d11",
+        "e36005d749aaab11662e68d58a5963ae2b0a819936936e86a672191179dcbe71",
+        "97573cf572d6efac2d67d72312e63012f237b71c784d73cb2c8ff734c2512523",
+        "77faf2fe33470bf196246505dfceca244c6f094dd3899ad66c42f6cb7ff8751e",
+        "48aa960418a63690e0d810c87bfc00994742d71d4c77e56977593b65ddafc815",
+        "026d8bd089e2ca2e08d53d91487ea5f010b3e0587c62a7649b4426865ab63c63",
+        "69f084df696cd22ac327818cc7fd1d24eb483eafa2f6179ff9a3b9f69bc0b770",
+        "7b9fd981d2dc580668ced90393e182468a97bbb2e4fd334f2950b682db6da4ad",
+        "65827811c6a58680cac8938c549ecf789651e2fb3c7be0a71e976759afd24cdd",
+        "015505afdd6ed6206dc3bffea43552ae4fda7b66bfe555ec249605888c0439f7",
+        "5a3ca380cdf2c804d341a9a1ff2a30f7f1057fdf246aa8f2d028ae44cc2be152",
+        "6efb5946765159c5896b257e311da7a492a14cd5eb8cabb4b230cae0968c3a29",
+        "ad948f3d279d42aeebf35cfdca0a9692de056c8286104fc0c96fc728f61a9c07",
+        "4114e35968f15ed25f81368673014b448d87a062bfb5234e1d601dd64fcc893b"
+      ]
+    }
+  ],
+  "compression": "EXT_meshopt_compression"
+}

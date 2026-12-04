@@ -1,0 +1,74 @@
+{
+  "camera": {
+    "position": [
+      -7.853451300749917,
+      66.74066500323904,
+      33.54120835149428
+    ],
+    "fov": 40,
+    "view": {
+      "enabled": true,
+      "fullWidth": 1440,
+      "fullHeight": 900,
+      "offsetX": -82.44162326336178,
+      "offsetY": 75.06370770218882,
+      "width": 1440,
+      "height": 900
+    },
+    "target": [
+      0,
+      0.7,
+      0
+    ]
+  },
+  "scenery": {
+    "meshes": 90,
+    "triangles": 390440,
+    "shadowCasters": 0,
+    "waterfalls": {
+      "waterfall-left": 0,
+      "waterfall-right": 0,
+      "waterfall-citadel-0": 0,
+      "waterfall-citadel-1": 0,
+      "waterfall-citadel-2": 0,
+      "waterfall-windmill-0": 0,
+      "waterfall-windmill-1": 0,
+      "waterfall-windmill-2": 0,
+      "waterfall-sakura-0": 0,
+      "waterfall-sakura-1": 0,
+      "waterfall-sakura-2": 0,
+      "waterfall-harbor-0": 0,
+      "waterfall-aqueduct-0": 0,
+      "upper-cascade-aqueduct-0": 0,
+      "waterfall-aqueduct-1": 0,
+      "upper-cascade-aqueduct-1": 0,
+      "waterfall-aqueduct-2": 0,
+      "upper-cascade-aqueduct-2": 0,
+      "waterfall-hamlet-0": 0,
+      "waterfall-hamlet-1": 0,
+      "waterfall-hamlet-2": 0
+    },
+    "fallbacks": 0,
+    "sakuraDraws": 3,
+    "landmarks": [
+      "skyway-observatory",
+      "skyway-aqueduct",
+      "skyway-hamlet"
+    ],
+    "oldValleyPresent": false,
+    "oldKingdomPresent": false,
+    "airship": {
+      "position": [
+        30,
+        -10,
+        -74.4
+      ],
+      "rotation": [
+        0,
+        -0.32,
+        0,
+        "XYZ"
+      ]
+    }
+  }
+}

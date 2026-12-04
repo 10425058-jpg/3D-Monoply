@@ -1,47 +1,71 @@
-import { Suspense, useEffect, useMemo } from 'react';
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useGLTF, useTexture } from '@react-three/drei';
-import { environmentModelUrl } from './GltfEnvironmentModel';
-import { FloatingIsland } from './FantasyAssets';
+import { environmentModelUrl, GltfEnvironmentModel, type EnvironmentPlacement } from './GltfEnvironmentModel';
 import { AnimatedWaterfall } from './AnimatedWaterfall';
 import { FantasyAirship } from './FantasyAirship';
 import type { EnvironmentQuality } from './environmentLayout';
-import { SupportingKingdoms } from './SupportingKingdoms';
-import { EnvironmentAssetBoundary } from './EnvironmentAssetBoundary';
-import { SunsetKingdoms } from './SunsetKingdoms';
-import { FAR_LEFT, FAR_RIGHT, LEFT_ISLAND, LOW_FAR_LEFT, RIGHT_ISLAND } from './sunsetKingdomLayout';
+import { EnvironmentAssetBoundary, LandmarkFallback } from './EnvironmentAssetBoundary';
 import { cloudAtlasUrl } from './cloudAtlas';
-import { scenicSakura } from './sakuraLayout';
-import { SakuraTree3D, sakuraModelUrl } from './SakuraTree3D';
-import { fantasyWorldFiles } from './environmentAssets';
+import { fantasyWorldFiles, royalIslandBatches } from './environmentAssets';
+import { SakuraTree3D, sakuraModelUrl, type SakuraPlacement } from './SakuraTree3D';
+import { islandSakura } from './sakuraLayout';
 export { LEFT_ISLAND, RIGHT_ISLAND } from './sunsetKingdomLayout';
 
-export const WORLD_MILESTONE = 'final-background-overhaul-v1';
-const LEFT_PLACEMENTS = [LEFT_ISLAND];
-const RIGHT_PLACEMENTS = [RIGHT_ISLAND];
+export const WORLD_MILESTONE = 'v19-royal-floating-islands';
 
 /** Fixed world-space placements, independent of camera mode and game state. */
 export function PremiumFantasyWorld({ quality, animate }: { quality: EnvironmentQuality; animate: boolean }) {
-  const trees = useMemo(() => scenicSakura(quality), [quality]);
-  const files = fantasyWorldFiles(quality);
-  const urls = [...files.map(environmentModelUrl), sakuraModelUrl('lite')];
+  const batches = useMemo(() => royalIslandBatches(quality), [quality]);
+  const urls = useMemo(() => [...fantasyWorldFiles(quality).map(environmentModelUrl), sakuraModelUrl('scenic')], [quality]);
+  const [groves, setGroves] = useState<Record<string, SakuraPlacement[]>>({});
+  const updateGrove = useCallback((file: string, trees: SakuraPlacement[] | null) => {
+    setGroves(current => {
+      if (trees) return { ...current, [file]: trees };
+      if (!current[file]) return current;
+      const next = { ...current };
+      delete next[file];
+      return next;
+    });
+  }, []);
+  const trees = useMemo(() => batches.flatMap(({ file }) => groves[file] ?? []), [batches, groves]);
   // Warm just this quality's URLs in parallel; never fetch every LOD on startup.
   urls.forEach(url => useGLTF.preload(url));
   return <group name="premium-fantasy-world">
-    <FloatingIsland variant="left" quality={quality} placements={LEFT_PLACEMENTS} />
-    <FloatingIsland variant="right" quality={quality} placements={RIGHT_PLACEMENTS} />
-    {([LEFT_ISLAND,RIGHT_ISLAND] as const).map((site,index) => <group key={index} position={site.position} scale={site.scale} rotation={[0,site.rotation ?? 0,0]}>
-      <AnimatedWaterfall file={files[index]} variant={index === 0 ? 'left' : 'right'} animate={animate} low={quality === 'low'} />
-    </group>)}
-    <FloatingIsland variant="left" quality="distant" placements={quality === 'low' ? LOW_FAR_LEFT : FAR_LEFT} />
-    {quality === 'high' && <FloatingIsland variant="right" quality="distant" placements={FAR_RIGHT} />}
+    {batches.map(({ file, placements, id, name, atmosphere, waterfalls }) => {
+      const fallback = <LandmarkFallback placements={placements} />;
+      return <EnvironmentAssetBoundary key={file} label={file} fallback={fallback}>
+        <Suspense fallback={fallback}>
+          <GltfEnvironmentModel file={file} placements={placements} name={name} atmosphere={atmosphere} />
+          <IslandSakuraRoots file={file} name={name} placements={placements} updateGrove={updateGrove} />
+          {waterfalls && placements.map((site, index) => <group key={index} position={site.position}
+            scale={site.scale} rotation={[0, site.rotation ?? 0, 0]}>
+            {waterfalls.map(fall => <AnimatedWaterfall key={fall.variant} file={file} variant={fall.variant}
+              name={name.startsWith('floating-island') ? undefined : `${fall.name}-${id}-${index}`}
+              animate={animate} low={quality === 'low'} />)}
+          </group>)}
+        </Suspense>
+      </EnvironmentAssetBoundary>;
+    })}
     <FantasyAirship quality={quality} animate={animate} />
-    <SupportingKingdoms quality={quality} animate={animate} />
-    <SunsetKingdoms quality={quality} animate={animate} />
     <SakuraTree3D name="island-sakura" placements={trees} detail="scenic" cullInstances />
     <EnvironmentAssetBoundary key={`ready-${quality}`} label="asset readiness" fallback={null}>
       <Suspense fallback={null}><EnvironmentReady urls={urls} quality={quality} /></Suspense>
     </EnvironmentAssetBoundary>
   </group>;
+}
+
+function IslandSakuraRoots({ file, name, placements, updateGrove }: {
+  file: string;
+  name: string;
+  placements: readonly EnvironmentPlacement[];
+  updateGrove: (file: string, trees: SakuraPlacement[] | null) => void;
+}) {
+  const { scene } = useGLTF(environmentModelUrl(file));
+  useLayoutEffect(() => {
+    updateGrove(file, islandSakura(scene, placements, name));
+    return () => updateGrove(file, null);
+  }, [file, name, placements, scene, updateGrove]);
+  return null;
 }
 
 export function EnvironmentReady({ urls, quality }: { urls: string[]; quality: EnvironmentQuality }) {

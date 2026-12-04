@@ -13,8 +13,8 @@ test('the historic crown base is absent from every live scenery and preload tier
   for (const tier of ['low', 'balanced', 'high'] as const) {
     const files = fantasyWorldFiles(tier);
     assert.ok(files.every(file => !file.startsWith('crown-foundation')));
-    assert.ok(files.some(file => file.startsWith('royal-island-left-final-v1')));
-    assert.ok(files.some(file => file.startsWith('royal-island-right-final-v1')));
+    assert.ok(files.some(file => file.startsWith('royal-islands-v19/royal-island-v19-westgate')));
+    assert.ok(files.some(file => file.startsWith('royal-islands-v19/royal-island-v19-eastcourt')));
   }
 });
 

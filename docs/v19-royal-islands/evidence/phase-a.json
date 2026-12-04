@@ -1,0 +1,67 @@
+{
+  "camera": {
+    "position": [
+      -7.853451300749917,
+      66.74066500323904,
+      33.54120835149428
+    ],
+    "fov": 40,
+    "view": {
+      "enabled": true,
+      "fullWidth": 1440,
+      "fullHeight": 900,
+      "offsetX": -82.44162326336178,
+      "offsetY": 75.06370770218882,
+      "width": 1440,
+      "height": 900
+    },
+    "target": [
+      0,
+      0.7,
+      0
+    ]
+  },
+  "scenery": {
+    "meshes": 132,
+    "triangles": 318230,
+    "shadowCasters": 0,
+    "waterfalls": {
+      "waterfall-left": 0,
+      "waterfall-right": 0,
+      "waterfall-hamlet-0": 0,
+      "waterfall-hamlet-1": 0,
+      "waterfall-hamlet-2": 0,
+      "cascade-royal-island-citadel-0": 0,
+      "cascade-royal-island-citadel-1": 0,
+      "cascade-royal-island-citadel-2": 0,
+      "cascade-sky-windmill-0": 0,
+      "cascade-sky-windmill-1": 0,
+      "cascade-sky-windmill-2": 0,
+      "cascade-sky-garden-0": 0,
+      "cascade-sky-garden-1": 0,
+      "cascade-sky-garden-2": 0,
+      "cascade-sky-garden-3": 0
+    },
+    "fallbacks": 0,
+    "landmarks": [
+      "skyway-observatory",
+      "skyway-ruins",
+      "skyway-hamlet"
+    ],
+    "oldValleyPresent": false,
+    "oldKingdomPresent": false,
+    "airship": {
+      "position": [
+        30,
+        -10,
+        -74.4
+      ],
+      "rotation": [
+        0,
+        -0.32,
+        0,
+        "XYZ"
+      ]
+    }
+  }
+}

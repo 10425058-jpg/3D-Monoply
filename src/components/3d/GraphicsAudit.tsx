@@ -133,6 +133,7 @@ export function GraphicsAudit({ quality }: { quality: string }) {
       hovered: [] as number[],
       environment() {
         const world = scene.getObjectByName('premium-fantasy-world');
+        const sakura = world?.getObjectByName('island-sakura');
         const waterfalls: Record<string, number> = {};
         let triangles = 0, meshes = 0, shadowCasters = 0, fallbacks = 0;
         world?.traverse(object => {
@@ -147,7 +148,8 @@ export function GraphicsAudit({ quality }: { quality: string }) {
         });
         const airship = scene.getObjectByName('fantasy-airship');
         return { meshes, triangles, shadowCasters, waterfalls, fallbacks,
-          landmarks: ['skyway-observatory', 'skyway-ruins', 'skyway-hamlet'].filter(name => !!world?.getObjectByName(name)),
+          sakuraDraws: sakura?.children.length ?? 0,
+          landmarks: ['skyway-observatory', 'skyway-aqueduct', 'skyway-hamlet'].filter(name => !!world?.getObjectByName(name)),
           oldValleyPresent: !!scene.getObjectByName('kingdom-valley'),
           oldKingdomPresent: !!scene.getObjectByName('distant-fantasy-kingdom'),
           airship: airship ? { position: airship.position.toArray(), rotation: airship.rotation.toArray() } : null };

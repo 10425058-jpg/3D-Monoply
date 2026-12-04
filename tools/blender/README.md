@@ -1,5 +1,9 @@
 # Procedural fantasy environment
 
+## V19 Royal Floating Islands
+
+The live V19 background assets use `generate_royal_islands.py` and `pack_royal_islands.mjs`. See the [V19 asset guide and review captures](../../docs/v19-royal-islands/README.md) for the current export, inspection and benchmark commands.
+
 ## Premium central castle and city
 
 `generate_central_city.py` authors only the decorative district inside the

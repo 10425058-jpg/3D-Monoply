@@ -58,24 +58,31 @@ export function AnimatedWaterfall({ file, variant, animate, low, name }: {
     const origin=anchorObject(`waterfall_origin_${variant}`);
     const source=origin.getWorldPosition(new THREE.Vector3());
     const end=anchorObject(`waterfall_end_${variant}`).getWorldPosition(new THREE.Vector3());
-    const outward=new THREE.Vector3(source.x,0,source.z).normalize();
-    const lip=source.clone().addScaledVector(outward,.42).add(new THREE.Vector3(0,-.45,0));
-    const middle=source.clone().lerp(end,.48).addScaledVector(outward,.92);
+    const bakedChannel = origin.userData.bakedChannel === true;
+    const scale = Number(origin.userData.cascadeScale) || 1;
+    const outward = (bakedChannel
+      ? new THREE.Vector3(end.x - source.x, 0, end.z - source.z)
+      : new THREE.Vector3(source.x, 0, source.z)).normalize();
+    const lip=source.clone().addScaledVector(outward,.42*scale).add(new THREE.Vector3(0,-.45*scale,0));
+    const middle=source.clone().lerp(end,.48).addScaledVector(outward,.92*scale);
     const curve=new THREE.CatmullRomCurve3([source,lip,middle,end]);
-    const sign=Math.sign(source.x);
-    const riverPoints:THREE.Vector3[]=[];
-    scene.traverse(object=>{
-      if(object.name.startsWith('watercourse_') && object.name.includes(`_${variant}`)) {
-        const index=Number(object.name.match(/^watercourse_(\d+)/)?.[1]);
-        riverPoints[index]=object.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,.025,0));
-      }
-    });
-    if(riverPoints.length<2)riverPoints.push(...[[sign*2.7,.11,1.5],[sign*3.6,.1,2.5],[sign*4.6,.09,3.4],source.toArray()]
-      .map(point=>new THREE.Vector3(...point as [number,number,number])));
     const fallAxis=new THREE.Vector3(-(end.z-source.z),0,end.x-source.x).normalize();
     const width=Number(origin.userData.width)||1.2;
     const samples=curve.getPoints(low?16:32);
-    const parts=[ribbon(samples,width,true,fallAxis),ribbon(riverPoints,width,false)];
+    const parts=[ribbon(samples,width,true,fallAxis)];
+    if (!bakedChannel) {
+      const sign=Math.sign(source.x);
+      const riverPoints:THREE.Vector3[]=[];
+      scene.traverse(object=>{
+        if(object.name.startsWith('watercourse_') && object.name.includes(`_${variant}`)) {
+          const index=Number(object.name.match(/^watercourse_(\d+)/)?.[1]);
+          riverPoints[index]=object.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,.025,0));
+        }
+      });
+      if(riverPoints.length<2)riverPoints.push(...[[sign*2.7,.11,1.5],[sign*3.6,.1,2.5],[sign*4.6,.09,3.4],source.toArray()]
+        .map(point=>new THREE.Vector3(...point as [number,number,number])));
+      parts.push(ribbon(riverPoints,width,false));
+    }
     // Three broad folded sheets supply volume and silver flow highlights.
     // Merge them with the river/curtain, keeping one water draw at every LOD.
     for(let lane=0;lane<(low?2:3);lane++)parts.push(ribbon(samples,width,true,fallAxis,low?lane*2:lane));
