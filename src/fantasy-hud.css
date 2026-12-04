@@ -246,6 +246,9 @@
     width: calc(76.5% * var(--dock-columns, 6) / 6);
     min-width: 0;
     justify-self: center;
+    /* Scale only the action tray; keep the ROLL and utility buttons fixed. */
+    transform-origin: center bottom;
+    transform: translateY(6px) scale(.9);
     gap: 5.355px;
     padding: 9.18px;
     border-radius: 18.36px 7.65px;
