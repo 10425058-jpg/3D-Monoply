@@ -6,11 +6,7 @@ import {
   ArrowLeft,
   Bot,
   Flag,
-  Gift,
-  Star,
-  PackageOpen,
   RotateCcw,
-  Sparkles,
   Trophy,
   UserRound,
   Wallet,
@@ -19,17 +15,16 @@ import {
 import { Scene3D } from './components/3d/Scene3D';
 import { BOARD_SPACES } from './data/boardData';
 import { useGameStore } from './store/useGameStore';
-import { DAILY_MISSIONS, DAILY_REWARD_CYCLE, STICKER_COLLECTION } from './data/metaGameData';
 import type { BoardSpace, SoloRuleset, TokenType, TradeOffer } from './types/game';
-import { SoloActionDock, SoloActivityNav, SoloPlayerSidebar, SoloStatsModal, SoloTopHeader } from './game/SoloHud';
+import { SoloActionDock, SoloPlayerSidebar, SoloStatsModal, SoloTopHeader } from './game/SoloHud';
 import { SoloPropertyCard } from './game/SoloPropertyCard';
 import { RulesModal } from './components/ui/RulesModal';
 import { SoloPropertyEvolution } from './game/SoloPropertyEvolution';
 import { FinalStandings } from './components/ui/FinalStandings';
 import { ActivityLog, MatchActivityNotices } from './components/ui/ActivityLog';
-import { RoyalArt, RoyalButton, RoyalModal, RoyalModalsEnabled, RoyalNotice, RoyalPresence, RoyalTabs } from './components/ui/RoyalUI';
+import { RoyalButton, RoyalModal, RoyalModalsEnabled, RoyalNotice, RoyalPresence } from './components/ui/RoyalUI';
 import { CharacterAvatar } from './components/ui/Avatars';
-import { ClipboardCheck, Disc3, Handshake, Layers, Settings } from 'lucide-react';
+import { Handshake, Settings } from 'lucide-react';
 import { sounds } from './utils/audio';
 import './app-ui.css';
 import './fantasy-hud.css';
@@ -61,13 +56,6 @@ const DEFAULT_SETUP = [
 
 const money = (value: number) => `$${value.toLocaleString('en-US')}`;
 
-const localDateKey = (date = new Date()) => {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-};
-
 export const App: React.FC<{
   onHome: () => void; quality: GraphicsQuality; setQuality: (quality: GraphicsQuality) => void;
 }> = ({ onHome, quality: graphicsQuality, setQuality }) => {
@@ -79,8 +67,6 @@ export const App: React.FC<{
   const [evolutionSpaceId, setEvolutionSpaceId] = useState<number | null>(null);
   const [showRules, setShowRules] = useState(false);
   const [showStats, setShowStats] = useState(false);
-  const [showMetaHub, setShowMetaHub] = useState(false);
-  const [metaTab, setMetaTab] = useState<'daily' | 'spin' | 'missions' | 'album'>('daily');
   const [showTradeModal, setShowTradeModal] = useState(false);
   const [tradeTargetId, setTradeTargetId] = useState<number>(1);
   const [tradePropertyId, setTradePropertyId] = useState<string>('');
@@ -88,8 +74,6 @@ export const App: React.FC<{
   const [tradeOfferCash, setTradeOfferCash] = useState<string>('0');
   const [tradeRequestCash, setTradeRequestCash] = useState<string>('150');
   const [tradeFeedback, setTradeFeedback] = useState<string>('');
-  const [isWheelSpinning, setIsWheelSpinning] = useState(false);
-  const [lastPackReveal, setLastPackReveal] = useState<{ stickers: string[]; duplicateCount: number } | null>(null);
 
   const activePlayer = game.players[game.currentPlayerIndex];
   const cardDraw = activePlayer && game.activeCard && game.turnPhase === 'CARD_DRAWN'
@@ -105,7 +89,7 @@ export const App: React.FC<{
   const tradePlayer = game.turnPhase === 'DEBT_RESOLUTION' ? debtPlayer : activePlayer;
   const tradeProposal = useRef('');
   useEffect(()=>{
-    setShowTradeModal(false);setTradeFeedback('');setShowStats(false);setShowRules(false);setShowMetaHub(false);setLastPackReveal(null);setIsWheelSpinning(false);
+    setShowTradeModal(false);setTradeFeedback('');setShowStats(false);setShowRules(false);
     setEvolutionSpaceId(null);
   },[game.gameId]);
   const arcade = game.ruleset === 'arcade';
@@ -144,14 +128,6 @@ export const App: React.FC<{
     const restriction = tradeRestriction(space);
     return <option key={space.id} value={space.id} disabled={!!restriction}>{space.name} · {restriction || 'Clear deed'}</option>;
   });
-
-  const todayKey = localDateKey();
-  const dailyClaimedToday = game.metaProgress.lastDailyClaimDate === todayKey;
-  const wheelUsedToday = game.metaProgress.lastWheelSpinDate === todayKey;
-  const rewardDay = ((game.metaProgress.dailyStreak) % 7) + 1;
-  const nextDailyReward = DAILY_REWARD_CYCLE.find((item) => item.day === rewardDay) || DAILY_REWARD_CYCLE[0];
-  const stickerCount = Object.keys(game.metaProgress.stickers).length;
-  const albumComplete = stickerCount >= STICKER_COLLECTION.length;
 
   // AI Turn handler
   useEffect(() => {
@@ -212,14 +188,6 @@ export const App: React.FC<{
     if (result.accepted || useGameStore.getState().pendingTrade) setShowTradeModal(false);
   };
 
-  const handleWheelSpin = () => {
-    if (wheelUsedToday || isWheelSpinning) return;
-    sounds.playUpgrade();
-    setIsWheelSpinning(true);
-    game.spinLuckyWheel();
-    window.setTimeout(() => setIsWheelSpinning(false), 1350);
-  };
-
   const handleStart = () => {
     sounds.playPurchase();
     game.startNewGame(DEFAULT_SETUP, nextRuleset, nextMode);
@@ -231,7 +199,7 @@ export const App: React.FC<{
       <GameplayFeedback activityNotices />
       <MatchActivityNotices matchId={matchId} events={game.activity} draw={cardDraw}
         paused={!!(decisionDeck || game.pendingTrade || game.pendingDebt || game.auction || game.winner ||
-          game.opening || game.timedResult || showStats || showSetup || showRules || showTradeModal || showMetaHub || (game.railroadRaid && !activePlayer?.isAI))} />
+          game.opening || game.timedResult || showStats || showSetup || showRules || showTradeModal || (game.railroadRaid && !activePlayer?.isAI))} />
       <SoloDecisions onOpenTrade={openTrade} tradeOpen={showTradeModal}
         onOpenEvolution={openEvolution} evolutionOpen={evolutionOpen} />
       {/* 1. TOP HUD */}
@@ -240,15 +208,7 @@ export const App: React.FC<{
       {/* 2. LEFT PLAYER SIDEBAR */}
       <SoloPlayerSidebar />
 
-      {/* 3. RIGHT ACTIVITY NAVIGATION */}
-      <SoloActivityNav
-        onOpenDaily={() => { setMetaTab('daily'); setShowMetaHub(true); }}
-        onOpenSpin={() => { setMetaTab('spin'); setShowMetaHub(true); }}
-        onOpenAlbum={() => { setMetaTab('album'); setShowMetaHub(true); }}
-        onOpenMissions={() => { setMetaTab('missions'); setShowMetaHub(true); }}
-      />
-
-      {/* 4. BOTTOM ACTION DOCK */}
+      {/* 3. BOTTOM ACTION DOCK */}
       <SoloActionDock
         onOpenStats={() => setShowStats(true)}
         onOpenRules={() => setShowRules(true)}
@@ -353,158 +313,6 @@ export const App: React.FC<{
       <RoyalPresence>{game.railroadRaid && activePlayer && !activePlayer.isAI && !game.winner && (
         <RailroadDecision key="railroad" mode={game.railroadRaid.mode} attacker={activePlayer.id} players={game.players}
           onHeist={game.startBankHeist} onShutdown={game.shutdownLandmark} onVault={game.resolveBankHeist} onSkip={game.skipRailroadRaid} />
-      )}</RoyalPresence>
-
-      {/* Meta Hub (Daily, Missions, Album) */}
-      <RoyalPresence>{showMetaHub && (
-        <RoyalModal key="journey" title="Journey" icon={Gift} className="meta-hub" size="large" onClose={() => setShowMetaHub(false)} closeLabel="Close events" dismissOnBackdrop>
-          <RoyalTabs label="Journey activities" value={metaTab} onChange={setMetaTab} tabs={[
-            { value: 'daily', label: 'Daily', icon: Gift }, { value: 'spin', label: 'Lucky Spin', icon: Disc3 },
-            { value: 'missions', label: 'Missions', icon: ClipboardCheck }, { value: 'album', label: 'Album', icon: Layers },
-          ]}>
-            {metaTab === 'daily' && (
-              <div className="meta-content">
-                <div className="daily-streak-card">
-                  <div>
-                    <div className="eyebrow">LOGIN STREAK</div>
-                    <strong>{game.metaProgress.dailyStreak} <small>days</small></strong>
-                    <span>{dailyClaimedToday ? 'Today’s reward collected' : 'Claim today to keep your streak alive'}</span>
-                  </div>
-                  <RoyalArt prop="chest" />
-                </div>
-
-                <div className="reward-calendar">
-                  {DAILY_REWARD_CYCLE.map((reward) => {
-                    const isClaimed = dailyClaimedToday
-                      ? reward.day <= ((game.metaProgress.dailyStreak - 1) % 7) + 1
-                      : reward.day < rewardDay;
-                    const isToday = !dailyClaimedToday && reward.day === rewardDay;
-                    return (
-                      <div key={reward.day} className={`reward-day ${isToday ? 'is-today' : ''} ${isClaimed ? 'is-claimed' : ''}`}>
-                        <span>DAY {reward.day}</span>
-                        <strong>{reward.cash ? money(reward.cash) : '—'}</strong>
-                        {reward.packs > 0 ? <small>+ {reward.packs} pack</small> : <small>Cash</small>}
-                        {isClaimed && <i aria-label="Claimed">✓</i>}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <RoyalButton variant="primary" className="meta-primary-button" disabled={dailyClaimedToday} onClick={() => { game.claimDailyReward(); }}>
-                  <Gift size={16} /> {dailyClaimedToday ? 'Daily reward claimed' : `Claim day ${rewardDay} · ${money(nextDailyReward.cash)}${nextDailyReward.packs ? ' + Sticker Pack' : ''}`}
-                </RoyalButton>
-
-              </div>
-            )}
-            {metaTab === 'spin' && (<div className="meta-content">
-                <div className="meta-section-title"><h3>Lucky Wheel</h3><span className="meta-availability">{wheelUsedToday ? 'Come back tomorrow' : 'Ready to spin'}</span></div>
-                <div className="wheel-layout">
-                  <div className={`lucky-wheel ${isWheelSpinning ? "is-spinning" : ""}`}>
-                    <div className="wheel-center"><Star size={25} fill="currentColor" /></div>
-                    <span className="wheel-label wheel-label-1">$100</span>
-                    <span className="wheel-label wheel-label-2">$200</span>
-                    <span className="wheel-label wheel-label-3">$350</span>
-                    <span className="wheel-label wheel-label-4">$500</span>
-                    <span className="wheel-label wheel-label-5">$750</span>
-                    <span className="wheel-label wheel-label-6">PACK</span>
-                  </div>
-                  <div className="wheel-copy">
-                    <p>Win cash or a Sticker Pack. The wheel resets every day.</p>
-                    <RoyalButton variant="primary" className="meta-wheel-button" disabled={wheelUsedToday} onClick={handleWheelSpin}>
-                      <Sparkles size={15} /> {wheelUsedToday ? 'Already spun' : 'Spin the wheel'}
-                    </RoyalButton>
-                    {wheelUsedToday && game.lastWheelReward && <span className="wheel-last-win" role="status">Today’s prize: {game.lastWheelReward.label}</span>}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {metaTab === 'missions' && (
-              <div className="meta-content">
-                <div className="mission-summary">
-                  <h3>Daily missions</h3>
-                  <span>{game.metaProgress.missionClaimed.length}/{DAILY_MISSIONS.length} claimed</span>
-                </div>
-                <div className="mission-list">
-                  {DAILY_MISSIONS.map((mission) => {
-                    const progress = Math.min(game.metaProgress.missionProgress[mission.stat], mission.target);
-                    const complete = progress >= mission.target;
-                    const claimed = game.metaProgress.missionClaimed.includes(mission.id);
-                    return (
-                      <article key={mission.id} className={`mission-card ${claimed ? 'is-claimed' : ''}`}>
-                        <div className="mission-icon">{mission.id === 'roll-dice' ? '🎲' : mission.id === 'buy-property' ? '🏠' : '🚂'}</div>
-                        <div className="mission-main">
-                          <strong>{mission.title}</strong>
-                          <span>{mission.description}</span>
-                          <div className="mission-progress-track" role="progressbar" aria-label={mission.title} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={mission.target}><i style={{ width: `${(progress / mission.target) * 100}%` }} /></div>
-                          <small>{progress}/{mission.target} complete · Reward {money(mission.cashReward)}{mission.packReward ? ' + Sticker Pack' : ''}</small>
-                        </div>
-                        <RoyalButton variant="primary" className="mission-claim" disabled={!complete || claimed} onClick={() => { game.claimMissionReward(mission.id); }}>
-                          {claimed ? 'Claimed' : complete ? 'Claim' : 'In progress'}
-                        </RoyalButton>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {metaTab === 'album' && (
-              <div className="meta-content album-content">
-                <div className="album-summary">
-                  <div><span className="eyebrow">COLLECTION PROGRESS</span><h3>Miniature City Album</h3><p>Collect all 18 stickers across three themed sets.</p></div>
-                  <strong>{stickerCount}<small> / {STICKER_COLLECTION.length}</small></strong>
-                </div>
-                <div className="album-progress-track" role="progressbar" aria-label="Stickers collected" aria-valuenow={stickerCount} aria-valuemin={0} aria-valuemax={STICKER_COLLECTION.length}><i style={{ width: `${(stickerCount / STICKER_COLLECTION.length) * 100}%` }} /></div>
-                {['City Lights', 'Wonder Park', 'Royal Fortune'].map((setName) => {
-                  const setStickers = STICKER_COLLECTION.filter((sticker) => sticker.set === setName);
-                  const ownedInSet = setStickers.filter((sticker) => (game.metaProgress.stickers[sticker.id] ?? 0) > 0).length;
-                  return (
-                    <section className="sticker-set" key={setName}>
-                      <div className="sticker-set-heading"><strong>{setName}</strong><span>{ownedInSet}/{setStickers.length}</span></div>
-                      <div className="sticker-grid">
-                        {setStickers.map((sticker) => {
-                          const owned = (game.metaProgress.stickers[sticker.id] ?? 0) > 0;
-                          return (
-                            <div className={`sticker-card ${owned ? 'is-owned' : 'is-locked'} rarity-${sticker.rarity.toLowerCase()}`} key={sticker.id}>
-                              <span className="sticker-emoji">{owned ? sticker.emoji : '？'}</span>
-                              <strong>{owned ? sticker.name : 'Mystery sticker'}</strong>
-                              <small>{owned ? sticker.rarity : 'Not found yet'}</small>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </section>
-                  );
-                })}
-                <div className="album-footer">
-                  <div><span className="eyebrow">DUPLICATE EXCHANGE</span><strong><Star size={14} fill="currentColor" /> {game.metaProgress.stickerStars} {game.metaProgress.stickerStars === 1 ? 'star' : 'stars'}</strong><small>10 stars can be exchanged for 1 Sticker Pack.</small></div>
-                  <RoyalButton variant="secondary" className="meta-secondary-button" disabled={game.metaProgress.stickerStars < 10} onClick={() => { game.redeemStickerStars(); }}>Exchange 10 ★</RoyalButton>
-                </div>
-                <RoyalButton variant="primary" className="meta-primary-button" disabled={game.metaProgress.stickerPacks <= 0} onClick={() => { sounds.playCardDraw(); setLastPackReveal(game.openStickerPack()); }}>
-                  <PackageOpen size={16} /> Open Sticker Pack ({game.metaProgress.stickerPacks})
-                </RoyalButton>
-                {lastPackReveal && (
-                  <div className="pack-reveal">
-                    <div className="sticker-set-heading"><strong>Pack opened!</strong><span>{lastPackReveal.duplicateCount} {lastPackReveal.duplicateCount === 1 ? 'duplicate' : 'duplicates'}</span></div>
-                    <div className="pack-reveal-cards">
-                      {lastPackReveal.stickers.map((id, index) => {
-                        const sticker = STICKER_COLLECTION.find((item) => item.id === id);
-                        return sticker ? <div key={id + index}><span>{sticker.emoji}</span><strong>{sticker.name}</strong><small>{sticker.rarity}</small></div> : null;
-                      })}
-                    </div>
-                    <span className="pack-reveal-note">Duplicates convert into sticker stars automatically.</span>
-                  </div>
-                )}
-                {albumComplete && (
-                  <RoyalButton variant="primary" className="meta-primary-button album-grand-prize" disabled={game.metaProgress.albumBonusClaimed} onClick={() => { game.claimStickerAlbumReward(); }}>
-                    <Trophy size={16} /> {game.metaProgress.albumBonusClaimed ? 'Album prize claimed' : 'Claim grand prize · $2,500'}
-                  </RoyalButton>
-                )}
-              </div>
-            )}
-          </RoyalTabs>
-        </RoyalModal>
       )}</RoyalPresence>
 
       {/* Setup / New Game Modal */}
