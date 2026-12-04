@@ -1,0 +1,907 @@
+{
+  "frames": [
+    {
+      "side": "before",
+      "round": 1,
+      "shot": "idle",
+      "frames": 65,
+      "elapsed": 4988.600000023842,
+      "fps": 13.02970773357041,
+      "p50FrameMs": 77.60000002384186,
+      "p95FrameMs": 93,
+      "calls": 260,
+      "triangles": 993161,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 1,
+      "shot": "orbit",
+      "frames": 58,
+      "elapsed": 5160.700000047684,
+      "fps": 11.23878543598041,
+      "p50FrameMs": 72.60000002384186,
+      "p95FrameMs": 259.5,
+      "calls": 278,
+      "triangles": 977424,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 1,
+      "shot": "idle",
+      "frames": 65,
+      "elapsed": 5027.599999904633,
+      "fps": 12.928633940892865,
+      "p50FrameMs": 74.20000004768372,
+      "p95FrameMs": 95.60000002384186,
+      "calls": 255,
+      "triangles": 1021375,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 1,
+      "shot": "orbit",
+      "frames": 58,
+      "elapsed": 5080.600000023842,
+      "fps": 11.415974491148255,
+      "p50FrameMs": 76.39999997615814,
+      "p95FrameMs": 232.39999997615814,
+      "calls": 274,
+      "triangles": 1002460,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 2,
+      "shot": "idle",
+      "frames": 66,
+      "elapsed": 5057,
+      "fps": 13.05121613604904,
+      "p50FrameMs": 74,
+      "p95FrameMs": 93.5,
+      "calls": 255,
+      "triangles": 1021375,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 2,
+      "shot": "orbit",
+      "frames": 59,
+      "elapsed": 5084.299999952316,
+      "fps": 11.604350648182313,
+      "p50FrameMs": 77,
+      "p95FrameMs": 244.20000004768372,
+      "calls": 273,
+      "triangles": 1017062,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 2,
+      "shot": "idle",
+      "frames": 68,
+      "elapsed": 5100.400000095367,
+      "fps": 13.332287663463363,
+      "p50FrameMs": 71.60000002384186,
+      "p95FrameMs": 104.69999992847443,
+      "calls": 260,
+      "triangles": 993161,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 2,
+      "shot": "orbit",
+      "frames": 58,
+      "elapsed": 5189.299999952316,
+      "fps": 11.176844661232334,
+      "p50FrameMs": 75,
+      "p95FrameMs": 261.10000002384186,
+      "calls": 278,
+      "triangles": 985154,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 3,
+      "shot": "idle",
+      "frames": 64,
+      "elapsed": 5002.099999904633,
+      "fps": 12.794626257216008,
+      "p50FrameMs": 81.79999995231628,
+      "p95FrameMs": 94.39999997615814,
+      "calls": 260,
+      "triangles": 993161,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 3,
+      "shot": "orbit",
+      "frames": 60,
+      "elapsed": 5190.799999952316,
+      "fps": 11.558911921197344,
+      "p50FrameMs": 79.10000002384186,
+      "p95FrameMs": 180.20000004768372,
+      "calls": 278,
+      "triangles": 977292,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 3,
+      "shot": "idle",
+      "frames": 60,
+      "elapsed": 4960.399999976158,
+      "fps": 12.095798725967338,
+      "p50FrameMs": 79.79999995231628,
+      "p95FrameMs": 109.70000004768372,
+      "calls": 255,
+      "triangles": 1021375,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 3,
+      "shot": "orbit",
+      "frames": 26,
+      "elapsed": 5132.899999976158,
+      "fps": 5.065362660507855,
+      "p50FrameMs": 146.5,
+      "p95FrameMs": 440.6999999284744,
+      "calls": 273,
+      "triangles": 983101,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 4,
+      "shot": "idle",
+      "frames": 53,
+      "elapsed": 5054.700000047684,
+      "fps": 10.485290917265123,
+      "p50FrameMs": 81.89999997615814,
+      "p95FrameMs": 157.60000002384186,
+      "calls": 255,
+      "triangles": 1021375,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "after",
+      "round": 4,
+      "shot": "orbit",
+      "frames": 47,
+      "elapsed": 5271,
+      "fps": 8.916714095996964,
+      "p50FrameMs": 89.29999995231628,
+      "p95FrameMs": 233.19999992847443,
+      "calls": 272,
+      "triangles": 1002460,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 4,
+      "shot": "idle",
+      "frames": 59,
+      "elapsed": 4999.5,
+      "fps": 11.801180118011802,
+      "p50FrameMs": 81.29999995231628,
+      "p95FrameMs": 127.89999997615814,
+      "calls": 260,
+      "triangles": 993161,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "side": "before",
+      "round": 4,
+      "shot": "orbit",
+      "frames": 58,
+      "elapsed": 5101.699999928474,
+      "fps": 11.368759433289522,
+      "p50FrameMs": 76.70000004768372,
+      "p95FrameMs": 238,
+      "calls": 278,
+      "triangles": 977424,
+      "quality": "balanced",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    }
+  ],
+  "poses": {
+    "before": {
+      "corner": {
+        "position": [
+          -21.999999999999996,
+          15.000000000000002,
+          30.5
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "front": {
+        "position": [
+          7.6000000000000005,
+          8.7,
+          28.3
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0.9,
+          -0.35,
+          4
+        ]
+      },
+      "right": {
+        "position": [
+          28.3,
+          8.7,
+          -7.599999999999997
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          4,
+          -0.35,
+          -0.8999999999999998
+        ]
+      },
+      "back": {
+        "position": [
+          -7.599999999999991,
+          8.7,
+          -28.3
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          -0.8999999999999996,
+          -0.35,
+          -4
+        ]
+      },
+      "left": {
+        "position": [
+          -28.299999999999997,
+          8.699999999999998,
+          7.599999999999994
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          -4,
+          -0.35,
+          0.8999999999999992
+        ]
+      },
+      "under-apron": {
+        "position": [
+          -18,
+          -2.650000000000003,
+          23.5
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          -3.32,
+          4
+        ]
+      },
+      "spillway": {
+        "position": [
+          8.2,
+          1.3800000000000003,
+          19.2
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          6,
+          -1.77,
+          11.85
+        ]
+      }
+    },
+    "after": {
+      "corner": {
+        "position": [
+          -21.999999999999996,
+          15.000000000000002,
+          30.5
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "front": {
+        "position": [
+          7.6000000000000005,
+          8.7,
+          28.3
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0.9,
+          -0.35,
+          4
+        ]
+      },
+      "right": {
+        "position": [
+          28.3,
+          8.7,
+          -7.599999999999997
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          4,
+          -0.35,
+          -0.8999999999999998
+        ]
+      },
+      "back": {
+        "position": [
+          -7.599999999999991,
+          8.7,
+          -28.3
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          -0.8999999999999996,
+          -0.35,
+          -4
+        ]
+      },
+      "left": {
+        "position": [
+          -28.299999999999997,
+          8.699999999999998,
+          7.599999999999994
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          -4,
+          -0.35,
+          0.8999999999999992
+        ]
+      },
+      "under-apron": {
+        "position": [
+          -18,
+          -2.650000000000003,
+          23.5
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          0,
+          -3.32,
+          4
+        ]
+      },
+      "spillway": {
+        "position": [
+          8.2,
+          1.3800000000000003,
+          19.2
+        ],
+        "fov": 40,
+        "view": {
+          "enabled": false,
+          "fullWidth": 1440,
+          "fullHeight": 900,
+          "offsetX": -82.44162326336178,
+          "offsetY": 75.06370770218882,
+          "width": 1440,
+          "height": 900
+        },
+        "target": [
+          6,
+          -1.77,
+          11.85
+        ]
+      }
+    }
+  },
+  "picking": {
+    "before": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        21,
+        21
+      ],
+      [
+        22,
+        22
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        26,
+        26
+      ],
+      [
+        27,
+        27
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        29,
+        29
+      ],
+      [
+        30,
+        30
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        33,
+        33
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        35,
+        35
+      ],
+      [
+        36,
+        36
+      ],
+      [
+        37,
+        37
+      ],
+      [
+        38,
+        38
+      ],
+      [
+        39,
+        39
+      ]
+    ],
+    "after": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        21,
+        21
+      ],
+      [
+        22,
+        22
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        26,
+        26
+      ],
+      [
+        27,
+        27
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        29,
+        29
+      ],
+      [
+        30,
+        30
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        33,
+        33
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        35,
+        35
+      ],
+      [
+        36,
+        36
+      ],
+      [
+        37,
+        37
+      ],
+      [
+        38,
+        38
+      ],
+      [
+        39,
+        39
+      ]
+    ]
+  },
+  "legacyAssets": {
+    "before": [
+      "/assets/models/environment/crown-foundation-v4-balanced.glb"
+    ],
+    "after": []
+  },
+  "errors": []
+}
