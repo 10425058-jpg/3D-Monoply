@@ -1,12 +1,10 @@
 import React from 'react';
-import { ArrowLeftRight, ClipboardCheck, Disc3, Flag, Gavel, Gift, Hammer, Home, Landmark, Layers, Mail } from 'lucide-react';
+import { ArrowLeftRight, Flag, Gavel, Hammer, Home, Landmark, Mail } from 'lucide-react';
 import { BOARD_SPACES } from '../data/boardData';
-import { DAILY_MISSIONS } from '../data/metaGameData';
 import { useGameStore } from '../store/useGameStore';
 import { sounds } from '../utils/audio';
 import { BottomActionDock } from '../components/ui/BottomActionDock';
 import { PlayerSidebar } from '../components/ui/PlayerSidebar';
-import { RightActivityNav } from '../components/ui/RightActivityNav';
 import { StatsModal, summarizePortfolios } from '../components/ui/StatsModal';
 import { TopHeader } from '../components/ui/TopHeader';
 import { LandmarkUpgrade } from '../components/ui/LandmarkUpgrade';
@@ -17,10 +15,9 @@ export function SoloTopHeader({ onOpenSettings }: { onOpenSettings: () => void }
   const gameId = useGameStore(s => s.gameId);
   const cameraMode = useGameStore(s => s.cameraMode);
   const setCameraMode = useGameStore(s => s.setCameraMode);
-  const stars = useGameStore(s => s.metaProgress.stickerStars);
   const clock = useGameStore(s => s.matchClock);
   const complete = useGameStore(s => s.turnPhase === 'GAME_OVER');
-  return <TopHeader onOpenSettings={onOpenSettings} settingsLabel="Game Settings & New Game" stars={stars}
+  return <TopHeader onOpenSettings={onOpenSettings} settingsLabel="Game Settings & New Game"
     balance={{ value: active?.money ?? 0, playerKey: active?.id ?? 0, epoch: gameId, title: 'Current player cash balance',
       onClick: () => sounds.playCash() }}
     camera={{ mode: cameraMode, toggle: () => setCameraMode(cameraMode === 'top' ? 'isometric' : 'top') }}
@@ -66,22 +63,6 @@ export function SoloPlayerSidebar() {
     <LandmarkUpgrade name={active.name} level={active.landmarkLevel} unavailable={upgradeUnavailable}
       onUpgrade={() => upgradeLandmark(active.landmarkLevel, active.id)} />
   </PlayerSidebar>;
-}
-
-export function SoloActivityNav({ onOpenDaily, onOpenSpin, onOpenAlbum, onOpenMissions }: {
-  onOpenDaily: () => void; onOpenSpin: () => void; onOpenAlbum: () => void; onOpenMissions: () => void;
-}) {
-  const progress = useGameStore(s => s.metaProgress);
-  const date = new Date();
-  const today = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-  const missionsReady = progress.missionDate === today && DAILY_MISSIONS.some(m =>
-    !progress.missionClaimed.includes(m.id) && progress.missionProgress[m.stat] >= m.target);
-  return <RightActivityNav items={[
-    { name: 'Daily', Icon: Gift, action: onOpenDaily, badge: progress.lastDailyClaimDate !== today },
-    { name: 'Spin', Icon: Disc3, action: onOpenSpin },
-    { name: 'Album', Icon: Layers, action: onOpenAlbum },
-    { name: 'Missions', Icon: ClipboardCheck, action: onOpenMissions, badge: missionsReady },
-  ]} />;
 }
 
 export const SoloActionDock: React.FC<{
