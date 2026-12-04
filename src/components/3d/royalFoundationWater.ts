@@ -1,30 +1,42 @@
 import * as THREE from 'three';
-import { basinWater, foundationSides, spillways } from './royalFoundationGeometry';
+import { basinWater, foundationSides, lowerBasinWater, spillways } from './royalFoundationGeometry';
 
-type WaterCourse = [height: number, outward: number, width: number, opacity: number];
+type WaterCourse = [height: number, outward: number, width: number, opacity: number, shift?: number];
+type Basin = typeof basinWater | typeof lowerBasinWater;
 
-// Upper sheet ends in the basin. The lower sheet begins across the basin's
-// spillway and thins as it falls past the last stone course.
 export const aqueductFlow: readonly WaterCourse[] = [
-  [-.845, 11.34, .88, .86],
-  [-.845, 11.69, .93, .96],
-  [-.879, 11.865, .93, .99],
-  [-1.006, 11.984, .91, .98],
-  [-1.318, 12.075, .84, .96],
-  [-1.731, 12.166, .83, .90],
-  [basinWater.y + .026, 12.254, 1.02, .83],
+  [-.838, 11.32, 1.12, .72],
+  [-.842, 11.65, 1.17, .96],
+  [-.884, 11.877, 1.18, 1],
+  [-1.073, 12.004, 1.14, .99],
+  [-1.452, 12.098, 1.08, .94],
+  [-1.914, 12.189, 1.14, .89],
+  [basinWater.y + .008, 12.265, 1.42, .92],
 ];
 
 export const overflowFlow: readonly WaterCourse[] = [
-  [basinWater.y + .077, 12.587, .73, .81],
-  [basinWater.y + .077, 12.922, .77, .96],
-  [basinWater.y + .041, 13.093, .77, .98],
-  [-2.301, 13.177, .72, .96],
-  [-2.710, 13.23, .65, .85],
-  [-3.489, 13.209, .62, .71],
-  [-4.210, 13.142, .55, .53],
-  [-4.692, 13.09, .36, 0],
+  [basinWater.y + .027, 12.91, .89, .66],
+  [basinWater.y + .031, 13.18, .96, .95],
+  [basinWater.y + .020, 13.40, 1.01, .99],
+  [-2.442, 13.54, .96, .98, .025],
+  [-2.923, 13.61, .91, .89, .090],
+  [-3.423, 13.66, .88, .85, .18],
+  [lowerBasinWater.y + .008, 13.71, 1.20, .91, lowerBasinWater.shift],
 ];
+
+export const lowerOverflow: readonly WaterCourse[] = [
+  [lowerBasinWater.y + .027, 14.09, .68, .61, lowerBasinWater.shift],
+  [lowerBasinWater.y + .034, 14.32, .76, .93, lowerBasinWater.shift],
+  [lowerBasinWater.y + .022, 14.54, .78, .97, lowerBasinWater.shift],
+  [-4.113, 14.70, .72, .92, .30],
+  [-4.621, 14.78, .66, .81, .33],
+  [-5.275, 14.75, .55, .63, .37],
+  [-5.878, 14.69, .43, .38, .43],
+  [-6.284, 14.64, .32, 0, .48],
+];
+
+const cascadeAtlasWidth = .81;
+const foamU = .93;
 
 export function createFoundationWater() {
   const positions: number[] = [], indices: number[] = [], coordinates: number[] = [], colors: number[] = [];
@@ -35,20 +47,19 @@ export function createFoundationWater() {
     colors.push(...tint.set(color).toArray(), alpha);
   };
 
-  const columns = 8;
+  const columns = 9;
   const cascade = (yaw: number, x: number, flow: readonly WaterCourse[]) => {
-    let distance = .1;
+    let distance = .105 + x * .031;
     const start = positions.length / 3;
     for (let row = 0; row < flow.length; row++) {
-      const [y, z, width, alpha] = flow[row];
+      const [y, z, width, alpha, shift = 0] = flow[row];
       if (row) distance += Math.hypot(z - flow[row - 1][1], y - flow[row - 1][0]);
       for (let col = 0; col <= columns; col++) {
         const u = col / columns;
-        const ripple = Math.sin(u * Math.PI) * .041 + Math.sin(u * Math.PI * 6 + row * .26) * .020;
-        const shoulder = row < 2 ? .30 : 1;
-        const variation = .015 * Math.sin(col * 1.9 + row * .63) * shoulder;
-        place(yaw, x + (u - .5) * width, y + variation, z + ripple, u, distance * .68,
-          row <= 2 ? '#d7f1fc' : '#c6e7f3', alpha);
+        const roll = Math.sin(u * Math.PI) * .068 + Math.sin(u * Math.PI * 6 + row * .37) * .018;
+        const lift = .014 * Math.sin(col * 1.9 + row * .75) * (row < 3 ? .42 : 1);
+        place(yaw, x + Math.sign(x) * shift + (u - .5) * width, y + lift, z + roll, u * cascadeAtlasWidth,
+          distance * .49, row <= 2 ? '#f1fcff' : '#deefff', alpha);
       }
       if (!row) continue;
       for (let col = 0; col < columns; col++) {
@@ -58,31 +69,59 @@ export function createFoundationWater() {
     }
   };
 
-  const wake = (yaw: number, x: number, radius: number, alpha: number, angle: number) => {
+  const wake = (yaw: number, x: number, basin: Basin, position: number, radius: number, alpha: number, startAngle: number) => {
     const start = positions.length / 3;
-    const steps = 13;
+    const steps = 12;
     for (let step = 0; step <= steps; step++) {
-      const progress = step / steps;
-      const t = angle + progress * Math.PI * 1.58;
+      const t = step / steps;
+      const angle = startAngle + t * Math.PI * 1.67;
       for (const edge of [-1, 0, 1]) {
-        const span = radius + edge * .031;
-        place(yaw, x + Math.cos(t) * span, basinWater.y + .069,
-          12.251 + Math.sin(t) * span * .355, .44 + .035 * Math.sin(t * 3), progress * .22,
-          '#e6f4ff', edge === 0 ? alpha * Math.sin(Math.PI * progress) : 0);
+        const span = radius + edge * .043 + .021 * Math.sin(angle * 5 + radius * 3);
+        place(yaw, x + Math.cos(angle) * span, basin.y + .012,
+          position + Math.sin(angle) * span * .37, foamU + .019 * Math.sin(angle * 3), t * .44 + radius,
+          '#eafaff', edge === 0 ? alpha * Math.sin(Math.PI * t) : 0);
       }
-      if (step > 0) for (let ring = 0; ring < 2; ring++) {
+      if (step) for (let ring = 0; ring < 2; ring++) {
         const a = start + (step - 1) * 3 + ring, b = a + 3;
         indices.push(a, b, a + 1, b, b + 1, a + 1);
       }
     }
   };
 
+  const glint = (yaw: number, x: number, y: number, z: number, span: number, depth: number, alpha: number, seed: number) => {
+    const start = positions.length / 3;
+    place(yaw, x, y, z, foamU, seed, '#fffdfa', alpha);
+    for (const [u, v] of [[-1, -.2], [-.31, -.77], [.86, -.28], [1, .25], [.21, .73], [-.84, .37]]) {
+      place(yaw, x + u * span, y, z + v * depth, foamU + u * .025, seed + v * .3, '#d4f5ff', 0);
+    }
+    for (let edge = 0; edge < 6; edge++) indices.push(start, start + 1 + edge, start + 1 + (edge + 1) % 6);
+  };
+
+  const pool = (yaw: number, x: number, basin: Basin, landing: WaterCourse) => {
+    const [, origin, width, , shift = 0] = landing;
+    const center = x + Math.sign(x) * shift;
+    for (const [radius, alpha, angle] of [[.38, .91, -.36], [.64, .79, -.23], [.89, .68, .18], [1.10, .44, .27]]) {
+      wake(yaw, center, basin, origin, radius, alpha, angle);
+    }
+    for (let step = 0; step < 12; step++) {
+      const t = step / 11 - .5;
+      glint(yaw, center + t * width * .76, basin.y + .021, origin + .048 * Math.sin(step * 2.7), .09 + .11 * Math.cos(t * 1.8),
+        .085 + .074 * (1 + Math.sin(step * 2.3)) * .5, .88, step * .41);
+    }
+    for (let step = 0; step < 12; step++) {
+      const angle = step * 2.39996, radius = Math.sqrt((step + 1) / 13) * .89;
+      const tx = Math.cos(angle) * radius, tz = Math.sin(angle) * radius;
+      glint(yaw, center + tx * basin.width, basin.y + .009, basin.center + tz * (basin.rim - basin.center),
+        .064 + .10 * (1 + Math.cos(step * 2.8)) * .5, .028, .38 + .12 * Math.cos(step * 3.4), step * .73);
+    }
+  };
+
   for (const yaw of foundationSides) for (const x of spillways) {
     cascade(yaw, x, aqueductFlow);
     cascade(yaw, x, overflowFlow);
-    wake(yaw, x, .42, .89, -.31);
-    wake(yaw, x, .61, .75, -.10);
-    wake(yaw, x, .81, .51, .22);
+    cascade(yaw, x, lowerOverflow);
+    pool(yaw, x, basinWater, aqueductFlow[aqueductFlow.length - 1]);
+    pool(yaw, x, lowerBasinWater, overflowFlow[overflowFlow.length - 1]);
   }
 
   const geometry = new THREE.BufferGeometry();
@@ -94,23 +133,30 @@ export function createFoundationWater() {
 }
 
 export function createCascadeTexture() {
-  const width = 64, height = 128;
+  const width = 128, height = 192;
   const data = new Uint8Array(width * height * 4);
   const cycle = Math.PI * 2;
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    const u = x / (width - 1), phase = y / height * cycle;
-    const threads = (.5 + .5 * Math.sin(u * 67 + .82 * Math.cos(phase - u * 14))) ** 6;
-    const flow = .5 + .5 * Math.cos(phase * 3 + u * 44 + Math.sin(u * 60));
-    const glint = threads * (.32 + flow * .55);
-    const veil = .5 + .5 * Math.sin(u * 20 + .82 * Math.sin(phase));
-    const shoulder = THREE.MathUtils.smoothstep(Math.min(u, 1 - u), 0, .132);
-    const shine = glint * .88 + veil * .12;
+    const atlasU = x / (width - 1), phase = y / height * cycle;
     const pixel = (y * width + x) * 4;
-    data.set([78 + shine * 177, 175 + shine * 80, 207 + shine * 48,
-      shoulder * (229 + shine * 26)], pixel);
+    if (atlasU >= .86) {
+      const shimmer = .74 + .26 * Math.sin(phase * 5 + atlasU * 85) * Math.cos(phase * 9 - atlasU * 37);
+      data.set([245, 251, 255, 204 + shimmer * 51], pixel);
+      continue;
+    }
+    if (atlasU > cascadeAtlasWidth) continue;
+    const u = atlasU / cascadeAtlasWidth;
+    const sweep = .66 * Math.cos(phase - u * 16) + .35 * Math.sin(phase * 2 + u * 5);
+    const threads = (.5 + .5 * Math.sin(u * 98 + sweep)) ** 6;
+    const flow = .55 + .45 * Math.cos(phase * 3 + u * 43 + Math.sin(u * 71));
+    const sparkle = (.5 + .5 * Math.sin(phase * 6 + u * 166)) ** 8;
+    const veil = .5 + .5 * Math.sin(u * 23 + .75 * Math.sin(phase));
+    const shine = Math.min(1, threads * (.52 + flow * .36 + sparkle * .12) + veil * .21);
+    const shoulder = THREE.MathUtils.smoothstep(Math.min(u, 1 - u), 0, .154);
+    data.set([72 + shine * 154, 170 + shine * 75, 205 + shine * 46, shoulder * (221 + shine * 28)], pixel);
   }
   const texture = new THREE.DataTexture(data, width, height);
-  texture.name = 'Royal aqueduct flow';
+  texture.name = 'Royal aqueduct flow and foam atlas';
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapT = THREE.RepeatWrapping;
   texture.magFilter = texture.minFilter = THREE.LinearFilter;
