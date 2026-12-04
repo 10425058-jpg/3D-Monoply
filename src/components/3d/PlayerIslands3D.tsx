@@ -7,6 +7,7 @@ import { EnvironmentAssetBoundary } from '../environment/EnvironmentAssetBoundar
 import { releaseInstanceBuffers } from '../environment/instanceResources';
 import { formatIslandMoney, IslandPlaque } from './IslandPlaque';
 import { IslandTreasury } from './IslandTreasury';
+import { makeMascotDetailMeshes, type IslandDetail } from './mascotIslandDetails';
 import { makeMascotWater } from './mascotIslandWater';
 import { PlayerIslandMoney } from './PlayerIslandMoney';
 import { makeIslandChain, makePlayerIsland } from './playerIslandGeometry';
@@ -91,7 +92,8 @@ type Resources = ReturnType<typeof islandResources>;
 
 function islandResources() {
   const kit = createRoyalBoardKit();
-  const islands = PLAYER_ISLANDS.map(site => makePlayerIsland(site.seat, kit));
+  const detailPlacements: IslandDetail[][] = PLAYER_ISLANDS.map(() => []);
+  const islands = PLAYER_ISLANDS.map(site => makePlayerIsland(site.seat, kit, detailPlacements[site.seat]));
   kit.dispose();
   const paint = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .83, side: THREE.DoubleSide,
     emissive: '#4b4158', emissiveIntensity: .12 });
@@ -99,7 +101,7 @@ function islandResources() {
   const chainMetal = new THREE.MeshStandardMaterial({ color: '#e4aa53', metalness: .54, roughness: .29 });
   const glow = new THREE.MeshBasicMaterial({ vertexColors: true });
   return { islands, paint, metal, chainMetal, glow, chain: makeIslandChain(), coins: makeRoyalCoins(),
-    water: makeMascotWater(), waterAtlas: createCascadeTexture() };
+    details: makeMascotDetailMeshes(detailPlacements), water: makeMascotWater(), waterAtlas: createCascadeTexture() };
 }
 
 const IslandChain = memo(function IslandChain({ assets, site, accent }: { assets: Resources; site: PlayerIslandSite; accent: THREE.MeshStandardMaterial }) {
@@ -168,13 +170,15 @@ export function PlayerIslands3D({ reducedMotion, quality }: { reducedMotion: boo
     if (!reducedMotion) assets.waterAtlas.offset.y = (assets.waterAtlas.offset.y - delta * .27) % 1;
   });
   useEffect(() => () => {
-    const { islands, paint, metal, chainMetal, glow, chain, coins, water, waterAtlas } = assets;
+    const { islands, paint, metal, chainMetal, glow, chain, coins, details, water, waterAtlas } = assets;
     islands.forEach(island => Object.values(island).forEach(geometry => geometry.dispose()));
     [paint, metal, chainMetal, glow, chain.mounts, chain.jewels, chain.link, water, waterAtlas].forEach(resource => resource.dispose());
     coins.dispose();
+    details.dispose();
   }, [assets]);
 
   return <group name="player-islands">
+    {assets.details.meshes.map(mesh => <primitive key={mesh.name} object={mesh} dispose={null} />)}
     <mesh name="mascot-island-cascades" geometry={assets.water} raycast={noRaycast}>
       <meshBasicMaterial map={assets.waterAtlas} vertexColors transparent alphaTest={.032} depthWrite={false}
         toneMapped={false} side={THREE.DoubleSide} forceSinglePass />
