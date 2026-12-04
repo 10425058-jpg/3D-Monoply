@@ -129,18 +129,44 @@ export function stair(court: Court, from: IslandVector, to: IslandVector, steps:
     const dy = rise * (index + 1), z = (index + .5) * run, top = from[1] + dy, height = dy + .025;
     m.add('box', index % 2 ? ivory : '#f0dabc', at(0, top - height / 2, z),
       [width, height, run + .008], [0, yaw, 0]);
-    m.add('box', s.limestone, at(0, top - rise * .22, z - run * .5), [width * 1.036, .028, .027], [0, yaw, 0]);
-    if (!carpet) continue;
-    m.add('box', index % 2 ? sapphire : '#295ba6', at(0, top + .004, z), [width * .62, .010, run + .015], [0, yaw, 0]);
-    m.add('box', navy, at(0, top - rise * .51, z - run * .50 - .017), [width * .62, rise * 1.04, .012], [0, yaw, 0]);
-    for (const side of [-1, 1]) {
-      m.gold('box', at(side * width * .282, top + .011, z), [.016, .008, run + .018], [0, yaw, 0]);
+    if (carpet) {
+      for (const side of [-1, 1]) m.add('box', s.limestone, at(side * width * .445, top - rise * .23, z - run * .5),
+        [width * .144, .024, .027], [0, yaw, 0]);
+    } else m.add('box', s.limestone, at(0, top - rise * .22, z - run * .5), [width * 1.036, .028, .027], [0, yaw, 0]);
+  }
+  if (carpet) {
+    const path: [height: number, run: number][] = [[from[1] + .010, -.066], [from[1] + .010, -.020]];
+    for (let step = 0; step < steps; step++) {
+      const nose = step * run, top = from[1] + rise * (step + 1);
+      path.push([top - .014, nose - .021], [top + .010, nose + .006],
+        [top + .010, (step + 1) * run - .022]);
     }
+    const spans = [-.361, -.350, -.333, -.321, -.305, 0, .305, .321, .333, .350, .361];
+    const positions: number[] = [], indices: number[] = [], colors: number[] = [];
+    const tint = new THREE.Color();
+    for (const [row, [up, distance]] of path.entries()) {
+      for (const [column, across] of spans.entries()) {
+        positions.push(...at(across * width, up, distance));
+        const edge = Math.abs(across);
+        colors.push(...tint.set(edge > .318 && edge < .343 ? gilt : edge > .34 ? navy : '#1649a3').toArray());
+        if (column && row) {
+          const index = row * spans.length + column;
+          indices.push(index - spans.length - 1, index - 1, index, index - spans.length - 1, index, index - spans.length);
+        }
+      }
+    }
+    const fabric = new THREE.BufferGeometry();
+    fabric.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    fabric.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    fabric.setIndex(indices);
+    fabric.computeVertexNormals();
+    court.add('painted', fabric);
   }
   for (const side of [-1, 1]) {
     const x = side * (width * .51 + .036);
-    rail(court, Array.from({ length: 5 }, (_, index) => at(x, from[1] + index * rise * steps / 4,
-      run * (steps * index / 4))), .106);
+    const stops = steps === 7 ? 7 : 5;
+    rail(court, Array.from({ length: stops }, (_, index) => at(x, from[1] + index * rise * steps / (stops - 1),
+      run * steps * index / (stops - 1))), .108);
   }
 }
 

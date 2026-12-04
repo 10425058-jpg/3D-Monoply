@@ -5,16 +5,17 @@ import * as THREE from 'three';
 import { useSceneState } from '../../presentation/SceneStore';
 import { EnvironmentAssetBoundary } from '../environment/EnvironmentAssetBoundary';
 import { releaseInstanceBuffers } from '../environment/instanceResources';
+import { SakuraTree3D } from '../environment/SakuraTree3D';
 import { formatIslandMoney, IslandPlaque } from './IslandPlaque';
 import { IslandTreasury } from './IslandTreasury';
 import { makeMascotDetailMeshes, type IslandDetail } from './mascotIslandDetails';
-import { makeMascotWater } from './mascotIslandWater';
+import { mascotBlossomTrees } from './mascotIslandGardens';
+import { createMascotWaterAtlas, makeMascotWater } from './mascotIslandWater';
 import { PlayerIslandMoney } from './PlayerIslandMoney';
 import { makeIslandChain, makePlayerIsland } from './playerIslandGeometry';
 import { ISLAND_SCALE, islandPosition, PLAYER_ISLANDS, STATUE_PLINTH_TOP, type PlayerIslandSite } from './playerIslandLayout';
 import { createRoyalBoardKit } from './royalBoardKit';
 import { makeRoyalCoins } from './royalCoinMeshes';
-import { createCascadeTexture } from './royalFoundationWater';
 import { useIslandTreasuryMotion, type TreasuryBalance } from './useIslandTreasuryMotion';
 import { playerStatueUrl } from '../../loading/sceneAssetUrls';
 
@@ -97,11 +98,13 @@ function islandResources() {
   kit.dispose();
   const paint = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .83, side: THREE.DoubleSide,
     emissive: '#4b4158', emissiveIntensity: .12 });
-  const metal = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .52, roughness: .33, side: THREE.DoubleSide });
+  const metal = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .40, roughness: .285,
+    emissive: '#bc7534', emissiveIntensity: .07, side: THREE.DoubleSide });
+  const mountsMetal = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .52, roughness: .33, side: THREE.DoubleSide });
   const chainMetal = new THREE.MeshStandardMaterial({ color: '#e4aa53', metalness: .54, roughness: .29 });
   const glow = new THREE.MeshBasicMaterial({ vertexColors: true });
-  return { islands, paint, metal, chainMetal, glow, chain: makeIslandChain(), coins: makeRoyalCoins(),
-    details: makeMascotDetailMeshes(detailPlacements), water: makeMascotWater(), waterAtlas: createCascadeTexture() };
+  return { islands, paint, metal, mountsMetal, chainMetal, glow, chain: makeIslandChain(), coins: makeRoyalCoins(),
+    details: makeMascotDetailMeshes(detailPlacements), water: makeMascotWater(), waterAtlas: createMascotWaterAtlas() };
 }
 
 const IslandChain = memo(function IslandChain({ assets, site, accent }: { assets: Resources; site: PlayerIslandSite; accent: THREE.MeshStandardMaterial }) {
@@ -117,7 +120,7 @@ const IslandChain = memo(function IslandChain({ assets, site, accent }: { assets
     return () => releaseInstanceBuffers(links);
   }, [chain]);
   return <group name="player-island-chain" userData={{ links: chain.matrices.length }} rotation-y={Math.atan2(x, z)} dispose={null}>
-    <mesh geometry={chain.mounts} material={assets.metal} raycast={noRaycast} />
+    <mesh geometry={chain.mounts} material={assets.mountsMetal} raycast={noRaycast} />
     <mesh geometry={chain.jewels} material={accent} raycast={noRaycast} />
     <instancedMesh ref={ref} name="player-island-chain-links" args={[chain.link, assets.chainMetal, chain.matrices.length]} raycast={noRaycast} />
   </group>;
@@ -170,14 +173,16 @@ export function PlayerIslands3D({ reducedMotion, quality }: { reducedMotion: boo
     if (!reducedMotion) assets.waterAtlas.offset.y = (assets.waterAtlas.offset.y - delta * .27) % 1;
   });
   useEffect(() => () => {
-    const { islands, paint, metal, chainMetal, glow, chain, coins, details, water, waterAtlas } = assets;
+    const { islands, paint, metal, mountsMetal, chainMetal, glow, chain, coins, details, water, waterAtlas } = assets;
     islands.forEach(island => Object.values(island).forEach(geometry => geometry.dispose()));
-    [paint, metal, chainMetal, glow, chain.mounts, chain.jewels, chain.link, water, waterAtlas].forEach(resource => resource.dispose());
+    [paint, metal, mountsMetal, chainMetal, glow, chain.mounts, chain.jewels, chain.link, water, waterAtlas]
+      .forEach(resource => resource.dispose());
     coins.dispose();
     details.dispose();
   }, [assets]);
 
   return <group name="player-islands">
+    <SakuraTree3D name="mascot-blossom-groves" placements={mascotBlossomTrees} detail="scenic" cullInstances />
     {assets.details.meshes.map(mesh => <primitive key={mesh.name} object={mesh} dispose={null} />)}
     <mesh name="mascot-island-cascades" geometry={assets.water} raycast={noRaycast}>
       <meshBasicMaterial map={assets.waterAtlas} vertexColors transparent alphaTest={.032} depthWrite={false}

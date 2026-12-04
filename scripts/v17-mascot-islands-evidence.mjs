@@ -8,16 +8,22 @@ const origins = {
   before: process.env.V17_ISLANDS_BEFORE ?? 'http://127.0.0.1:4330',
   after: process.env.V17_ISLANDS_AFTER ?? 'http://127.0.0.1:4331',
 };
-const architecture = process.argv.includes('--architecture');
-const output = process.env.V17_ISLANDS_OUT ?? (architecture
-  ? 'docs/v17-mascot-island-architecture/evidence' : 'docs/v17-mascot-islands/evidence');
+const gardens = process.argv.includes('--royal-gardens');
+const architecture = gardens || process.argv.includes('--architecture');
+const evidence = gardens ? 'v17-mascot-island-royal-gardens' : architecture ? 'v17-mascot-island-architecture' : 'v17-mascot-islands';
+const output = process.env.V17_ISLANDS_OUT ?? 'docs/' + evidence + '/evidence';
 const rounds = Number(process.env.V17_ISLANDS_ROUNDS ?? 3);
 const sampleMs = Number(process.env.V17_ISLANDS_FRAME_MS ?? 5200);
 const framesOnly = process.argv.includes('--frames-only');
 const capturesOnly = process.argv.includes('--captures-only');
 const candidateOnly = process.argv.includes('--candidate-only');
 const viewport = { width: 1440, height: 900, deviceScaleFactor: 1 };
-const portraits = architecture ? [
+const portraits = gardens ? [
+  ['griffin', 0, [6.81, 4.4, 11.6]],
+  ['qilin', 1, [10.2, 5.3, 8.4]],
+  ['carriage', 2, [-7.9, 4.82, 11.45]],
+  ['pegasus', 3, [6.2, 4.75, 11.4]],
+] : architecture ? [
   ['griffin', 0, [6.42, 4.7, 11.2]],
   ['qilin', 1, [9.13, 5.9, 8.8]],
   ['carriage', 2, [-6.6, 4.6, 11.5]],
@@ -89,7 +95,8 @@ async function capture(page, side) {
     await screenshot(name);
   }
   if (architecture) {
-    await page.evaluate(() => window.__graphicsAudit.camera([-21.9, 18.5, 32.5], [0, -.63, .7], true));
+    const eye = gardens ? [-23.1, 16.65, 35.5] : [-21.9, 18.5, 32.5];
+    await page.evaluate(position => window.__graphicsAudit.camera(position, [0, -.63, .7], true), eye);
     await nextRender(page);
     await nextRender(page);
     await screenshot('board-orbit');

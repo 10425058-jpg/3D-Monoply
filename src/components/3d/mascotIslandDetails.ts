@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { releaseInstanceBuffers } from '../environment/instanceResources';
 import { ISLAND_SCALE, islandPosition, PLAYER_ISLANDS } from './playerIslandLayout';
 
@@ -46,15 +45,25 @@ function leaf() {
 }
 
 function bloom() {
-  const cup = new THREE.SphereGeometry(.5, 5, 3);
-  const petals = Array.from({ length: 5 }, (_, index) => {
-    const angle = index * Math.PI * .4;
-    return cup.clone().scale(.50, .36, .62).rotateY(angle)
-      .translate(Math.sin(angle) * .28, .11, Math.cos(angle) * .28);
-  });
-  petals.push(cup.scale(.29, .26, .29).translate(0, .155, 0));
-  const geometry = mergeGeometries(petals)!;
-  petals.forEach(petal => petal.dispose());
+  const positions: number[] = [], indices: number[] = [];
+  const sides = 7;
+  const lobe = (angle: number, center: number, span: number, length: number, peak: number) => {
+    const start = positions.length / 3;
+    const sin = Math.sin(angle), cos = Math.cos(angle);
+    positions.push(sin * center, peak, cos * center);
+    for (let edge = 0; edge < sides; edge++) {
+      const phase = edge / sides * 2 * Math.PI;
+      const x = Math.cos(phase) * span, z = center + Math.sin(phase) * length;
+      positions.push(x * cos + z * sin, .106 + .055 * Math.sin(phase), z * cos - x * sin);
+      indices.push(start, start + 1 + (edge + 1) % sides, start + 1 + edge);
+    }
+  };
+  for (let petal = 0; petal < 5; petal++) lobe(petal * Math.PI * .4, .265, .234, .285, .224);
+  lobe(0, 0, .158, .158, .284);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
   return geometry;
 }
 
