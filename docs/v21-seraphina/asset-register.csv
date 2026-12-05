@@ -1,0 +1,20 @@
+asset_id,file_path,source_type,source_url_or_prompt,license,attribution,derivatives,verified
+seraphina-happy,public/assets/seraphina/happy.webp,ImageGen,art-prompts.md#animation-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-welcome,public/assets/seraphina/welcome.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-excited,public/assets/seraphina/excited.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-celebration,public/assets/seraphina/celebration.webp,ImageGen,art-prompts.md#animation-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-proud,public/assets/seraphina/proud.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-surprised,public/assets/seraphina/surprised.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-dance,public/assets/seraphina/dance.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-sad,public/assets/seraphina/sad.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-disappointed,public/assets/seraphina/disappointed.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-worried,public/assets/seraphina/worried.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-shocked,public/assets/seraphina/shocked.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-crying,public/assets/seraphina/crying.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-thinking,public/assets/seraphina/thinking.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-pointing,public/assets/seraphina/pointing.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-determined,public/assets/seraphina/determined.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-triumphant,public/assets/seraphina/triumphant.webp,ImageGen,art-prompts.md#expression-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-happy-blink,public/assets/seraphina/happy-blink.webp,ImageGen,art-prompts.md#animation-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true
+seraphina-happy-flutter,public/assets/seraphina/happy-flutter.webp,ImageGen,art-prompts.md#animation-atlas,,Seraphina concept supplied by the requester,Registered open eyes and lowered wing silhouette in a 320 × 320 transparent WebP,true
+seraphina-clap-open,public/assets/seraphina/clap-open.webp,ImageGen,art-prompts.md#animation-atlas,,Seraphina concept supplied by the requester,Cut to a 320 × 320 transparent WebP,true

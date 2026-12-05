@@ -19,7 +19,10 @@ const screenshots = [];
 page.on('pageerror', error => errors.push(error.message));
 page.setDefaultTimeout(90_000);
 await page.setViewport({ width: 1672, height: 941, deviceScaleFactor: 1 });
-await page.evaluateOnNewDocument(value => localStorage.setItem('monopoly-graphics-quality', value), quality);
+await page.evaluateOnNewDocument(value => {
+  localStorage.setItem('monopoly-graphics-quality', value);
+  localStorage.setItem('monopoly-seraphina', '{"enabled":false}');
+}, quality);
 
 const wait = (predicate, ...args) => page.waitForFunction(predicate, { polling: 35 }, ...args);
 const state = () => page.evaluate(() => window.__soloTest.state());

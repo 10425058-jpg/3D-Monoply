@@ -67,6 +67,7 @@ async function verifyContexts(){
 }
 async function verifyOptionalFont(){
   const fault=await browser.newPage();await fault.setViewport({width:1440,height:900,deviceScaleFactor:1});await fault.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+  await fault.evaluateOnNewDocument(()=>localStorage.setItem('monopoly-seraphina','{"enabled":false}'));
   await fault.setCacheEnabled(false);await fault.setRequestInterception(true);const blocked=[],workerHooks=[];
   // Worker traffic has its own CDP session. Block and observe it explicitly,
   // rather than depending on page interception winning worker startup races.

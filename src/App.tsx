@@ -33,6 +33,8 @@ import './board-v5.css';
 import { GameplayFeedback, VictoryCelebration } from './components/ui/GameplayFeedback';
 import { CardReveal } from './components/ui/CardReveal';
 import { AudioControls } from './components/ui/AudioControls';
+import { CompanionSettings } from './companion/CompanionSettings';
+import { decisionCue, resultCue, type CompanionViewer } from './companion/reactions';
 import {SoloDecisions} from './components/ui/SoloDecisions';
 import { RailroadDecision } from './components/ui/MatchDecisions';
 import {aiDecisionDelay, runSoloAiAuction, runSoloAiRaid, runSoloAiStep} from './game/soloAi';
@@ -194,10 +196,32 @@ export const App: React.FC<{
     setShowSetup(false);
   };
 
+  const human = game.players.find(player => !player.isAI);
+  const companion = useMemo<CompanionViewer | undefined>(() => human && ({
+    id: String(human.id), name: human.name, mode: game.ruleset ?? 'classic',
+  }), [human?.id, human?.name, game.ruleset]);
+  const debt = game.pendingDebt;
+  const auction = game.auction;
+  const purchase = human && activePlayer?.id === human.id && game.turnPhase === 'LANDED_ACTION'
+    ? BOARD_SPACES[human.position] : undefined;
+  const leaders = game.timedResult?.rankings.filter(row => row.rank === 1).map(row => row.seat) ??
+    (game.winner ? [game.winner.id] : []);
+  const winners = game.players.filter(player => leaders.includes(player.id)).map(player => ({ id: String(player.id), name: player.name }));
+  const cue = companion && human ? winners.length ? resultCue(companion, winners) : human.isBankrupt ? undefined :
+    decisionCue(companion, human.money, game.turnNumber,
+      debt && debtPlayer?.id === human.id ? { kind: 'debt', cost: debt.amount, name: debt.reason } :
+      auction?.currentBidderId === human.id ? { kind: 'auction', name: BOARD_SPACES[auction.spaceId].name,
+        cost: auction.currentBid === 0 ? 10 : auction.currentBid + 1 } :
+      purchase?.price !== undefined ? { kind: 'property', name: purchase.name, cost: purchase.price } : undefined)
+    : undefined;
+
   const hud = startup.ready && (
     <RoyalModalsEnabled.Provider value={startup.revealed}>
       <GameplayFeedback activityNotices />
       <MatchActivityNotices matchId={matchId} events={game.activity} draw={cardDraw}
+        viewer={companion} companionReady={startup.revealed} cue={cue}
+        welcome={game.gameId > 0 && game.turnNumber === 1 && !game.winner && !game.timedResult && !human?.isBankrupt}
+        opening={!!game.opening} animating={game.turnPhase === 'ROLLING' || game.turnPhase === 'MOVING'}
         paused={!!(decisionDeck || game.pendingTrade || game.pendingDebt || game.auction || game.winner ||
           game.opening || game.timedResult || showStats || showSetup || showRules || showTradeModal || (game.railroadRaid && !activePlayer?.isAI))} />
       <SoloDecisions onOpenTrade={openTrade} tradeOpen={showTradeModal}
@@ -328,6 +352,7 @@ export const App: React.FC<{
               </select>
             </label>
             <AudioControls />
+            <CompanionSettings />
             <div className="setup-facts">
               <div><UserRound size={15} /><strong>1</strong><span>Human player</span></div>
               <div><Bot size={15} /><strong>3</strong><span>AI rivals</span></div>

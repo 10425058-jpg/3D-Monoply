@@ -1,5 +1,5 @@
 import { PARDON_CARD_TITLE } from '../data/cardsData';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { ArrowLeftRight, Coins, DoorOpen, Flag, Gavel, Hammer, Home, Landmark, ScrollText, SkipForward, Wifi, WifiOff } from 'lucide-react';
 import { useStore } from 'zustand';
@@ -7,6 +7,7 @@ import { ActivityLog, MatchActivityNotices } from '../components/ui/ActivityLog'
 import { seatPortraits } from '../components/ui/Avatars';
 import { BottomActionDock, type DockAction, type TurnCue } from '../components/ui/BottomActionDock';
 import { GameplayFeedback } from '../components/ui/GameplayFeedback';
+import { decisionCue, resultCue, type CompanionMode } from '../companion/reactions';
 import { PlayerSidebar } from '../components/ui/PlayerSidebar';
 import { LandmarkUpgrade } from '../components/ui/LandmarkUpgrade';
 import { MatchCountdown } from '../components/ui/MatchTiming';
@@ -208,6 +209,26 @@ export function OnlineMatchHud({ controller, match, viewerUserId, revealed, card
       ['Current rent', cash(parity.deedRents[selected.id] ?? 0)]);
   }
   const localBalance = local?.money ?? viewer?.money;
+  const companionMode: CompanionMode = parity?.ruleset ?? 'mini-v1';
+  const companionId = viewer && (parity ? String(viewer.seatOrder) : viewer.playerId);
+  const companion = useMemo(() => companionId && viewer ? {
+    id: companionId, name: viewer.username, online: true, mode: companionMode,
+  } : undefined, [companionId, viewer?.username, companionMode]);
+  const debt = parity?.pendingDebt;
+  const auction = parity?.auction;
+  const leaderIds = match.standings?.filter(row => row.rank === 1).map(row => row.playerId) ??
+    (match.winnerPlayerId ? [match.winnerPlayerId] : []);
+  const winners = match.players.filter(player => leaderIds.includes(player.playerId)).map(player => ({
+    id: parity ? String(player.seatOrder) : player.playerId, name: player.username,
+  }));
+  const companionCue = companion && viewer ? terminal
+    ? match.status === 'FINISHED' && winners.length ? resultCue(companion, winners) : undefined
+    : viewer.isBankrupt ? undefined : decisionCue(companion, viewer.money, match.turnNumber,
+      debt && (debt.debtorId ?? active?.id) === viewer.seatOrder ? { kind: 'debt', cost: debt.amount, name: debt.reason } :
+      auction?.currentBidderId === viewer.seatOrder ? { kind: 'auction', name: BOARD_SPACES[auction.spaceId].name,
+        cost: auction.currentBid === 0 ? 10 : auction.currentBid + 1 } :
+      ownTurn && purchase?.price !== undefined ? { kind: 'property', name: purchase.name, cost: purchase.price } : undefined)
+    : undefined;
   const hasDecision = !!(parity?.opening || parity?.auction || parity?.pendingTrade?.toPlayerId === viewer?.seatOrder && parity?.pendingTrade ||
     parity?.pendingDebt?.debtorId === viewer?.seatOrder && parity?.pendingDebt || parity?.railroadRaid?.attackerId === viewer?.seatOrder && parity?.railroadRaid ||
     (parity?.pendingDeck || parity?.activeCard) && ownTurn);
@@ -228,6 +249,8 @@ export function OnlineMatchHud({ controller, match, viewerUserId, revealed, card
   return <>
     <GameplayFeedback online activityNotices localSeat={viewer?.seatOrder} />
     <MatchActivityNotices events={state.activity} matchId={match.matchId} animating={state.animating}
+      viewer={companion} companionReady={revealed && connected && !state.syncing && match.status !== 'PAUSED'} cue={companionCue}
+      welcome={match.status === 'IN_PROGRESS' && match.turnNumber === 1 && !viewer?.isBankrupt} opening={!!parity?.opening}
       animatedCardId={animatedCardId} paused={hasDecision || panel !== null || state.syncing || !connected || terminal} />
     <TopHeader onOpenSettings={settings} settingsLabel="Game Settings"
       balance={viewer && localBalance !== undefined ? { value: localBalance, playerKey: viewer.playerId, epoch, title: 'Your cash balance' } : undefined}

@@ -25,6 +25,7 @@ await page.evaluateOnNewDocument(() => {
   localStorage.setItem('monopoly-audio-muted', 'false');
   localStorage.setItem('monopoly-audio-volume', '0.25');
   localStorage.setItem('monopoly-activity-notices', 'important');
+  localStorage.setItem('monopoly-seraphina', '{"enabled":false}');
   const start = OscillatorNode.prototype.start;
   const setValue = AudioParam.prototype.setValueAtTime;
   const frequencies = new WeakMap();

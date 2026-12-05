@@ -9,7 +9,12 @@ const page=await browser.newPage(),errors=[],results={dice:[],scenarios:[],mount
 page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
 await page.setViewport({width:1440,height:900,deviceScaleFactor:1});
 await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
-await page.evaluateOnNewDocument(()=>{localStorage.setItem('monopoly-graphics-quality','balanced');let seed=10425058;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};});
+await page.evaluateOnNewDocument(()=>{
+  localStorage.setItem('monopoly-graphics-quality','balanced');
+  localStorage.setItem('monopoly-seraphina','{"enabled":false}');
+  let seed=10425058;
+  Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+});
 const state=()=>page.evaluate(()=>window.__soloTest.state());
 const wait=fn=>page.waitForFunction(fn,{timeout:60000});
 const fixture=async(name,settle=true)=>{
