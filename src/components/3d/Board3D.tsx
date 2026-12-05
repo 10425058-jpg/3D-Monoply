@@ -6,10 +6,11 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three-stdlib';
 import { RoyalBoardDiorama } from './RoyalBoardDiorama';
 import { royalStone } from './royalBoardKit';
+import { finishReflectiveSurface } from '../environment/royalSurfaceFinish';
 
 const tileTransforms = BOARD_SPACES.map(space => getSpaceTransform(space.id));
 
-export const Board3D: React.FC = () => {
+export const Board3D: React.FC<{ low?: boolean }> = ({ low = false }) => {
   const selectSpace = useGameStore((s) => s.selectSpace);
   const setHoveredSpace = useGameStore((s) => s.setHoveredSpace);
   const selectedSpaceId = useGameStore((s) => s.selectedSpaceId);
@@ -27,9 +28,7 @@ export const Board3D: React.FC = () => {
   const cornerTopGeometry = useMemo(() => new RoundedBoxGeometry(2.81, 0.09, 2.81, 1, 0.030), []);
   const edgeTopGeometry = useMemo(() => new RoundedBoxGeometry(1.71, 0.09, 2.81, 1, 0.030), []);
 
-  const baseMaterial = useMemo(() => new THREE.MeshStandardMaterial({
-    color: royalStone.gold, metalness: .20, roughness: .5,
-  }), []);
+  const baseMaterial = useMemo(() => finishReflectiveSurface(new THREE.MeshStandardMaterial({ color: royalStone.gold }), 'gold'), []);
 
   const topMaterial = useMemo(() => new THREE.MeshPhysicalMaterial({
     color: royalStone.ivory, roughness: 0.62, metalness: 0, clearcoat: 0.12, clearcoatRoughness: 0.42,
@@ -102,7 +101,7 @@ export const Board3D: React.FC = () => {
 
   return (
     <group name="game-board">
-      <RoyalBoardDiorama />
+      <RoyalBoardDiorama low={low} />
       <instancedMesh ref={cornerBase} args={[cornerBaseGeometry, baseMaterial, cornerSpaces.length]} />
       <instancedMesh ref={edgeBase} args={[edgeBaseGeometry, baseMaterial, edgeSpaces.length]} />
       <instancedMesh

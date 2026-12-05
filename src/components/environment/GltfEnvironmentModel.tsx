@@ -17,8 +17,8 @@ export interface EnvironmentPlacement {
  * GLB geometry/atlas stay in Drei's URL cache; background models never intercept
  * board input or join the board's real-time shadow pass.
  */
-export function GltfEnvironmentModel({ file, placements, name, atmosphere = 0 }: {
-  file: string; placements: readonly EnvironmentPlacement[]; name: string; atmosphere?: number;
+export function GltfEnvironmentModel({ file, placements, name, atmosphere = 0, waterTime }: {
+  file: string; placements: readonly EnvironmentPlacement[]; name: string; atmosphere?: number; waterTime?: THREE.IUniform<number>;
 }) {
   const { scene } = useGLTF(environmentModelUrl(file));
   const group = useRef<THREE.Group>(null);
@@ -31,11 +31,11 @@ export function GltfEnvironmentModel({ file, placements, name, atmosphere = 0 }:
       const fabric=file.startsWith('fantasy-airship') && object.material.name==='Ivory limestone' ? '#4979db' : undefined;
       // The board's decorative foundation/dressing keep their exact V6 finish.
       const scenic=isScenicEnvironmentAsset(file);
-      const material = finishEnvironmentMaterial(object.material, atmosphere, fabric, scenic);
+      const material = finishEnvironmentMaterial(object.material, atmosphere, fabric, scenic, waterTime, file.endsWith('-low.glb'));
       result.push({ geometry: object.geometry, material, matrix: object.matrixWorld.clone() });
     });
     return result;
-  }, [scene, file, atmosphere]);
+  }, [scene, file, atmosphere, waterTime]);
   const culling = useMemo(() => {
     const bounds=new THREE.Box3().setFromObject(scene).getBoundingSphere(new THREE.Sphere());
     const transform=new THREE.Object3D();

@@ -7,9 +7,12 @@ import { usePresentationEvents } from '../../presentation/PresentationProvider';
 import type { PresentationEvent } from '../../presentation/effectEvents';
 import { useSceneState } from '../../presentation/SceneStore';
 import { releaseInstanceBuffers } from '../environment/instanceResources';
+import { useEnvironmentTime } from '../environment/useEnvironmentTime';
+import { finishMiniatureWater } from '../environment/miniatureWater';
 import { arcadeDevelopment, unassignedDevelopmentColor } from './propertyDevelopments';
 import { createPropertyDevelopmentKit, groupDevelopmentPieces } from './propertyDevelopmentKit';
 import { useInvalidateBoardShadow } from './BoardShadowLight';
+import { ContactOcclusion, type Contact } from './ContactOcclusion';
 import { smoothStep } from '../../presentation/animationMath';
 import {
   ARCADE_CONSTRUCTION_MS, CONSTRUCTION_MS,
@@ -58,14 +61,20 @@ function PropertyBatch({ sites, quality, active, hovered, selected }: {
   hovered: number | null; selected: number | null;
 }) {
   const kit = useMemo(createPropertyDevelopmentKit, []);
+  const time = useEnvironmentTime();
+  const pondMaterial = useMemo(() => finishMiniatureWater(new THREE.MeshBasicMaterial(), time), [time]);
   const { batches, slots } = useMemo(() => compileDevelopments(sites), [sites]);
   const meshes = useRef(new Map<string, THREE.InstancedMesh>());
   const animated = useRef(new Set<number>());
   const pose = useMemo(() => ({ actor: new THREE.Object3D(), matrix: new THREE.Matrix4() }), []);
   const invalidateShadow = useInvalidateBoardShadow();
   const shadows = quality === 'high';
+  const contacts = useMemo(() => sites.map(({spaceId, level}): Contact => {
+    const {position: [x, y, z], rotationY} = arcadePlotPlacement(spaceId, hovered, selected);
+    return [x, y - .014, z, 1.08 + level * .07, .52 + level * .047, rotationY];
+  }), [sites, hovered, selected]);
 
-  useEffect(() => () => kit.dispose(), [kit]);
+  useEffect(() => () => { kit.dispose(); pondMaterial.dispose(); }, [kit, pondMaterial]);
   function place(site: Site, shape: ReturnType<typeof arcadeConstructionPose>) {
     const plot = arcadePlotPlacement(site.spaceId, hovered, selected);
     pose.actor.position.fromArray(plot.position);
@@ -120,10 +129,13 @@ function PropertyBatch({ sites, quality, active, hovered, selected }: {
   });
 
   return <group name="royal-district-developments" userData={{ sites, slots }}>
+    {contacts.length > 0 && <ContactOcclusion contacts={contacts} />}
     {batches.map(([name, pieces]) => {
       const { shape, finish } = pieces[0];
+      const glazed = finish === 'satin' && ['gable', 'swept', 'butterfly', 'barrel', 'hip', 'mansard', 'dome'].includes(shape);
+      const material = name === 'glass-plinth' ? pondMaterial : kit.materials[glazed ? 'glaze' : finish];
       return <instancedMesh key={name} ref={mesh => { if (mesh) meshes.current.set(name, mesh); else meshes.current.delete(name); }}
-        name={name} args={[kit.geometry[shape], kit.materials[finish], pieces.length]} matrixAutoUpdate={false}
+        name={name} args={[kit.geometry[shape], material, pieces.length]} matrixAutoUpdate={false}
         castShadow={shadows && finish === 'satin'} receiveShadow={quality !== 'low' && finish === 'satin'}
         dispose={null} raycast={NO_RAYCAST} />;
     })}

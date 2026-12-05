@@ -10,7 +10,10 @@ import { formatIslandMoney, IslandPlaque } from './IslandPlaque';
 import { IslandTreasury } from './IslandTreasury';
 import { makeMascotDetailMeshes, type IslandDetail } from './mascotIslandDetails';
 import { mascotBlossomTrees } from './mascotIslandGardens';
-import { createMascotWaterAtlas, makeMascotWater } from './mascotIslandWater';
+import { makeMascotWater } from './mascotIslandWater';
+import { TerraceWater } from '../environment/TerraceWater';
+import { useEnvironmentTime } from '../environment/useEnvironmentTime';
+import { finishReflectiveSurface, finishSculptureMaterials } from '../environment/royalSurfaceFinish';
 import { PlayerIslandMoney } from './PlayerIslandMoney';
 import { makeIslandChain, makePlayerIsland } from './playerIslandGeometry';
 import { ISLAND_SCALE, islandPosition, PLAYER_ISLANDS, STATUE_PLINTH_TOP, type PlayerIslandSite } from './playerIslandLayout';
@@ -18,9 +21,12 @@ import { createRoyalBoardKit } from './royalBoardKit';
 import { makeRoyalCoins } from './royalCoinMeshes';
 import { useIslandTreasuryMotion, type TreasuryBalance } from './useIslandTreasuryMotion';
 import { playerStatueUrl } from '../../loading/sceneAssetUrls';
+import { ContactOcclusion } from './ContactOcclusion';
 
 const noRaycast = () => {};
 const fallbackColor = '#4564a2';
+const GROVE_CONTACTS = mascotBlossomTrees.map(({ position: [x, y, z], scale }) =>
+  [x, y + .003, z, scale * 2.35, scale * 2.15] as const);
 
 /** The silhouette floor sample bakes a soft contact decal without a shadow pass for each GLB. */
 function statueContact(scene: THREE.Object3D) {
@@ -60,13 +66,13 @@ function statueContact(scene: THREE.Object3D) {
 
 function StatueSculpture({ url, name }: { url: string; name: string }) {
   const { scene } = useGLTF(url, false, false);
-  const sculpture = useMemo(() => {
+  const { sculpture, materials } = useMemo(() => {
     const copy = scene.clone();
     copy.traverse(object => { if (object instanceof THREE.Mesh) object.raycast = noRaycast; });
-    return copy;
+    return { sculpture: copy, materials: finishSculptureMaterials(copy) };
   }, [scene]);
   const contact = useMemo(() => statueContact(scene), [scene]);
-  useEffect(() => () => { contact.dispose(); }, [contact]);
+  useEffect(() => () => { contact.dispose(); materials.forEach(material => material.dispose()); }, [contact, materials]);
   return <>
     <mesh name="statue-contact-shadow" position-y={.006} rotation-x={-Math.PI / 2} raycast={noRaycast}>
       <planeGeometry args={[3.14, 3.14]} />
@@ -96,15 +102,13 @@ function islandResources() {
   const detailPlacements: IslandDetail[][] = PLAYER_ISLANDS.map(() => []);
   const islands = PLAYER_ISLANDS.map(site => makePlayerIsland(site.seat, kit, detailPlacements[site.seat]));
   kit.dispose();
-  const paint = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .83, side: THREE.DoubleSide,
-    emissive: '#4b4158', emissiveIntensity: .12 });
-  const metal = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .40, roughness: .285,
-    emissive: '#bc7534', emissiveIntensity: .07, side: THREE.DoubleSide });
-  const mountsMetal = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .52, roughness: .33, side: THREE.DoubleSide });
-  const chainMetal = new THREE.MeshStandardMaterial({ color: '#e4aa53', metalness: .54, roughness: .29 });
+  const paint = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .81, side: THREE.DoubleSide,
+    emissive: '#4b4158', emissiveIntensity: .09 });
+  const metal = finishReflectiveSurface(new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'gold');
+  const chainMetal = finishReflectiveSurface(new THREE.MeshStandardMaterial({ color: '#e4aa53' }), 'gold');
   const glow = new THREE.MeshBasicMaterial({ vertexColors: true });
-  return { islands, paint, metal, mountsMetal, chainMetal, glow, chain: makeIslandChain(), coins: makeRoyalCoins(),
-    details: makeMascotDetailMeshes(detailPlacements), water: makeMascotWater(), waterAtlas: createMascotWaterAtlas() };
+  return { islands, paint, metal, chainMetal, glow, chain: makeIslandChain(), coins: makeRoyalCoins(),
+    details: makeMascotDetailMeshes(detailPlacements), water: makeMascotWater() };
 }
 
 const IslandChain = memo(function IslandChain({ assets, site, accent }: { assets: Resources; site: PlayerIslandSite; accent: THREE.MeshStandardMaterial }) {
@@ -120,7 +124,7 @@ const IslandChain = memo(function IslandChain({ assets, site, accent }: { assets
     return () => releaseInstanceBuffers(links);
   }, [chain]);
   return <group name="player-island-chain" userData={{ links: chain.matrices.length }} rotation-y={Math.atan2(x, z)} dispose={null}>
-    <mesh geometry={chain.mounts} material={assets.mountsMetal} raycast={noRaycast} />
+    <mesh geometry={chain.mounts} material={assets.metal} raycast={noRaycast} />
     <mesh geometry={chain.jewels} material={accent} raycast={noRaycast} />
     <instancedMesh ref={ref} name="player-island-chain-links" args={[chain.link, assets.chainMetal, chain.matrices.length]} raycast={noRaycast} />
   </group>;
@@ -132,8 +136,7 @@ const IslandLandmark = memo(function IslandLandmark({ site, assets, balance, fla
   const name = useSceneState(scene => scene.players.find(candidate => candidate.id === site.seat)?.name);
   const color = useSceneState(scene => scene.players.find(candidate => candidate.id === site.seat)?.color ?? fallbackColor);
   const money = useSceneState(scene => scene.players.find(candidate => candidate.id === site.seat)?.money);
-  const accent = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .39,
-    metalness: .18, side: THREE.DoubleSide }), []);
+  const accent = useMemo(() => finishReflectiveSurface(new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'glaze'), []);
   useLayoutEffect(() => {
     accent.color.set(color).multiplyScalar(.79);
     accent.emissive.set(color);
@@ -165,28 +168,26 @@ export function PlayerIslands3D({ reducedMotion, quality }: { reducedMotion: boo
   const low = quality === 'low';
   const { balances, flights } = useIslandTreasuryMotion(reducedMotion, low);
   const assets = useMemo(islandResources, []);
+  const time = useEnvironmentTime(!reducedMotion);
   const flashes = new Map<number, number>();
   for (const flight of flights) if (flight.toId !== null) {
     flashes.set(flight.toId, Math.max(flashes.get(flight.toId) ?? 0, flight.arrivesAt));
   }
-  useFrame((_, delta) => {
-    if (!reducedMotion) assets.waterAtlas.offset.y = (assets.waterAtlas.offset.y - delta * .27) % 1;
-  });
   useEffect(() => () => {
-    const { islands, paint, metal, mountsMetal, chainMetal, glow, chain, coins, details, water, waterAtlas } = assets;
+    const { islands, paint, metal, chainMetal, glow, chain, coins, details, water } = assets;
     islands.forEach(island => Object.values(island).forEach(geometry => geometry.dispose()));
-    [paint, metal, mountsMetal, chainMetal, glow, chain.mounts, chain.jewels, chain.link, water, waterAtlas]
+    [paint, metal, chainMetal, glow, chain.mounts, chain.jewels, chain.link, water]
       .forEach(resource => resource.dispose());
     coins.dispose();
     details.dispose();
   }, [assets]);
 
   return <group name="player-islands">
+    <ContactOcclusion contacts={GROVE_CONTACTS} />
     <SakuraTree3D name="mascot-blossom-groves" placements={mascotBlossomTrees} detail="scenic" cullInstances />
     {assets.details.meshes.map(mesh => <primitive key={mesh.name} object={mesh} dispose={null} />)}
     <mesh name="mascot-island-cascades" geometry={assets.water} raycast={noRaycast}>
-      <meshBasicMaterial map={assets.waterAtlas} vertexColors transparent alphaTest={.032} depthWrite={false}
-        toneMapped={false} side={THREE.DoubleSide} forceSinglePass />
+      <TerraceWater time={time} low={low} />
     </mesh>
     {PLAYER_ISLANDS.map(site => <IslandLandmark key={site.seat} site={site} assets={assets} reduced={reducedMotion}
       balance={balances.get(site.seat)} flash={flashes.get(site.seat)} />)}

@@ -154,6 +154,16 @@ export function GraphicsAudit({ quality }: { quality: string }) {
           oldKingdomPresent: !!scene.getObjectByName('distant-fantasy-kingdom'),
           airship: airship ? { position: airship.position.toArray(), rotation: airship.rotation.toArray() } : null };
       },
+      terraceWater() {
+        const clocks: Record<string, number> = {};
+        for (const name of ['royal-aqueducts', 'mascot-island-cascades']) {
+          const surface = scene.getObjectByName(name);
+          if (surface instanceof THREE.Mesh && surface.material instanceof THREE.ShaderMaterial) {
+            clocks[name] = surface.material.uniforms.uTime.value;
+          }
+        }
+        return clocks;
+      },
       dice() {
         const faces:[number,number[]][]=[[1,[0,1,0]],[6,[0,-1,0]],[2,[0,0,1]],[5,[0,0,-1]],[3,[1,0,0]],[4,[-1,0,0]]];
         return [0,1].map(index=>{

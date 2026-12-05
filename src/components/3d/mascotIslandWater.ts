@@ -1,43 +1,9 @@
 import * as THREE from 'three';
+import { CURTAIN_U, FOAM_U, POOL_U } from '../environment/waterShading';
 import { basinY, mascotIslands, outletBench } from './mascotIslandPlan';
 import { ISLAND_SCALE, islandPosition, PLAYER_ISLANDS } from './playerIslandLayout';
 
 type WaterRow = [radius: number, height: number, span: number, opacity: number];
-
-const curtainU = .675;
-const glintU = [.721, .917] as const;
-const foamU = .957;
-
-export function createMascotWaterAtlas() {
-  const width = 192, height = 128;
-  const pixels = new Uint8Array(width * height * 4);
-  for (let row = 0; row < height; row++) for (let column = 0; column < width; column++) {
-    const v = row * 2 * Math.PI / height, u = column / (width - 1);
-    const index = (row * width + column) * 4;
-    if (u < .701) {
-      const s = u / curtainU;
-      const boundary = THREE.MathUtils.clamp(Math.min(s, 1 - s) * 19, 0, 1);
-      const stream = .5 + .5 * Math.sin(s * 33 + .7 * Math.sin(2 * v + s * 14));
-      const threads = (.5 + .5 * Math.sin(s * 82 + .73 * Math.sin(3 * v - s * 11))) ** 5;
-      const ripple = (.5 + .5 * Math.cos(3 * v + s * 23)) ** 3;
-      const pearl = .34 * stream + .43 * threads + .23 * ripple;
-      pixels.set([78 + 151 * pearl, 161 + 78 * pearl, 215 + 40 * pearl, (190 + 60 * pearl) * boundary], index);
-    } else if (u < .934) {
-      const ripples = (.5 + .5 * Math.sin(v * 3 + u * 152 + .8 * Math.cos(v * 2 + u * 62))) ** 9;
-      pixels.set([112 + 130 * ripples, 206 + 43 * ripples, 229 + 26 * ripples, 30 + ripples * 108], index);
-    } else {
-      const spray = .5 + .5 * Math.cos(v * 7 + u * 431);
-      pixels.set([227 + 28 * spray, 246 + 9 * spray, 255, 187 + 64 * spray], index);
-    }
-  }
-  const atlas = new THREE.DataTexture(pixels, width, height);
-  atlas.name = 'royal-island-water-and-foam';
-  atlas.colorSpace = THREE.SRGBColorSpace;
-  atlas.wrapT = THREE.RepeatWrapping;
-  atlas.minFilter = atlas.magFilter = THREE.LinearFilter;
-  atlas.needsUpdate = true;
-  return atlas;
-}
 
 export function makeMascotWater() {
   const positions: number[] = [], coordinates: number[] = [], colors: number[] = [], indices: number[] = [];
@@ -59,9 +25,9 @@ export function makeMascotWater() {
         rows.forEach(([radius, height, span, opacity], row) => {
           if (row) distance += Math.hypot(radius - rows[row - 1][0], height - rows[row - 1][1]);
           for (let column = 0; column <= columns; column++) {
-            const u = column / columns, bow = .035 * Math.sin(u * Math.PI) + .018 * Math.sin(u * 18 + row * .7);
+            const u = column / columns, bow = .075 * Math.sin(u * Math.PI) + .018 * Math.sin(u * 18 + row * .7);
             vertex(span * (u - .5), height + .008 * Math.sin(u * 19 + row), radius + bow,
-              u * curtainU, distance * .49, row > 2 ? '#d9f3ff' : '#f4fbff', opacity);
+              u * CURTAIN_U, distance * .49, row > 2 ? '#d9f3ff' : '#f4fbff', opacity);
             if (row && column) {
               const lower = start + row * (columns + 1) + column - 1, upper = lower - columns - 1;
               indices.push(upper, lower, upper + 1, upper + 1, lower, lower + 1);
@@ -71,12 +37,12 @@ export function makeMascotWater() {
       };
       const disk = (height: number, radius: number, lateral: number, across: number, length: number, reflection: boolean) => {
         const start = positions.length / 3, sides = reflection ? 24 : 8;
-        const textureU = reflection ? (glintU[0] + glintU[1]) / 2 : foamU;
-        vertex(lateral, height, radius, textureU, radius * .47, reflection ? '#bbf6ff' : '#fcffff', reflection ? .66 : .97);
+        const textureU = reflection ? (POOL_U[0] + POOL_U[1]) / 2 : FOAM_U;
+        vertex(lateral, height, radius, textureU, radius * .47, reflection ? '#fafffd' : '#fcffff', reflection ? .66 : .97);
         for (let index = 0; index < sides; index++) {
           const theta = 2 * Math.PI * index / sides, u = Math.cos(theta), v = Math.sin(theta);
           vertex(lateral + across * u, height, radius + length * v,
-            textureU + u * (reflection ? .098 : .013), (radius + length * v) * .47, '#dffaff', reflection ? .80 : 0);
+            textureU + u * (reflection ? .098 : .013), (radius + length * v) * .47, '#c3ffff', reflection ? .80 : 0);
           indices.push(start, start + index + 1, start + (index + 1) % sides + 1);
         }
       };
@@ -120,5 +86,8 @@ export function makeMascotWater() {
   geometry.setAttribute('uv', new THREE.Float32BufferAttribute(coordinates, 2));
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 4));
   geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  geometry.boundingSphere!.radius += .018;
   return geometry;
 }

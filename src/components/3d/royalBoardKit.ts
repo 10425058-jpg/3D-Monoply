@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { finishReflectiveSurface } from '../environment/royalSurfaceFinish';
 
 type Vector = [number, number, number];
 export type BoardShape = 'box' | 'plinth' | 'column' | 'spire' | 'dome' | 'roof' |
@@ -89,9 +90,10 @@ export function createRoyalBoardKit() {
     gem: new THREE.OctahedronGeometry(.64),
     ring: new THREE.TorusGeometry(.43, .05, 5, 24),
   };
-  const materials: Record<Finish, THREE.Material> = {
+  const materials = {
     satin: new THREE.MeshStandardMaterial({ roughness: .71 }),
-    gilt: new THREE.MeshStandardMaterial({ roughness: .4, metalness: .22 }),
+    gilt: finishReflectiveSurface(new THREE.MeshStandardMaterial(), 'gold'),
+    glaze: finishReflectiveSurface(new THREE.MeshStandardMaterial(), 'glaze'),
     luminous: new THREE.MeshBasicMaterial({ toneMapped: false }),
   };
   return {

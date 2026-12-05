@@ -19,3 +19,20 @@ test('background shader retains immutable source atlas, colors and contact tint 
   assert.deepEqual(board.uniforms.uColor.value.toArray(),expected.toArray());
   result.dispose();board.dispose();source.dispose();map.dispose();
 });
+
+test('V19 atlas water uses the shared clock across exporter-suffixed quality materials', () => {
+  const atlas = new THREE.Texture();
+  const source = new THREE.MeshStandardMaterial({ map: atlas });
+  const time = { value: 3 };
+  for (const name of ['V19 Glazed tile and water', 'V19 Glazed tile and water.001', 'V19 Glazed tile and water.002', 'V19 Masonry and gardens.001']) {
+    source.name = name;
+    const result = finishEnvironmentMaterial(source, 0, undefined, true, time) as THREE.ShaderMaterial;
+    assert.equal(result.uniforms.uMap.value, atlas);
+    assert.equal(result.defines.V19_ISLAND_WATER === 1, name.includes('water'));
+    assert.equal(result.uniforms.uPoolTime, time);
+    assert.equal(result.uniforms.uTime, undefined, 'the pool material has its own audit identity');
+    result.dispose();
+  }
+  source.dispose();
+  atlas.dispose();
+});

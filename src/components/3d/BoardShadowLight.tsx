@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { ROYAL_SUN_POSITION } from '../environment/royalDaylight';
 
 export function useInvalidateBoardShadow() {
   const gl = useThree(state => state.gl);
@@ -75,9 +76,9 @@ export function BoardShadowLight({ enabled, size }: { enabled: boolean; size: nu
     };
   }, [enabled, gl, scene]);
 
-  return <directionalLight ref={light} position={[-12, 28, 16]} intensity={2.6} color="#fff0d9"
+  return <directionalLight ref={light} position={ROYAL_SUN_POSITION} intensity={2.43} color="#fff0d7"
     castShadow={enabled} shadow-mapSize-width={size} shadow-mapSize-height={size}
-    shadow-bias={-0.00012} shadow-normalBias={0.018}>
+    shadow-bias={-0.00008} shadow-normalBias={0.012}>
     <orthographicCamera attach="shadow-camera" args={[-18, 18, 18, -18, 8, 62]} />
   </directionalLight>;
 }
