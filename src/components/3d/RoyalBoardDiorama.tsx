@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three-stdlib';
 import { BOARD_SPACES, getSpaceTransform } from '../../data/boardData';
 import { releaseInstanceBuffers } from '../environment/instanceResources';
+import { useEnvironmentTime } from '../environment/useEnvironmentTime';
+import { finishMiniatureWater } from '../environment/miniatureWater';
 import { flag, flowerbed, lantern, topiary } from './royalArchitecture';
 import { BoardModel, createRoyalBoardKit, groupBoardPieces, royalStone as s, type BoardPiece, type RoyalBoardKit } from './royalBoardKit';
 import { districtLandmarks } from './royalDistricts';
@@ -13,7 +15,7 @@ import { addFoundationArchitecture } from './royalFoundationDetails';
 
 const noop = () => {};
 
-function SculptureBatch({ name, pieces, kit }: { name: string; pieces: BoardPiece[]; kit: RoyalBoardKit }) {
+function SculptureBatch({ name, pieces, kit, material }: { name: string; pieces: BoardPiece[]; kit: RoyalBoardKit; material: THREE.Material }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const { shape, finish } = pieces[0];
   useLayoutEffect(() => {
@@ -28,7 +30,7 @@ function SculptureBatch({ name, pieces, kit }: { name: string; pieces: BoardPiec
     instance.computeBoundingSphere();
     return () => releaseInstanceBuffers(instance);
   }, [pieces]);
-  return <instancedMesh ref={mesh} name={name} args={[kit.geometry[shape], kit.materials[finish], pieces.length]}
+  return <instancedMesh ref={mesh} name={name} args={[kit.geometry[shape], material, pieces.length]}
     matrixAutoUpdate={false} dispose={null} receiveShadow={finish === 'satin'} raycast={noop} />;
 }
 
@@ -97,9 +99,14 @@ function buildArchitecture() {
   return groupBoardPieces(model.pieces);
 }
 
-export function RoyalBoardDiorama() {
+export function RoyalBoardDiorama({ low }: { low: boolean }) {
   const kit = useMemo(createRoyalBoardKit, []);
   const batches = useMemo(buildArchitecture, []);
+  const time = useEnvironmentTime();
+  const miniatureWater = useMemo(() => ({
+    'luminous-plinth': finishMiniatureWater(new THREE.MeshBasicMaterial(), time),
+    'luminous-box': finishMiniatureWater(new THREE.MeshBasicMaterial({ toneMapped: false }), time, s.water),
+  }), [time]);
   const stone = useMemo(() => ({
     deck: new RoundedBoxGeometry(22.99, .39, 22.99, 2, .105),
     inlay: new RoundedBoxGeometry(22.71, .082, 22.71, 2, .031),
@@ -108,9 +115,10 @@ export function RoyalBoardDiorama() {
   useEffect(() => () => {
     kit.dispose();
     Object.values(stone).forEach(geometry => geometry.dispose());
-  }, [kit, stone]);
+    Object.values(miniatureWater).forEach(material => material.dispose());
+  }, [kit, stone, miniatureWater]);
   return <group name="royal-board-diorama">
-    <RoyalBoardFoundation />
+    <RoyalBoardFoundation low={low} />
     <mesh geometry={stone.deck} position-y={-.045} receiveShadow raycast={noop}>
       <meshStandardMaterial color={s.limestone} roughness={.64} />
     </mesh>
@@ -124,6 +132,11 @@ export function RoyalBoardDiorama() {
       <boxGeometry args={[22.43, .079, 22.43]} />
       <meshStandardMaterial color={s.marble} roughness={.65} />
     </mesh>
-    {[...batches].map(([name, pieces]) => <SculptureBatch key={name} name={`royal-board-${name}`} pieces={pieces} kit={kit} />)}
+    {[...batches].map(([name, pieces]) => {
+      const { shape, finish } = pieces[0];
+      const glazed = finish === 'satin' && ['roof', 'pagoda', 'dome', 'spire'].includes(shape);
+      const material = miniatureWater[name as keyof typeof miniatureWater] ?? kit.materials[glazed ? 'glaze' : finish];
+      return <SculptureBatch key={name} name={`royal-board-${name}`} pieces={pieces} kit={kit} material={material} />;
+    })}
   </group>;
 }

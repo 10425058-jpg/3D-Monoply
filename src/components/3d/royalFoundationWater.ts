@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { CURTAIN_U, FOAM_U, POOL_U } from '../environment/waterShading';
 import { basinLip, basins, cascades, foundationSides, keelFloor, lowerTerrace, terraceRim, upperTerrace,
   type Basin } from './royalFoundationPlan';
 
@@ -42,10 +43,6 @@ export const foundationFalls = cascades.flatMap(({ upper, lower, inlets }) => [
   spillway(upper, lower), spillway(lower),
 ]);
 
-const cascadeU = .692;
-const reflectionStart = .721, reflectionEnd = .917;
-const foamU = .957;
-
 export function createFoundationWater() {
   const positions: number[] = [], indices: number[] = [], coordinates: number[] = [], colors: number[] = [];
   const tint = new THREE.Color(), up = new THREE.Vector3(0, 1, 0), vertex = new THREE.Vector3();
@@ -64,9 +61,9 @@ export function createFoundationWater() {
       if (row) distance += Math.hypot(z - flow[row - 1][2], y - flow[row - 1][1], x - flow[row - 1][0]);
       for (let col = 0; col <= columns; col++) {
         const u = col / columns;
-        const curl = Math.sin(u * Math.PI) * .059 + Math.sin(u * Math.PI * 5 + row * .33) * .018;
+        const curl = Math.sin(u * Math.PI) * (row < 3 ? .033 : .085) + Math.sin(u * Math.PI * 5 + row * .48) * .019;
         const ripple = .019 * Math.sin(col * 1.81 + row * .82) * (row < 3 ? .34 : 1);
-        place(yaw, x + (u - .5) * width, y + ripple, z + curl, u * cascadeU,
+        place(yaw, x + (u - .5) * width, y + ripple, z + curl, u * CURTAIN_U,
           distance * .44, row < 3 ? '#fbfeff' : '#e6f6ff', alpha);
       }
       if (!row) continue;
@@ -79,22 +76,22 @@ export function createFoundationWater() {
 
   const reflection = (yaw: number, basin: Basin) => {
     const start = positions.length / 3, steps = 30;
-    place(yaw, basin.x, basin.y + .008, basin.z, (reflectionStart + reflectionEnd) / 2, 0, '#e4fffd', .80);
+    place(yaw, basin.x, basin.y + .008, basin.z, (POOL_U[0] + POOL_U[1]) / 2, 0, '#fafffd', .80);
     for (let step = 0; step < steps; step++) {
       const angle = step * 2 * Math.PI / steps, u = Math.cos(angle), v = Math.sin(angle);
       place(yaw, basin.x + u * basin.width * .973, basin.y + .008, basin.z + v * basin.depth * .973,
-        THREE.MathUtils.lerp(reflectionStart, reflectionEnd, (u + 1) / 2), v * basin.depth * .47, '#baffff', .68);
+        THREE.MathUtils.lerp(...POOL_U, (u + 1) / 2), v * basin.depth * .47, '#c3ffff', .68);
       indices.push(start, start + 1 + step, start + 1 + (step + 1) % steps);
     }
   };
 
   const fleck = (yaw: number, x: number, y: number, z: number, width: number, depth: number, alpha: number, seed: number) => {
     const start = positions.length / 3;
-    place(yaw, x, y, z, foamU, seed, '#fffdf5', alpha);
+    place(yaw, x, y, z, FOAM_U, seed, '#fffdf5', alpha);
     for (let step = 0; step < 6; step++) {
       const angle = step * Math.PI / 3, u = Math.cos(angle), v = Math.sin(angle);
       const variation = .88 + .15 * Math.cos(seed * 4 + angle * 3);
-      place(yaw, x + u * width * variation, y, z + v * depth * variation, foamU + u * .013, seed + v * .10,
+      place(yaw, x + u * width * variation, y, z + v * depth * variation, FOAM_U + u * .013, seed + v * .10,
         '#ceefff', 0);
       indices.push(start, start + 1 + step, start + 1 + (step + 1) % 6);
     }
@@ -108,7 +105,7 @@ export function createFoundationWater() {
       for (const edge of [-1, 0, 1]) {
         const span = radius + edge * .047 + .032 * Math.sin(angle * 5.3 + radius * 4);
         place(yaw, x + Math.cos(angle) * span, y + .020, z + Math.sin(angle) * span * .46,
-          foamU + .012 * Math.sin(angle * 2.8), t * .48 + radius, '#e4ffff',
+          FOAM_U + .012 * Math.sin(angle * 2.8), t * .48 + radius, '#e4ffff',
           edge ? 0 : Math.sin(Math.PI * t) * (.70 - radius * .21));
       }
       if (step) for (let ring = 0; ring < 2; ring++) {
@@ -146,41 +143,8 @@ export function createFoundationWater() {
   geometry.setAttribute('uv', new THREE.Float32BufferAttribute(coordinates, 2));
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 4));
   geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  geometry.boundingSphere!.radius += .018;
   return geometry;
-}
-
-export function createCascadeTexture() {
-  const width = 192, height = 192, cycle = Math.PI * 2;
-  const data = new Uint8Array(width * height * 4);
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    const u = x / (width - 1), phase = y / height * cycle;
-    const pixel = (y * width + x) * 4;
-    if (u > .932) {
-      const grit = .72 + .28 * Math.sin(phase * 5 + u * 174) * Math.cos(phase * 11 - u * 92);
-      data.set([250, 253, 255, 216 + grit * 39], pixel);
-    } else if (u >= .707) {
-      const s = (u - reflectionStart) * 167;
-      const a = Math.sin(s * 1.15 + phase * 4 + Math.sin(phase * 2 + s * .73) * .81);
-      const b = Math.sin(s * 1.93 - phase * 6 + Math.cos(phase * 3 + s * .36) * .94);
-      const light = THREE.MathUtils.smoothstep(a * b, .39, .95);
-      data.set([152 + light * 94, 224 + light * 23, 237 + light * 16, light * 139], pixel);
-    } else if (u <= cascadeU) {
-      const s = u / cascadeU;
-      const twist = .66 * Math.cos(phase - s * 18) + .51 * Math.sin(phase * 2 + s * 8);
-      const ribbons = (.5 + .5 * Math.sin(s * 87 + twist)) ** 3.7;
-      const threads = (.5 + .5 * Math.sin(s * 141 + twist * 1.15)) ** 6;
-      const glint = .5 + .5 * Math.cos(phase * 3 + s * 34 + Math.sin(s * 70));
-      const bubbles = (.5 + .5 * Math.sin(s * 215 + phase * 9)) ** 10;
-      const shine = Math.min(1, ribbons * (.47 + glint * .44) + threads * .23 + bubbles * .15);
-      const shoulder = THREE.MathUtils.smoothstep(Math.min(s, 1 - s), 0, .143);
-      data.set([72 + shine * 177, 174 + shine * 80, 213 + shine * 42, shoulder * (222 + shine * 30)], pixel);
-    }
-  }
-  const texture = new THREE.DataTexture(data, width, height);
-  texture.name = 'Royal cascades, basin reflections and foam';
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.wrapT = THREE.RepeatWrapping;
-  texture.magFilter = texture.minFilter = THREE.LinearFilter;
-  texture.needsUpdate = true;
-  return texture;
 }

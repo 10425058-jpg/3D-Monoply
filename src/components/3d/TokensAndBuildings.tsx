@@ -11,6 +11,7 @@ import { royalTokenAsset } from '../../data/royalTokenAssets';
 import { TokenType } from '../../types/game';
 import { TOKEN_RING_OUTER_RADIUS } from '../../presentation/animationMath';
 import { useInvalidateBoardShadow } from './BoardShadowLight';
+import { ContactOcclusion, type Contact } from './ContactOcclusion';
 
 const TokenMesh = React.memo(function TokenMesh({ token, color }: { token: TokenType; color: string }) {
   const invalidateShadow = useInvalidateBoardShadow();
@@ -239,6 +240,8 @@ const PlayerTokens = React.memo(function PlayerTokens({ quality, reducedMotion, 
 }) {
   const players = useGameStore((s) => s.players);
   const events = usePresentationEvents();
+  const contacts = useRef<THREE.InstancedMesh>(null);
+  const contactSlots = useMemo(() => Array.from({ length: players.length }, (): Contact => [0, 0, 0, 0, 0]), [players.length]);
   const geometry = useMemo<TokenEffectGeometry>(() => ({
     identity: new THREE.RingGeometry(.27, TOKEN_RING_OUTER_RADIUS, 32),
     ripple: new THREE.RingGeometry(.88, 1, 24),
@@ -247,6 +250,7 @@ const PlayerTokens = React.memo(function PlayerTokens({ quality, reducedMotion, 
   useEffect(() => () => Object.values(geometry).forEach(shape => shape.dispose()), [geometry]);
   return (
     <>
+      {contactSlots.length > 0 && <ContactOcclusion contacts={contactSlots} dynamic={contacts} />}
       {/* Player Tokens */}
       {players.map((player, index) => {
         const elimination = player.isBankrupt && !reducedMotion
@@ -257,7 +261,7 @@ const PlayerTokens = React.memo(function PlayerTokens({ quality, reducedMotion, 
         const fallback = <TokenMesh token={player.token} color={player.color} />;
         return (
           <AnimatedToken key={player.id} player={player} index={index} reduced={reducedMotion} visible={visible}
-            trails={quality !== 'low' && !reducedMotion} eliminatedAt={elimination?.createdAt} geometry={geometry}>
+            trails={quality !== 'low' && !reducedMotion} eliminatedAt={elimination?.createdAt} geometry={geometry} contacts={contacts}>
             {asset ? <RoyalToken asset={asset} fallback={fallback} shadows={quality !== 'low'} /> : fallback}
           </AnimatedToken>
         );

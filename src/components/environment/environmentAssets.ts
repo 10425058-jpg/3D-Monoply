@@ -15,7 +15,7 @@ export function qualityAsset(id: string, quality: EnvironmentQuality | 'distant'
   return `${name}${quality === 'high' ? '' : `-${quality}`}.glb`;
 }
 
-type Waterfall = { variant: 'left' | 'right'; name: string };
+type Waterfall = { variant: 'left' | 'right'; name: string; landsInPool?: boolean };
 type IslandSite = {
   id: string;
   name: string;
@@ -36,7 +36,7 @@ const nearSites: readonly IslandSite[] = [
   { id: 'harbor', name: 'skyship-harbor', placements: [harbor], atmosphere: .045, waterfalls: coastal },
   { id: 'observatory', name: 'skyway-observatory', placements: ARCHIPELAGO.observatory, atmosphere: .12 },
   { id: 'aqueduct', name: 'skyway-aqueduct', placements: ARCHIPELAGO.ruins, atmosphere: .12,
-    waterfalls: [...coastal, { variant: 'right', name: 'upper-cascade' }] },
+    waterfalls: [...coastal, { variant: 'right', name: 'upper-cascade', landsInPool: true }] },
   { id: 'hamlet', name: 'skyway-hamlet', placements: ARCHIPELAGO.hamlet, atmosphere: .12, waterfalls: coastal },
 ];
 

@@ -20,14 +20,15 @@ const NO_RAYCAST = () => {};
 const TRAIL_LENGTH = 4;
 const ELIMINATION_MS = 820;
 const lerp = THREE.MathUtils.lerp;
+const hiddenContact = new THREE.Matrix4().makeScale(0, 0, 0);
 
 function sharedTile(players: Player[], tile: number, playerId: number) {
   return players.some(player => player.id !== playerId && !player.isBankrupt && player.position === tile);
 }
 
-export function AnimatedToken({ player, index, reduced, visible, trails, eliminatedAt, geometry, children }: {
+export function AnimatedToken({ player, index, reduced, visible, trails, eliminatedAt, geometry, contacts, children }: {
   player: Player; index: number; reduced: boolean; visible: boolean; trails: boolean;
-  eliminatedAt?: number; geometry: TokenEffectGeometry; children: React.ReactNode;
+  eliminatedAt?: number; geometry: TokenEffectGeometry; contacts: React.RefObject<THREE.InstancedMesh>; children: React.ReactNode;
 }) {
   const store = useSceneStore();
   const invalidateShadow = useInvalidateBoardShadow();
@@ -46,6 +47,11 @@ export function AnimatedToken({ player, index, reduced, visible, trails, elimina
   const pose = useMemo(createHopPose, []);
   const trailPose = useMemo(createHopPose, []);
   const trailTransform = useMemo(() => new THREE.Object3D(), []);
+  const contactPose = useMemo(() => {
+    const stamp = new THREE.Object3D();
+    stamp.rotation.x = -Math.PI / 2;
+    return { stamp, mesh: null as THREE.InstancedMesh | null, slot: -1 };
+  }, []);
   const offsets = useMemo(() => ({ corner: tokenOffset(index, 4, true), street: tokenOffset(index, 4),
     crowded: tokenOffset(index, 5) }), [index]);
   const initialTile = tiles[player.position];
@@ -58,6 +64,13 @@ export function AnimatedToken({ player, index, reduced, visible, trails, elimina
     invalidateShadow();
     return invalidateShadow;
   }, [invalidateShadow]);
+  useLayoutEffect(() => () => {
+    const mesh = contacts.current;
+    if (mesh && index < mesh.count) {
+      mesh.setMatrixAt(index, hiddenContact);
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+  }, [contacts, index]);
   useLayoutEffect(() => {
     const mesh = trail.current;
     if (!mesh) return;
@@ -127,6 +140,22 @@ export function AnimatedToken({ player, index, reduced, visible, trails, elimina
     return () => { unsubscribe(); reset(); document.removeEventListener('visibilitychange', onHide); };
   }, [player.id, reduced, store]);
 
+  function updateContact(group: THREE.Group, y: number, width: number) {
+    const mesh = contacts.current;
+    if (!mesh) return;
+    const { stamp } = contactPose;
+    const { x, z } = group.position;
+    if (contactPose.mesh === mesh && contactPose.slot === index && stamp.position.x === x && stamp.position.y === y &&
+      stamp.position.z === z && stamp.scale.x === width) return;
+    contactPose.mesh = mesh;
+    contactPose.slot = index;
+    stamp.position.set(x, y, z);
+    stamp.scale.set(width, width * .83, 1);
+    stamp.updateMatrix();
+    mesh.setMatrixAt(index, stamp.matrix);
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+
   useFrame(({ gl }, delta) => {
     const group = root.current;
     const model = body.current;
@@ -139,6 +168,7 @@ export function AnimatedToken({ player, index, reduced, visible, trails, elimina
     const defeat = eliminatedAt === undefined ? Infinity : (now - eliminatedAt) / ELIMINATION_MS;
     group.visible = !actual.isBankrupt || (!reduced && defeat < 1);
     if (actual.isBankrupt) {
+      updateContact(group, group.position.y, 0);
       if (trail.current) trail.current.visible = false;
       if (ripple.current) ripple.current.visible = false;
       if (group.visible) {
@@ -172,6 +202,7 @@ export function AnimatedToken({ player, index, reduced, visible, trails, elimina
     const offset = count > 4 ? offsets.crowded : destination.isCorner ? offsets.corner : offsets.street;
     const baseScale = tokenRenderScale(count, destination.isCorner, sharedTile(state.players, destinationId, player.id));
     const endHeight = tileActorHeight(destinationId, state.hoveredSpaceId, state.selectedSpaceId);
+    let contactHeight = endHeight;
     const age = now - landing.current.at;
     const moving = !!step && !reduced;
     const streaks = trail.current;
@@ -187,8 +218,9 @@ export function AnimatedToken({ player, index, reduced, visible, trails, elimina
       const startX = origin.position[0] + fromOffset.x, endX = destination.position[0] + offset.x;
       const startZ = origin.position[2] + fromOffset.z, endZ = destination.position[2] + offset.z;
       hopPose(t, pose);
+      contactHeight = lerp(startHeight, endHeight, pose.blend);
       group.position.set(lerp(startX, endX, pose.blend),
-        lerp(startHeight, endHeight, pose.blend) + pose.height, lerp(startZ, endZ, pose.blend));
+        contactHeight + pose.height, lerp(startZ, endZ, pose.blend));
       group.rotation.y = step.yaw - step.turn * (1 - smoothStep(t / .62));
       group.scale.setScalar(lerp(fromScale, baseScale, pose.blend));
       model.rotation.x = pose.tilt;
@@ -218,6 +250,8 @@ export function AnimatedToken({ player, index, reduced, visible, trails, elimina
       model.position.y = .37 * Math.abs(Math.sin(recoil));
     }
     if (model.rotation.x !== priorTilt && gl.shadowMap.enabled) gl.shadowMap.needsUpdate = true;
+    const contactStrength = Math.max(.62, 1 - (group.position.y - contactHeight) * 1.15);
+    updateContact(group, contactHeight + .005, .95 * group.scale.x * contactStrength);
 
     if (ripple.current) {
       const signal = landing.current;

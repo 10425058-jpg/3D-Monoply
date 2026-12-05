@@ -1,10 +1,11 @@
-import { Suspense, useLayoutEffect, useMemo } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { useGLTF } from '@react-three/drei';
 import { Box3, Mesh, Object3D, Vector3 } from 'three';
 import type { RoyalTokenAsset } from '../../data/royalTokenAssets';
 import { EnvironmentAssetBoundary } from '../environment/EnvironmentAssetBoundary';
 import { useInvalidateBoardShadow } from './BoardShadowLight';
+import { finishSculptureMaterials } from '../environment/royalSurfaceFinish';
 import { playerTokenUrl } from '../../loading/sceneAssetUrls';
 
 const standRadius = .35;
@@ -49,8 +50,9 @@ function TokenScene({ url, file, shadows }: { url: string; file: string; shadows
       object.receiveShadow = structural;
       object.raycast = () => {};
     });
-    return { instance, scale, offset: center.clone().multiplyScalar(-1) };
+    return { instance, scale, offset: center.clone().multiplyScalar(-1), materials: finishSculptureMaterials(instance, !shadows) };
   }, [scene, shadows]);
+  useEffect(() => () => actors.materials.forEach(material => material.dispose()), [actors]);
   useLayoutEffect(() => {
     if (!shadows) return;
     invalidateShadow();

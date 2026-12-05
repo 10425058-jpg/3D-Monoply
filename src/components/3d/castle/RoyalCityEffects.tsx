@@ -3,6 +3,8 @@ import {useFrame} from '@react-three/fiber';
 import * as THREE from 'three';
 import {releaseInstanceBuffers} from '../../environment/instanceResources';
 import {mayAnimateEnvironment} from '../../environment/environmentMotion';
+import { ROYAL_SUN_DIRECTION } from '../../environment/royalDaylight';
+import { SIMPLE_WATER, waterLighting } from '../../environment/waterShading';
 
 type Anchor={name:string;role:string;position:THREE.Vector3;scale:number;level:number;radius:number};
 type Quality='low'|'balanced'|'high';
@@ -16,9 +18,17 @@ function fountainGeometry(quality:Quality){
   for(let i=0;i<count;i++){
     const a=i*Math.PI*2/count;
     const curve=new THREE.CatmullRomCurve3(Array.from({length:17},(_,j)=>{
-      const t=j/16,r=.09+t*1.0;return new THREE.Vector3(Math.cos(a)*r,1.62+Math.sin(t*Math.PI)*.76-t*1.12,Math.sin(a)*r);
+      const t=j/16,r=.08+t*.949;
+      const height=1.74+Math.sin(t*Math.PI)*(.63+.05*Math.sin(i*2.4))-t*1.295;
+      return new THREE.Vector3(Math.cos(a)*r,height,Math.sin(a)*r);
     }));
-    pieces.push({geometry:new THREE.TubeGeometry(curve,quality==='low'?16:26,.022,quality==='low'?4:6,false),jet:1});
+    pieces.push({geometry:new THREE.TubeGeometry(curve,quality==='low'?14:22,i%2?.014:.019,quality==='low'?4:5,false),jet:1});
+  }
+  for (const [start, end, y, landing, angle] of [[.31,.46,1.75,1.165,.9],[.31,.48,1.75,1.165,3.9],
+    [.53,.68,1.17,.445,2.1],[.53,.70,1.17,.445,5.2]]) {
+    const point = (r: number, h: number) => new THREE.Vector3(Math.cos(angle)*r,h,Math.sin(angle)*r);
+    const curve = new THREE.QuadraticBezierCurve3(point(start,y),point(end,y+.019),point(end,landing));
+    pieces.push({geometry:new THREE.TubeGeometry(curve,10,.012,4,false),jet:1});
   }
   const positions:number[]=[],normals:number[]=[],uvs:number[]=[],jets:number[]=[],indices:number[]=[];
   for(const {geometry,jet} of pieces){
@@ -38,13 +48,17 @@ export function RoyalCityEffects({anchors,level,quality,animate,time}:{
   const fountain=anchors.find(a=>a.role==='fountain')?.position||new THREE.Vector3(0,.3,2.85);
   const visibleFlags=useMemo(()=>anchors.filter(a=>a.role==='flag'&&a.level<=level),[anchors,level]);
   const lights=useMemo(()=>anchors.filter(a=>a.role==='lantern'),[anchors]);
-  const uniforms=useMemo(()=>({uTime:time}),[time]);
+  const jetCount = quality === 'low' ? 6 : 8;
+  const uniforms=useMemo(()=>({uTime:time,uWaterSun:{value:ROYAL_SUN_DIRECTION},uJetCount:{value:jetCount}}),[time,jetCount]);
   const water=useMemo(()=>fountainGeometry(quality),[quality]);
   const spray=useMemo(()=>{
-    const count=quality==='low'?28:quality==='balanced'?52:80;
+    const count=quality==='low'?20:quality==='balanced'?36:54;
     const data=new Float32Array(count*3);
     for(let i=0;i<count;i++)data.set([i*.618033%1,i*.381966%1,i*.71931%1],i*3);
-    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(data,3));return geometry;
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.BufferAttribute(data,3));
+    geometry.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,1.1,0),1.5);
+    return geometry;
   },[quality]);
   useEffect(()=>()=>{water.dispose();spray.dispose();},[water,spray]);
   useLayoutEffect(()=>{
@@ -67,33 +81,54 @@ export function RoyalCityEffects({anchors,level,quality,animate,time}:{
   useFrame((_,delta)=>{if(mayAnimateEnvironment(animate))uniforms.uTime.value+=Math.min(delta,.1);});
   return <group name="royal-city-animated-details">
     <mesh geometry={water} position={fountain} name="royal-fountain-water" raycast={()=>{}}>
-      <shaderMaterial uniforms={uniforms} transparent depthWrite={false} side={THREE.DoubleSide} forceSinglePass
-        vertexShader={`attribute float waterJet;varying vec2 vUv;varying vec3 vNormal;varying vec3 vWorld;varying float vJet;
-          void main(){vUv=uv;vJet=waterJet;vNormal=normalize(mat3(modelMatrix)*normal);vec4 world=modelMatrix*vec4(position,1.);vWorld=world.xyz;gl_Position=projectionMatrix*viewMatrix*world;}`}
-        fragmentShader={`uniform float uTime;varying vec2 vUv;varying vec3 vNormal;varying vec3 vWorld;varying float vJet;
-          void main(){vec3 n=normalize(vNormal),view=normalize(cameraPosition-vWorld),sun=normalize(vec3(-12.,28.,16.));
-            float wave=sin(vWorld.x*18.+vWorld.z*13.-uTime*2.6)*sin(vWorld.z*12.-vWorld.x*7.+uTime*1.4);
-            // Only pools receive the small changing surface slope; jets keep
-            // their authored round normals. This costs no reflection pass.
-            n=normalize(n+vec3(cos(vWorld.x*18.+vWorld.z*13.-uTime*2.6),0.,sin(vWorld.z*12.-vWorld.x*7.+uTime*1.4))*.045*(1.-vJet));
-            float fresnel=pow(clamp(1.-abs(dot(n,view)),0.,1.),3.);
-            float highlight=pow(max(0.,dot(n,normalize(sun+view))),42.);
-            vec3 color=mix(vec3(.018,.22,.29),vec3(.12,.65,.74),.35+wave*.12+fresnel*.24);
-            color+=vec3(.50,.77,.80)*highlight*.55;
-            float foam=smoothstep(.82,1.,length(vUv-.5)*2.)*(.28+wave*.13)*(1.-vJet);
-            float flow=.5+.5*sin(vUv.x*32.-uTime*8.);
-            color=mix(color,vec3(.76,1.,1.08),clamp(foam+vJet*(.43+flow*.16),0.,.8));
-            gl_FragColor=vec4(color,.88-vJet*.10);
+      <shaderMaterial uniforms={uniforms} defines={quality === 'low' ? SIMPLE_WATER : undefined}
+        transparent depthWrite={false} side={THREE.DoubleSide} forceSinglePass
+        vertexShader={`uniform float uTime;attribute float waterJet;varying vec2 vUv;varying vec3 vNormal;
+          varying vec3 vWorld;varying float vJet;varying vec3 vLocal;
+          void main(){
+            vUv=uv;vJet=waterJet;vLocal=position;
+            vec3 p=position;
+            if(waterJet>.5)p+=normal*sin(uv.x*21.-uTime*7.+position.z*3.)*.006*sin(uv.x*3.14159);
+            vNormal=normalize(mat3(modelMatrix)*normal);
+            vec4 world=modelMatrix*vec4(p,1.);vWorld=world.xyz;gl_Position=projectionMatrix*viewMatrix*world;
+          }`}
+        fragmentShader={`uniform float uTime;uniform float uJetCount;varying vec2 vUv;varying vec3 vNormal;
+          varying vec3 vWorld;varying float vJet;varying vec3 vLocal;
+          ${waterLighting}
+          void main(){
+            vec3 view=normalize(cameraPosition-vWorld), color;
+            float alpha;
+            if(vJet>.5){
+              vec3 n=normalize(vNormal);
+              float stream=.5+.5*sin(vUv.x*53.-uTime*9.+sin(vUv.x*17.-uTime*3.)*1.2);
+              color=mix(shallowWater,whiteWater,.27+stream*.52)+waterReflection(n,view,37.)*.72;
+              alpha=.57+stream*.34;
+            }else{
+              vec2 p=(vUv-.5)*2.;float r=length(p);
+              float angle=atan(p.y,p.x+.0001);
+              float ripple=advancingRipple(length(vLocal.xz),uTime,0.);
+              float landing=smoothstep(.76,.96,r)*pow(max(0.,cos(angle*uJetCount)),4.)*step(vLocal.y,.6);
+              float foam=landing*(.23+.40*sin(angle*5.+uTime*4.)*.5+.2*ripple);
+              color=poolColor(vWorld.xz,uTime,.24+.57*smoothstep(.25,1.,r),view);
+              color=mix(color,whiteWater,.18*ripple*(1.-r*.3)+foam);
+              alpha=.86+.08*r;
+            }
+            gl_FragColor=vec4(color,alpha);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
           }`}/>
     </mesh>
-    <points geometry={spray} position={fountain} name="royal-fountain-spray" visible={animate} raycast={()=>{}} frustumCulled={false}>
+    <points geometry={spray} position={fountain} name="royal-fountain-spray" visible={animate} raycast={()=>{}}>
       <shaderMaterial uniforms={uniforms} transparent depthWrite={false}
-        vertexShader={`uniform float uTime;varying float vAlpha;void main(){float t=fract(position.x+uTime*.29),a=position.y*6.283185;
-          vec3 p=vec3(cos(a)*(.13+t*.98),1.63+sin(t*3.14159)*.79-t*1.15,sin(a)*(.13+t*.98));
+        vertexShader={`uniform float uTime;uniform float uJetCount;varying float vAlpha;void main(){
+          float t=fract(position.x+uTime*(.37+.21*position.z));
+          float lane=floor(position.y*uJetCount),a=lane*6.283185/uJetCount+(position.z-.5)*.22;
+          float radius=.08+t*.949;
+          float y=1.74+sin(t*3.14159)*(.63+.05*sin(lane*2.4))-t*1.295;
+          if(position.z>.58){radius=.98+(t-.5)*.17;y=.45+sin(t*3.14159)*.23;}
+          vec3 p=vec3(cos(a)*radius,y,sin(a)*radius);
           vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
-          gl_PointSize=clamp((1.5+position.z*1.1)*45./max(4.,-mv.z),1.,4.);vAlpha=sin(t*3.14159)*.46;}`}
+          gl_PointSize=clamp((.7+position.z*1.6)*28./max(4.,-mv.z),1.,4.);vAlpha=sin(t*3.14159)*.52;}`}
         fragmentShader={`varying float vAlpha;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;
           gl_FragColor=vec4(.66,.92,1.,vAlpha*(1.-r*r));
           #include <tonemapping_fragment>

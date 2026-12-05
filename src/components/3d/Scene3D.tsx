@@ -81,16 +81,16 @@ export const Scene3D = React.memo<{ quality?: GraphicsQuality; mount?: boolean; 
       <color attach="background" args={['#35244f']} />
       <fog attach="fog" args={['#79668d', 48, 150]} />
       <FantasySkyBackground quality={quality} />
-      <ambientLight intensity={0.25} color="#f5eddf" />
-      <hemisphereLight args={['#e2edff', '#817071', 0.68]} />
+      <ambientLight intensity={0.16} color="#f4ecdf" />
+      <hemisphereLight args={['#d9e9ff', '#9d7972', 0.82]} />
       <BoardShadowLight enabled={quality !== 'low'} size={quality === 'high' ? 2048 : 1024} />
       {/* The key sun owns all directional shadows; sky fill stays restrained. */}
-      <directionalLight position={[10, 14, -16]} intensity={0.45} color="#d8e5ff" />
+      <directionalLight position={[10, 14, -16]} intensity={0.42} color="#d6e6ff" />
       {!reducedMotion && quality !== 'low' && <Sparkles count={quality === 'high' ? 48 : 24}
         position={[0, 2.4, -0.5]} scale={[13, 4, 12]} size={2.2} speed={0.16}
         opacity={0.45} color="#ffe0a1" raycast={() => {}} />}
       <CinematicCamera reducedMotion={reducedMotion} />
-      <Board3D />
+      <Board3D low={quality === 'low'} />
       <CenterCity3D quality={quality} />
       <TokensAndBuildings quality={quality} />
       <Dice3D quality={quality} />

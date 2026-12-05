@@ -1,43 +1,39 @@
 import { useEffect, useMemo } from 'react';
-import { useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
-import { useReducedMotion } from '../../presentation/useMotionPreferences';
+import { MeshStandardMaterial } from 'three';
+import { useEnvironmentTime } from '../environment/useEnvironmentTime';
+import { finishMineralSurface, finishReflectiveSurface } from '../environment/royalSurfaceFinish';
+import { TerraceWater } from '../environment/TerraceWater';
 import { createFoundationBedrock, createFoundationMasonry } from './royalFoundationGeometry';
-import { createCascadeTexture, createFoundationWater } from './royalFoundationWater';
+import { createFoundationWater } from './royalFoundationWater';
 
 const noPicking = () => {};
 
-export function RoyalBoardFoundation() {
-  const reducedMotion = useReducedMotion();
+export function RoyalBoardFoundation({ low }: { low: boolean }) {
   const solids = useMemo(createFoundationMasonry, []);
   const bedrock = useMemo(createFoundationBedrock, []);
   const water = useMemo(createFoundationWater, []);
-  const flow = useMemo(createCascadeTexture, []);
+  const time = useEnvironmentTime();
+  const materials = useMemo(() => ({
+    rock: finishMineralSurface(new MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .91,
+      emissive: '#5a486f', emissiveIntensity: .26 }), 'rock'),
+    stone: finishMineralSurface(new MeshStandardMaterial({ vertexColors: true, roughness: .79 }), 'limestone'),
+    gilding: finishReflectiveSurface(new MeshStandardMaterial({ vertexColors: true }), 'gold'),
+  }), []);
 
   useEffect(() => () => {
     solids.masonry.dispose();
     solids.gilding.dispose();
     bedrock.dispose();
     water.dispose();
-    flow.dispose();
-  }, [solids, bedrock, water, flow]);
-  useFrame((_, delta) => {
-    if (!reducedMotion) flow.offset.y = (flow.offset.y - delta * .39) % 1;
-  });
+    Object.values(materials).forEach(material => material.dispose());
+  }, [solids, bedrock, water, materials]);
 
   return <group name="royal-board-foundation">
-    <mesh name="royal-carved-bedrock" geometry={bedrock} raycast={noPicking}>
-      <meshStandardMaterial vertexColors flatShading roughness={.90} emissive="#5a486f" emissiveIntensity={.40} />
-    </mesh>
-    <mesh name="royal-underlying-masonry" geometry={solids.masonry} raycast={noPicking}>
-      <meshStandardMaterial vertexColors roughness={.78} />
-    </mesh>
-    <mesh name="royal-terrace-gilding" geometry={solids.gilding} raycast={noPicking}>
-      <meshStandardMaterial vertexColors metalness={.25} roughness={.32} emissive="#b4772a" emissiveIntensity={.16} />
-    </mesh>
+    <mesh name="royal-carved-bedrock" geometry={bedrock} material={materials.rock} raycast={noPicking} />
+    <mesh name="royal-underlying-masonry" geometry={solids.masonry} material={materials.stone} raycast={noPicking} />
+    <mesh name="royal-terrace-gilding" geometry={solids.gilding} material={materials.gilding} raycast={noPicking} />
     <mesh name="royal-aqueducts" geometry={water} raycast={noPicking}>
-      <meshBasicMaterial map={flow} vertexColors transparent alphaTest={.035} depthWrite={false} toneMapped={false}
-        side={THREE.DoubleSide} forceSinglePass />
+      <TerraceWater time={time} low={low} />
     </mesh>
   </group>;
 }

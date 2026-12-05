@@ -9,6 +9,10 @@ import type { PresentationEvent } from '../../presentation/effectEvents';
 import { useInvalidateBoardShadow } from './BoardShadowLight';
 import { createClassicDevelopmentGeometry } from './classicDevelopmentGeometry';
 import { classicBuildingPositions, unassignedDevelopmentColor } from './propertyDevelopments';
+import { finishReflectiveSurface } from '../environment/royalSurfaceFinish';
+import { useEnvironmentTime } from '../environment/useEnvironmentTime';
+import { finishMiniatureWater } from '../environment/miniatureWater';
+import { royalStone } from './royalBoardKit';
 
 function PopInGroup({ position, reduced, event, children }: {
   position: [number, number, number]; reduced: boolean; event?: PresentationEvent; children: ReactNode;
@@ -47,11 +51,12 @@ export function ClassicBuildings({ reduced }: { reduced: boolean }) {
   const events = usePresentationEvents();
   const invalidateShadow = useInvalidateBoardShadow();
   const geometry = useMemo(createClassicDevelopmentGeometry, []);
-  const stone = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .66 }), []);
-  const fallback = useMemo(() => new THREE.MeshStandardMaterial({ color: unassignedDevelopmentColor, roughness: .59 }), []);
+  const time = useEnvironmentTime();
+  const stone = useMemo(() => finishMiniatureWater(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .66 }), time, royalStone.water), [time]);
+  const fallback = useMemo(() => finishReflectiveSurface(new THREE.MeshStandardMaterial({ color: unassignedDevelopmentColor }), 'porcelain'), []);
   const owners = useMemo(() => new Map(colors.split('|').filter(Boolean).map(entry => {
     const [id, color] = entry.split(':');
-    return [Number(id), new THREE.MeshStandardMaterial({ color, roughness: .59 })] as const;
+    return [Number(id), finishReflectiveSurface(new THREE.MeshStandardMaterial({ color }), 'porcelain')] as const;
   })), [colors]);
 
   useLayoutEffect(() => {

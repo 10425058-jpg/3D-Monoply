@@ -194,7 +194,9 @@ function prepareMaterial(source: THREE.MeshStandardMaterial, part: SakuraPart) {
   if (part === 'sprays' && source.map) {
     material.map = blossomAtlas(source.map).texture;
     material.alphaTest = 0.18;
-    material.color.multiply(new THREE.Color().setRGB(.98, .88, .93));
+    material.color.multiply(new THREE.Color().setRGB(.98, .82, .91));
+    material.roughness = .88;
+    material.emissive.setRGB(.023, .009, .016);
   } else {
     // The vertex-colored meshes inherit glTF's metallic default.
     material.metalness = 0;
@@ -202,6 +204,9 @@ function prepareMaterial(source: THREE.MeshStandardMaterial, part: SakuraPart) {
       material.color.multiply(new THREE.Color().setRGB(.84, .67, .57));
       // A little warm fill keeps the shaded forks legible under the crown.
       material.emissive.setRGB(.012, .005, .003);
+    } else {
+      material.roughness = .91;
+      material.color.multiply(new THREE.Color().setRGB(1, .90, .96));
     }
   }
   variants[part] = material;

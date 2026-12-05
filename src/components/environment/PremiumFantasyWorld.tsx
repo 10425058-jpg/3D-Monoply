@@ -9,6 +9,7 @@ import { cloudAtlasUrl } from './cloudAtlas';
 import { fantasyWorldFiles, royalIslandBatches } from './environmentAssets';
 import { SakuraTree3D, sakuraModelUrl, type SakuraPlacement } from './SakuraTree3D';
 import { islandSakura } from './sakuraLayout';
+import { useEnvironmentTime } from './useEnvironmentTime';
 export { LEFT_ISLAND, RIGHT_ISLAND } from './sunsetKingdomLayout';
 
 export const WORLD_MILESTONE = 'v19-royal-floating-islands';
@@ -16,6 +17,7 @@ export const WORLD_MILESTONE = 'v19-royal-floating-islands';
 /** Fixed world-space placements, independent of camera mode and game state. */
 export function PremiumFantasyWorld({ quality, animate }: { quality: EnvironmentQuality; animate: boolean }) {
   const batches = useMemo(() => royalIslandBatches(quality), [quality]);
+  const waterTime = useEnvironmentTime(animate);
   const urls = useMemo(() => [...fantasyWorldFiles(quality).map(environmentModelUrl), sakuraModelUrl('scenic')], [quality]);
   const [groves, setGroves] = useState<Record<string, SakuraPlacement[]>>({});
   const updateGrove = useCallback((file: string, trees: SakuraPlacement[] | null) => {
@@ -35,13 +37,13 @@ export function PremiumFantasyWorld({ quality, animate }: { quality: Environment
       const fallback = <LandmarkFallback placements={placements} />;
       return <EnvironmentAssetBoundary key={file} label={file} fallback={fallback}>
         <Suspense fallback={fallback}>
-          <GltfEnvironmentModel file={file} placements={placements} name={name} atmosphere={atmosphere} />
+          <GltfEnvironmentModel file={file} placements={placements} name={name} atmosphere={atmosphere} waterTime={waterTime} />
           <IslandSakuraRoots file={file} name={name} placements={placements} updateGrove={updateGrove} />
           {waterfalls && placements.map((site, index) => <group key={index} position={site.position}
             scale={site.scale} rotation={[0, site.rotation ?? 0, 0]}>
             {waterfalls.map(fall => <AnimatedWaterfall key={fall.variant} file={file} variant={fall.variant}
               name={name.startsWith('floating-island') ? undefined : `${fall.name}-${id}-${index}`}
-              animate={animate} low={quality === 'low'} />)}
+              time={waterTime} low={quality === 'low'} landsInPool={fall.landsInPool} />)}
           </group>)}
         </Suspense>
       </EnvironmentAssetBoundary>;

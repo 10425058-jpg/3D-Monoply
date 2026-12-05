@@ -9,7 +9,7 @@ import {finishCastleMaterial} from './castle/finishCastleMaterial';
 import {recolorCafeRedToBlue} from './castle/blueCafeMansard';
 import {SakuraTree3D, sakuraModelUrl} from '../environment/SakuraTree3D';
 import {BOARD_SAKURA} from '../environment/sakuraLayout';
-import {ContactOcclusion} from './ContactOcclusion';
+import {ContactOcclusion, type Contact} from './ContactOcclusion';
 import {useInvalidateBoardShadow} from './BoardShadowLight';
 import {centralCityUrl} from '../../loading/sceneAssetUrls';
 
@@ -24,7 +24,12 @@ class CityAssetBoundary extends React.Component<{children:React.ReactNode;fallba
 
 const FULL_BOARD_TREES = BOARD_SAKURA.filter((_, index) => index % 4 === 1);
 const LITE_BOARD_TREES = BOARD_SAKURA.filter(tree => !FULL_BOARD_TREES.includes(tree));
-const TREE_CONTACTS = BOARD_SAKURA.map(({ position: [x, y, z], scale }) => [x, y + 0.002, z, scale * 2.6, scale * 2.4] as const);
+const CITY_CONTACTS: readonly Contact[] = [
+  ...BOARD_SAKURA.map(({ position: [x, y, z], scale }) => [x, y + .002, z, scale * 2.45, scale * 2.3] as const),
+  [0, .375, 2.73, 3.60, 3.45],
+  [-2.52, .375, 3.56, .72, .72], [2.52, .375, 3.56, .72, .72],
+  [-5.66, .375, 3.17, 2.48, 2.03, .16], [5.69, .375, 3.27, 2.48, 2.03, -.16],
+];
 
 /** Only the decorative city changes. The property ring and all game actors
  * retain their own components, positions, materials and input handlers. */
@@ -110,7 +115,7 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
       if(!(object instanceof THREE.Mesh))return;
       if(Array.isArray(object.material))throw new Error('Central GLB primitive must contain one material');
       const source=object.material as THREE.Material;
-      const material=materials.get(source)??finishCastleMaterial(source,cityTime);
+      const material=materials.get(source)??finishCastleMaterial(source,cityTime,quality==='low');
       if(!materials.has(source)){material.name=source.name;materials.set(source,material);}
       const shadow=['Ivory limestone','Carved sandstone','Royal blue glazed slate','Warm carved timber','Brushed antique gold'].includes(material.name);
       const florist=recolorFloristAwning(object,material);
@@ -125,7 +130,7 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
       parts.push({geometry:colorOnlyGeometry??object.geometry,material,matrix:object.matrixWorld.clone(),level:required,shadow,name:object.name});
     });
     return {parts,anchors,materials:[...materials.values(),...recoloredMaterials],recoloredGeometries};
-  },[scene,cityTime]);
+  },[scene,cityTime,quality]);
   useLayoutEffect(() => {
     invalidateShadow();
     return invalidateShadow;
@@ -153,7 +158,7 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
     {model.parts.map((part,index)=><mesh key={index} name={`royal-city-${part.name}`} geometry={part.geometry} material={part.material}
       matrix={part.matrix} matrixAutoUpdate={false} visible={part.level<=displayedLevel} dispose={null}
       castShadow={part.shadow} receiveShadow raycast={()=>{}}/>) }
-    <ContactOcclusion contacts={TREE_CONTACTS} />
+    <ContactOcclusion contacts={CITY_CONTACTS} />
     <SakuraTree3D name="board-sakura" placements={quality === 'high' ? LITE_BOARD_TREES : BOARD_SAKURA} shadows={quality === 'high'} />
     {quality === 'high' && <SakuraTree3D name="board-sakura-full" detail="full" placements={FULL_BOARD_TREES} shadows />}
     <RoyalCityEffects anchors={model.anchors} level={displayedLevel} quality={quality} animate={animate} time={cityTime}/>

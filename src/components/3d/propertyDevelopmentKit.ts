@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { royalStone as s } from './royalBoardKit';
+import { finishReflectiveSurface } from '../environment/royalSurfaceFinish';
 
 type Vector = [number, number, number];
 type Point = [number, number];
@@ -81,7 +82,8 @@ export function createPropertyDevelopmentKit() {
   const geometry = createGeometry();
   const materials = {
     satin: new THREE.MeshStandardMaterial({ roughness: .67 }),
-    gilt: new THREE.MeshStandardMaterial({ roughness: .39, metalness: .22 }),
+    gilt: finishReflectiveSurface(new THREE.MeshStandardMaterial(), 'gold'),
+    glaze: finishReflectiveSurface(new THREE.MeshStandardMaterial(), 'glaze'),
     glass: new THREE.MeshBasicMaterial(),
   };
   return {

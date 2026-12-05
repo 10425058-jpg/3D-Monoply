@@ -1,0 +1,5388 @@
+{
+  "conditions": {
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "duration": 3800,
+    "chrome": "Chrome/158.0.8127.108",
+    "chromeArgs": [
+      "--no-first-run",
+      "--no-default-browser-check"
+    ],
+    "node": "v24.21.0",
+    "cpu": "AMD Ryzen 9 8945HX with Radeon Graphics        ",
+    "ram": 16425459712
+  },
+  "runs": [
+    {
+      "quality": "low",
+      "side": "before",
+      "startup": {
+        "readyMs": 3579.899999976158,
+        "shader": {
+          "compile": 76,
+          "link": 38,
+          "submitMs": 0.40000009536743164,
+          "linkStatusMs": 8.899999737739563
+        },
+        "longTasks": [
+          {
+            "startTime": 735.3999999761581,
+            "duration": 113
+          },
+          {
+            "startTime": 849.8999999761581,
+            "duration": 945
+          },
+          {
+            "startTime": 1814.7000000476837,
+            "duration": 1162
+          }
+        ]
+      },
+      "jsHeapBytes": 24716556,
+      "metadata": {
+        "quality": "low",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 0.9,
+        "drawingBuffer": [
+          1296,
+          810
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 296,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 1024x512",
+            "width": 1024,
+            "height": 512
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas low",
+            "width": 512,
+            "height": 256
+          },
+          {
+            "name": "Royal cascades, basin reflections and foam",
+            "width": 192,
+            "height": 192
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "royal-island-water-and-foam",
+            "width": 192,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 27879114,
+          "instanceAttributeBytes": 679200,
+          "textureRgbaBytes": 26593962.666666675
+        },
+        "memory": {
+          "geometries": 207,
+          "textures": 37
+        },
+        "programs": 38
+      },
+      "workloads": {
+        "idle": {
+          "frames": 376,
+          "fps": 99.28703459202534,
+          "fps1Low": 25.823111649186323,
+          "p95Ms": 12.100000023841858,
+          "p99Ms": 35.90000009536743,
+          "renderCpuMs": 3,
+          "gpuMs": 8.74896,
+          "gpuSamples": 376,
+          "calls": 234,
+          "triangles": 1279347,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 38
+        },
+        "orbit": {
+          "frames": 562,
+          "fps": 147.39823751297138,
+          "fps1Low": 53.475935749333686,
+          "p95Ms": 10,
+          "p99Ms": 14.700000047683716,
+          "renderCpuMs": 1.100000023841858,
+          "gpuMs": 6.05864,
+          "gpuSamples": 562,
+          "calls": 232,
+          "triangles": 1247598,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 38
+        },
+        "dice": {
+          "frames": 190,
+          "fps": 94.91457688306818,
+          "fps1Low": 19.86097317828158,
+          "p95Ms": 13.700000047683716,
+          "p99Ms": 26,
+          "renderCpuMs": 1.2999999523162842,
+          "gpuMs": 8.3012,
+          "gpuSamples": 190,
+          "calls": 243,
+          "triangles": 1288003
+        },
+        "token": {
+          "frames": 310,
+          "fps": 111.10314673068122,
+          "fps1Low": 61.82380223217903,
+          "p95Ms": 10.799999952316284,
+          "p99Ms": 12.700000047683716,
+          "renderCpuMs": 1.1999999284744263,
+          "gpuMs": 8.14726,
+          "gpuSamples": 310,
+          "calls": 243,
+          "triangles": 1287923
+        },
+        "construction": {
+          "frames": 138,
+          "fps": 87.23135271807838,
+          "fps1Low": 11.031439598516105,
+          "p95Ms": 22.200000047683716,
+          "p99Ms": 89,
+          "renderCpuMs": 1.7999999523162842,
+          "gpuMs": 8.50364,
+          "gpuSamples": 138,
+          "calls": 266,
+          "triangles": 1290511,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 43
+        },
+        "arcadeLateGame": {
+          "frames": 425,
+          "fps": 112.12241129138637,
+          "fps1Low": 64.26735232295336,
+          "p95Ms": 10.599999904632568,
+          "p99Ms": 11.899999976158142,
+          "renderCpuMs": 1.100000023841858,
+          "gpuMs": 8.13824,
+          "gpuSamples": 425,
+          "calls": 281,
+          "triangles": 1329537,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 43
+        },
+        "classicLateGame": {
+          "frames": 436,
+          "fps": 114.98496756302625,
+          "fps1Low": 79.74481667789145,
+          "p95Ms": 9.899999976158142,
+          "p99Ms": 11,
+          "renderCpuMs": 1.0999999046325684,
+          "gpuMs": 7.98572,
+          "gpuSamples": 436,
+          "calls": 313,
+          "triangles": 1265911,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 42
+        }
+      }
+    },
+    {
+      "quality": "low",
+      "side": "after",
+      "startup": {
+        "readyMs": 2067.399999976158,
+        "shader": {
+          "compile": 92,
+          "link": 46,
+          "submitMs": 0.39999985694885254,
+          "linkStatusMs": 8.699999809265137
+        },
+        "longTasks": [
+          {
+            "startTime": 271.7000000476837,
+            "duration": 409
+          },
+          {
+            "startTime": 700.8999999761581,
+            "duration": 794
+          }
+        ]
+      },
+      "jsHeapBytes": 31983348,
+      "metadata": {
+        "quality": "low",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 0.9,
+        "drawingBuffer": [
+          1296,
+          810
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 298,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 1024x512",
+            "width": 1024,
+            "height": 512
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas low",
+            "width": 512,
+            "height": 256
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 27777514,
+          "instanceAttributeBytes": 680032,
+          "textureRgbaBytes": 26348202.666666675
+        },
+        "memory": {
+          "geometries": 209,
+          "textures": 35
+        },
+        "programs": 48
+      },
+      "workloads": {
+        "idle": {
+          "frames": 412,
+          "fps": 108.81335340706985,
+          "fps1Low": 81.16883098033612,
+          "p95Ms": 10,
+          "p99Ms": 11.799999952316284,
+          "renderCpuMs": 1,
+          "gpuMs": 8.38484,
+          "gpuSamples": 412,
+          "calls": 236,
+          "triangles": 1276697,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 48
+        },
+        "orbit": {
+          "frames": 549,
+          "fps": 144.2876291107362,
+          "fps1Low": 52.95675200816571,
+          "p95Ms": 8.899999976158142,
+          "p99Ms": 16.600000023841858,
+          "renderCpuMs": 1,
+          "gpuMs": 6.29104,
+          "gpuSamples": 549,
+          "calls": 234,
+          "triangles": 1245238,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 48
+        },
+        "dice": {
+          "frames": 166,
+          "fps": 82.15788171244742,
+          "fps1Low": 12.247397431622788,
+          "p95Ms": 30.200000047683716,
+          "p99Ms": 72,
+          "renderCpuMs": 1.2000000476837158,
+          "gpuMs": 8.61439,
+          "gpuSamples": 166,
+          "calls": 245,
+          "triangles": 1285353
+        },
+        "token": {
+          "frames": 266,
+          "fps": 95.26197041621113,
+          "fps1Low": 31.645569596376927,
+          "p95Ms": 19,
+          "p99Ms": 30.899999976158142,
+          "renderCpuMs": 1.1999999284744263,
+          "gpuMs": 9.36516,
+          "gpuSamples": 266,
+          "calls": 245,
+          "triangles": 1285273
+        },
+        "construction": {
+          "frames": 143,
+          "fps": 89.9257954947252,
+          "fps1Low": 14.970059877568008,
+          "p95Ms": 19,
+          "p99Ms": 66.29999995231628,
+          "renderCpuMs": 1.4000000953674316,
+          "gpuMs": 8.9346,
+          "gpuSamples": 143,
+          "calls": 269,
+          "triangles": 1287863,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 53
+        },
+        "arcadeLateGame": {
+          "frames": 408,
+          "fps": 107.88513406450483,
+          "fps1Low": 75.18796992481202,
+          "p95Ms": 10.300000071525574,
+          "p99Ms": 11.5,
+          "renderCpuMs": 1.100000023841858,
+          "gpuMs": 8.61503,
+          "gpuSamples": 408,
+          "calls": 284,
+          "triangles": 1326931,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 53
+        },
+        "classicLateGame": {
+          "frames": 411,
+          "fps": 108.72440611470707,
+          "fps1Low": 84.7457627118644,
+          "p95Ms": 10.399999976158142,
+          "p99Ms": 11.699999928474426,
+          "renderCpuMs": 1.100000023841858,
+          "gpuMs": 8.45432,
+          "gpuSamples": 411,
+          "calls": 315,
+          "triangles": 1263259,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 54
+        }
+      }
+    },
+    {
+      "quality": "low",
+      "side": "after",
+      "startup": {
+        "readyMs": 1517.3999999761581,
+        "shader": {
+          "compile": 92,
+          "link": 46,
+          "submitMs": 0.19999992847442627,
+          "linkStatusMs": 3.7999998331069946
+        },
+        "longTasks": [
+          {
+            "startTime": 262.5,
+            "duration": 409
+          },
+          {
+            "startTime": 671.7999999523163,
+            "duration": 250
+          }
+        ]
+      },
+      "jsHeapBytes": 42881860,
+      "metadata": {
+        "quality": "low",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 0.9,
+        "drawingBuffer": [
+          1296,
+          810
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 298,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 1024x512",
+            "width": 1024,
+            "height": 512
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas low",
+            "width": 512,
+            "height": 256
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 27777514,
+          "instanceAttributeBytes": 680032,
+          "textureRgbaBytes": 26348202.666666675
+        },
+        "memory": {
+          "geometries": 209,
+          "textures": 35
+        },
+        "programs": 48
+      },
+      "workloads": {
+        "idle": {
+          "frames": 416,
+          "fps": 109.58615421021238,
+          "fps1Low": 89.12655986630608,
+          "p95Ms": 10,
+          "p99Ms": 11.099999904632568,
+          "renderCpuMs": 1,
+          "gpuMs": 8.43304,
+          "gpuSamples": 416,
+          "calls": 236,
+          "triangles": 1276697,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 48
+        },
+        "orbit": {
+          "frames": 553,
+          "fps": 145.18627425331763,
+          "fps1Low": 49.58677695720999,
+          "p95Ms": 9.899999976158142,
+          "p99Ms": 17,
+          "renderCpuMs": 1,
+          "gpuMs": 6.2594,
+          "gpuSamples": 553,
+          "calls": 234,
+          "triangles": 1245238,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 48
+        },
+        "dice": {
+          "frames": 196,
+          "fps": 97.05853224417368,
+          "fps1Low": 22.54791430580419,
+          "p95Ms": 14.199999928474426,
+          "p99Ms": 40.60000002384186,
+          "renderCpuMs": 1.100000023841858,
+          "gpuMs": 8.5478,
+          "gpuSamples": 196,
+          "calls": 245,
+          "triangles": 1285353
+        },
+        "token": {
+          "frames": 272,
+          "fps": 97.4770642251807,
+          "fps1Low": 36.18817853875505,
+          "p95Ms": 19.699999928474426,
+          "p99Ms": 25.799999952316284,
+          "renderCpuMs": 1,
+          "gpuMs": 9.28784,
+          "gpuSamples": 272,
+          "calls": 245,
+          "triangles": 1285273
+        },
+        "construction": {
+          "frames": 156,
+          "fps": 97.79951100098319,
+          "fps1Low": 18.115942032897806,
+          "p95Ms": 18.200000047683716,
+          "p99Ms": 39,
+          "renderCpuMs": 1.0999999046325684,
+          "gpuMs": 8.79164,
+          "gpuSamples": 156,
+          "calls": 269,
+          "triangles": 1287863,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 53
+        },
+        "arcadeLateGame": {
+          "frames": 382,
+          "fps": 100.87406585925297,
+          "fps1Low": 54.57025942172819,
+          "p95Ms": 12.199999928474426,
+          "p99Ms": 17.299999952316284,
+          "renderCpuMs": 1.6999999284744263,
+          "gpuMs": 8.89956,
+          "gpuSamples": 382,
+          "calls": 284,
+          "triangles": 1326931,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 53
+        },
+        "classicLateGame": {
+          "frames": 412,
+          "fps": 108.5839285223186,
+          "fps1Low": 69.44444432946635,
+          "p95Ms": 10.299999952316284,
+          "p99Ms": 11.699999928474426,
+          "renderCpuMs": 1.0999999046325684,
+          "gpuMs": 8.55668,
+          "gpuSamples": 412,
+          "calls": 315,
+          "triangles": 1263259,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 54
+        }
+      }
+    },
+    {
+      "quality": "low",
+      "side": "before",
+      "startup": {
+        "readyMs": 1528.6000000238419,
+        "shader": {
+          "compile": 76,
+          "link": 38,
+          "submitMs": 0.19999992847442627,
+          "linkStatusMs": 4.299999475479126
+        },
+        "longTasks": [
+          {
+            "startTime": 273.60000002384186,
+            "duration": 438
+          },
+          {
+            "startTime": 732.8999999761581,
+            "duration": 202
+          }
+        ]
+      },
+      "jsHeapBytes": 29724708,
+      "metadata": {
+        "quality": "low",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 0.9,
+        "drawingBuffer": [
+          1296,
+          810
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 296,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 1024x512",
+            "width": 1024,
+            "height": 512
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas low",
+            "width": 512,
+            "height": 256
+          },
+          {
+            "name": "Royal cascades, basin reflections and foam",
+            "width": 192,
+            "height": 192
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "royal-island-water-and-foam",
+            "width": 192,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 27879114,
+          "instanceAttributeBytes": 679200,
+          "textureRgbaBytes": 26593962.666666675
+        },
+        "memory": {
+          "geometries": 207,
+          "textures": 37
+        },
+        "programs": 38
+      },
+      "workloads": {
+        "idle": {
+          "frames": 441,
+          "fps": 116.24535414194969,
+          "fps1Low": 92.2509224280652,
+          "p95Ms": 9.399999976158142,
+          "p99Ms": 10.300000071525574,
+          "renderCpuMs": 1,
+          "gpuMs": 7.91156,
+          "gpuSamples": 441,
+          "calls": 234,
+          "triangles": 1279347,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 38
+        },
+        "orbit": {
+          "frames": 574,
+          "fps": 150.86999947337512,
+          "fps1Low": 52.21932121383841,
+          "p95Ms": 9.299999952316284,
+          "p99Ms": 16.399999976158142,
+          "renderCpuMs": 1,
+          "gpuMs": 6.01384,
+          "gpuSamples": 574,
+          "calls": 232,
+          "triangles": 1247598,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 38
+        },
+        "dice": {
+          "frames": 197,
+          "fps": 98.85092076399862,
+          "fps1Low": 19.175455403916246,
+          "p95Ms": 13.100000023841858,
+          "p99Ms": 16.300000071525574,
+          "renderCpuMs": 1.100000023841858,
+          "gpuMs": 8.1344,
+          "gpuSamples": 197,
+          "calls": 243,
+          "triangles": 1288003
+        },
+        "token": {
+          "frames": 321,
+          "fps": 115.18587627090616,
+          "fps1Low": 69.44444455942254,
+          "p95Ms": 10.100000023841858,
+          "p99Ms": 11,
+          "renderCpuMs": 1,
+          "gpuMs": 7.97556,
+          "gpuSamples": 321,
+          "calls": 243,
+          "triangles": 1287923
+        },
+        "construction": {
+          "frames": 167,
+          "fps": 104.89949748743719,
+          "fps1Low": 19.880715701053745,
+          "p95Ms": 21.300000071525574,
+          "p99Ms": 34.5,
+          "renderCpuMs": 1.100000023841858,
+          "gpuMs": 8.19555,
+          "gpuSamples": 167,
+          "calls": 266,
+          "triangles": 1290511,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 43
+        },
+        "arcadeLateGame": {
+          "frames": 430,
+          "fps": 113.23537156717782,
+          "fps1Low": 63.77551012650375,
+          "p95Ms": 9.799999952316284,
+          "p99Ms": 11.699999928474426,
+          "renderCpuMs": 1.0999999046325684,
+          "gpuMs": 8.1151,
+          "gpuSamples": 430,
+          "calls": 281,
+          "triangles": 1329537,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 43
+        },
+        "classicLateGame": {
+          "frames": 437,
+          "fps": 115.30951501543575,
+          "fps1Low": 85.6164382163524,
+          "p95Ms": 9.600000023841858,
+          "p99Ms": 10.5,
+          "renderCpuMs": 1,
+          "gpuMs": 8.00336,
+          "gpuSamples": 437,
+          "calls": 313,
+          "triangles": 1265911,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 42
+        }
+      }
+    },
+    {
+      "quality": "balanced",
+      "side": "before",
+      "startup": {
+        "readyMs": 2698.100000023842,
+        "shader": {
+          "compile": 80,
+          "link": 40,
+          "submitMs": 0.6000001430511475,
+          "linkStatusMs": 10.700000166893005
+        },
+        "longTasks": [
+          {
+            "startTime": 287.5,
+            "duration": 470
+          },
+          {
+            "startTime": 778.5,
+            "duration": 1333
+          }
+        ]
+      },
+      "jsHeapBytes": 29512004,
+      "metadata": {
+        "quality": "balanced",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "drawingBuffer": [
+          1440,
+          900
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 308,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 2048x1024",
+            "width": 2048,
+            "height": 1024
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas balanced",
+            "width": 768,
+            "height": 384
+          },
+          {
+            "name": "Royal cascades, basin reflections and foam",
+            "width": 192,
+            "height": 192
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "royal-island-water-and-foam",
+            "width": 192,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 34512410,
+          "instanceAttributeBytes": 692928,
+          "textureRgbaBytes": 36118527.999999985
+        },
+        "memory": {
+          "geometries": 208,
+          "textures": 38
+        },
+        "programs": 40
+      },
+      "workloads": {
+        "idle": {
+          "frames": 194,
+          "fps": 51.53543725297131,
+          "fps1Low": 39.52569168098091,
+          "p95Ms": 20.800000071525574,
+          "p99Ms": 24.5,
+          "renderCpuMs": 1.7999999523162842,
+          "gpuMs": 17.77216,
+          "gpuSamples": 194,
+          "calls": 235,
+          "triangles": 1498337,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 40
+        },
+        "orbit": {
+          "frames": 256,
+          "fps": 67.30642828973313,
+          "fps1Low": 21.12676058111624,
+          "p95Ms": 37.799999952316284,
+          "p99Ms": 46.199999928474426,
+          "renderCpuMs": 1.5,
+          "gpuMs": 13.34953,
+          "gpuSamples": 256,
+          "calls": 235,
+          "triangles": 1461072,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 40
+        },
+        "dice": {
+          "frames": 80,
+          "fps": 40.783034257253085,
+          "fps1Low": 3.702332470762984,
+          "p95Ms": 59.60000002384186,
+          "p99Ms": 270.09999990463257,
+          "renderCpuMs": 2.5,
+          "gpuMs": 18.0255,
+          "gpuSamples": 80,
+          "calls": 260,
+          "triangles": 1629915
+        },
+        "token": {
+          "frames": 143,
+          "fps": 51.64505760232393,
+          "fps1Low": 16.27339300559795,
+          "p95Ms": 56.699999928474426,
+          "p99Ms": 60.699999928474426,
+          "renderCpuMs": 1.899999976158142,
+          "gpuMs": 18.18744,
+          "gpuSamples": 143,
+          "calls": 261,
+          "triangles": 1629851
+        },
+        "construction": {
+          "frames": 77,
+          "fps": 48.7033523086654,
+          "fps1Low": 10.256410256410257,
+          "p95Ms": 40.10000002384186,
+          "p99Ms": 97.5,
+          "renderCpuMs": 2,
+          "gpuMs": 18.75084,
+          "gpuSamples": 77,
+          "calls": 268,
+          "triangles": 1509561,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 49
+        },
+        "arcadeLateGame": {
+          "frames": 191,
+          "fps": 50.51306463652094,
+          "fps1Low": 29.15451899096781,
+          "p95Ms": 22.40000009536743,
+          "p99Ms": 28.199999928474426,
+          "renderCpuMs": 2,
+          "gpuMs": 18.2488,
+          "gpuSamples": 191,
+          "calls": 284,
+          "triangles": 1551135,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 49
+        },
+        "classicLateGame": {
+          "frames": 195,
+          "fps": 51.62827640984909,
+          "fps1Low": 31.999999938964844,
+          "p95Ms": 21.899999976158142,
+          "p99Ms": 24.200000047683716,
+          "renderCpuMs": 2.100000023841858,
+          "gpuMs": 17.83284,
+          "gpuSamples": 195,
+          "calls": 316,
+          "triangles": 1487509,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 48
+        }
+      }
+    },
+    {
+      "quality": "balanced",
+      "side": "after",
+      "startup": {
+        "readyMs": 2577.600000023842,
+        "shader": {
+          "compile": 100,
+          "link": 50,
+          "submitMs": 0.39999985694885254,
+          "linkStatusMs": 10.999999403953552
+        },
+        "longTasks": [
+          {
+            "startTime": 300.60000002384186,
+            "duration": 458
+          },
+          {
+            "startTime": 780.1000000238419,
+            "duration": 1171
+          }
+        ]
+      },
+      "jsHeapBytes": 40412776,
+      "metadata": {
+        "quality": "balanced",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "drawingBuffer": [
+          1440,
+          900
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 310,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 2048x1024",
+            "width": 2048,
+            "height": 1024
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas balanced",
+            "width": 768,
+            "height": 384
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 34172262,
+          "instanceAttributeBytes": 693760,
+          "textureRgbaBytes": 35872767.999999985
+        },
+        "memory": {
+          "geometries": 210,
+          "textures": 36
+        },
+        "programs": 51
+      },
+      "workloads": {
+        "idle": {
+          "frames": 170,
+          "fps": 44.884488448844884,
+          "fps1Low": 40.650406563161454,
+          "p95Ms": 23.700000047683716,
+          "p99Ms": 24.5,
+          "renderCpuMs": 1.7999999523162842,
+          "gpuMs": 20.38332,
+          "gpuSamples": 170,
+          "calls": 237,
+          "triangles": 1492445,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 51
+        },
+        "orbit": {
+          "frames": 223,
+          "fps": 58.62250262881178,
+          "fps1Low": 17.16247138885838,
+          "p95Ms": 46.89999997615814,
+          "p99Ms": 55.800000071525574,
+          "renderCpuMs": 1.5,
+          "gpuMs": 15.41124,
+          "gpuSamples": 223,
+          "calls": 237,
+          "triangles": 1455180,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 51
+        },
+        "dice": {
+          "frames": 68,
+          "fps": 35.718037609887155,
+          "fps1Low": 5.313496282572003,
+          "p95Ms": 68.60000002384186,
+          "p99Ms": 188.19999992847443,
+          "renderCpuMs": 2.6999999284744263,
+          "gpuMs": 21.04287,
+          "gpuSamples": 68,
+          "calls": 262,
+          "triangles": 1624023
+        },
+        "token": {
+          "frames": 124,
+          "fps": 44.77180820103818,
+          "fps1Low": 21.390374331550802,
+          "p95Ms": 27.800000071525574,
+          "p99Ms": 46,
+          "renderCpuMs": 2.1999999284744263,
+          "gpuMs": 21.17552,
+          "gpuSamples": 124,
+          "calls": 263,
+          "triangles": 1623967
+        },
+        "construction": {
+          "frames": 65,
+          "fps": 41.99237676917189,
+          "fps1Low": 6.779661016949152,
+          "p95Ms": 61.799999952316284,
+          "p99Ms": 147.5,
+          "renderCpuMs": 1.899999976158142,
+          "gpuMs": 21.20582,
+          "gpuSamples": 65,
+          "calls": 280,
+          "triangles": 1504721,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 60
+        },
+        "arcadeLateGame": {
+          "frames": 167,
+          "fps": 44.28298684712782,
+          "fps1Low": 29.368575613800274,
+          "p95Ms": 24.699999928474426,
+          "p99Ms": 27,
+          "renderCpuMs": 2,
+          "gpuMs": 20.95787,
+          "gpuSamples": 167,
+          "calls": 287,
+          "triangles": 1545287,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 60
+        },
+        "classicLateGame": {
+          "frames": 169,
+          "fps": 44.80025448580326,
+          "fps1Low": 37.243947825401676,
+          "p95Ms": 24.100000023841858,
+          "p99Ms": 25.800000071525574,
+          "renderCpuMs": 2.0999999046325684,
+          "gpuMs": 20.4865,
+          "gpuSamples": 169,
+          "calls": 318,
+          "triangles": 1481615,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 61
+        }
+      }
+    },
+    {
+      "quality": "balanced",
+      "side": "after",
+      "startup": {
+        "readyMs": 1741,
+        "shader": {
+          "compile": 100,
+          "link": 50,
+          "submitMs": 0.5000001192092896,
+          "linkStatusMs": 6.799999713897705
+        },
+        "longTasks": [
+          {
+            "startTime": 313,
+            "duration": 457
+          },
+          {
+            "startTime": 790,
+            "duration": 340
+          }
+        ]
+      },
+      "jsHeapBytes": 44328788,
+      "metadata": {
+        "quality": "balanced",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "drawingBuffer": [
+          1440,
+          900
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 310,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 2048x1024",
+            "width": 2048,
+            "height": 1024
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas balanced",
+            "width": 768,
+            "height": 384
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 34172262,
+          "instanceAttributeBytes": 693760,
+          "textureRgbaBytes": 35872767.999999985
+        },
+        "memory": {
+          "geometries": 210,
+          "textures": 36
+        },
+        "programs": 51
+      },
+      "workloads": {
+        "idle": {
+          "frames": 183,
+          "fps": 48.659859603414056,
+          "fps1Low": 41.580041559431486,
+          "p95Ms": 22.5,
+          "p99Ms": 24,
+          "renderCpuMs": 1.7000000476837158,
+          "gpuMs": 18.81635,
+          "gpuSamples": 183,
+          "calls": 237,
+          "triangles": 1492445,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 51
+        },
+        "orbit": {
+          "frames": 239,
+          "fps": 62.98092126146389,
+          "fps1Low": 19.108280254777068,
+          "p95Ms": 42.59999990463257,
+          "p99Ms": 49.5,
+          "renderCpuMs": 1.600000023841858,
+          "gpuMs": 14.3066,
+          "gpuSamples": 239,
+          "calls": 237,
+          "triangles": 1455180,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 51
+        },
+        "dice": {
+          "frames": 76,
+          "fps": 40.7266491634339,
+          "fps1Low": 7.092198581560283,
+          "p95Ms": 63.200000047683716,
+          "p99Ms": 141,
+          "renderCpuMs": 2.8000000715255737,
+          "gpuMs": 19.38759,
+          "gpuSamples": 76,
+          "calls": 262,
+          "triangles": 1624023
+        },
+        "token": {
+          "frames": 125,
+          "fps": 45.33255965804047,
+          "fps1Low": 27.137042044857598,
+          "p95Ms": 26.399999976158142,
+          "p99Ms": 31.100000023841858,
+          "renderCpuMs": 2.5,
+          "gpuMs": 20.67598,
+          "gpuSamples": 125,
+          "calls": 263,
+          "triangles": 1623967
+        },
+        "construction": {
+          "frames": 68,
+          "fps": 43.80032206119162,
+          "fps1Low": 8.071025021730655,
+          "p95Ms": 47.199999928474426,
+          "p99Ms": 123.89999997615814,
+          "renderCpuMs": 2.8000000715255737,
+          "gpuMs": 19.69465,
+          "gpuSamples": 68,
+          "calls": 280,
+          "triangles": 1504721,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 60
+        },
+        "arcadeLateGame": {
+          "frames": 175,
+          "fps": 46.26814372119891,
+          "fps1Low": 24.539877300613497,
+          "p95Ms": 24.399999976158142,
+          "p99Ms": 38.700000047683716,
+          "renderCpuMs": 2.8000000715255737,
+          "gpuMs": 19.58428,
+          "gpuSamples": 175,
+          "calls": 287,
+          "triangles": 1545287,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 60
+        },
+        "classicLateGame": {
+          "frames": 176,
+          "fps": 46.819717485271404,
+          "fps1Low": 28.86002883024199,
+          "p95Ms": 23.800000071525574,
+          "p99Ms": 26.200000047683716,
+          "renderCpuMs": 2.5,
+          "gpuMs": 19.3609,
+          "gpuSamples": 176,
+          "calls": 318,
+          "triangles": 1481615,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 61
+        }
+      }
+    },
+    {
+      "quality": "balanced",
+      "side": "before",
+      "startup": {
+        "readyMs": 2253.600000023842,
+        "shader": {
+          "compile": 80,
+          "link": 40,
+          "submitMs": 0.6999998092651367,
+          "linkStatusMs": 10.600000262260437
+        },
+        "longTasks": [
+          {
+            "startTime": 111.80000007152557,
+            "duration": 68
+          },
+          {
+            "startTime": 475.7000000476837,
+            "duration": 743
+          },
+          {
+            "startTime": 1252.8000000715256,
+            "duration": 374
+          }
+        ]
+      },
+      "jsHeapBytes": 45729716,
+      "metadata": {
+        "quality": "balanced",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "drawingBuffer": [
+          1440,
+          900
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 308,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 2048x1024",
+            "width": 2048,
+            "height": 1024
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas balanced",
+            "width": 768,
+            "height": 384
+          },
+          {
+            "name": "Royal cascades, basin reflections and foam",
+            "width": 192,
+            "height": 192
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "royal-island-water-and-foam",
+            "width": 192,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 34512410,
+          "instanceAttributeBytes": 692928,
+          "textureRgbaBytes": 36118527.999999985
+        },
+        "memory": {
+          "geometries": 208,
+          "textures": 38
+        },
+        "programs": 40
+      },
+      "workloads": {
+        "idle": {
+          "frames": 190,
+          "fps": 50.352467271214415,
+          "fps1Low": 42.016806806870484,
+          "p95Ms": 21.300000071525574,
+          "p99Ms": 23.59999990463257,
+          "renderCpuMs": 1.7000000476837158,
+          "gpuMs": 18.23857,
+          "gpuSamples": 190,
+          "calls": 235,
+          "triangles": 1498337,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 40
+        },
+        "orbit": {
+          "frames": 252,
+          "fps": 66.23560952697174,
+          "fps1Low": 21.20141342756184,
+          "p95Ms": 34.700000047683716,
+          "p99Ms": 46.799999952316284,
+          "renderCpuMs": 1.5,
+          "gpuMs": 13.60162,
+          "gpuSamples": 252,
+          "calls": 235,
+          "triangles": 1461072,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 40
+        },
+        "dice": {
+          "frames": 76,
+          "fps": 40.46858359957402,
+          "fps1Low": 8.424599828123705,
+          "p95Ms": 59.5,
+          "p99Ms": 118.70000004768372,
+          "renderCpuMs": 2.1999999284744263,
+          "gpuMs": 18.40688,
+          "gpuSamples": 76,
+          "calls": 260,
+          "triangles": 1629915
+        },
+        "token": {
+          "frames": 143,
+          "fps": 51.33543940220279,
+          "fps1Low": 16.474464583136587,
+          "p95Ms": 58.39999997615814,
+          "p99Ms": 60.60000002384186,
+          "renderCpuMs": 1.8000000715255737,
+          "gpuMs": 18.4864,
+          "gpuSamples": 143,
+          "calls": 261,
+          "triangles": 1629851
+        },
+        "construction": {
+          "frames": 75,
+          "fps": 47.342507261321934,
+          "fps1Low": 10.193679915973126,
+          "p95Ms": 45.799999952316284,
+          "p99Ms": 98.10000002384186,
+          "renderCpuMs": 2.299999952316284,
+          "gpuMs": 18.90876,
+          "gpuSamples": 75,
+          "calls": 277,
+          "triangles": 1510611,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 49
+        },
+        "arcadeLateGame": {
+          "frames": 185,
+          "fps": 49.11982582281992,
+          "fps1Low": 27.77777777777778,
+          "p95Ms": 22.600000023841858,
+          "p99Ms": 27.700000047683716,
+          "renderCpuMs": 1.7999999523162842,
+          "gpuMs": 18.7232,
+          "gpuSamples": 185,
+          "calls": 284,
+          "triangles": 1551135,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 49
+        },
+        "classicLateGame": {
+          "frames": 191,
+          "fps": 50.657755145663,
+          "fps1Low": 27.54820940257854,
+          "p95Ms": 22,
+          "p99Ms": 33.59999990463257,
+          "renderCpuMs": 1.899999976158142,
+          "gpuMs": 18.13748,
+          "gpuSamples": 191,
+          "calls": 316,
+          "triangles": 1487509,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 48
+        }
+      }
+    },
+    {
+      "quality": "high",
+      "side": "before",
+      "startup": {
+        "readyMs": 1835.3999999761581,
+        "shader": {
+          "compile": 82,
+          "link": 41,
+          "submitMs": 0.5,
+          "linkStatusMs": 4.999999642372131
+        },
+        "longTasks": [
+          {
+            "startTime": 319.39999997615814,
+            "duration": 517
+          },
+          {
+            "startTime": 857.3999999761581,
+            "duration": 351
+          }
+        ]
+      },
+      "jsHeapBytes": 30555276,
+      "metadata": {
+        "quality": "high",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "drawingBuffer": [
+          1440,
+          900
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 315,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 3072x1536",
+            "width": 3072,
+            "height": 1536
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas high",
+            "width": 1024,
+            "height": 512
+          },
+          {
+            "name": "Royal cascades, basin reflections and foam",
+            "width": 192,
+            "height": 192
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "royal-island-water-and-foam",
+            "width": 192,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 42627774,
+          "instanceAttributeBytes": 693888,
+          "textureRgbaBytes": 47915008.00000002
+        },
+        "memory": {
+          "geometries": 214,
+          "textures": 39
+        },
+        "programs": 41
+      },
+      "workloads": {
+        "idle": {
+          "frames": 164,
+          "fps": 43.53943770491788,
+          "fps1Low": 37.95066418812985,
+          "p95Ms": 24.299999952316284,
+          "p99Ms": 25.899999976158142,
+          "renderCpuMs": 1.7999999523162842,
+          "gpuMs": 21.22364,
+          "gpuSamples": 164,
+          "calls": 242,
+          "triangles": 1707613,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 41
+        },
+        "orbit": {
+          "frames": 204,
+          "fps": 53.888419272695266,
+          "fps1Low": 16.059957167298194,
+          "p95Ms": 52.5,
+          "p99Ms": 59.39999997615814,
+          "renderCpuMs": 1.5,
+          "gpuMs": 16.84076,
+          "gpuSamples": 204,
+          "calls": 242,
+          "triangles": 1662792,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 41
+        },
+        "dice": {
+          "frames": 70,
+          "fps": 35.92875840124577,
+          "fps1Low": 5.91366055505031,
+          "p95Ms": 69.70000004768372,
+          "p99Ms": 169.10000002384186,
+          "renderCpuMs": 2.1999999284744263,
+          "gpuMs": 22.67356,
+          "gpuSamples": 70,
+          "calls": 269,
+          "triangles": 1954685
+        },
+        "token": {
+          "frames": 118,
+          "fps": 42.797040475104914,
+          "fps1Low": 13.477088940126176,
+          "p95Ms": 70.5,
+          "p99Ms": 73,
+          "renderCpuMs": 2.299999952316284,
+          "gpuMs": 22.59845,
+          "gpuSamples": 118,
+          "calls": 270,
+          "triangles": 1954621
+        },
+        "construction": {
+          "frames": 61,
+          "fps": 38.352719270669596,
+          "fps1Low": 5.966587111323063,
+          "p95Ms": 67.79999995231628,
+          "p99Ms": 167.60000002384186,
+          "renderCpuMs": 2,
+          "gpuMs": 23.1192,
+          "gpuSamples": 61,
+          "calls": 300,
+          "triangles": 1957849,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 51
+        },
+        "arcadeLateGame": {
+          "frames": 162,
+          "fps": 42.92869067439198,
+          "fps1Low": 26.631158446938265,
+          "p95Ms": 25.399999976158142,
+          "p99Ms": 28.100000023841858,
+          "renderCpuMs": 1.7000000476837158,
+          "gpuMs": 21.88296,
+          "gpuSamples": 162,
+          "calls": 291,
+          "triangles": 1766139,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 51
+        },
+        "classicLateGame": {
+          "frames": 164,
+          "fps": 43.582248206218445,
+          "fps1Low": 27.510316350594305,
+          "p95Ms": 25.100000023841858,
+          "p99Ms": 27.100000023841858,
+          "renderCpuMs": 2,
+          "gpuMs": 21.41728,
+          "gpuSamples": 164,
+          "calls": 323,
+          "triangles": 1702513,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 50
+        }
+      }
+    },
+    {
+      "quality": "high",
+      "side": "after",
+      "startup": {
+        "readyMs": 1857.2000000476837,
+        "shader": {
+          "compile": 102,
+          "link": 51,
+          "submitMs": 0.6000000238418579,
+          "linkStatusMs": 6.299999952316284
+        },
+        "longTasks": [
+          {
+            "startTime": 310.10000002384186,
+            "duration": 513
+          },
+          {
+            "startTime": 843,
+            "duration": 423
+          }
+        ]
+      },
+      "jsHeapBytes": 40635688,
+      "metadata": {
+        "quality": "high",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "drawingBuffer": [
+          1440,
+          900
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 317,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 3072x1536",
+            "width": 3072,
+            "height": 1536
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas high",
+            "width": 1024,
+            "height": 512
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 42287626,
+          "instanceAttributeBytes": 694720,
+          "textureRgbaBytes": 47669248.00000002
+        },
+        "memory": {
+          "geometries": 216,
+          "textures": 37
+        },
+        "programs": 52
+      },
+      "workloads": {
+        "idle": {
+          "frames": 120,
+          "fps": 31.772929464497736,
+          "fps1Low": 11.655011653392325,
+          "p95Ms": 59.5,
+          "p99Ms": 85.29999995231628,
+          "renderCpuMs": 2,
+          "gpuMs": 22.40915,
+          "gpuSamples": 120,
+          "calls": 244,
+          "triangles": 1701721,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 52
+        },
+        "orbit": {
+          "frames": 198,
+          "fps": 52.16566550710198,
+          "fps1Low": 16.54259717470947,
+          "p95Ms": 53.5,
+          "p99Ms": 58.90000009536743,
+          "renderCpuMs": 1.600000023841858,
+          "gpuMs": 17.4978,
+          "gpuSamples": 198,
+          "calls": 244,
+          "triangles": 1657452,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 52
+        },
+        "dice": {
+          "frames": 59,
+          "fps": 30.171311684991053,
+          "fps1Low": 4.784688995215311,
+          "p95Ms": 113.20000004768372,
+          "p99Ms": 209,
+          "renderCpuMs": 2.5,
+          "gpuMs": 23.18912,
+          "gpuSamples": 59,
+          "calls": 271,
+          "triangles": 1948793
+        },
+        "token": {
+          "frames": 109,
+          "fps": 39.61763530036314,
+          "fps1Low": 32.05128206352824,
+          "p95Ms": 28.899999976158142,
+          "p99Ms": 31,
+          "renderCpuMs": 2.299999952316284,
+          "gpuMs": 24.52904,
+          "gpuSamples": 109,
+          "calls": 272,
+          "triangles": 1948737
+        },
+        "construction": {
+          "frames": 56,
+          "fps": 35.62114369531015,
+          "fps1Low": 5.305039787798409,
+          "p95Ms": 55.700000047683716,
+          "p99Ms": 188.5,
+          "renderCpuMs": 2.299999952316284,
+          "gpuMs": 24.15031,
+          "gpuSamples": 56,
+          "calls": 303,
+          "triangles": 1951959,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 62
+        },
+        "arcadeLateGame": {
+          "frames": 150,
+          "fps": 40.50004049951907,
+          "fps1Low": 25.873221271902455,
+          "p95Ms": 27.799999952316284,
+          "p99Ms": 28.699999928474426,
+          "renderCpuMs": 2,
+          "gpuMs": 22.96843,
+          "gpuSamples": 150,
+          "calls": 294,
+          "triangles": 1760291,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 62
+        },
+        "classicLateGame": {
+          "frames": 152,
+          "fps": 40.119302136054465,
+          "fps1Low": 17.921146949576404,
+          "p95Ms": 32.300000071525574,
+          "p99Ms": 54.799999952316284,
+          "renderCpuMs": 2,
+          "gpuMs": 21.97272,
+          "gpuSamples": 152,
+          "calls": 325,
+          "triangles": 1696619,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 63
+        }
+      }
+    },
+    {
+      "quality": "high",
+      "side": "after",
+      "startup": {
+        "readyMs": 1834.8999999761581,
+        "shader": {
+          "compile": 102,
+          "link": 51,
+          "submitMs": 0.40000009536743164,
+          "linkStatusMs": 6.799999833106995
+        },
+        "longTasks": [
+          {
+            "startTime": 315.39999997615814,
+            "duration": 492
+          },
+          {
+            "startTime": 830.3999999761581,
+            "duration": 354
+          }
+        ]
+      },
+      "jsHeapBytes": 27163452,
+      "metadata": {
+        "quality": "high",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "drawingBuffer": [
+          1440,
+          900
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 317,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 3072x1536",
+            "width": 3072,
+            "height": 1536
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas high",
+            "width": 1024,
+            "height": 512
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 42287626,
+          "instanceAttributeBytes": 694720,
+          "textureRgbaBytes": 47669248.00000002
+        },
+        "memory": {
+          "geometries": 216,
+          "textures": 37
+        },
+        "programs": 52
+      },
+      "workloads": {
+        "idle": {
+          "frames": 157,
+          "fps": 41.65782211765559,
+          "fps1Low": 37.10575140787885,
+          "p95Ms": 25.199999928474426,
+          "p99Ms": 26.399999976158142,
+          "renderCpuMs": 1.899999976158142,
+          "gpuMs": 22.43182,
+          "gpuSamples": 157,
+          "calls": 244,
+          "triangles": 1701721,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 52
+        },
+        "orbit": {
+          "frames": 196,
+          "fps": 51.61834031364007,
+          "fps1Low": 16.090104576421126,
+          "p95Ms": 56.199999928474426,
+          "p99Ms": 61.700000047683716,
+          "renderCpuMs": 1.600000023841858,
+          "gpuMs": 17.67752,
+          "gpuSamples": 196,
+          "calls": 244,
+          "triangles": 1657452,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 52
+        },
+        "dice": {
+          "frames": 63,
+          "fps": 32.64079581126921,
+          "fps1Low": 4.757373928511659,
+          "p95Ms": 75.30000007152557,
+          "p99Ms": 210.20000004768372,
+          "renderCpuMs": 2.399999976158142,
+          "gpuMs": 23.84356,
+          "gpuSamples": 63,
+          "calls": 271,
+          "triangles": 1948793
+        },
+        "token": {
+          "frames": 108,
+          "fps": 39.3586005813805,
+          "fps1Low": 19.249278156486415,
+          "p95Ms": 30.100000023841858,
+          "p99Ms": 51.5,
+          "renderCpuMs": 2.1999999284744263,
+          "gpuMs": 24.60868,
+          "gpuSamples": 108,
+          "calls": 272,
+          "triangles": 1948737
+        },
+        "construction": {
+          "frames": 56,
+          "fps": 35.82853486884197,
+          "fps1Low": 5.211047421178953,
+          "p95Ms": 56,
+          "p99Ms": 191.89999997615814,
+          "renderCpuMs": 2.5,
+          "gpuMs": 24.12174,
+          "gpuSamples": 56,
+          "calls": 303,
+          "triangles": 1951959,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 62
+        },
+        "arcadeLateGame": {
+          "frames": 150,
+          "fps": 39.62279102890103,
+          "fps1Low": 13.468013468013469,
+          "p95Ms": 26.699999928474426,
+          "p99Ms": 60.799999952316284,
+          "renderCpuMs": 2,
+          "gpuMs": 23.04703,
+          "gpuSamples": 150,
+          "calls": 294,
+          "triangles": 1760291,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 62
+        },
+        "classicLateGame": {
+          "frames": 157,
+          "fps": 41.592709353860364,
+          "fps1Low": 20.263424533428097,
+          "p95Ms": 25.199999928474426,
+          "p99Ms": 47.5,
+          "renderCpuMs": 1.899999976158142,
+          "gpuMs": 22.34832,
+          "gpuSamples": 157,
+          "calls": 325,
+          "triangles": 1696619,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 63
+        }
+      }
+    },
+    {
+      "quality": "high",
+      "side": "before",
+      "startup": {
+        "readyMs": 1772.1999999284744,
+        "shader": {
+          "compile": 82,
+          "link": 41,
+          "submitMs": 0.8000000715255737,
+          "linkStatusMs": 5.200000286102295
+        },
+        "longTasks": [
+          {
+            "startTime": 329.2999999523163,
+            "duration": 520
+          },
+          {
+            "startTime": 871.5,
+            "duration": 276
+          }
+        ]
+      },
+      "jsHeapBytes": 36710556,
+      "metadata": {
+        "quality": "high",
+        "three": "164",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuTimerAvailable": true,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "drawingBuffer": [
+          1440,
+          900
+        ],
+        "fogRange": [
+          48,
+          150
+        ],
+        "clipping": [
+          0.5,
+          400
+        ],
+        "camera": {
+          "position": [
+            0,
+            35,
+            37
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1440,
+            "fullHeight": 900,
+            "offsetX": -82.44162326336178,
+            "offsetY": 75.06370770218882,
+            "width": 1440,
+            "height": 900
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "meshes": 315,
+        "materialTextures": [
+          {
+            "name": "Sunset atmosphere 3072x1536",
+            "width": 3072,
+            "height": 1536
+          },
+          {
+            "name": "Cloud deck density and lighting",
+            "width": 48,
+            "height": 48,
+            "depth": 48
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "V19 Royal surfaces 128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Kingdom_Surface_Atlas_128",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Sakura blossom atlas",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Offline cloud density atlas high",
+            "width": 1024,
+            "height": 512
+          },
+          {
+            "name": "Royal cascades, basin reflections and foam",
+            "width": 192,
+            "height": 192
+          },
+          {
+            "name": "V16 royal tile engravings 1024",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Central_royal_surface_atlas_256",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "royal-island-water-and-foam",
+            "width": 192,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Statue contact occlusion",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal finishes | painted color atlas",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "Royal currency | obverse, reverse and edge",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Royal currency | struck relief",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "allocationEstimates": {
+          "geometryAttributeBytes": 42627774,
+          "instanceAttributeBytes": 693888,
+          "textureRgbaBytes": 47915008.00000002
+        },
+        "memory": {
+          "geometries": 214,
+          "textures": 39
+        },
+        "programs": 41
+      },
+      "workloads": {
+        "idle": {
+          "frames": 161,
+          "fps": 42.71123491179201,
+          "fps1Low": 38.167938948664016,
+          "p95Ms": 24.399999976158142,
+          "p99Ms": 26.100000023841858,
+          "renderCpuMs": 1.7999999523162842,
+          "gpuMs": 21.78574,
+          "gpuSamples": 161,
+          "calls": 242,
+          "triangles": 1707613,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 41
+        },
+        "orbit": {
+          "frames": 201,
+          "fps": 53.13383911847176,
+          "fps1Low": 16.20745542740996,
+          "p95Ms": 54.60000002384186,
+          "p99Ms": 57.200000047683716,
+          "renderCpuMs": 1.5,
+          "gpuMs": 17.25312,
+          "gpuSamples": 201,
+          "calls": 242,
+          "triangles": 1662792,
+          "camera": {
+            "position": [
+              49.76548788563108,
+              38,
+              23.417861036078992
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              -3,
+              -8
+            ]
+          },
+          "programs": 41
+        },
+        "dice": {
+          "frames": 62,
+          "fps": 35.78230507448453,
+          "fps1Low": 9.44287063479826,
+          "p95Ms": 77,
+          "p99Ms": 105.89999997615814,
+          "renderCpuMs": 1.9000000953674316,
+          "gpuMs": 23.15346,
+          "gpuSamples": 62,
+          "calls": 269,
+          "triangles": 1954685
+        },
+        "token": {
+          "frames": 112,
+          "fps": 40.159202553321194,
+          "fps1Low": 12.961762803746371,
+          "p95Ms": 71.60000002384186,
+          "p99Ms": 76.60000002384186,
+          "renderCpuMs": 2,
+          "gpuMs": 23.25188,
+          "gpuSamples": 112,
+          "calls": 270,
+          "triangles": 1954621
+        },
+        "construction": {
+          "frames": 60,
+          "fps": 39.31847968545216,
+          "fps1Low": 7.8988941533307715,
+          "p95Ms": 53.799999952316284,
+          "p99Ms": 126.60000002384186,
+          "renderCpuMs": 1.9000000953674316,
+          "gpuMs": 24.12148,
+          "gpuSamples": 60,
+          "calls": 297,
+          "triangles": 1957573,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 51
+        },
+        "arcadeLateGame": {
+          "frames": 157,
+          "fps": 41.62910325104537,
+          "fps1Low": 23.282887084459922,
+          "p95Ms": 26.5,
+          "p99Ms": 37.10000002384186,
+          "renderCpuMs": 1.8000000715255737,
+          "gpuMs": 22.51912,
+          "gpuSamples": 157,
+          "calls": 291,
+          "triangles": 1766139,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 51
+        },
+        "classicLateGame": {
+          "frames": 158,
+          "fps": 41.92315856426487,
+          "fps1Low": 26.595744663986917,
+          "p95Ms": 26.299999952316284,
+          "p99Ms": 30.399999976158142,
+          "renderCpuMs": 2.100000023841858,
+          "gpuMs": 22.20044,
+          "gpuSamples": 158,
+          "calls": 323,
+          "triangles": 1702513,
+          "camera": {
+            "position": [
+              0,
+              35,
+              37
+            ],
+            "fov": 40,
+            "view": {
+              "enabled": false,
+              "fullWidth": 1440,
+              "fullHeight": 900,
+              "offsetX": -82.44162326336178,
+              "offsetY": 75.06370770218882,
+              "width": 1440,
+              "height": 900
+            },
+            "target": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "programs": 50
+        }
+      }
+    }
+  ]
+}

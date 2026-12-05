@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, type RefObject } from 'react';
 import * as THREE from 'three';
+import { releaseInstanceBuffers } from '../environment/instanceResources';
 
 // Ground-local ambient contact: one instanced draw, no depth/scene pass.
 // Castle upgrades retain the footprint; animated canopies remain untouched.
-type Contact = readonly [x: number, y: number, z: number, width: number, depth: number];
+export type Contact = readonly [x: number, y: number, z: number, width: number, depth: number, yaw?: number];
 
 const CONTACTS: readonly Contact[] = [
   [-4.8, .465, -2.6, 2, 2], [4.8, .465, -2.6, 2, 2],
@@ -16,28 +17,40 @@ const CONTACTS: readonly Contact[] = [
   [0, .465, -1.8, 10.3, 6.4],
 ];
 
-export function ContactOcclusion({ contacts = CONTACTS }: { contacts?: readonly Contact[] }) {
-  const mesh = useRef<THREE.InstancedMesh>(null);
+export function ContactOcclusion({ contacts = CONTACTS, dynamic }: {
+  contacts?: readonly Contact[]; dynamic?: RefObject<THREE.InstancedMesh>;
+}) {
+  const local = useRef<THREE.InstancedMesh>(null);
+  const mesh = dynamic ?? local;
   useLayoutEffect(() => {
+    const instance = mesh.current!;
+    if (dynamic) instance.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    return () => releaseInstanceBuffers(instance);
+  }, [contacts.length, dynamic, mesh]);
+  useLayoutEffect(() => {
+    const instance = mesh.current!;
     const dummy = new THREE.Object3D();
-    contacts.forEach(([x, y, z, width, depth], i) => {
-      dummy.position.set(x, y, z); dummy.rotation.x = -Math.PI / 2;
+    contacts.forEach(([x, y, z, width, depth, yaw = 0], i) => {
+      dummy.position.set(x, y, z);
+      dummy.rotation.set(-Math.PI / 2, yaw, 0, 'YXZ');
       dummy.scale.set(width, depth, 1); dummy.updateMatrix();
-      mesh.current!.setMatrixAt(i, dummy.matrix);
+      instance.setMatrixAt(i, dummy.matrix);
     });
-    mesh.current!.instanceMatrix.needsUpdate = true;
-    mesh.current!.computeBoundingSphere();
-  }, [contacts]);
-  return <instancedMesh ref={mesh} args={[undefined, undefined, contacts.length]} raycast={() => {}}>
+    instance.instanceMatrix.needsUpdate = true;
+    instance.computeBoundingSphere();
+  }, [contacts, mesh]);
+  return <instancedMesh ref={mesh} args={[undefined, undefined, contacts.length]} frustumCulled={!dynamic} raycast={() => {}}>
     <planeGeometry args={[1, 1]} />
     <shaderMaterial transparent depthWrite={false} polygonOffset polygonOffsetFactor={-1}
       vertexShader={`varying vec2 contactUv;
         void main() { contactUv = uv; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }`}
       fragmentShader={`varying vec2 contactUv;
         void main() {
-          float radius = length((contactUv - .5) * 2.);
-          float contact = 1. - smoothstep(.0, 1., radius);
-          gl_FragColor = vec4(.10, .13, .16, contact * contact * .24);
+          vec2 centered = (contactUv - .5) * 2.;
+          float radius = dot(centered, centered);
+          float core = 1. - smoothstep(.04, .65, radius);
+          float penumbra = 1. - smoothstep(.12, 1., radius);
+          gl_FragColor = vec4(.042, .035, .055, core * .22 + penumbra * .12);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`} />
