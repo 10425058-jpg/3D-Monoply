@@ -65,13 +65,13 @@ function waterfallMist(sites: THREE.Vector3[], width: number, landsInPool: boole
   return geometry;
 }
 
-/** One convex curtain with two interleaved flow scales, plus a small mist batch.
- * Every outlet uses its exported anchors and the world's shared water clock. */
+/** One convex curtain and a small mist batch, driven by the exported outlet
+ * anchors and the world's shared water clock. */
 export function AnimatedWaterfall({ file, variant, time, low, name, landsInPool = false }: {
   file: string; variant: 'left' | 'right'; time: THREE.IUniform<number>; low: boolean; name?: string; landsInPool?: boolean;
 }) {
   const { scene } = useGLTF(environmentModelUrl(file));
-  const { geometry, mist } = useMemo(() => {
+  const { geometry, mist, bakedChannel } = useMemo(() => {
     scene.updateMatrixWorld(true);
     const anchor = (prefix: string) => {
       let found: THREE.Object3D | undefined;
@@ -107,18 +107,18 @@ export function AnimatedWaterfall({ file, variant, time, low, name, landsInPool 
     }
     const sites = [source, landsInPool ? end.clone().add(new THREE.Vector3(0, .19, 0)) : curve.getPoint(.92)];
     if (!low && !landsInPool) sites.push(end.clone().addScaledVector(across, width * .20));
-    return { geometry: waterRibbon(parts, width, low ? 9 : 13), mist: waterfallMist(sites, width, landsInPool) };
+    return { geometry: waterRibbon(parts, width, low ? 9 : 13), mist: waterfallMist(sites, width, landsInPool), bakedChannel };
   }, [scene, file, variant, low, landsInPool]);
   const uniforms = useMemo(() => ({
     uTime: time, uWaterSun: { value: ROYAL_SUN_DIRECTION }, uLanding: { value: Number(landsInPool) },
-  }), [time, landsInPool]);
+    uChannelScale: { value: bakedChannel ? .68 : 1 },
+  }), [time, landsInPool, bakedChannel]);
   useEffect(() => () => { geometry.dispose(); mist.dispose(); }, [geometry, mist]);
 
   return <group name={name ?? `waterfall-${variant}`}>
     <mesh geometry={geometry} raycast={() => {}}>
       <shaderMaterial uniforms={uniforms} defines={low ? SIMPLE_WATER : undefined} transparent depthWrite={false} side={THREE.DoubleSide} forceSinglePass
         vertexShader={/* glsl */`
-          uniform float uTime;
           attribute float cascade;
           varying float vCascade;
           varying vec2 vUv;
@@ -127,8 +127,7 @@ export function AnimatedWaterfall({ file, variant, time, low, name, landsInPool 
           void main() {
             vUv = uv;
             vCascade = cascade;
-            float ripple = sin(uv.y * 18. - uTime * 3. + uv.x * 8.) * sin(uv.x * 3.14159) * sin(uv.y * 3.14159);
-            vec4 world = modelMatrix * vec4(position + normal * ripple * cascade * .055, 1.);
+            vec4 world = modelMatrix * vec4(position, 1.);
             vWorld = world.xyz;
             vNormal = normalize(mat3(modelMatrix) * normal);
             gl_Position = projectionMatrix * viewMatrix * world;
@@ -136,6 +135,7 @@ export function AnimatedWaterfall({ file, variant, time, low, name, landsInPool 
         fragmentShader={/* glsl */`
           uniform float uTime;
           uniform float uLanding;
+          uniform float uChannelScale;
           varying float vCascade;
           varying vec2 vUv;
           varying vec3 vNormal;
@@ -143,15 +143,41 @@ export function AnimatedWaterfall({ file, variant, time, low, name, landsInPool 
           ${waterLighting}
           void main() {
             vec3 view = normalize(cameraPosition - vWorld);
-            vec4 liquid = curtainColor(vec2(vUv.x, vUv.y * (1.10 + .57 * vUv.y)), uTime * .56, normalize(vNormal), view);
-            float agitation = .55 + .45 * sin(vUv.x * 26. + uTime * 4. - vUv.y * 12.);
-            float crest = (1. - smoothstep(0., .12, vUv.y)) * .24;
-            float impact = smoothstep(.81, .98, vUv.y) * uLanding * .48;
-            liquid.rgb = mix(liquid.rgb, whiteWater, (crest + impact) * agitation * vCascade);
-            float end = .69 + .12 * sin(vUv.x * 14. + uTime * .7);
-            float fade = (1. - smoothstep(mix(end, .92, uLanding), 1., vUv.y)) * vCascade + 1. - vCascade;
-            if (vCascade < .5) liquid.rgb = poolColor(vWorld.xz, uTime, .56, view);
-            gl_FragColor = vec4(liquid.rgb, liquid.a * fade);
+            vec3 n = normalize(vNormal);
+            float downstream = vUv.y * (1.10 + .57 * vUv.y);
+            if (vCascade < .5) {
+              // Legacy outlets still supply a separate upstream ribbon.
+              float alpha = curtainColor(vec2(vUv.x, downstream), uTime * .56, n, view).a;
+              gl_FragColor = vec4(poolColor(vWorld.xz, uTime, .56, view), alpha);
+            } else {
+              float bank = min(vUv.x, 1. - vUv.x);
+              float core = smoothstep(.04, .44, bank);
+              // Keep the broad cross-sheet variation fixed. Only the pulse
+              // moves, following downstream distance along the authored fall.
+              float sheet = .5 + .5 * cos(vUv.x * 16. + .42);
+              float pulse = .5 + .5 * sin((downstream - uTime * .56) * 19. + vUv.x * 4.);
+              float lit = .85 + .15 * abs(dot(n, uWaterSun));
+              vec3 color = mix(deepWater, shallowWater, .34 + .27 * core + .10 * sheet + .055 * pulse) * lit;
+              color = mix(color, whiteWater, .035 + .11 * sheet * pulse);
+              color += waterReflection(n, view, 26.) * .39;
+
+              float bend = smoothstep(0., .16, vUv.y);
+              if (vUv.y < .16) {
+                float shallows = uChannelScale < 1. ? .50 + .30 * (1. - core) : .56;
+                vec3 channel = poolColor(vWorld.xz * uChannelScale, uTime, shallows, view);
+                color = mix(channel, color, bend);
+              }
+              // A soft patch of aeration forms at the bend and a second patch
+              // appears at the bottom only when the fall lands in a pool.
+              float crest = smoothstep(.01, .032, vUv.y) * (1. - smoothstep(.045, .095, vUv.y));
+              float impact = smoothstep(.84, .98, vUv.y) * uLanding;
+              color = mix(color, whiteWater, (crest * (.07 + .15 * sheet) + impact * .23) * (.65 + .35 * pulse));
+
+              float edge = smoothstep(0., mix(.05, .13, bend), bank);
+              float tail = 1. - smoothstep(mix(.69 + .07 * core, .92, uLanding), 1., vUv.y);
+              float opacity = mix(.95, .76 + .10 * core + .025 * pulse, bend);
+              gl_FragColor = vec4(color, edge * tail * opacity);
+            }
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
           }`} />
