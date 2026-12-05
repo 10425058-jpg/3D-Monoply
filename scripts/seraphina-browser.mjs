@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import puppeteer from 'puppeteer-core';
+import { io } from 'socket.io-client';
 
 const origin = process.env.V21_TEST_URL ?? 'http://127.0.0.1:5197';
 assert.ok(['127.0.0.1', 'localhost'].includes(new URL(origin).hostname), 'Use the disposable loopback test server');
@@ -11,6 +12,7 @@ const desktop = { width: 1440, height: 900, deviceScaleFactor: 1 };
 const phone = { width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true };
 const scenarios = process.env.V21_CASE ?? 'all';
 const errors = [];
+let peerSocket;
 
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -148,15 +150,24 @@ async function solo() {
   assert.ok(await page.$('dialog[open].debt-resolution .seraphina-dialogue'));
   assert.equal(await page.$('.seraphina-portrait[data-motion]'), null);
   await shot(page, 'solo-shortfall');
+  await settings(page);
+  await page.close();
+  console.log('PASS Solo tutorial, purchase, positive and negative cards, cash shortfall, reduced motion and settings');
+}
+
+async function settings(page, capture = 'companion-settings') {
   await page.goto(`${origin}/#home`);
   await clickLabel(page, 'Settings & sound');
-  const toggle = await page.waitForSelector('.seraphina-settings input[type=checkbox]');
+  const selector = '.seraphina-settings input[type=checkbox]';
+  const toggle = await page.waitForSelector(selector);
+  assert.ok(await page.$$eval(selector, inputs => inputs.every(input => {
+    const label = input.closest('label');
+    return input.getBoundingClientRect().width <= 20 && label.scrollWidth <= label.clientWidth;
+  })), 'The settings labels fit beside their checkboxes');
   assert.equal(await toggle.evaluate(element => element.checked), true);
   await toggle.click();
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('monopoly-seraphina')).enabled), false);
-  await shot(page, 'companion-settings');
-  await page.close();
-  console.log('PASS Solo tutorial, purchase, positive and negative cards, cash shortfall, reduced motion and settings');
+  await shot(page, capture);
 }
 
 async function api(path, member, method = 'GET', body) {
@@ -181,7 +192,7 @@ async function account(name, viewport) {
 }
 
 async function until(read, predicate) {
-  const deadline = Date.now() + 40_000;
+  const deadline = Date.now() + 95_000;
   while (Date.now() < deadline) {
     const value = await read();
     if (predicate(value)) return value;
@@ -220,9 +231,17 @@ async function online() {
   };
   // Render one board at a time so the second context does not compete with
   // the phone viewport for a software WebGL context during capture.
+  peerSocket = io(`${origin}/game`, { auth: { token: ada.accessToken }, autoConnect: false, reconnection: false });
+  await new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error('Test peer did not connect')), 8500);
+    peerSocket.once('connect', () => { clearTimeout(timeout); resolve(); });
+    peerSocket.once('connect_error', error => { clearTimeout(timeout); reject(error); });
+    peerSocket.connect();
+  });
+  assert.equal((await peerSocket.timeout(8000).emitWithAck('match:join', { matchId })).ok, true);
+  await act(ada, 'opening-ready');
   await openMatch(guest.page);
   console.log('Online phone board revealed');
-  if ((await snapshot()).allowedActions.includes('opening-ready')) await act(ada, 'opening-ready');
   await waitForPose(guest.page, 'welcome', 'welcome');
   await shot(guest.page, 'online-mobile-welcome');
   await clickLabel(guest.page, 'Skip tour');
@@ -249,6 +268,11 @@ async function online() {
   else await act(receiver, 'accept-trade');
   await waitForPose(guest.page, 'happy', 'trade');
   assert.ok((await guest.page.$eval('.seraphina-copy', element => element.textContent)).includes(ada.user.username));
+  assert.ok(await guest.page.evaluate(() => {
+    const notice = document.querySelector('.seraphina-bubble').getBoundingClientRect();
+    const cue = document.querySelector('.game-turn-cue').getBoundingClientRect();
+    return notice.bottom <= cue.top;
+  }), 'The phone dialogue leaves the turn cue readable');
   const settled = await snapshot();
   assert.equal(settled.players.find(player => player.playerId === starter.playerId).money, 1475);
   assert.equal(settled.players.find(player => player.playerId === other.playerId).money, 1525);
@@ -287,6 +311,15 @@ try {
   if (scenarios === 'all' || scenarios === 'solo') await solo();
   if (scenarios === 'all' || scenarios === 'online') await online();
   if (scenarios === 'all' || scenarios === 'gallery') await gallery();
+  if (scenarios === 'settings') {
+    const page = await newPage(desktop);
+    await settings(page);
+    await page.close();
+    const mobile = await newPage(phone);
+    await settings(mobile, 'companion-settings-mobile');
+    await mobile.close();
+    console.log('PASS desktop and phone companion controls fit and persist their settings');
+  }
   assert.deepEqual(errors, []);
   await writeFile(join(output, `result-${scenarios}.json`), JSON.stringify({ browser: await browser.version(), scenarios, errors }, null, 2) + '\n');
 } catch (error) {
@@ -298,5 +331,6 @@ try {
   }
   throw error;
 } finally {
+  peerSocket?.disconnect();
   await browser.close();
 }

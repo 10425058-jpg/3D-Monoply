@@ -177,11 +177,21 @@
   font-size: 12px;
 }
 .seraphina-settings legend { padding: 0 5px; color: #ffe098; font-weight: 700; }
-.seraphina-settings label { display: flex; align-items: center; gap: 6px; }
-.seraphina-settings input { width: 16px; height: 16px; flex: none; accent-color: #b291e9; }
+.seraphina-settings label { display: flex; align-items: center; gap: 8px; min-height: 35px; }
+.royal-dialog .seraphina-settings input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  min-height: 17px;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  accent-color: #b291e9;
+}
 .seraphina-settings .seraphina-frequency { grid-column: 1 / -1; justify-content: space-between; }
-.seraphina-settings select {
-  min-height: 31px;
+.royal-dialog .seraphina-settings select {
+  width: auto;
+  max-width: 57%;
+  min-height: 35px;
   border: 1px solid #b8946685;
   border-radius: 7px;
   background: #2d2042;
@@ -189,6 +199,10 @@
   padding: 3px 6px;
 }
 .seraphina-gallery-link { grid-column: 1 / -1; justify-self: start; color: #ffe298; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) {
+  .seraphina-settings { grid-template-columns: 1fr; gap: 5px 9px; }
+  .seraphina-settings label { min-height: 42px; }
+}
 
 @keyframes seraphina-float { 0%,100% { transform: none; } 50% { transform: translateY(-5px) scale(1.014, 1.022) rotate(.75deg); } }
 @keyframes seraphina-bounce { 0%,100% { transform: none; } 39% { transform: translateY(-12px) scale(1.031); } 71% { transform: translateY(1px) scale(1.02, .974); } }
@@ -211,7 +225,7 @@
 .monopoly-app:has(.seraphina-dialogue[data-topic="turn"]) .turn-announcement { visibility: hidden; }
 
 @media (max-width: 650px) {
-  .seraphina-dock { bottom: max(169px, 22dvh); }
+  .seraphina-dock { bottom: max(188px, 25dvh); }
   .seraphina-dialogue { --portrait: clamp(91px, 27vw, 125px); font-size: 13px; }
   .seraphina-dialogue[data-mode="compact"] { --portrait: clamp(72px, 21vw, 90px); font-size: 12px; }
   .seraphina-dialogue[data-mode="tutorial"] { --portrait: clamp(88px, 27vw, 128px); }
