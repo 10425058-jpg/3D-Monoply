@@ -12,6 +12,7 @@ import './online/online.css';
 
 const SoloGame = lazy(() => import('./game/SoloGame'));
 const RoomScreen = lazy(() => import('./online/RoomScreen'));
+const SeraphinaGallery = lazy(() => import('./companion/SeraphinaGallery'));
 const route = () => location.hash.slice(1) || 'home';
 export const navigate = (path: string) => { location.hash = path; };
 export default function Application() {
@@ -38,6 +39,7 @@ export default function Application() {
   const uuid = id && /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(id);
   let content: React.ReactNode;
   if (path === 'solo') content = <GameModuleBoundary onExit={home}><SoloGame onHome={home} quality={quality} setQuality={setQuality} /></GameModuleBoundary>;
+  else if (path === 'seraphina') content = <SeraphinaGallery />;
   else if (!path.startsWith('online')) content = <><MainMenu solo={solo} online={online} settings={() => setSettings(true)} />
     {!settings && <MenuPreload quality={quality} />}</>;
   else if (auth.status !== 'authenticated') content = <AuthScreen onHome={home} onSuccess={() => { if (area !== 'room' && area !== 'match') online(); }} />;

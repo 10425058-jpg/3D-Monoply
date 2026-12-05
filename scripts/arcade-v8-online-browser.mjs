@@ -94,7 +94,10 @@ async function signIn(account) {
   pages.push(page);
   page.on('pageerror', error => browserErrors.push(error.message));
   await page.setViewport(pages.length > 2 ? mobileViewport : { width: 1080, height: 720, deviceScaleFactor: 1 });
-  await page.evaluateOnNewDocument(() => localStorage.setItem('monopoly-graphics-quality', 'low'));
+  await page.evaluateOnNewDocument(() => {
+    localStorage.setItem('monopoly-graphics-quality', 'low');
+    localStorage.setItem('monopoly-seraphina', '{"enabled":false}');
+  });
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
   assert.ok(await page.evaluate(async ({ email, password }) => (await fetch('/api/v1/auth/login', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }),

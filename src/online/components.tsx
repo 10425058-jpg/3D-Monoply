@@ -3,6 +3,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Castle, Check, Copy, Crown, Dice5, Globe2, Loader2, LockKeyhole, Plus, RefreshCw, Settings2, ShieldCheck, UserRound, Users, Wifi, X } from 'lucide-react';
 import { useStore } from 'zustand';
 import { AudioControls } from '../components/ui/AudioControls';
+import { CompanionSettings } from '../companion/CompanionSettings';
 import { ROYAL_TOKEN_ASSETS } from '../data/royalTokenAssets';
 import { session } from './config';
 import { useSession } from './useSession';
@@ -39,7 +40,7 @@ export function Busy({ text = 'Loading your city…' }: { text?: string }) { ret
 export function Settings({ quality, setQuality, onClose }: { quality: Quality; setQuality: (value: Quality) => void; onClose: () => void }) {
   return <Dialog title="Game Settings" onClose={onClose}><p>Choose the right balance for your device.</p>
     <label className="city-field">Graphics quality<select value={quality} onChange={e => setQuality(e.target.value as Quality)}><option value="low">Low · lighter rendering</option><option value="balanced">Balanced</option><option value="high">High · richer detail</option></select></label>
-    <AudioControls /><RoyalButton variant="primary" onClick={onClose}>Done<Check size={18} /></RoyalButton></Dialog>;
+    <AudioControls /><CompanionSettings /><RoyalButton variant="primary" onClick={onClose}>Done<Check size={18} /></RoyalButton></Dialog>;
 }
 export function Brand() { return <span className="city-brand"><span className="city-brand-mark"><Castle size={24} /></span><span>MINIATURE CITY<small>A little city. A big adventure.</small></span></span>; }
 export function AuthScreen({ onHome, onSuccess }: { onHome: () => void; onSuccess: () => void }) {

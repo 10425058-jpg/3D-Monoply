@@ -170,9 +170,14 @@ export function committedActivity(match: Match, rows: readonly PublicActivityEve
         return legacy.map(event => ({ ...event, sequence: row.sequence * 256 }));
       }
       const trace = row.payload as unknown as EventPayloads['game:parity'];
-      const records = trace.activity.map((event, index) => ({ ...currentBoardActivity(event), matchId: match.matchId,
-        id: `${match.matchId}:${event.id}`, sequence: row.sequence * 256 + index,
-        silent: silent || !!event.silent || (row.stateVersion < match.stateVersion && !isCenterActivityNotice(event)) }));
+      const records = trace.activity.map((event, index) => {
+        // Current roll and turn events can drive local companion dialogue.
+        // The notice queue still keeps the ordinary feed quiet for these kinds.
+        const progress = event.kind === 'roll' || event.kind === 'turn';
+        return { ...currentBoardActivity(event), matchId: match.matchId,
+          id: `${match.matchId}:${event.id}`, sequence: row.sequence * 256 + index,
+          silent: silent || (!!event.silent && !progress) || (row.stateVersion < match.stateVersion && !isCenterActivityNotice(event)) };
+      });
       if (trace.notice === 'TIME_EXPIRED') records.push({ id: `${match.matchId}:time-expired`, matchId: match.matchId,
         sequence: row.sequence * 256 + records.length, kind: 'match', timestamp: row.occurredAt, turn: match.turnNumber,
         title: 'Time expired', details: ['Committed transactions are being settled.'], silent });

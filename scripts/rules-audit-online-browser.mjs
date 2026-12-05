@@ -74,6 +74,7 @@ try {
   page = await browser.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  await page.evaluateOnNewDocument(() => localStorage.setItem('monopoly-seraphina', '{"enabled":false}'));
   await page.setViewport({width: 1440, height: 900});
   await page.goto(`${origin}/#online/lobby`);
   await page.waitForSelector('input[name=email]');

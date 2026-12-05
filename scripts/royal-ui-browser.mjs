@@ -135,7 +135,10 @@ async function cameraPose() {
 
 try {
   page.on('pageerror', error => errors.push(error.message));
-  await page.evaluateOnNewDocument(() => localStorage.setItem('monopoly-graphics-quality', 'low'));
+  await page.evaluateOnNewDocument(() => {
+    localStorage.setItem('monopoly-graphics-quality', 'low');
+    localStorage.setItem('monopoly-seraphina', '{"enabled":false}');
+  });
   await page.setViewport({ width: 1440, height: 900 });
   await page.goto(origin + '/?soloTest&graphicsAudit#solo', { waitUntil: 'domcontentloaded' });
   await ready();

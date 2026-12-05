@@ -24,7 +24,10 @@ async function loadPage(viewport, url = origin, reduce = true) {
   page.on('pageerror', error => errors.push(error.message));
   await page.setViewport(viewport);
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: reduce ? 'reduce' : 'no-preference' }]);
-  await page.evaluateOnNewDocument(() => localStorage.setItem('monopoly-graphics-quality', 'balanced'));
+  await page.evaluateOnNewDocument(() => {
+    localStorage.setItem('monopoly-graphics-quality', 'balanced');
+    localStorage.setItem('monopoly-seraphina', '{"enabled":false}');
+  });
   await page.goto(`${url}/?soloTest&graphicsAudit#solo`, { waitUntil: 'domcontentloaded', timeout: 90_000 });
   await page.waitForFunction(() => window.__graphicsAudit && window.__soloTest && window.__phase2Environment?.ready,
     { timeout: 90_000 });
