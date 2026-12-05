@@ -51,27 +51,17 @@ export const waterLighting = /* glsl */`
     #endif
   }
 
-  vec4 curtainColor(vec2 flow, float time, vec3 n, vec3 view) {
-    float t = flow.y - time;
-    float roll = sin(t * 8. + flow.x * 8.) + .48 * sin(t * 17. - flow.x * 13.);
-    float x = flow.x * 42. + roll * 1.9;
-    #ifndef ROYAL_WATER_SIMPLE
-      x += sin(flow.x * 14. + t * 6.3) * 1.45;
-    #endif
-    float sheet = .5 + .5 * sin(x);
-    float surge = .5 + .5 * sin(t * 13. + flow.x * 11. + sheet * 1.6);
-    float pearl = smoothstep(.64, 1., sheet) * (.08 + .39 * surge);
-    #ifndef ROYAL_WATER_SIMPLE
-      float threads = .5 + .5 * sin(x * 2.35 - t * 19. + .8 * sin(t * 14.));
-      float fine = 1. - smoothstep(.35, 1.65, fwidth(x) * 2.35);
-      pearl += smoothstep(.77, 1., threads) * (.15 + surge * .16) * fine;
-    #endif
-    float lit = .74 + .26 * abs(dot(n, uWaterSun));
-    vec3 color = mix(deepWater, shallowWater, sheet * .6 + .23) * lit;
-    color = mix(color, whiteWater, pearl) + waterReflection(n, view, 26.) * (.34 + .4 * sheet);
-    float edge = .11 + .028 * roll;
-    float shape = smoothstep(0., edge, flow.x) * smoothstep(0., edge, 1. - flow.x);
-    return vec4(color, shape * (.69 + .25 * sheet));
+  vec4 curtainColor(vec2 flow, float time, vec3 n, vec3 view, float spill) {
+    float core = smoothstep(.04, .44, min(flow.x, 1. - flow.x));
+    // Broad bands stay fixed across the sheet as pulses travel downstream.
+    float sheet = .5 + .5 * cos(flow.x * 18. + .42);
+    float pulse = .5 + .5 * sin((flow.y - time) * 17. + sheet * 1.2);
+    // The shallow inlet shares the basin palette. Foam peaks at the bend.
+    float aeration = spill * (.022 + .033 * sheet + .058 * pulse * (.3 + .7 * sheet) + .40 * (1. - spill));
+    float lit = .85 + .15 * abs(dot(n, uWaterSun));
+    vec3 color = mix(deepWater, shallowWater, mix(.59, .20 + .17 * core, spill)) * lit;
+    color = mix(color, whiteWater, aeration) + waterReflection(n, view, 26.) * mix(.62, .34, spill);
+    return vec4(color, mix(.92, .78 + .13 * core + .018 * pulse, spill));
   }
 
   float advancingRipple(float radius, float time, float seed) {

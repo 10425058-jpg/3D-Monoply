@@ -10,7 +10,6 @@ export function TerraceWater({ time, low }: { time: IUniform<number>; low: boole
   return <shaderMaterial key={Number(low)} uniforms={uniforms} defines={low ? SIMPLE_WATER : undefined}
     vertexColors transparent depthWrite={false} side={DoubleSide} forceSinglePass
     vertexShader={/* glsl */`
-      uniform float uTime;
       varying vec2 vFlow;
       varying vec4 vTint;
       varying vec3 vWorld;
@@ -18,12 +17,7 @@ export function TerraceWater({ time, low }: { time: IUniform<number>; low: boole
       void main() {
         vFlow = uv;
         vTint = color;
-        vec3 p = position;
-        if (uv.x <= ${CURTAIN_U}) {
-          float lane = uv.x / ${CURTAIN_U};
-          p += normal * sin(uv.y * 12. - uTime * 5. + lane * 9.) * sin(lane * 3.14159) * .018;
-        }
-        vec4 world = modelMatrix * vec4(p, 1.);
+        vec4 world = modelMatrix * vec4(position, 1.);
         vWorld = world.xyz;
         vNormal = normalize(mat3(modelMatrix) * normal);
         gl_Position = projectionMatrix * viewMatrix * world;
@@ -41,9 +35,13 @@ export function TerraceWater({ time, low }: { time: IUniform<number>; low: boole
         vec3 color;
         float alpha = vTint.a;
         if (vFlow.x <= ${CURTAIN_U}) {
-          vec4 liquid = curtainColor(vec2(vFlow.x / ${CURTAIN_U}, vFlow.y), uTime * .59, normalize(vNormal), view);
+          float across = vFlow.x / ${CURTAIN_U};
+          vec3 n = normalize(vNormal);
+          // The normal tracks the tilt from the shallow inlet to the fall.
+          float spill = smoothstep(.025, .50, 1. - abs(n.y));
+          vec4 liquid = curtainColor(vec2(across, vFlow.y), uTime * .59, n, view, spill);
           color = liquid.rgb * vTint.rgb;
-          alpha *= liquid.a;
+          alpha *= liquid.a * smoothstep(0., .11, min(across, 1. - across));
         } else if (vFlow.x < .934) {
           // The pool center is blue-green. The authored vertex tint lifts the
           // perimeter so the shallow ledge stays visible through the surface.

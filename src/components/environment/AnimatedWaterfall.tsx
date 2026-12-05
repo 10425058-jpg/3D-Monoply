@@ -144,22 +144,16 @@ export function AnimatedWaterfall({ file, variant, time, low, name, landsInPool 
           void main() {
             vec3 view = normalize(cameraPosition - vWorld);
             vec3 n = normalize(vNormal);
-            float downstream = vUv.y * (1.10 + .57 * vUv.y);
+            float bank = min(vUv.x, 1. - vUv.x);
             if (vCascade < .5) {
               // Legacy outlets still supply a separate upstream ribbon.
-              float alpha = curtainColor(vec2(vUv.x, downstream), uTime * .56, n, view).a;
+              float alpha = .95 * smoothstep(0., .05, bank);
               gl_FragColor = vec4(poolColor(vWorld.xz, uTime, .56, view), alpha);
             } else {
-              float bank = min(vUv.x, 1. - vUv.x);
               float core = smoothstep(.04, .44, bank);
-              // Keep the broad cross-sheet variation fixed. Only the pulse
-              // moves, following downstream distance along the authored fall.
-              float sheet = .5 + .5 * cos(vUv.x * 16. + .42);
-              float pulse = .5 + .5 * sin((downstream - uTime * .56) * 19. + vUv.x * 4.);
-              float lit = .85 + .15 * abs(dot(n, uWaterSun));
-              vec3 color = mix(deepWater, shallowWater, .34 + .27 * core + .10 * sheet + .055 * pulse) * lit;
-              color = mix(color, whiteWater, .035 + .11 * sheet * pulse);
-              color += waterReflection(n, view, 26.) * .39;
+              float downstream = vUv.y * (1.10 + .57 * vUv.y);
+              vec4 liquid = curtainColor(vec2(vUv.x, downstream), uTime * .56, n, view, 1.);
+              vec3 color = liquid.rgb;
 
               float bend = smoothstep(0., .16, vUv.y);
               if (vUv.y < .16) {
@@ -171,11 +165,11 @@ export function AnimatedWaterfall({ file, variant, time, low, name, landsInPool 
               // appears at the bottom only when the fall lands in a pool.
               float crest = smoothstep(.01, .032, vUv.y) * (1. - smoothstep(.045, .095, vUv.y));
               float impact = smoothstep(.84, .98, vUv.y) * uLanding;
-              color = mix(color, whiteWater, (crest * (.07 + .15 * sheet) + impact * .23) * (.65 + .35 * pulse));
+              color = mix(color, whiteWater, crest * .12 + impact * .18);
 
               float edge = smoothstep(0., mix(.05, .13, bend), bank);
               float tail = 1. - smoothstep(mix(.69 + .07 * core, .92, uLanding), 1., vUv.y);
-              float opacity = mix(.95, .76 + .10 * core + .025 * pulse, bend);
+              float opacity = mix(.95, liquid.a, bend);
               gl_FragColor = vec4(color, edge * tail * opacity);
             }
             #include <tonemapping_fragment>
