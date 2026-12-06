@@ -360,7 +360,7 @@ function NoticeQueue({ events, opponentDraw, paused, animating, animatedCardId, 
   const activeId = notice?.id ?? currentCue?.id ?? (introduction ? 'welcome' : undefined);
   const host = notice ? contentHost : currentCue ? cueHost : introduction ? welcomeHost : null;
   const ttl = notice ? noticeDuration(notice, !!noticeVoice) :
-    cueReaction && cueReaction.priority !== 4 && !tour ? cueReaction.priority > 1 ? 6200 : 3700 : undefined;
+    cueReaction && !host && !tour ? cueReaction.priority > 1 ? 6200 : 3700 : undefined;
 
   function dismiss(id: string) {
     if (id === 'welcome') {

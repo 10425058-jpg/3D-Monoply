@@ -49,6 +49,18 @@ async function shot(page, name, fullPage = false) {
   await page.screenshot({ path: join(output, `${name}.jpg`), quality: 88, fullPage });
 }
 
+async function holdNoticeOnArrival(page, selector) {
+  await page.evaluate(selector => {
+    const observer = new MutationObserver(() => {
+      const button = document.querySelector(selector);
+      if (!button) return;
+      observer.disconnect();
+      setTimeout(() => button.focus({ preventScroll: true }), 100);
+    });
+    observer.observe(document.body, { childList: true, attributes: true, subtree: true });
+  }, selector);
+}
+
 async function waitForPose(page, pose, topic) {
   await page.waitForFunction((pose, topic) => {
     const bubble = document.querySelector(`.seraphina-dialogue[data-expression="${pose}"]${topic ? `[data-topic="${topic}"]` : ''}`);
@@ -92,7 +104,7 @@ async function checkResult(page, card, actor, topic) {
     const panel = document.querySelector(selector);
     const line = panel?.querySelector('[data-integrated]');
     return panel && (topic ? line?.dataset.topic === topic && line.querySelector('img')?.naturalWidth : !line);
-  }, {}, selector, topic);
+  }, { polling: 120, timeout: 55_000 }, selector, topic);
   const view = await page.$eval(selector, element => ({
     deck: element.querySelector('.match-announcement-label').textContent,
     art: !!element.querySelector('.match-announcement-heading > .royal-art'),
@@ -176,8 +188,9 @@ async function solo() {
     await clickLabel(page, 'Confirm');
   };
 
-  if (scenarios !== 'solo-cards') await soloTransactions(page, fixture, roll, draw);
-  if (scenarios !== 'solo-transactions') await soloCards(page, fixture, roll, draw);
+  if (['all', 'solo', 'solo-transactions'].includes(scenarios)) await soloTransactions(page, fixture, roll, draw);
+  if (['all', 'solo', 'solo-cards'].includes(scenarios)) await soloCards(page, fixture, draw);
+  if (['all', 'solo', 'solo-assistant'].includes(scenarios)) await soloAssistant(page, fixture, roll);
   await page.close();
 }
 
@@ -234,16 +247,7 @@ async function soloTransactions(page, fixture, roll, draw) {
   assert.match(await page.$eval('[data-topic="cardBad"] .seraphina-copy', element => element.textContent), new RegExp(`\\$${rent}`));
   await shot(page, 'solo-card-expense');
 
-  await page.evaluate(() => {
-    // Focus the incoming receipt as it appears, before a slow WebGL capture can consume its timer.
-    const observer = new MutationObserver(() => {
-      const button = document.querySelector('.match-notice:has([data-topic="rentIn"]) .match-notice-close');
-      if (!button) return;
-      observer.disconnect();
-      setTimeout(() => button.focus({ preventScroll: true }), 100);
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-  });
+  await holdNoticeOnArrival(page, '.match-notice:has([data-topic="rentIn"]) .match-notice-close');
   await fixture('ai-rent');
   await page.waitForFunction(() => window.__soloTest.state().activity.some(event => event.kind === 'rent'));
   await waitForPose(page, 'happy', 'rentIn');
@@ -253,7 +257,7 @@ async function soloTransactions(page, fixture, roll, draw) {
   console.log('PASS Solo tutorial, purchase, upgrade, card confirmation and both sides of rent');
 }
 
-async function soloCards(page, fixture, roll, draw) {
+async function soloCards(page, fixture, draw) {
   await page.evaluate(() => localStorage.setItem('monopoly-activity-notices', 'important'));
   await page.evaluate(() => window.dispatchEvent(new StorageEvent('storage', { key: 'monopoly-activity-notices' })));
   for (const [seat, actor] of ['You', 'Victoria', 'Arthur', 'Elena'].entries()) {
@@ -295,7 +299,10 @@ async function soloCards(page, fixture, roll, draw) {
   await page.waitForSelector(jailResult, { hidden: true });
   assert.equal(await page.$('.match-notice[data-activity-notice="jail"]'), null);
   assert.ok(await page.evaluate(() => window.__soloTest.state().activity.some(event => event.kind === 'jail')));
+  console.log('PASS Solo three card outcomes for all four seats and direct Jail deduplication');
+}
 
+async function soloAssistant(page, fixture, roll) {
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await fixture('arcade-rent-short');
   await roll(1, 2, 'DEBT_RESOLUTION');
@@ -307,10 +314,11 @@ async function soloCards(page, fixture, roll, draw) {
   await page.goto(`${origin}/?soloTest#solo`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !!window.__soloTest && !!document.querySelector('.monopoly-app:not([inert])'), { timeout: 150_000 });
   await fixture('arcade-activity');
+  await holdNoticeOnArrival(page, '.match-notice[data-card-id="ch_2"][data-card-status="resolved"] .match-notice-close');
   await page.evaluate(() => window.__soloTest.prepareCard(1, 'ch_2'));
   await checkResult(page, draws[2], 'Victoria');
   await shot(page, 'solo-assistant-off');
-  console.log('PASS Solo three card outcomes for all four seats, direct Jail, reduced motion and assistant-off cards');
+  console.log('PASS Solo cash shortfall, reduced motion and standard card with Seraphina disabled');
 }
 
 async function settings(page, capture = 'companion-settings') {
@@ -529,7 +537,7 @@ async function gallery() {
 }
 
 try {
-  if (scenarios === 'all' || ['solo', 'solo-cards', 'solo-transactions'].includes(scenarios)) await solo();
+  if (scenarios === 'all' || ['solo', 'solo-cards', 'solo-transactions', 'solo-assistant'].includes(scenarios)) await solo();
   if (scenarios === 'all' || scenarios === 'online') await online();
   if (scenarios === 'all' || scenarios === 'gallery') await gallery();
   if (scenarios === 'settings') {
