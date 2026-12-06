@@ -291,6 +291,18 @@
 .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board.match-notices--with-companion {
   width: clamp(270px, 29vw, 375px);
 }
+/* Align open-board companion receipts beneath the desktop resource HUD. */
+@media (min-width: 761px) {
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board.match-notices--with-companion {
+    top: 124px;
+    right: 20px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board.match-notices--with-companion {
+    right: 14px;
+  }
+}
 @media (min-width: 1300px) {
   .monopoly-app:has(.fantasy-deed) .match-notices--board.match-notices--with-companion {
     top: 114px;
