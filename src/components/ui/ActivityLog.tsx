@@ -2,7 +2,7 @@ import { BOARD_SPACES, DECK_NAMES } from '../../data/boardData';
 import { getBoardCard } from '../../data/cardsData';
 import React, { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useIsPresent } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { dialogueVariant } from '../../companion/dialogue';
 import { finishTutorial, hasSeenTutorial, setNoticeFrequency, useCompanionPreferences, useNoticeFrequency } from '../../companion/preferences';
 import { previewCardReaction, reactionFor, speak, type CompanionCue, type CompanionViewer, type Reaction } from '../../companion/reactions';
@@ -178,7 +178,6 @@ function ActivityNotice({ notice, close, reduced, voice, animated, onFocus, onHo
   onFocus: (focused: boolean) => void; onHover: (hovered: boolean) => void;
 }) {
   const { content: event, centered } = notice;
-  const present = useIsPresent();
   const Icon = icons[event.kind];
   const receipt = event.transfers?.length === 1 && (event.kind === 'purchase' || event.kind === 'rent') ? event.transfers[0] : undefined;
   const reason = receipt?.reason;
@@ -187,16 +186,16 @@ function ActivityNotice({ notice, close, reduced, voice, animated, onFocus, onHo
   const auctionWon = event.kind === 'auction' && !!event.transfers?.length;
   const damage = !!raid && !heist && event.level !== undefined && event.previousLevel !== undefined && event.level < event.previousLevel;
   const transferLabel = receipt && `${receipt.from?.name ?? 'Bank'} paid ${money(receipt.amount)} to ${receipt.to?.name ?? 'Bank'}${reason ? ` · ${reason}` : ''}`;
-  const closeButton = <button type="button" className="match-notice-close" aria-label="Dismiss live notice" onClick={close}
-    disabled={!present}><X size={18} aria-hidden="true" /></button>;
+  const closeButton = <button type="button" className="match-notice-close" aria-label="Dismiss live notice" onClick={close}>
+    <X size={18} aria-hidden="true" />
+  </button>;
   return <motion.article className={`match-notice${centered ? ' match-notice--center' : ''}${receipt ? ` effect-transaction receipt-${event.kind}` : ''}`}
     data-activity-notice={event.kind} data-deck={event.card?.deck} data-card-id={event.card?.id}
     data-card-status={event.card ? notice.pendingCard ? 'drawn' : 'resolved' : undefined} data-auction-win={auctionWon || undefined}
     data-raid-effect={heist ? 'vault' : damage ? 'damage' : raid ? 'raid' : undefined}
-    initial={{ opacity: 0, y: reduced ? 0 : centered ? 8 : -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -4 }}
+    initial={{ opacity: 0, y: reduced ? 0 : centered ? 8 : -6 }} animate={{ opacity: 1, y: 0 }}
     transition={{ duration: reduced ? 0 : .17 }}
     data-emphasis={event.emphasis} data-effect-kind={receipt ? 'transaction' : event.kind} aria-label={transferLabel}
-    aria-hidden={!present || undefined}
     onPointerEnter={event => { if (event.pointerType === 'mouse') onHover(true); }}
     onPointerLeave={() => onHover(false)}
     onFocusCapture={() => onFocus(true)} onBlurCapture={event => {
@@ -231,7 +230,7 @@ function ActivityNotice({ notice, close, reduced, voice, animated, onFocus, onHo
       {event.kind === 'upgrade' && event.amount !== undefined && <p>Paid <b>{money(event.amount)}</b> for construction.</p>}
       {event.transfers?.map((transfer, index) => <TransferLine key={index} transfer={transfer} />)}
     </div>}
-    {voice && <SeraphinaLine {...voice} animated={animated && present} />}
+    {voice && <SeraphinaLine {...voice} animated={animated} />}
   </motion.article>;
 }
 
@@ -382,21 +381,28 @@ function NoticeQueue({ events, opponentDraw, paused, animating, animatedCardId, 
     return () => window.clearTimeout(timer);
   }, [activeId, ttl, cue?.id, focusedNotice, hoveredNotice, host, notice?.content]);
 
+  // Gameplay notices enter immediately even if a tutorial is still animating.
   const liveNotice = <div className={host ? 'seraphina-in-dialog' : undefined} aria-live={cueReaction ? undefined : 'polite'}>
-    <AnimatePresence mode="wait">
-      {notice ? <div key={notice.id} aria-atomic="true"
+    {notice ? (
+      <div key={notice.id} aria-atomic="true"
         className={`match-notices match-notices--${notice.centered ? 'center' : 'board'}${host ? ' match-notices--embedded' : ''}${noticeVoice ? ' match-notices--with-companion' : ''}`}>
         <ActivityNotice notice={notice} reduced={reducedMotion} close={() => dismiss(notice.id)} voice={noticeVoice}
           animated={animated} onFocus={focused => setFocusedNotice(focused ? notice.id : undefined)}
           onHover={hovered => setHoveredNotice(hovered ? notice.id : undefined)} />
-      </div> : cueReaction && activeId && <div key={activeId} className={host ? undefined : 'seraphina-dock'}>
-        <SeraphinaDialogue reaction={cueReaction} variant={dialogueVariant(cueReaction.topic, activeId)} animated={animated}
-          embedded={!!host} onDismiss={() => dismiss(activeId)}
-          onFocusChange={focused => setFocusedNotice(focused ? activeId : undefined)}
-          tutorial={tour && { step: tour[step], index: step, count: tour.length,
-            onNext: () => step + 1 < tour.length ? setStep(step + 1) : dismiss(activeId) }} />
-      </div>}
-    </AnimatePresence>
+      </div>
+    ) : (
+      <AnimatePresence>
+        {cueReaction && activeId && (
+          <div key={activeId} className={host ? undefined : 'seraphina-dock'}>
+            <SeraphinaDialogue reaction={cueReaction} variant={dialogueVariant(cueReaction.topic, activeId)} animated={animated}
+              embedded={!!host} onDismiss={() => dismiss(activeId)}
+              onFocusChange={focused => setFocusedNotice(focused ? activeId : undefined)}
+              tutorial={tour && { step: tour[step], index: step, count: tour.length,
+                onNext: () => step + 1 < tour.length ? setStep(step + 1) : dismiss(activeId) }} />
+          </div>
+        )}
+      </AnimatePresence>
+    )}
   </div>;
   return host ? createPortal(liveNotice, host) : liveNotice;
 }
