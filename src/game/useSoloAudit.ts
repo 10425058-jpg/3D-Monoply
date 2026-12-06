@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
 import {useGameStore} from '../store/useGameStore';
-import {CHANCE_CARDS,COMMUNITY_CHEST_CARDS} from '../data/cardsData';
+import {CHANCE_CARDS,COMMUNITY_CHEST_CARDS,getBoardCard} from '../data/cardsData';
 
 type GameState = ReturnType<typeof useGameStore.getState>;
 const turnSnapshot = (state: GameState) => {
@@ -136,9 +136,20 @@ export function useSoloAudit(){
           { ...player, position: (spaceId + 37) % 40 } : player),
       });
     };
+    const prepareCard = (seat: number, cardId: string) => {
+      const game = useGameStore.getState();
+      const card = getBoardCard(cardId);
+      if (game.turnPhase !== 'PRE_ROLL' || !game.players[seat] || !card) throw new Error('Card fixtures require a ready turn');
+      const deckKey = card.deck === 'chance' ? 'chanceDeck' : 'chestDeck';
+      useGameStore.setState({
+        players: game.players.map((player, index) => index === seat ? { ...player, position: card.deck === 'chance' ? 7 : 2 } : player),
+        [deckKey]: [card, ...game[deckKey].filter(entry => entry.id !== cardId)],
+        currentPlayerIndex: seat, cardDrawId: game.cardDrawId + 1, turnPhase: 'CARD_PENDING',
+      });
+    };
     // Loopback-only test API replaces the removed 1x/2x UI controls.
     const setSpeed = (speed: 1 | 2) => useGameStore.getState().setGameSpeed(speed);
-    const api={fixture,state,observeTurn,prepareArcadeVisit,setSpeed};(window as any).__soloTest=api;
+    const api={fixture,state,observeTurn,prepareArcadeVisit,prepareCard,setSpeed};(window as any).__soloTest=api;
     return()=>{if((window as any).__soloTest===api)delete (window as any).__soloTest;};
   },[]);
 }

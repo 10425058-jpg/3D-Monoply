@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { dialogue, dialogueParts, dialogueVariant, expressions } from '../src/companion/dialogue';
-import { decisionCue, reactionFor, resultCue, type CompanionViewer } from '../src/companion/reactions';
+import { decisionCue, previewCardReaction, reactionFor, resultCue, type CompanionViewer } from '../src/companion/reactions';
 import { BOARD_SPACES } from '../src/data/boardData';
 import { getBoardCard } from '../src/data/cardsData';
 import type { ActivityActor, MatchActivityEvent } from '../src/game/matchActivity';
@@ -58,7 +58,36 @@ test('confirmed Chance and Community Chest outcomes choose distinct positive, ne
   }
 });
 
-test('movement cards use settled cash and an opponent’s draw only speaks about its actual impact', () => {
+test('every seat receives a personal or observer reaction to positive, negative and neutral draws', () => {
+  const seats = [local, other, { id: '2', name: 'Cleo' }, { id: '3', name: 'Dorian' }];
+  for (const drawer of seats) {
+    const gain = card('ch_6', { actor: drawer, transfers: [{ from: null, to: drawer, amount: 50 }] });
+    const loss = card('cc_3', { actor: drawer, transfers: [{ from: drawer, to: null, amount: 50 }] });
+    const move = card('ch_2', { actor: drawer, spaceId: 24, details: [`${drawer.name} moved to ${BOARD_SPACES[24].name}.`] });
+    for (const seat of seats) {
+      for (const online of [false, true]) {
+        const viewer: CompanionViewer = { ...seat, mode: 'arcade', online };
+        const own = drawer.id === viewer.id;
+        assert.equal(reactionFor(gain, viewer, [])?.topic, own ? 'cardGood' : 'cardRivalGain');
+        assert.equal(reactionFor(gain, viewer, [])?.expression, own ? 'surprised' : 'excited');
+        assert.equal(reactionFor(loss, viewer, [])?.topic, own ? 'cardBad' : 'cardRivalLoss');
+        assert.equal(reactionFor(loss, viewer, [])?.expression, 'disappointed');
+        assert.equal(reactionFor(move, viewer, [])?.topic, own ? 'cardMove' : 'cardRivalMove');
+        assert.equal(reactionFor(move, viewer, [])?.expression, 'pointing');
+        assert.equal(reactionFor(move, viewer, [])?.facts.property, BOARD_SPACES[24].name);
+        assert.equal(reactionFor(move, viewer, [])?.facts.other, drawer.name);
+      }
+    }
+  }
+});
+
+test('card previews use the instruction category without asserting a settled payment', () => {
+  const previews = ['ch_6', 'ch_11', 'ch_4', 'cc_3'].map(id => previewCardReaction(getBoardCard(id)!));
+  assert.deepEqual(previews.map(reaction => reaction.expression), ['surprised', 'disappointed', 'pointing', 'disappointed']);
+  assert.ok(previews.every(reaction => reaction.facts.amount === undefined));
+});
+
+test('movement cards use settled cash and opponent draws account for the viewer’s role', () => {
   const transfers = [{ from: local, to: other, amount: 180, reason: `Rent on ${BOARD_SPACES[15].name}` }];
   const rent = event('rent', { spaceId: 15, transfers });
   const drawn = card('ch_5', { spaceId: 15, details: [
@@ -67,7 +96,7 @@ test('movement cards use settled cash and an opponent’s draw only speaks about
   ] });
   assert.equal(reactionFor(drawn, online, [rent])?.topic, 'cardBad');
   assert.equal(reactionFor(drawn, online, [rent])?.facts.amount, '$180');
-  assert.equal(reactionFor(card('ch_6', { actor: other, transfers: [{ from: null, to: other, amount: 50 }] }), online, []), undefined);
+  assert.equal(reactionFor(drawn, { ...other, mode: 'arcade', online: true }, [rent])?.topic, 'cardOtherGain');
   const shared = card('cc_9', { actor: other, transfers: [{ from: local, to: other, amount: 10 }] });
   assert.equal(reactionFor(shared, online, [])?.topic, 'cardOtherLoss');
   assert.equal(reactionFor(shared, { ...other, online: true, mode: 'arcade' }, [])?.topic, 'cardGood');
@@ -79,8 +108,15 @@ test('the two sides of the same rent receipt get different reactions', () => {
   const owner = reactionFor(rent, { ...other, mode: 'arcade', online: true }, []);
   assert.equal(owner?.expression, 'happy');
   assert.deepEqual(owner?.facts.other, 'Ada');
-  assert.equal(reactionFor(rent, { ...online, id: 'spectator' }, []), undefined);
+  assert.equal(reactionFor(rent, { ...online, id: 'spectator' }, [])?.topic, 'rivalRent');
   assert.equal(reactionFor({ ...rent, silent: true }, online, []), undefined);
+});
+
+test('bankruptcy uses the crying pose for the player and observers', () => {
+  const result = event('bankruptcy', { title: 'Ada declared bankruptcy.' });
+  assert.equal(reactionFor(result, solo, [])?.expression, 'crying');
+  assert.equal(reactionFor(result, { ...other, mode: 'arcade' }, [])?.expression, 'crying');
+  assert.equal(reactionFor({ ...result, title: 'Ada forfeited the match.' }, solo, []), undefined);
 });
 
 test('the live parity projection exposes local dice without replaying restored or stale results', () => {

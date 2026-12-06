@@ -217,8 +217,8 @@ export const App: React.FC<{
 
   const hud = startup.ready && (
     <RoyalModalsEnabled.Provider value={startup.revealed}>
-      <GameplayFeedback activityNotices />
-      <MatchActivityNotices matchId={matchId} events={game.activity} draw={cardDraw}
+      <GameplayFeedback activityNotices localSeat={human?.id} companionReady={startup.revealed} />
+      <MatchActivityNotices matchId={matchId} events={game.activity} opponentDraw={cardDraw?.player.isAI ? cardDraw : undefined}
         viewer={companion} companionReady={startup.revealed} cue={cue}
         welcome={game.gameId > 0 && game.turnNumber === 1 && !game.winner && !game.timedResult && !human?.isBankrupt}
         opening={!!game.opening} animating={game.turnPhase === 'ROLLING' || game.turnPhase === 'MOVING'}
@@ -384,7 +384,7 @@ export const App: React.FC<{
 
       {/* Active Card Modal (Chance & Community Chest) */}
         <RoyalPresence key={game.gameId}>{decisionDeck && (
-          <CardReveal key={game.cardDrawId} deck={decisionDeck} card={game.activeCard}
+          <CardReveal key={game.cardDrawId} deck={decisionDeck} card={game.activeCard} player={activePlayer?.name}
             onDraw={() => game.drawPendingCard(game.cardDrawId)}
             onResolve={() => game.applyActiveCard(game.cardDrawId)} />
         )}</RoyalPresence>

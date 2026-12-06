@@ -6,6 +6,10 @@ import { useMotionPreferences } from '../../presentation/useMotionPreferences';
 import { useSceneState } from '../../presentation/SceneStore';
 import { BOARD_SPACES } from '../../data/boardData';
 import type { CashReceipt } from '../../presentation/effectEvents';
+import { dialogueVariant } from '../../companion/dialogue';
+import { useCompanionPreferences, useNoticeFrequency } from '../../companion/preferences';
+import { speak } from '../../companion/reactions';
+import { SeraphinaLine } from '../../companion/SeraphinaDialogue';
 
 const money = (amount: number) => `$${amount.toLocaleString('en-US')}`;
 const icons = { bankrupt: Landmark, jail: DoorClosed, landmark: Landmark, ownership: Building2, build: Hammer };
@@ -40,17 +44,27 @@ export function VictoryCelebration() {
   return victory && visible && !reducedMotion ? <canvas ref={canvas} className="victory-confetti" aria-hidden="true" /> : null;
 }
 
-export function GameplayFeedback({ online = false, activityNotices = false, localSeat }: {
-  online?: boolean; activityNotices?: boolean; localSeat?: number;
+export function GameplayFeedback({ online = false, activityNotices = false, localSeat, companionReady }: {
+  online?: boolean; activityNotices?: boolean; localSeat?: number; companionReady?: boolean;
 }) {
+  const settings = useCompanionPreferences();
+  const frequency = useNoticeFrequency();
+  const { reducedMotion } = useMotionPreferences();
   const events = usePresentationEvents();
   const latest = [...events].reverse();
   const landed = latest.find(e => e.kind === 'dice-land');
   const dice = landed?.dice;
   const doubles = dice && dice[0] === dice[1];
+  const animated = settings.animation && !reducedMotion;
+  const enabled = settings.enabled && companionReady && localSeat !== undefined;
   const turn = latest.find(e => e.kind === 'turn');
   const color = useSceneState(state => state.players.find(player => player.id === turn?.playerId)?.color);
   const yours = online ? localSeat !== undefined && localSeat === turn?.playerId : turn?.isAI === false;
+  const rollerName = useSceneState(state => state.players.find(player => player.id === landed?.playerId)?.name);
+  const diceLine = enabled && landed?.playerId === localSeat && dice && (frequency === 'standard' || doubles) ?
+    speak(doubles ? 'doubles' : 'roll', { player: rollerName === 'You' ? 'Your Majesty' : rollerName, roll: landed?.label, die: String(dice[0]) }) : undefined;
+  const turnLine = enabled && turn?.playerId === localSeat && !diceLine && frequency === 'standard' ?
+    speak('turn', { player: turn?.label === 'You' ? 'Your Majesty' : turn?.label }) : undefined;
   const receipts = events.filter(event => event.cash).slice(-2);
   const notice = latest.find(event => event.kind === 'bankrupt') ?? latest.find(event => {
     if (!['ownership', 'build', 'trade', 'mortgage', 'auction', 'jail', 'raid', 'landmark', 'transaction', 'card'].includes(event.kind) || event.cash) return false;
@@ -66,12 +80,14 @@ export function GameplayFeedback({ online = false, activityNotices = false, loca
     {landed && dice && <div key={landed.id} className="dice-result" data-effect-kind="dice-land" data-doubles={doubles || undefined}>
       <span>{doubles ? 'Doubles' : 'Dice result'}</span>
       <strong><i>{dice[0]}</i> + <i>{dice[1]}</i> = <b>{dice[0] + dice[1]}</b></strong>
+      {diceLine && <SeraphinaLine reaction={diceLine} variant={dialogueVariant(diceLine.topic, landed.id)} animated={animated} />}
     </div>}
     {turn && <div key={turn.id} className="turn-announcement" data-effect-kind="turn" data-ai={turn.isAI || undefined}
       style={{ '--turn-color': color } as React.CSSProperties}>
       <Crown size={17} aria-hidden="true" />
       <span>{yours ? 'Your turn' : `${turn.label}’s turn`}</span>
       {turn.isAI && <small>AI</small>}
+      {turnLine && <SeraphinaLine reaction={turnLine} variant={dialogueVariant(turnLine.topic, turn.id)} animated={animated} />}
     </div>}
     {!activityNotices && <div className="feedback-notices">
       {notice && <div key={notice.id} className={`effect-notice effect-${notice.kind}`} data-effect-kind={notice.kind}>

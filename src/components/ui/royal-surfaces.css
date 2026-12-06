@@ -34,6 +34,9 @@
 .solo-results li:first-child { color:var(--ui-bright); font-weight:700; }
 .card-spread { grid-template-columns: .7fr 1.3fr; }
 .card-spread .royal-art { width: min(100%,200px); justify-self:center; }
+.card-spread > :is(.card-drawer, .seraphina-dialogue) { grid-column: 1 / -1; }
+.card-spread:has(.card-drawer) { row-gap: 9px; }
+.card-drawer { margin: 0; text-align: center; color: var(--ui-muted); }
 .card-parchment { display:grid; justify-items:center; gap:14px; padding:24px 18px; }
 .card-parchment p { line-height:1.5; }
 .card-back {

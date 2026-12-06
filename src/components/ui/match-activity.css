@@ -146,9 +146,6 @@
   border-color: var(--ui-bright);
   box-shadow: inset 0 0 0 2px #e6bd794f, 0 8px 20px #250b3c95;
 }
-.match-notices--dialog {
-  position: fixed;
-}
 .match-notice-heading { display: flex; gap: 8px; align-items: center; padding: 8px 9px; }
 .match-notice-heading strong { flex: 1; font-size: 13px; overflow-wrap: anywhere; }
 .match-notice-icon { flex-shrink: 0; color: #ffe196; }
@@ -199,16 +196,18 @@
   .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board { top: 82px; }
 }
 @media (max-width: 760px) {
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board {
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) {
     top: 141px; bottom: auto; right: 10px; width: min(225px, calc(100vw - 204px));
   }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .match-notice { max-height: 108px; overflow: auto; pointer-events: auto; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .match-notice-heading { gap: 5px; padding: 5px 6px; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .match-notice-heading strong { font-size: 11px; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .match-notice-close { width: 24px; height: 24px; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .match-notice-icon,
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .effect-transaction .match-notice-detail > p { display: none; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board .effect-transaction .match-notice-detail { margin: 0 6px 5px; }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) .match-notice {
+    max-height: 108px; overflow: auto; pointer-events: auto;
+  }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) .match-notice-heading {
+    gap: 5px; padding: 5px 6px;
+  }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) .match-notice-heading strong { font-size: 11px; }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) .match-notice-close { width: 24px; height: 24px; }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) .match-notice-icon { display: none; }
 }
 .match-notices--center {
   top: 50%;
@@ -283,6 +282,46 @@
 }
 .match-notice--center .match-notice-detail p { margin: 0; }
 .match-notice--center .match-notice-detail .activity-transfer { text-align: left; }
+.match-notices--with-companion .match-notice { pointer-events: auto; }
+.match-notice > .seraphina-dialogue { margin-top: 7px; }
+.match-notice--center > .seraphina-dialogue { --seraphina-line-portrait: clamp(88px, 22vw, 132px); }
+.match-notice:not(.match-notice--center) > .seraphina-dialogue {
+  width: auto; margin-inline: 8px; margin-bottom: 8px;
+}
+.monopoly-app:not(:has(.fantasy-deed)) .match-notices--board.match-notices--with-companion {
+  width: clamp(270px, 29vw, 375px);
+}
+@media (min-width: 1300px) {
+  .monopoly-app:has(.fantasy-deed) .match-notices--board.match-notices--with-companion {
+    top: 114px;
+    left: 205px;
+    transform: none;
+    width: clamp(270px, calc(100vw - 1020px), 375px);
+  }
+}
+@media (max-width: 760px) {
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board.match-notices--with-companion {
+    top: auto;
+    right: auto;
+    bottom: max(188px, 25dvh);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(340px, calc(100vw - 20px));
+  }
+  .match-notices--board.match-notices--with-companion .match-notice { max-height: min(46dvh, 330px); overflow: auto; }
+}
+.royal-dialog-body .match-notices.match-notices--embedded {
+  position: static;
+  inset: auto;
+  width: 100%;
+  transform: none;
+}
+.match-notices--embedded .match-notice--center {
+  max-height: none;
+  overflow: visible;
+  padding: clamp(14px, 4vw, 22px);
+  box-shadow: inset 0 0 0 3px #392348, inset 0 0 0 4px #e5b96655;
+}
 @media (prefers-reduced-motion: reduce) {
   .match-activity-toggle svg { transition: none; }
 }

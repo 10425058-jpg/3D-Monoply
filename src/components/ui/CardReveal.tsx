@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
 import { RoyalArt, RoyalButton, RoyalModal } from './RoyalUI';
-import { ArrowRight, Banknote, CircleHelp, DoorClosed, Hammer, KeyRound, PackageOpen, Signpost, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Banknote, CircleHelp, DoorClosed, Hammer, KeyRound, PackageOpen, Signpost, Users } from 'lucide-react';
 import type { CardActionType, DeckCard } from '../../types/game';
 import { BOARD_SPACES, DECK_NAMES } from '../../data/boardData';
 import { useMotionPreferences } from '../../presentation/useMotionPreferences';
+import { dialogueVariant } from '../../companion/dialogue';
+import { useCompanionPreferences } from '../../companion/preferences';
+import { previewCardReaction } from '../../companion/reactions';
+import { SeraphinaLine } from '../../companion/SeraphinaDialogue';
 
 const effects: Record<CardActionType, { label: string; Icon: typeof Banknote }> = {
   collect: { label: 'Bank reward', Icon: Banknote },
@@ -28,20 +32,23 @@ function CardFace({ card }: { card: DeckCard }) {
   </article>;
 }
 
-export function CardReveal({ deck, card, onDraw, onResolve, disabled, feedback }: {
+export function CardReveal({ deck, card, player, onDraw, onResolve, disabled, feedback }: {
   deck: DeckCard['deck'];
   card: DeckCard | null;
+  player?: string;
   onDraw: () => void;
   onResolve: () => void;
   disabled?: boolean;
   feedback?: React.ReactNode;
 }) {
   const { reducedMotion } = useMotionPreferences();
+  const settings = useCompanionPreferences();
   const [turned, setTurned] = useState(!!card);
   const revealed = !!card && (turned || reducedMotion);
   const flipping = !!card && !revealed;
   const chance = deck === 'chance';
   const DeckIcon = chance ? CircleHelp : PackageOpen;
+  const reaction = revealed && settings.enabled ? previewCardReaction(card) : undefined;
   return <RoyalModal title={DECK_NAMES[deck]} icon={chance ? CircleHelp : PackageOpen}
     priority="decision" tone={chance ? 'gold' : 'teal'} className={`card-reveal card-reveal-backdrop deck-${deck}`}
     description={revealed ? undefined : 'Draw a card to continue your turn.'}
@@ -56,6 +63,9 @@ export function CardReveal({ deck, card, onDraw, onResolve, disabled, feedback }
         aria-hidden="true">
         <DeckIcon size={56} strokeWidth={1.4} />
       </div>}
+      {revealed && player && <p className="card-drawer">{player} drew this card</p>}
+      {card && reaction && <SeraphinaLine reaction={reaction} variant={dialogueVariant(reaction.topic, card.id)}
+        animated={settings.animation && !reducedMotion} />}
     </div>
     {feedback}
   </RoyalModal>;

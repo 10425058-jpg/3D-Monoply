@@ -44,7 +44,7 @@ export function OnlineParityDecisions({ match, viewer, players, properties, can,
         toggleMortgage: (spaceId, mortgaged) => submit(mortgaged ? 'unmortgage-property' : 'mortgage-property', { spaceId }),
       }, openTrade, { canPay: can('pay-debt'), canBankrupt: can('declare-bankruptcy'), canTrade, feedback });
     } else if ((pendingDeck || activeCard) && match.currentPlayerId === viewer.playerId && ['CARD_PENDING', 'CARD_DRAWN'].includes(match.turnPhase)) {
-      decision = <CardReveal key={cardDrawId} deck={activeCard?.deck ?? pendingDeck!} card={activeCard}
+      decision = <CardReveal key={cardDrawId} deck={activeCard?.deck ?? pendingDeck!} card={activeCard} player={viewer.username}
         disabled={!can(activeCard ? 'resolve-card' : 'draw-card')} feedback={feedback}
         onDraw={() => submit('draw-card')} onResolve={() => submit('resolve-card')} />;
     } else if (railroadRaid?.attackerId === seat) {
