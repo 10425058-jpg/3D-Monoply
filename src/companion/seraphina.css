@@ -221,9 +221,6 @@
 @keyframes seraphina-sparkle { 0%,100% { opacity: 0; transform: translateY(3px) scale(.26) rotate(30deg); } 34% { opacity: 1; transform: translateY(-6px) scale(1) rotate(0); } }
 @keyframes seraphina-light { 0%,100% { opacity: 0; transform: scale(.8); } 40% { opacity: 1; transform: scale(1.2); } }
 
-.monopoly-app:has(.seraphina-dialogue[data-topic="roll"], .seraphina-dialogue[data-topic="doubles"]) .dice-result,
-.monopoly-app:has(.seraphina-dialogue[data-topic="turn"]) .turn-announcement { visibility: hidden; }
-
 @media (max-width: 650px) {
   .seraphina-dock { bottom: max(188px, 25dvh); }
   .seraphina-dialogue { --portrait: clamp(91px, 27vw, 125px); font-size: 13px; }
@@ -241,6 +238,21 @@
   .seraphina-dock { bottom: 105px; }
   .seraphina-dialogue[data-mode="tutorial"] { --portrait: 122px; }
 }
+.seraphina-dialogue[data-integrated] {
+  --portrait: var(--seraphina-line-portrait, clamp(76px, 22vw, 106px));
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  text-align: left;
+  font-size: clamp(12px, 2.5vw, 14px);
+}
+.seraphina-dialogue[data-integrated] .seraphina-bubble {
+  min-height: 0;
+  margin: 0 0 2px -14px;
+  padding: 10px 13px 11px 18px;
+  box-shadow: 0 2px 0 #9a69374d;
+}
+.seraphina-dialogue[data-integrated] .seraphina-copy p { margin: 4px 0 0; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .seraphina-portrait *, .seraphina-portrait *::before { animation: none !important; }
   .seraphina-magic, .seraphina-blink, .seraphina-flutter, .seraphina-clap, .seraphina-applause { display: none; }

@@ -232,6 +232,9 @@ export function OnlineMatchHud({ controller, match, viewerUserId, revealed, card
   const hasDecision = !!(parity?.opening || parity?.auction || parity?.pendingTrade?.toPlayerId === viewer?.seatOrder && parity?.pendingTrade ||
     parity?.pendingDebt?.debtorId === viewer?.seatOrder && parity?.pendingDebt || parity?.railroadRaid?.attackerId === viewer?.seatOrder && parity?.railroadRaid ||
     (parity?.pendingDeck || parity?.activeCard) && ownTurn);
+  const drawer = match.turnPhase === 'CARD_DRAWN' ? match.players.find(player => player.playerId === match.currentPlayerId) : undefined;
+  const opponentDraw = revealed && connected && !state.syncing && viewer && drawer && drawer.playerId !== viewer.playerId && parity?.activeCard ?
+    { id: parity.cardDrawId, card: parity.activeCard, player: { id: drawer.seatOrder, name: drawer.username, color: drawer.color } } : undefined;
   const feedback = state.uncertain ? <RoyalNotice tone="ruby">Waiting to confirm your action <RoyalButton
     disabled={!canSendMatchAction(revealed, state)} onClick={retry}>Retry</RoyalButton></RoyalNotice> :
     state.error ? <RoyalNotice tone="ruby">{state.error}</RoyalNotice> : !connected ? <RoyalNotice>Reconnecting to match</RoyalNotice> : undefined;
@@ -247,8 +250,8 @@ export function OnlineMatchHud({ controller, match, viewerUserId, revealed, card
     });
 
   return <>
-    <GameplayFeedback online activityNotices localSeat={viewer?.seatOrder} />
-    <MatchActivityNotices events={state.activity} matchId={match.matchId} animating={state.animating}
+    <GameplayFeedback online activityNotices localSeat={viewer?.seatOrder} companionReady={revealed && connected && !state.syncing} />
+    <MatchActivityNotices events={state.activity} matchId={match.matchId} animating={state.animating} opponentDraw={opponentDraw}
       viewer={companion} companionReady={revealed && connected && !state.syncing && match.status !== 'PAUSED'} cue={companionCue}
       welcome={match.status === 'IN_PROGRESS' && match.turnNumber === 1 && !viewer?.isBankrupt} opening={!!parity?.opening}
       animatedCardId={animatedCardId} paused={hasDecision || panel !== null || state.syncing || !connected || terminal} />

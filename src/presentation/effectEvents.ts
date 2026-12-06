@@ -88,7 +88,8 @@ export function collectEffectChanges(previous: GameSnapshot, next: GameSnapshot)
   const events: EffectChange[] = [];
   if (previous.turnPhase !== 'ROLLING' && next.turnPhase === 'ROLLING') events.push({ kind: 'roll', label: 'Rolling dice' });
   if (previous.turnPhase === 'ROLLING' && next.turnPhase !== 'ROLLING') events.push({
-    kind: 'dice-land', dice: next.dice, label: `${next.dice[0]} + ${next.dice[1]} = ${next.dice[0] + next.dice[1]}`,
+    kind: 'dice-land', dice: next.dice, playerId: previous.players[previous.currentPlayerIndex]?.id,
+    label: `${next.dice[0]} + ${next.dice[1]} = ${next.dice[0] + next.dice[1]}`,
   });
   const online = next.committedEffects !== undefined;
   if (online && next.committedEffects !== previous.committedEffects) events.push(...next.committedEffects!);

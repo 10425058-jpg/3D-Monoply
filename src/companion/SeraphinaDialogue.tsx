@@ -72,28 +72,59 @@ export function tutorialSteps(viewer: CompanionViewer) {
 }
 export type TutorialStep = ReturnType<typeof tutorialSteps>[number];
 
-interface DialogueProps {
+interface LineProps {
   reaction: Reaction;
   variant: number;
   animated: boolean;
+}
+
+function SeraphinaMessage({ reaction, variant, animated, step, children }: LineProps & {
+  step?: TutorialStep; children?: React.ReactNode;
+}) {
+  const pose = step?.expression ?? reaction.expression;
+  const template = step?.template ?? dialogue[reaction.topic][variant];
+  const facts: DialogueFacts = step ? 'facts' in step ? step.facts : {} : reaction.facts;
+  return <>
+    <SeraphinaPortrait key={pose} pose={pose} animated={animated}
+      applause={reaction.topic === 'upgrade' || reaction.topic === 'landmark'} />
+    <div className="seraphina-bubble">
+      <div className="seraphina-speaker">
+        <span aria-hidden="true" className="seraphina-star" /> Seraphina
+      </div>
+      <div className="seraphina-copy" role={step ? 'status' : undefined} aria-atomic={step ? true : undefined}>
+        {step && <h2>{step.heading}</h2>}
+        <p>{dialogueParts(template, facts).map(({ text, emphasis }, index) =>
+          emphasis ? <strong key={index}>{text}</strong> : <React.Fragment key={index}>{text}</React.Fragment>)}</p>
+      </div>
+      {children}
+    </div>
+  </>;
+}
+
+/** A line inside an existing card or modal. The host owns its announcement and controls. */
+export function SeraphinaLine(props: LineProps) {
+  const { reaction } = props;
+  return <div className="seraphina-dialogue" data-integrated="true" data-expression={reaction.expression}
+    data-topic={reaction.topic} data-tone={reaction.tone}>
+    <SeraphinaMessage {...props} />
+  </div>;
+}
+
+interface DialogueProps extends LineProps {
   embedded?: boolean;
-  kind?: string;
-  deck?: string;
   onDismiss: () => void;
   onFocusChange?: (focused: boolean) => void;
   tutorial?: { step: TutorialStep; index: number; count: number; onNext: () => void };
 }
 
-export function SeraphinaDialogue({ reaction, variant, animated, embedded, kind, deck, onDismiss, onFocusChange, tutorial }: DialogueProps) {
+export function SeraphinaDialogue({ reaction, variant, animated, embedded, onDismiss, onFocusChange, tutorial }: DialogueProps) {
   const present = useIsPresent();
   const mode = tutorial ? 'tutorial' : reaction.priority > 1 ? 'standard' : 'compact';
   const pose = tutorial?.step.expression ?? reaction.expression;
-  const template = tutorial?.step.template ?? dialogue[reaction.topic][variant];
-  const facts: DialogueFacts = tutorial ? 'facts' in tutorial.step ? tutorial.step.facts : {} : reaction.facts;
   const last = !!tutorial && tutorial.index === tutorial.count - 1;
   return <motion.article className="seraphina-dialogue" data-mode={mode} data-expression={pose}
     data-topic={reaction.topic} data-tone={reaction.tone} data-embedded={embedded || undefined}
-    data-activity-notice={kind} data-deck={deck} aria-label={tutorial ? 'Seraphina’s tutorial' : 'Seraphina'}
+    aria-label={tutorial ? 'Seraphina’s tutorial' : 'Seraphina'} aria-live={tutorial ? undefined : 'polite'}
     aria-hidden={!present || undefined} style={{ pointerEvents: present ? undefined : 'none' }}
     initial={animated ? { opacity: 0, y: 10 } : false} animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, y: animated ? 6 : 0 }} transition={{ duration: animated ? .19 : 0 }}
@@ -108,19 +139,9 @@ export function SeraphinaDialogue({ reaction, variant, animated, embedded, kind,
         onDismiss();
       }
     }}>
-    <SeraphinaPortrait key={pose} pose={pose} animated={animated && present}
-      applause={reaction.topic === 'upgrade' || reaction.topic === 'landmark'} />
-    <div className="seraphina-bubble">
-      <div className="seraphina-speaker">
-        <span aria-hidden="true" className="seraphina-star" /> Seraphina
-      </div>
+    <SeraphinaMessage reaction={reaction} variant={variant} animated={animated && present} step={tutorial?.step}>
       {!tutorial && <button type="button" className="seraphina-dismiss" aria-label="Dismiss Seraphina"
         disabled={!present} onClick={onDismiss}><X size={16} aria-hidden="true" /></button>}
-      <div className="seraphina-copy" role="status" aria-atomic="true">
-        {tutorial && <h2>{tutorial.step.heading}</h2>}
-        <p>{dialogueParts(template, facts).map(({ text, emphasis }, index) =>
-          emphasis ? <strong key={index}>{text}</strong> : <React.Fragment key={index}>{text}</React.Fragment>)}</p>
-      </div>
       {tutorial && <div className="seraphina-tutorial-actions">
         <span className="seraphina-step">{tutorial.index + 1} / {tutorial.count}</span>
         <button type="button" className="seraphina-skip" disabled={!present} onClick={onDismiss}>Skip tour</button>
@@ -128,6 +149,6 @@ export function SeraphinaDialogue({ reaction, variant, animated, embedded, kind,
           {last ? 'Done' : 'Next'} <ArrowRight size={15} aria-hidden="true" />
         </button>
       </div>}
-    </div>
+    </SeraphinaMessage>
   </motion.article>;
 }
