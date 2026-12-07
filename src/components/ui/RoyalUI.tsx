@@ -120,6 +120,8 @@ interface ModalProps {
   tone?: Tone;
   className?: string;
   description?: string;
+  headerArt?: React.ReactNode;
+  notification?: boolean;
   children: React.ReactNode;
   footer?: React.ReactNode;
   onClose?: () => void;
@@ -129,7 +131,7 @@ interface ModalProps {
 }
 
 export function RoyalModal({ title, titleId, icon: Icon = Crown, size = 'medium', tone = 'gold', className,
-  description, children, footer, onClose, closeLabel = 'Close dialog', dismissOnBackdrop = false,
+  description, headerArt, notification, children, footer, onClose, closeLabel = 'Close dialog', dismissOnBackdrop = false,
   priority = 'utility' }: ModalProps) {
   const id = useId();
   const headingId = titleId ?? `${id}-title`;
@@ -154,6 +156,7 @@ export function RoyalModal({ title, titleId, icon: Icon = Crown, size = 'medium'
 
   return <dialog ref={ref} role="dialog" aria-modal="true" aria-labelledby={headingId} aria-describedby={descriptionId}
     className={clsx('royal-dialog', className)} data-size={size} data-tone={tone} data-closing={!present || undefined}
+    data-notification={notification || undefined}
     onCancel={event => { event.preventDefault(); if (present) onClose?.(); }}
     onPointerDown={event => { backdropPress.current = event.target === event.currentTarget; }}
     onClick={event => {
@@ -170,8 +173,8 @@ export function RoyalModal({ title, titleId, icon: Icon = Crown, size = 'medium'
     <div className="royal-frame">
       <span className="royal-corners" aria-hidden="true"><i /><i /><i /><i /></span>
       <header className="royal-dialog-header">
-        <span className="royal-crest" aria-hidden="true"><Icon size={25} strokeWidth={1.65} /></span>
-        <div className="royal-ribbon"><h2 className="royal-dialog-title" id={headingId} tabIndex={-1}>{title}</h2></div>
+        {!headerArt && <span className="royal-crest" aria-hidden="true"><Icon size={25} strokeWidth={1.65} /></span>}
+        <div className="royal-ribbon">{headerArt}<h2 className="royal-dialog-title" id={headingId} tabIndex={-1}>{title}</h2></div>
       </header>
       {onClose && <RoyalIconButton className="royal-dialog-close" aria-label={closeLabel} onClick={onClose}><X aria-hidden="true" /></RoyalIconButton>}
       <div className="royal-dialog-body">

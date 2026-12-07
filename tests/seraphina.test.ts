@@ -49,7 +49,7 @@ test('confirmed Chance and Community Chest outcomes choose distinct positive, ne
   const repairs = card('ch_10');
   const penalty = card('ch_9');
   for (const viewer of [solo, online]) {
-    assert.equal(reactionFor(positive, viewer, [])?.expression, 'surprised');
+    assert.equal(reactionFor(positive, viewer, [])?.expression, 'excited');
     assert.equal(reactionFor(negative, viewer, [])?.expression, 'disappointed');
     assert.equal(reactionFor(communityChest, viewer, [])?.facts.amount, '$200');
     assert.equal(reactionFor(moves, viewer, [])?.expression, 'pointing');
@@ -69,7 +69,7 @@ test('every seat receives a personal or observer reaction to positive, negative 
         const viewer: CompanionViewer = { ...seat, mode: 'arcade', online };
         const own = drawer.id === viewer.id;
         assert.equal(reactionFor(gain, viewer, [])?.topic, own ? 'cardGood' : 'cardRivalGain');
-        assert.equal(reactionFor(gain, viewer, [])?.expression, own ? 'surprised' : 'excited');
+        assert.equal(reactionFor(gain, viewer, [])?.expression, 'excited');
         assert.equal(reactionFor(loss, viewer, [])?.topic, own ? 'cardBad' : 'cardRivalLoss');
         assert.equal(reactionFor(loss, viewer, [])?.expression, 'disappointed');
         assert.equal(reactionFor(move, viewer, [])?.topic, own ? 'cardMove' : 'cardRivalMove');
@@ -83,7 +83,7 @@ test('every seat receives a personal or observer reaction to positive, negative 
 
 test('card previews use the instruction category without asserting a settled payment', () => {
   const previews = ['ch_6', 'ch_11', 'ch_4', 'cc_3'].map(id => previewCardReaction(getBoardCard(id)!));
-  assert.deepEqual(previews.map(reaction => reaction.expression), ['surprised', 'disappointed', 'pointing', 'disappointed']);
+  assert.deepEqual(previews.map(reaction => reaction.expression), ['excited', 'disappointed', 'pointing', 'disappointed']);
   assert.ok(previews.every(reaction => reaction.facts.amount === undefined));
 });
 
