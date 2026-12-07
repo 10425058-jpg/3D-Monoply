@@ -14,6 +14,7 @@ const phone = { width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, h
 const scenarios = process.env.V21_CASE ?? 'all';
 const errors = [];
 const pages = new Set();
+const frameIntervals = {};
 let peerSocket;
 
 const browser = await puppeteer.launch({
@@ -86,11 +87,11 @@ async function checkReveal(page, card, actor, enabled = true) {
   await page.waitForSelector('dialog[open].card-reveal .card-parchment');
   const view = await page.$eval('dialog[open].card-reveal', element => ({
     deck: element.querySelector('.royal-dialog-title').textContent,
-    art: !!element.querySelector('.card-spread > .royal-art'),
+    art: !!element.querySelector('.royal-dialog-header .royal-art'),
     title: element.querySelector('.card-parchment h3').textContent,
-    instruction: element.querySelector('.card-parchment p').textContent,
+    instruction: element.querySelector('.card-instructions').textContent,
     actor: element.querySelector('.card-drawer').textContent,
-    topic: element.querySelector('.card-spread > [data-integrated]')?.dataset.topic,
+    topic: element.querySelector('.card-spread .royal-notification')?.dataset.topic,
     confirm: element.querySelector('.modal-primary').textContent.trim(),
     separate: !!document.querySelector('.seraphina-dock'),
   }));
@@ -102,12 +103,12 @@ async function checkResult(page, card, actor, topic) {
   const selector = `.match-notice[data-card-id="${card.id}"][data-card-status="resolved"]:not([aria-hidden])`;
   await page.waitForFunction((selector, topic) => {
     const panel = document.querySelector(selector);
-    const line = panel?.querySelector('[data-integrated]');
+    const line = panel?.querySelector('.royal-notification[data-topic]');
     return panel && (topic ? line?.dataset.topic === topic && line.querySelector('img')?.naturalWidth : !line);
   }, { polling: 120, timeout: 55_000 }, selector, topic);
   const view = await page.$eval(selector, element => ({
     deck: element.querySelector('.match-announcement-label').textContent,
-    art: !!element.querySelector('.match-announcement-heading > .royal-art'),
+    art: !!element.querySelector('.match-announcement-heading .royal-art'),
     title: element.querySelector('h2').textContent,
     instruction: element.querySelector('.match-card-instructions').textContent,
     actor: element.querySelector('.match-announcement-actor').textContent,
@@ -191,7 +192,97 @@ async function solo() {
   if (['all', 'solo', 'solo-transactions'].includes(scenarios)) await soloTransactions(page, fixture, roll, draw);
   if (['all', 'solo', 'solo-cards'].includes(scenarios)) await soloCards(page, fixture, draw);
   if (['all', 'solo', 'solo-assistant'].includes(scenarios)) await soloAssistant(page, fixture, roll);
+  if (scenarios === 'royal-captures') await royalCaptures(page, fixture, roll, draw);
   await page.close();
+}
+
+async function royalCaptures(page, fixture, roll, draw) {
+  const baseline = process.env.V22_BASELINE === 'true';
+  const capture = async (kind, selector, topic) => {
+    await page.waitForFunction((selector, topic) => {
+      const panel = document.querySelector(selector);
+      return panel?.querySelector(`[data-topic="${topic}"] img`)?.naturalWidth && +getComputedStyle(panel).opacity > .98;
+    }, { polling: 150, timeout: 55_000 }, selector, topic);
+    if (!baseline) {
+      const layout = await page.$eval(selector, panel => {
+        const surface = panel.querySelector('.royal-notification');
+        const bounds = panel.getBoundingClientRect();
+        const presenter = surface.querySelector('.royal-notification-presenter').getBoundingClientRect();
+        const content = surface.querySelector('.royal-notification-main').getBoundingClientRect();
+        return { rows: document.querySelectorAll('.match-notice:not([data-closing])').length,
+          tone: getComputedStyle(surface).backgroundColor, separate: !!surface.querySelector('.seraphina-bubble'),
+          name: surface.querySelector('.royal-notification-nameplate')?.textContent.trim(),
+          separateColumns: presenter.left < content.left && presenter.top < content.bottom,
+          left: bounds.left, top: bounds.top, rightGap: innerWidth - bounds.right, bottom: bounds.bottom, height: innerHeight,
+          centerX: (bounds.left + bounds.right - innerWidth) / 2, centerY: (bounds.top + bounds.bottom - innerHeight) / 2 };
+      });
+      assert.equal(layout.tone, 'rgb(255, 248, 232)');
+      assert.deepEqual([layout.rows, layout.separate, layout.name, layout.separateColumns], [1, false, 'Seraphina', true]);
+      assert.ok(layout.left >= 0 && layout.rightGap >= 0 && layout.bottom < layout.height, JSON.stringify(layout));
+      if (kind === 'purchase') assert.ok(Math.abs(layout.rightGap - 20) < 2 && Math.abs(layout.top - 124) < 2, JSON.stringify(layout));
+      else assert.ok(Math.abs(layout.centerX) < 2 && Math.abs(layout.centerY) < 2, JSON.stringify(layout));
+    }
+    await shot(page, kind);
+    frameIntervals[kind] = await page.evaluate(() => new Promise(resolve => {
+      const intervals = [];
+      let previous;
+      const sample = now => {
+        if (previous !== undefined) intervals.push(now - previous);
+        previous = now;
+        if (intervals.length < 35) requestAnimationFrame(sample);
+        else resolve(intervals);
+      };
+      requestAnimationFrame(sample);
+    }));
+    console.log(`Captured ${kind}`);
+  };
+  await page.evaluate(() => {
+    localStorage.setItem('monopoly-seraphina-tutorial-arcade', 'seen');
+    localStorage.setItem('monopoly-seraphina-tutorial-classic', 'seen');
+  });
+  await fixture('arcade-evolution');
+  await roll(2, 4, 'LANDED_ACTION');
+  const purchase = '.match-notice[data-activity-notice="purchase"]';
+  await holdNoticeOnArrival(page, `${purchase} .match-notice-close`);
+  await clickLabel(page, 'Buy');
+  await capture('purchase', purchase, 'purchase');
+  assert.match(await page.$eval(`${purchase} .activity-transfer`, element => element.textContent), /You.*\$100.*Bank/);
+
+  const rent = '.match-notice[data-activity-notice="rent"]';
+  await fixture('arcade-rent');
+  await roll(1, 2, 'DEBT_RESOLUTION');
+  const amount = await page.evaluate(() => window.__soloTest.state().pendingDebt.amount);
+  await holdNoticeOnArrival(page, `${rent} .match-notice-close`);
+  await clickLabel(page, `Pay $${amount}`);
+  await capture('rent', rent, 'rentOut');
+  assert.match(await page.$eval(`${rent} .activity-transfer`, element => element.textContent), /You.*Victoria/);
+  assert.equal(await page.$eval(`${rent} [data-topic="rentOut"]`, element => element.dataset.expression), 'shocked');
+
+  const jailCard = { id: 'ch_9', deck: 'Wheel of Fate', title: 'Royal Summons',
+    instruction: 'Go directly to the Royal Dungeon (Jail). Skip the Royal Gateway (GO) and forfeit the $200 salary.' };
+  for (const [kind, card, seat, actor, topic] of [
+    ['positive-card', draws[0], 0, 'You', 'cardGood'],
+    ['negative-card', draws[1], 0, 'You', 'cardBad'],
+    ['jail', jailCard, 2, 'Arthur', 'cardRivalJail'],
+  ]) {
+    await fixture('arcade-activity');
+    const selector = `.match-notice[data-card-id="${card.id}"][data-card-status="resolved"]`;
+    await holdNoticeOnArrival(page, `${selector} .match-notice-close`);
+    await page.evaluate(({ seat, id }) => window.__soloTest.prepareCard(seat, id), { seat, id: card.id });
+    if (kind === 'positive-card' && !baseline) {
+      await clickLabel(page, 'Draw Card');
+      await checkReveal(page, card, actor);
+      await shot(page, 'card-confirmation');
+      await clickLabel(page, 'Confirm');
+    } else if (seat === 0) await draw();
+    await capture(kind, selector, topic);
+    const content = await page.$eval(selector, element => element.textContent);
+    assert.ok(content.includes(card.title) && content.includes(card.instruction) && content.includes(`${actor} drew this card`));
+    if (kind === 'jail' && !baseline) {
+      await page.setViewport({ ...desktop, width: phone.width, height: phone.height });
+      await capture('jail-mobile', selector, topic);
+    }
+  }
 }
 
 async function soloTransactions(page, fixture, roll, draw) {
@@ -226,7 +317,7 @@ async function soloTransactions(page, fixture, roll, draw) {
   await shot(page, 'solo-card-confirmation');
   await clickLabel(page, 'Confirm');
   await checkResult(page, draws[0], 'You', 'cardGood');
-  await waitForPose(page, 'surprised', 'cardGood');
+  await waitForPose(page, 'excited', 'cardGood');
   assert.match(await page.$eval('[data-topic="cardGood"] .seraphina-copy', element => element.textContent), /\$50/);
   await shot(page, 'solo-card-reward');
 
@@ -413,7 +504,19 @@ async function onlineCards(page, matchId, guest, other, act) {
         const selector = await checkResult(page, card, member.user.username, own ? card.own : card.observer);
         if (!own) assert.ok(await page.$eval(selector, panel => panel === window.__onlineCardPreview));
         if (card.id === 'ch_2' || !own) await shot(page, `online-${own ? 'own' : 'opponent'}-${card.id}`);
-        await page.click(`${selector} .match-notice-close`);
+        if (own && card === draws[0]) {
+          const startedExit = await page.$eval(selector, panel => new Promise(resolve => {
+            const observer = new MutationObserver(() => {
+              if (!panel.hasAttribute('data-closing')) return;
+              observer.disconnect();
+              resolve(true);
+            });
+            observer.observe(panel, { attributes: true, attributeFilter: ['data-closing'] });
+            setTimeout(() => { observer.disconnect(); resolve(false); }, 2000);
+            panel.querySelector('.match-notice-close').click();
+          }));
+          assert.ok(startedExit, 'The current notification fades before the next one enters');
+        } else await page.click(`${selector} .match-notice-close`);
         await page.waitForSelector(selector, { hidden: true });
       }
     }
@@ -491,7 +594,7 @@ async function online() {
   assert.ok((await guest.page.$eval('[data-topic="trade"] .seraphina-copy', element => element.textContent)).includes(ada.user.username));
   assert.match(await guest.page.$eval('.match-notice[data-activity-notice="trade"] .activity-transfer', element => element.textContent), /\$25/);
   assert.ok(await guest.page.evaluate(() => {
-    const notice = document.querySelector('[data-topic="trade"] .seraphina-bubble').getBoundingClientRect();
+    const notice = document.querySelector('[data-topic="trade"]').getBoundingClientRect();
     const cue = document.querySelector('.game-turn-cue').getBoundingClientRect();
     return notice.bottom <= cue.top;
   }), 'The phone dialogue leaves the turn cue readable');
@@ -507,7 +610,11 @@ async function online() {
     console.log('PASS Online confirmed positive, negative and neutral cards from both seats');
   }
 
+  await guest.page.mouse.move(0, 0);
   await act(ada, 'forfeit');
+  await guest.page.waitForSelector('dialog[open].winner-modal', { timeout: 60_000 });
+  const resultReceipt = await guest.page.$('dialog[open].winner-modal .match-notice-close:not(:disabled)');
+  if (resultReceipt) await resultReceipt.click();
   await waitForPose(guest.page, 'triumphant', 'victory');
   assert.ok(await guest.page.$('dialog[open].winner-modal .seraphina-dialogue'));
   await shot(guest.page, 'online-victory');
@@ -537,7 +644,7 @@ async function gallery() {
 }
 
 try {
-  if (scenarios === 'all' || ['solo', 'solo-cards', 'solo-transactions', 'solo-assistant'].includes(scenarios)) await solo();
+  if (scenarios === 'all' || ['solo', 'solo-cards', 'solo-transactions', 'solo-assistant', 'royal-captures'].includes(scenarios)) await solo();
   if (scenarios === 'all' || scenarios === 'online') await online();
   if (scenarios === 'all' || scenarios === 'gallery') await gallery();
   if (scenarios === 'settings') {
@@ -550,7 +657,7 @@ try {
     console.log('PASS desktop and phone companion controls fit and persist their settings');
   }
   assert.deepEqual(errors, []);
-  await writeFile(join(output, `result-${scenarios}.json`), JSON.stringify({ browser: await browser.version(), scenarios, errors }, null, 2) + '\n');
+  await writeFile(join(output, `result-${scenarios}.json`), JSON.stringify({ browser: await browser.version(), scenarios, errors, frameIntervals }, null, 2) + '\n');
 } catch (error) {
   console.error(errors);
   for (const [index, page] of [...pages].entries()) {

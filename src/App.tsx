@@ -391,7 +391,7 @@ export const App: React.FC<{
 
       {/* Winner / Game Over Modal */}
       <RoyalPresence>{game.winner && !showSetup && (
-        <RoyalModal key="result" title={game.winner.name === 'You' ? 'You win!' : `${game.winner.name} wins!`} titleId="solo-winner-title" icon={humanDefeat ? Flag : Trophy} tone={humanDefeat ? "ruby" : "gold"}
+        <RoyalModal notification key="result" title={game.winner.name === 'You' ? 'You win!' : `${game.winner.name} wins!`} titleId="solo-winner-title" icon={humanDefeat ? Flag : Trophy} tone={humanDefeat ? "ruby" : "gold"}
           className="winner-modal" priority="result" footer={<>
             <RoyalButton onClick={onHome}>Main menu</RoyalButton>
             <RoyalButton variant="primary" onClick={() => { sounds.playClick(); setShowSetup(true); }}>Start a new game <RotateCcw size={16} /></RoyalButton>
@@ -408,7 +408,7 @@ export const App: React.FC<{
         </RoyalModal>
       )}</RoyalPresence>
       <RoyalPresence>{game.timedResult && !showSetup && (
-        <RoyalModal key="timed-result" title="Final standings" icon={Trophy} className="winner-modal" priority="result"
+        <RoyalModal notification key="timed-result" title="Final standings" icon={Trophy} className="winner-modal" priority="result"
           footer={<><RoyalButton onClick={onHome}>Main menu</RoyalButton>
             <RoyalButton variant="primary" onClick={() => setShowSetup(true)}>Start a new game <RotateCcw size={16} /></RoyalButton></>}>
           <RoyalNotice>Time expired · {game.timedResult.shared ? 'Shared first place' : 'Highest net worth wins'}</RoyalNotice>

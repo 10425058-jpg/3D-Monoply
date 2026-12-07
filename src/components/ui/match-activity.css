@@ -122,50 +122,131 @@
 .monopoly-app:has(.fantasy-deed) .match-activity--solo { visibility: hidden; }
 
 .match-notices {
+  --notice-copy-limit: max(116px, calc(100dvh - 320px));
   position: absolute;
   z-index: 29;
   left: 50%;
   top: 16px;
-  transform: translateX(-50%);
   width: min(415px, max(270px, calc(100vw - 870px)));
+  transform: translateX(-50%);
   pointer-events: none;
-  color: #fff1d6;
-  font: 500 13px/1.35 var(--game-ui-font);
 }
-.match-notice {
-  border: 1px solid var(--ui-gold);
-  border-radius: 16px 7px;
-  background: linear-gradient(134deg, #542b60fa, #2a1739fc 72%);
-  box-shadow: inset 0 0 0 2px #c2976033, 0 6px 15px #1b102b66;
+.match-notices--center {
+  --notice-copy-limit: min(calc(75dvh - 34px), 37.5rem);
+  top: 50%;
+  z-index: 35;
+  width: min(520px, calc(100vw - 28px));
+  transform: translate(-50%, -50%);
 }
-.match-notice[data-emphasis="milestone"] {
-  border-color: #ffe5a0;
-  box-shadow: inset 0 0 0 2px #e6bd794f, 0 8px 22px #250b3c80;
+.match-notice { pointer-events: auto; }
+.match-notice[data-closing] { pointer-events: none; }
+.match-notice .royal-notification-main {
+  max-height: var(--notice-copy-limit);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ad8550 transparent;
+  margin-top: -8px;
+  padding-top: 8px;
 }
-.match-notice[data-activity-notice="rent"] {
-  border-color: var(--ui-bright);
-  box-shadow: inset 0 0 0 2px #e6bd794f, 0 8px 20px #250b3c95;
+.match-announcement-heading { display: grid; gap: 6px; justify-items: start; }
+.match-announcement-heading h2 b { color: var(--notice-emphasis); }
+.royal-notification-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 31px;
+  width: max-content;
+  max-width: 100%;
+  margin: -6px 0 3px;
+  padding: 3px 11px;
+  border: 2px solid var(--notice-gold);
+  border-radius: 9px 5px;
+  background: linear-gradient(105deg, var(--notice-navy), #244786 65%, var(--notice-navy));
+  color: #fff1c9;
+  box-shadow: inset 0 0 0 1px #fff4d04d, 0 2px 3px #71462421;
 }
-.match-notice-heading { display: flex; gap: 8px; align-items: center; padding: 8px 9px; }
-.match-notice-heading strong { flex: 1; font-size: 13px; overflow-wrap: anywhere; }
-.match-notice-icon { flex-shrink: 0; color: #ffe196; }
-.match-notice-close {
-  width: 28px;
-  height: 28px;
+.royal-notification-ribbon::after {
+  content: '';
+  width: 5px;
+  aspect-ratio: 1;
+  flex: none;
+  margin-inline-start: 2px;
+  background: #f6d88c;
+  transform: rotate(45deg);
+}
+.royal-notification-ribbon .royal-art {
+  width: 49px;
+  margin: -12px 0 -12px -12px;
+}
+.match-notice-icon { flex: none; }
+.match-announcement-label {
+  font: 700 12px/1.25 var(--notice-display);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.match-announcement-actor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--notice-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.match-announcement-actor .activity-seal { width: 21px; height: 21px; border-radius: 50%; }
+.match-notice-detail {
+  position: relative;
   display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  border: 1px solid #b684575c;
-  border-radius: 9px;
-  color: #ffe0a1;
-  background: #351b47;
-  pointer-events: auto;
+  gap: 5px;
+  margin-top: 3px;
+  padding-top: 9px;
+  border-top: 1px solid var(--notice-gold);
+  color: var(--notice-navy);
+  font-size: .9em;
 }
-.match-notice-close:hover { background: #71416d; }
-.match-notice-detail { margin: 0 10px 7px; color: #f4dce5; font-size: 11px; }
-.match-notice-detail p { margin: 3px 0; }
-.match-notice-detail b { color: #ffda8c; }
-.match-notice-detail .activity-transfer { margin-top: 3px; }
+.match-notice--center .match-notice-detail::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  aspect-ratio: 1;
+  border: 1px solid var(--notice-gold);
+  background: var(--notice-sapphire);
+  transform: translateX(-50%) rotate(45deg);
+}
+.match-notice-detail p { margin: 0; }
+.match-card-instructions { display: grid; grid-template-columns: auto 1fr; gap: 6px; }
+.match-card-instructions svg { color: #93662e; margin-top: 1px; }
+.match-notice-detail .activity-transfer {
+  padding: 5px 8px;
+  margin: 0;
+  border: 1px solid #d4af6775;
+  border-radius: 8px 5px;
+  background: var(--notice-cream);
+}
+.match-notice-detail .activity-transfer small { color: var(--notice-rose); }
+.match-notice-detail .activity-transfer > span:last-child small { color: var(--notice-emerald); }
+.match-notice-detail .activity-transfer svg { color: #94642c; }
+.match-notice .raid-payout { color: var(--notice-emerald); font-size: 1.5em; }
+.match-notice--center:not([data-deck]) .royal-notification-title { font-size: clamp(20px, 2.1vw, 28px); text-wrap: pretty; }
+.match-notices--board .royal-notification-title { font-size: clamp(17px, 1.48vw, 20px); text-wrap: pretty; }
+.match-notices--board .royal-notification-ribbon { min-height: 25px; padding: 2px 8px; gap: 6px; }
+.match-notices--board .royal-notification-ribbon .royal-art { width: 32px; margin: -7px 0 -7px -8px; }
+.match-notices--board .match-announcement-label { font-size: 10px; }
+.match-notices--board .royal-notification-close { width: 34px; height: 34px; }
+.royal-dialog-body .match-notices.match-notices--embedded {
+  position: static;
+  inset: auto;
+  width: 100%;
+  transform: none;
+  --notice-copy-limit: none;
+}
+.match-notices--embedded .match-notice {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--notice-gold);
+}
 @media (max-width: 1150px) {
   .match-activity--solo { top: 114px; right: 84px; }
   .match-notices--board { top: 136px; width: min(320px, calc(100vw - 28px)); }
@@ -184,124 +265,34 @@
   .match-notices--board { top: auto; bottom: 180px; width: min(340px, calc(100vw - 20px)); }
   .monopoly-app:has(.fantasy-deed) .match-notices--board { top: 199px; bottom: auto; }
   .match-activity :is(button, select) { min-height: 33px; }
+  .match-notices--board .royal-notification-close { width: 44px; height: 44px; }
+  .match-announcement-label { font-size: 10px; }
+  .royal-notification-ribbon .royal-art { width: 41px; margin-block: -9px; }
+  .match-announcement-actor { font-size: 11px; }
 }
 @media (max-width: 760px) and (max-height: 740px) {
   .monopoly-app:has(.match-notice:not(.match-notice--center)) .fantasy-deed { max-height: max(136px, min(36dvh, calc(100dvh - 480px))); }
 }
 
-/* Open-board receipts sit in the HUD gutters. The inspector uses the original receipt position. */
-.monopoly-app:not(:has(.fantasy-deed)) .match-notices--board { left: auto; top: 108px; transform: none; }
-.monopoly-app:not(:has(.fantasy-deed)) .match-notices--board { right: 96px; width: clamp(220px, 28vw, 350px); }
-@media (min-width: 761px) and (max-height: 640px) {
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board { top: 82px; }
-}
-@media (max-width: 760px) {
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) {
-    top: 141px; bottom: auto; right: 10px; width: min(225px, calc(100vw - 204px));
-  }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) .match-notice {
-    max-height: 108px; overflow: auto; pointer-events: auto;
-  }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) .match-notice-heading {
-    gap: 5px; padding: 5px 6px;
-  }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) .match-notice-heading strong { font-size: 11px; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) .match-notice-close { width: 24px; height: 24px; }
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) .match-notice-icon { display: none; }
-}
-.match-notices--center {
-  top: 50%;
-  z-index: 35;
-  width: min(520px, calc(100vw - 28px));
-  transform: translate(-50%, -50%);
-}
-.match-notice--center {
-  --announcement-accent: #ffdb90;
-  position: relative;
-  padding: clamp(20px, 5vw, 36px);
-  max-height: min(75dvh, 40rem);
-  overflow: auto;
-  pointer-events: auto;
-  text-align: center;
-  border: 1px solid var(--announcement-accent);
-  border-radius: 24px 9px;
-  background: radial-gradient(ellipse at 50% 0, #94637665, transparent 65%), #2a1939;
-  box-shadow: inset 0 0 0 4px #392348, inset 0 0 0 5px #e5b96655, 0 22px 68px #110a268c;
-}
-.match-notice--center[data-deck="chest"] {
-  --announcement-accent: #a9dfe2;
-  background: radial-gradient(ellipse at 50% 0, #48778372, transparent 66%), #24233a;
-}
-.match-notice--center[data-activity-notice="bankruptcy"] { --announcement-accent: #efa6b3; }
-.match-notice--center .match-notice-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 44px;
-  height: 44px;
-  color: var(--announcement-accent);
-}
-.match-announcement-heading { display: grid; justify-items: center; gap: 9px; }
-.match-announcement-icon {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  border: 1px solid var(--announcement-accent);
-  border-radius: 50%;
-  color: var(--announcement-accent);
-  background: #fff1d412;
-  box-shadow: inset 0 0 0 4px #251935a6;
-}
-.match-announcement-label {
-  color: var(--announcement-accent);
-  font-weight: 800;
-  font-size: 11px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.match-notice--center .match-announcement-heading h2 {
-  margin: 0;
-  color: #fff2d6;
-  font: 600 clamp(19px, 3.4vw, 26px)/1.4 var(--game-ui-font);
-  text-transform: none;
-  letter-spacing: normal;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-.match-announcement-heading h2 b { color: var(--announcement-accent); }
-.match-announcement-actor { display: flex; align-items: center; gap: 7px; margin: 0; }
-.match-announcement-actor .activity-seal { width: 24px; height: 24px; border-radius: 50%; }
-.match-notice--center .match-notice-detail {
-  display: grid;
-  gap: 7px;
-  margin: 13px 0 0;
-  font-size: clamp(14px, 3vw, 17px);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-.match-notice--center .match-notice-detail p { margin: 0; }
-.match-notice--center .match-notice-detail .activity-transfer { text-align: left; }
-.match-notices--with-companion .match-notice { pointer-events: auto; }
-.match-notice > .seraphina-dialogue { margin-top: 7px; }
-.match-notice--center > .seraphina-dialogue { --seraphina-line-portrait: clamp(88px, 22vw, 132px); }
-.match-notice:not(.match-notice--center) > .seraphina-dialogue {
-  width: auto; margin-inline: 8px; margin-bottom: 8px;
+/* Match the open-board and inspector positions used by the existing receipts. */
+.monopoly-app:not(:has(.fantasy-deed)) .match-notices--board {
+  left: auto;
+  top: 108px;
+  right: 96px;
+  transform: none;
+  width: clamp(220px, 28vw, 350px);
 }
 .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board.match-notices--with-companion {
   width: clamp(270px, 29vw, 375px);
 }
-/* Align open-board companion receipts beneath the desktop resource HUD. */
+@media (min-width: 761px) and (max-height: 640px) {
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board { top: 82px; }
+}
 @media (min-width: 761px) {
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board.match-notices--with-companion {
-    top: 124px;
-    right: 20px;
-  }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board.match-notices--with-companion { top: 124px; right: 20px; }
 }
 @media (min-width: 761px) and (max-width: 1150px) {
-  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board.match-notices--with-companion {
-    right: 14px;
-  }
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board.match-notices--with-companion { right: 14px; }
 }
 @media (min-width: 1300px) {
   .monopoly-app:has(.fantasy-deed) .match-notices--board.match-notices--with-companion {
@@ -312,7 +303,15 @@
   }
 }
 @media (max-width: 760px) {
+  .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board:not(.match-notices--with-companion) {
+    --notice-copy-limit: 86px;
+    top: 141px;
+    bottom: auto;
+    right: 10px;
+    width: min(225px, calc(100vw - 204px));
+  }
   .monopoly-app:not(:has(.fantasy-deed)) .match-notices--board.match-notices--with-companion {
+    --notice-copy-limit: min(42dvh, 306px);
     top: auto;
     right: auto;
     bottom: max(188px, 25dvh);
@@ -320,19 +319,6 @@
     transform: translateX(-50%);
     width: min(340px, calc(100vw - 20px));
   }
-  .match-notices--board.match-notices--with-companion .match-notice { max-height: min(46dvh, 330px); overflow: auto; }
-}
-.royal-dialog-body .match-notices.match-notices--embedded {
-  position: static;
-  inset: auto;
-  width: 100%;
-  transform: none;
-}
-.match-notices--embedded .match-notice--center {
-  max-height: none;
-  overflow: visible;
-  padding: clamp(14px, 4vw, 22px);
-  box-shadow: inset 0 0 0 3px #392348, inset 0 0 0 4px #e5b96655;
 }
 @media (prefers-reduced-motion: reduce) {
   .match-activity-toggle svg { transition: none; }

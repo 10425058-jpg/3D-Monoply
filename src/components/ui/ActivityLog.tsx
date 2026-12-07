@@ -6,10 +6,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { dialogueVariant } from '../../companion/dialogue';
 import { finishTutorial, hasSeenTutorial, setNoticeFrequency, useCompanionPreferences, useNoticeFrequency } from '../../companion/preferences';
 import { previewCardReaction, reactionFor, speak, type CompanionCue, type CompanionViewer, type Reaction } from '../../companion/reactions';
-import { preloadExpressions, SeraphinaDialogue, SeraphinaLine, tutorialSteps } from '../../companion/SeraphinaDialogue';
+import { preloadExpressions, RoyalNotification, SeraphinaDialogue, tutorialSteps } from '../../companion/SeraphinaDialogue';
 import {
   ArrowDownUp, ArrowRight, Banknote, Building2, ChevronDown, Coins, Crown, Dice5, DoorClosed,
-  Flag, Gavel, Hammer, Handshake, Landmark, List, LockKeyhole, MapPin, ScrollText, TrainFront, Trophy, Wifi, X,
+  Flag, Gavel, Hammer, Handshake, Landmark, List, MapPin, ScrollText, TrainFront, Trophy, Wifi, X,
 } from 'lucide-react';
 import {
   ACTIVITY_FILTERS, activityActors, activityNoticePriority, isCenterActivityNotice, matchesActivityFilter,
@@ -170,67 +170,70 @@ export const ActivityLog = memo(function ActivityLog(props: ActivityProps) {
 });
 
 const announcementLabels: Partial<Record<ActivityKind, string>> = {
-  rent: 'Rent Paid', jail: BOARD_SPACES[10].name, bankruptcy: 'Bankruptcy', railroad: 'Railroad bonus', upgrade: 'Property milestone', victory: 'Match complete',
+  purchase: 'Property purchase', upgrade: 'Building upgrade', landmark: 'Landmark upgrade',
+  rent: 'Rent paid', money: 'Treasury', go: 'Royal Gateway', tax: 'Tax', bail: 'Bail', sale: 'Property sale',
+  auction: 'Auction', trade: 'Trade', mortgage: 'Mortgage', jail: BOARD_SPACES[10].name,
+  bankruptcy: 'Bankruptcy', railroad: 'Railroad bonus', victory: 'Match complete',
 };
+const noticeExitMs = 160;
 
-function ActivityNotice({ notice, close, reduced, voice, animated, onFocus, onHover }: {
-  notice: QueuedNotice; close: () => void; reduced: boolean; voice?: SpokenNotice; animated: boolean;
+function ActivityNotice({ notice, close, closing, embedded, voice, animated, onFocus, onHover }: {
+  notice: QueuedNotice; close: () => void; closing: boolean; embedded: boolean; voice?: SpokenNotice; animated: boolean;
   onFocus: (focused: boolean) => void; onHover: (hovered: boolean) => void;
 }) {
   const { content: event, centered } = notice;
   const Icon = icons[event.kind];
   const receipt = event.transfers?.length === 1 && (event.kind === 'purchase' || event.kind === 'rent') ? event.transfers[0] : undefined;
-  const reason = receipt?.reason;
   const raid = event.kind === 'railroad' ? event.transfers?.[0] : undefined;
   const heist = raid?.reason === 'Bank heist';
   const auctionWon = event.kind === 'auction' && !!event.transfers?.length;
   const damage = !!raid && !heist && event.level !== undefined && event.previousLevel !== undefined && event.level < event.previousLevel;
-  const transferLabel = receipt && `${receipt.from?.name ?? 'Bank'} paid ${money(receipt.amount)} to ${receipt.to?.name ?? 'Bank'}${reason ? ` · ${reason}` : ''}`;
-  const closeButton = <button type="button" className="match-notice-close" aria-label="Dismiss live notice" onClick={close}>
+  const transferLabel = receipt && `${receipt.from?.name ?? 'Bank'} paid ${money(receipt.amount)} to ${receipt.to?.name ?? 'Bank'}${receipt.reason ? ` · ${receipt.reason}` : ''}`;
+  const category = event.card ? DECK_NAMES[event.card.deck] : raid ? heist ? 'Bank Heist' : 'Shutdown result' :
+    announcementLabels[event.kind] ?? 'Match activity';
+  const title = event.card?.title ?? (raid ? heist ? 'Vault opened' : event.level === undefined ?
+    'Landmark site raided' : 'Landmark downgraded' : event.title);
+  const art = event.card || heist || auctionWon ? <RoyalArt prop={event.card?.deck ?? (heist ? 'vault' : 'gavel')} /> :
+    <Icon className="match-notice-icon" size={17} aria-hidden="true" />;
+  const closeButton = <button type="button" className="royal-notification-close match-notice-close" aria-label="Dismiss live notice"
+    disabled={closing} onClick={close}>
     <X size={18} aria-hidden="true" />
   </button>;
   return <motion.article className={`match-notice${centered ? ' match-notice--center' : ''}${receipt ? ` effect-transaction receipt-${event.kind}` : ''}`}
     data-activity-notice={event.kind} data-deck={event.card?.deck} data-card-id={event.card?.id}
     data-card-status={event.card ? notice.pendingCard ? 'drawn' : 'resolved' : undefined} data-auction-win={auctionWon || undefined}
     data-raid-effect={heist ? 'vault' : damage ? 'damage' : raid ? 'raid' : undefined}
-    initial={{ opacity: 0, y: reduced ? 0 : centered ? 8 : -6 }} animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: reduced ? 0 : .17 }}
-    data-emphasis={event.emphasis} data-effect-kind={receipt ? 'transaction' : event.kind} aria-label={transferLabel}
+    initial={animated ? { opacity: 0, y: -6 } : false}
+    animate={{ opacity: closing ? 0 : 1, y: closing ? -5 : 0 }}
+    transition={{ duration: animated ? noticeExitMs / 1000 : 0, ease: 'easeOut' }}
+    data-closing={closing || undefined} data-animated={animated && !closing || undefined}
+    data-emphasis={event.emphasis} data-effect-kind={receipt ? 'transaction' : event.kind}
+    aria-label={transferLabel}
     onPointerEnter={event => { if (event.pointerType === 'mouse') onHover(true); }}
     onPointerLeave={() => onHover(false)}
     onFocusCapture={() => onFocus(true)} onBlurCapture={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) onFocus(false);
     }}>
-    {centered ? <div className="match-announcement-heading">
-      {closeButton}
-      {event.card || heist ? <RoyalArt prop={heist ? 'vault' : event.card?.deck === 'chance' ? 'chance' : 'chest'} /> :
-        <span className="match-announcement-icon" aria-hidden="true">{event.kind === 'jail' ? <LockKeyhole size={28} /> : <Icon size={28} />}</span>}
-      <span className="match-announcement-label">{event.card ? DECK_NAMES[event.card.deck] :
-        raid ? heist ? 'Bank Heist' : 'Shutdown result' : announcementLabels[event.kind] ?? 'Match milestone'}</span>
-      <h2><ActivityTitle title={event.card?.title ?? (raid ? heist ? 'Vault opened' : event.level === undefined ?
-        'Landmark site raided' : 'Landmark downgraded' : event.title)} /></h2>
-      {raid && <strong className="raid-payout">+{money(raid.amount)}</strong>}
-      {raid && event.previousLevel !== undefined && <p>{event.counterparty?.name} · Level {event.previousLevel} → {event.level}</p>}
-      {event.card && event.actor && <p className="match-announcement-actor"><ActorSeal actor={event.actor} kind={event.kind} />{event.actor.name} drew this card</p>}
-    </div> : <div className="match-notice-heading">
-      <ActorSeal actor={event.actor} kind={event.kind} />
-      <strong><ActivityTitle title={event.title} /></strong>
-      {auctionWon ? <RoyalArt prop="gavel" className="notice-gavel" /> : <Icon className="match-notice-icon" size={20} aria-hidden="true" />}
-      {closeButton}
-    </div>}
-    {receipt && <div className="match-notice-detail">
-      {reason && <p>{reason} <b>{money(receipt.amount)}</b></p>}
-      <TransferLine transfer={receipt} />
-      {event.details?.map((detail, index) => <p key={index}>{detail}</p>)}
-    </div>}
-    {!receipt && (event.card || event.details?.length || event.kind === 'upgrade' || !!event.transfers?.length) && <div className="match-notice-detail">
-      {event.card && <p className="match-card-instructions">{event.card.instruction}</p>}
-      {raid && <p className="raid-event-copy">{event.title}</p>}
-      {event.details?.map((detail, index) => <p key={index}>{detail}</p>)}
-      {event.kind === 'upgrade' && event.amount !== undefined && <p>Paid <b>{money(event.amount)}</b> for construction.</p>}
-      {event.transfers?.map((transfer, index) => <TransferLine key={index} transfer={transfer} />)}
-    </div>}
-    {voice && <SeraphinaLine {...voice} animated={animated} />}
+    <RoyalNotification mode={centered ? 'standard' : 'compact'} embedded={embedded}
+      voice={voice && { ...voice, animated: animated && !closing }} controls={closeButton}
+      heading={<header className="match-announcement-heading">
+        <div className="royal-notification-ribbon">{art}<span className="match-announcement-label">{category}</span></div>
+        <h2 className="royal-notification-title"><ActivityTitle title={title} /></h2>
+        {event.card && event.actor && <p className="match-announcement-actor">
+          <ActorSeal actor={event.actor} kind={event.kind} />{event.actor.name} drew this card
+        </p>}
+        {raid && <strong className="raid-payout">+{money(raid.amount)}</strong>}
+        {raid && event.previousLevel !== undefined && <p>{event.counterparty?.name} · Level {event.previousLevel} → {event.level}</p>}
+      </header>}>
+      {(event.card || !!event.details?.length || event.kind === 'upgrade' || !!event.transfers?.length) && <div className="match-notice-detail">
+        {event.card && <p className="match-card-instructions"><Crown size={16} aria-hidden="true" />{event.card.instruction}</p>}
+        {receipt?.reason && <p>{receipt.reason} <b>{money(receipt.amount)}</b></p>}
+        {raid && <p className="raid-event-copy">{event.title}</p>}
+        {event.details?.map((detail, index) => <p key={index}>{detail}</p>)}
+        {event.kind === 'upgrade' && event.amount !== undefined && <p>Paid <b>{money(event.amount)}</b> for construction.</p>}
+        {event.transfers?.map((transfer, index) => <TransferLine key={index} transfer={transfer} />)}
+      </div>}
+    </RoyalNotification>
   </motion.article>;
 }
 
@@ -269,6 +272,7 @@ function NoticeQueue({ events, opponentDraw, paused, animating, animatedCardId, 
   const [step, setStep] = useState(0);
   const [focusedNotice, setFocusedNotice] = useState<string>();
   const [hoveredNotice, setHoveredNotice] = useState<string>();
+  const [closingNotice, setClosingNotice] = useState<string>();
   const dialog = useRoyalModalElement();
 
   useEffect(() => enabled ? preloadExpressions() : undefined, [enabled]);
@@ -345,16 +349,17 @@ function NoticeQueue({ events, opponentDraw, paused, animating, animatedCardId, 
     );
     return !paused;
   };
-  // Preserve the receipt lane and FIFO order of the other eligible activity entries.
-  const notice = visible ? queue.find(entry => urgentNotice(entry) && canShow(entry)) ?? queue.find(canShow) : undefined;
+  // Finish the current dismissal before presenting another receipt or card.
+  const notice = !visible ? undefined : closingNotice ? queue.find(entry => entry.id === closingNotice && canShow(entry)) :
+    queue.find(entry => urgentNotice(entry) && canShow(entry)) ?? queue.find(canShow);
   const noticeVoice = enabled ? notice?.voice : undefined;
   const freeBoard = !dialog && !paused && !animating;
   const cueHost = cue?.anchor && dialog?.matches(companionAnchor[cue.anchor]) ? contentHost : null;
-  const currentCue = !notice && enabled && visible && cue && !dismissedCues.has(cue.id) &&
+  const currentCue = !notice && !closingNotice && enabled && visible && cue && !dismissedCues.has(cue.id) &&
     (!cue.tutorialTip || settings.tutorials) && (frequency === 'standard' || cue.reaction.priority > 1) &&
     (cueHost || (!cue.anchor && freeBoard)) ? cue : undefined;
   const welcomeHost = opening && dialog?.matches(companionAnchor.opening) ? contentHost : null;
-  const introduction = !notice && !currentCue && viewer && enabled && welcome && !introDone && visible && (welcomeHost || freeBoard);
+  const introduction = !notice && !closingNotice && !currentCue && viewer && enabled && welcome && !introDone && visible && (welcomeHost || freeBoard);
   const tour = introduction && settings.tutorials && !hasSeenTutorial(viewer.mode) ? tutorialSteps(viewer) : undefined;
   const cueReaction = currentCue?.reaction ?? (introduction ? speak('welcome', { player: viewer.name === 'You' ? 'Your Majesty' : viewer.name }) : undefined);
   const activeId = notice?.id ?? currentCue?.id ?? (introduction ? 'welcome' : undefined);
@@ -367,8 +372,18 @@ function NoticeQueue({ events, opponentDraw, paused, animating, animatedCardId, 
       if (tour && viewer) finishTutorial(viewer.mode);
       setIntroDone(true);
     } else if (id === cue?.id) setDismissedCues(previous => new Set([...previous, id]));
+    else if (animated) setClosingNotice(id);
     else setQueue(current => current.filter(entry => entry.id !== id));
   }
+
+  useEffect(() => {
+    if (!closingNotice) return;
+    const timer = window.setTimeout(() => {
+      setQueue(current => current.filter(entry => entry.id !== closingNotice));
+      setClosingNotice(undefined);
+    }, animated ? noticeExitMs : 0);
+    return () => window.clearTimeout(timer);
+  }, [animated, closingNotice]);
 
   useEffect(() => {
     setFocusedNotice(undefined);
@@ -376,18 +391,18 @@ function NoticeQueue({ events, opponentDraw, paused, animating, animatedCardId, 
   }, [activeId, host]);
 
   useEffect(() => {
-    if (!activeId || ttl === undefined || focusedNotice === activeId || hoveredNotice === activeId) return;
+    if (!activeId || ttl === undefined || closingNotice === activeId || focusedNotice === activeId || hoveredNotice === activeId) return;
     const timer = window.setTimeout(() => dismiss(activeId), ttl);
     return () => window.clearTimeout(timer);
-  }, [activeId, ttl, cue?.id, focusedNotice, hoveredNotice, host, notice?.content]);
+  }, [activeId, ttl, cue?.id, focusedNotice, hoveredNotice, closingNotice, host, notice?.content, animated]);
 
   // Gameplay notices enter immediately even if a tutorial is still animating.
   const liveNotice = <div className={host ? 'seraphina-in-dialog' : undefined} aria-live={cueReaction ? undefined : 'polite'}>
     {notice ? (
       <div key={notice.id} aria-atomic="true"
         className={`match-notices match-notices--${notice.centered ? 'center' : 'board'}${host ? ' match-notices--embedded' : ''}${noticeVoice ? ' match-notices--with-companion' : ''}`}>
-        <ActivityNotice notice={notice} reduced={reducedMotion} close={() => dismiss(notice.id)} voice={noticeVoice}
-          animated={animated} onFocus={focused => setFocusedNotice(focused ? notice.id : undefined)}
+        <ActivityNotice notice={notice} closing={closingNotice === notice.id} embedded={!!host}
+          close={() => dismiss(notice.id)} voice={noticeVoice} animated={animated} onFocus={focused => setFocusedNotice(focused ? notice.id : undefined)}
           onHover={hovered => setHoveredNotice(hovered ? notice.id : undefined)} />
       </div>
     ) : (

@@ -31,13 +31,13 @@ export function preloadExpressions() {
 const magic = new Set<Expression>(['excited', 'celebration', 'proud', 'surprised', 'dance', 'triumphant']);
 const frameLoaded = (event: React.SyntheticEvent<HTMLImageElement>) => { event.currentTarget.dataset.ready = 'true'; };
 
-export const SeraphinaPortrait = memo(function SeraphinaPortrait({ pose, animated, applause = false }: {
-  pose: Expression; animated: boolean; applause?: boolean;
+export const SeraphinaPortrait = memo(function SeraphinaPortrait({ pose, animated, applause = false, sparkles = false }: {
+  pose: Expression; animated: boolean; applause?: boolean; sparkles?: boolean;
 }) {
   const blink = animated && pose === 'happy';
   const clap = animated && (pose === 'celebration' || applause);
   return <div className="seraphina-portrait" data-pose={pose} data-motion={animated || undefined} aria-hidden="true">
-    {animated && magic.has(pose) && <span className="seraphina-magic">
+    {animated && (sparkles || magic.has(pose)) && <span className="seraphina-magic">
       <i /><i /><i /><i /><i />
     </span>}
     <div className="seraphina-float">
@@ -72,45 +72,47 @@ export function tutorialSteps(viewer: CompanionViewer) {
 }
 export type TutorialStep = ReturnType<typeof tutorialSteps>[number];
 
-interface LineProps {
+export interface NotificationVoice {
   reaction: Reaction;
   variant: number;
   animated: boolean;
 }
 
-function SeraphinaMessage({ reaction, variant, animated, step, children }: LineProps & {
-  step?: TutorialStep; children?: React.ReactNode;
-}) {
-  const pose = step?.expression ?? reaction.expression;
+function Narration({ reaction, variant, step }: Pick<NotificationVoice, 'reaction' | 'variant'> & { step?: TutorialStep }) {
   const template = step?.template ?? dialogue[reaction.topic][variant];
   const facts: DialogueFacts = step ? 'facts' in step ? step.facts : {} : reaction.facts;
-  return <>
-    <SeraphinaPortrait key={pose} pose={pose} animated={animated}
-      applause={reaction.topic === 'upgrade' || reaction.topic === 'landmark'} />
-    <div className="seraphina-bubble">
-      <div className="seraphina-speaker">
-        <span aria-hidden="true" className="seraphina-star" /> Seraphina
-      </div>
-      <div className="seraphina-copy" role={step ? 'status' : undefined} aria-atomic={step ? true : undefined}>
-        {step && <h2>{step.heading}</h2>}
-        <p>{dialogueParts(template, facts).map(({ text, emphasis }, index) =>
-          emphasis ? <strong key={index}>{text}</strong> : <React.Fragment key={index}>{text}</React.Fragment>)}</p>
-      </div>
-      {children}
-    </div>
-  </>;
-}
-
-/** A line inside an existing card or modal. The host owns its announcement and controls. */
-export function SeraphinaLine(props: LineProps) {
-  const { reaction } = props;
-  return <div className="seraphina-dialogue" data-integrated="true" data-expression={reaction.expression}
-    data-topic={reaction.topic} data-tone={reaction.tone}>
-    <SeraphinaMessage {...props} />
+  return <div className="seraphina-copy" role={step ? 'status' : undefined} aria-atomic={step ? true : undefined}>
+    {step && <h2 className="royal-notification-title">{step.heading}</h2>}
+    <p>{dialogueParts(template, facts).map(({ text, emphasis }, index) =>
+      emphasis ? <strong key={index}>{text}</strong> : <React.Fragment key={index}>{text}</React.Fragment>)}</p>
   </div>;
 }
 
-interface DialogueProps extends LineProps {
+/** One surface for the event, its presenter, and its original details. */
+export function RoyalNotification({ voice, heading, children, controls, embedded, mode, step }: {
+  voice?: NotificationVoice; heading?: React.ReactNode; children?: React.ReactNode; controls?: React.ReactNode;
+  embedded?: boolean; mode?: 'compact' | 'standard' | 'tutorial' | 'feedback'; step?: TutorialStep;
+}) {
+  const pose = step?.expression ?? voice?.reaction.expression;
+  return <div className={voice ? 'royal-notification seraphina-dialogue' : 'royal-notification'}
+    data-mode={mode} data-expression={pose} data-topic={voice?.reaction.topic} data-tone={voice?.reaction.tone}
+    data-embedded={embedded || undefined}>
+    {voice && pose && <div className="royal-notification-presenter">
+      <SeraphinaPortrait key={pose} pose={pose} animated={voice.animated}
+        applause={voice.reaction.topic === 'upgrade' || voice.reaction.topic === 'landmark'}
+        sparkles={voice.reaction.tone === 'positive'} />
+      <span className="royal-notification-nameplate">Seraphina</span>
+    </div>}
+    <div className="royal-notification-main">
+      {heading}
+      {voice && <Narration {...voice} step={step} />}
+      {children}
+    </div>
+    {controls}
+  </div>;
+}
+
+interface DialogueProps extends NotificationVoice {
   embedded?: boolean;
   onDismiss: () => void;
   onFocusChange?: (focused: boolean) => void;
@@ -120,10 +122,8 @@ interface DialogueProps extends LineProps {
 export function SeraphinaDialogue({ reaction, variant, animated, embedded, onDismiss, onFocusChange, tutorial }: DialogueProps) {
   const present = useIsPresent();
   const mode = tutorial ? 'tutorial' : reaction.priority > 1 ? 'standard' : 'compact';
-  const pose = tutorial?.step.expression ?? reaction.expression;
   const last = !!tutorial && tutorial.index === tutorial.count - 1;
-  return <motion.article className="seraphina-dialogue" data-mode={mode} data-expression={pose}
-    data-topic={reaction.topic} data-tone={reaction.tone} data-embedded={embedded || undefined}
+  return <motion.article className="seraphina-cue"
     aria-label={tutorial ? 'Seraphina’s tutorial' : 'Seraphina'} aria-live={tutorial ? undefined : 'polite'}
     aria-hidden={!present || undefined} style={{ pointerEvents: present ? undefined : 'none' }}
     initial={animated ? { opacity: 0, y: 10 } : false} animate={{ opacity: 1, y: 0 }}
@@ -139,9 +139,9 @@ export function SeraphinaDialogue({ reaction, variant, animated, embedded, onDis
         onDismiss();
       }
     }}>
-    <SeraphinaMessage reaction={reaction} variant={variant} animated={animated && present} step={tutorial?.step}>
-      {!tutorial && <button type="button" className="seraphina-dismiss" aria-label="Dismiss Seraphina"
-        disabled={!present} onClick={onDismiss}><X size={16} aria-hidden="true" /></button>}
+    <RoyalNotification voice={{ reaction, variant, animated: animated && present }} step={tutorial?.step}
+      mode={mode} embedded={embedded} controls={!tutorial && !embedded && <button type="button" className="royal-notification-close seraphina-dismiss"
+        aria-label="Dismiss Seraphina" disabled={!present} onClick={onDismiss}><X size={16} aria-hidden="true" /></button>}>
       {tutorial && <div className="seraphina-tutorial-actions">
         <span className="seraphina-step">{tutorial.index + 1} / {tutorial.count}</span>
         <button type="button" className="seraphina-skip" disabled={!present} onClick={onDismiss}>Skip tour</button>
@@ -149,6 +149,6 @@ export function SeraphinaDialogue({ reaction, variant, animated, embedded, onDis
           {last ? 'Done' : 'Next'} <ArrowRight size={15} aria-hidden="true" />
         </button>
       </div>}
-    </SeraphinaMessage>
+    </RoyalNotification>
   </motion.article>;
 }

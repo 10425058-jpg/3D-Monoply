@@ -9,7 +9,7 @@ import type { CashReceipt } from '../../presentation/effectEvents';
 import { dialogueVariant } from '../../companion/dialogue';
 import { useCompanionPreferences, useNoticeFrequency } from '../../companion/preferences';
 import { speak } from '../../companion/reactions';
-import { SeraphinaLine } from '../../companion/SeraphinaDialogue';
+import { RoyalNotification } from '../../companion/SeraphinaDialogue';
 
 const money = (amount: number) => `$${amount.toLocaleString('en-US')}`;
 const icons = { bankrupt: Landmark, jail: DoorClosed, landmark: Landmark, ownership: Building2, build: Hammer };
@@ -78,16 +78,22 @@ export function GameplayFeedback({ online = false, activityNotices = false, loca
   const standalone = change && !receipts.length && notice?.kind !== 'transaction' && notice?.kind !== 'bankrupt';
   return <div className="gameplay-feedback" aria-live="polite" aria-atomic="false">
     {landed && dice && <div key={landed.id} className="dice-result" data-effect-kind="dice-land" data-doubles={doubles || undefined}>
-      <span>{doubles ? 'Doubles' : 'Dice result'}</span>
-      <strong><i>{dice[0]}</i> + <i>{dice[1]}</i> = <b>{dice[0] + dice[1]}</b></strong>
-      {diceLine && <SeraphinaLine reaction={diceLine} variant={dialogueVariant(diceLine.topic, landed.id)} animated={animated} />}
+      <RoyalNotification mode="feedback" embedded voice={diceLine && {
+        reaction: diceLine, variant: dialogueVariant(diceLine.topic, landed.id), animated,
+      }} heading={<div className="dice-result-reading">
+        <span>{doubles ? 'Doubles' : 'Dice result'}</span>
+        <strong><i>{dice[0]}</i> + <i>{dice[1]}</i> = <b>{dice[0] + dice[1]}</b></strong>
+      </div>} />
     </div>}
     {turn && <div key={turn.id} className="turn-announcement" data-effect-kind="turn" data-ai={turn.isAI || undefined}
       style={{ '--turn-color': color } as React.CSSProperties}>
-      <Crown size={17} aria-hidden="true" />
-      <span>{yours ? 'Your turn' : `${turn.label}’s turn`}</span>
-      {turn.isAI && <small>AI</small>}
-      {turnLine && <SeraphinaLine reaction={turnLine} variant={dialogueVariant(turnLine.topic, turn.id)} animated={animated} />}
+      <RoyalNotification mode="feedback" embedded voice={turnLine && {
+        reaction: turnLine, variant: dialogueVariant(turnLine.topic, turn.id), animated,
+      }} heading={<div className="turn-announcement-reading">
+        <Crown size={17} aria-hidden="true" />
+        <span>{yours ? 'Your turn' : `${turn.label}’s turn`}</span>
+        {turn.isAI && <small>AI</small>}
+      </div>} />
     </div>}
     {!activityNotices && <div className="feedback-notices">
       {notice && <div key={notice.id} className={`effect-notice effect-${notice.kind}`} data-effect-kind={notice.kind}>

@@ -87,7 +87,7 @@ export function OnlineStandings({ match, card, activity, onLobby }: {
       equity: row.equity,
     }];
   });
-  return <RoyalModal title={abandoned ? 'Match abandoned' : 'Final standings'} icon={abandoned ? Flag : Trophy}
+  return <RoyalModal notification title={abandoned ? 'Match abandoned' : 'Final standings'} icon={abandoned ? Flag : Trophy}
     size="large" className="winner-modal" priority="result" onClose={onLobby}
     footer={<RoyalButton variant="primary" onClick={onLobby}>Back to lobby <ArrowRight size={16} /></RoyalButton>}>
     <VictoryCelebration />

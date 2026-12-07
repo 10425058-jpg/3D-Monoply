@@ -1,9 +1,9 @@
 /* Object and decision layouts share the frame, materials and controls in royal-ui.css. */
 .auction-stage,.card-spread { display: grid; grid-template-columns: minmax(140px,.8fr) minmax(0,1.35fr); gap: clamp(16px,3vw,30px); align-items: center; }
-.auction-deed,.card-parchment { border: 2px solid #c49853; border-radius: 16px 6px; padding: 20px; color: #432439; background: radial-gradient(ellipse at center,#fff6df,#efd1a3); box-shadow: inset 0 0 0 3px #f9e4bc,inset 0 0 0 4px #cba069,0 4px 10px #1a0d243f; text-align: center; }
+.auction-deed { border: 2px solid #c49853; border-radius: 16px 6px; padding: 20px; color: #432439; background: var(--notice-cream); box-shadow: inset 0 0 0 3px #f9e4bc; text-align: center; }
 .auction-deed { position: relative; display: grid; justify-items: center; align-content: center; padding-top: 27px; }
 .auction-deed::before { content: ''; position: absolute; inset: 7px 9px auto; height: 11px; background: var(--deed-color); border-radius: 8px 2px 0 0; }
-.auction-deed h3,.card-parchment h3 { color: #45233c; font-size: clamp(20px,2vw,30px); }
+.auction-deed h3 { color: var(--notice-navy); font-size: clamp(20px,2vw,30px); }
 .auction-deed img { width: min(100%,162px); height: 112px; object-fit: contain; }
 .auction-deed strong { font-size: 24px; }
 .auction-offer { display: grid; justify-items: center; text-align: center; }
@@ -34,11 +34,12 @@
 .solo-results li:first-child { color:var(--ui-bright); font-weight:700; }
 .card-spread { grid-template-columns: .7fr 1.3fr; }
 .card-spread .royal-art { width: min(100%,200px); justify-self:center; }
-.card-spread > :is(.card-drawer, .seraphina-dialogue) { grid-column: 1 / -1; }
-.card-spread:has(.card-drawer) { row-gap: 9px; }
-.card-drawer { margin: 0; text-align: center; color: var(--ui-muted); }
-.card-parchment { display:grid; justify-items:center; gap:14px; padding:24px 18px; }
-.card-parchment p { line-height:1.5; }
+.card-spread[data-revealed] { display: block; }
+.card-drawer { display: block; margin-top: 5px; color: var(--notice-muted); font-size: 12px; }
+.card-reveal .card-parchment h3 { font: 700 clamp(22px, 3.2vw, 35px)/1.12 var(--notice-display); color: var(--notice-navy); }
+.card-reveal .royal-ribbon .royal-art { position: absolute; z-index: 1; width: 63px; top: 50%; left: -33px; transform: translateY(-50%); }
+.card-reveal .royal-ribbon:has(.royal-art) .royal-dialog-title { padding-inline-start: 36px; }
+.card-terms { display: grid; gap: 7px; justify-items: start; border-top: 1px solid var(--notice-gold); padding-top: 8px; }
 .card-back {
   position: relative;
   display: grid;
@@ -46,13 +47,13 @@
   justify-self: center;
   width: clamp(108px, 19vw, 146px);
   aspect-ratio: 2 / 3;
-  border: 2px solid var(--ui-bright);
+  border: 2px solid var(--notice-gold);
   border-radius: 12px;
   background:
     repeating-linear-gradient(50deg, transparent 0 13px, #ffe29b12 14px 15px),
     repeating-linear-gradient(-50deg, transparent 0 13px, #ffe29b12 14px 15px),
     radial-gradient(ellipse at 50% 30%, var(--ribbon-top), var(--ribbon-bottom) 85%);
-  color: var(--ui-bright);
+  color: #fff1c9;
   box-shadow: inset 0 0 12px #1d122f, 0 6px 20px #180d2ab5, 0 0 14px #ffe29b36;
 }
 .card-back::before {
@@ -64,9 +65,9 @@
 }
 .card-back[data-flipping] { animation: card-draw .25s ease-in both; }
 .card-reveal .modal-primary { min-width: min(100%, 210px); }
-.card-effect { display:inline-flex; align-items:center; gap:7px; padding:5px 10px; border-radius:16px; background:#513554; color:#ffedcd; font-size:13px; }
-.card-effect[data-tone="emerald"] { background:#295d48; }
-.card-effect[data-tone="ruby"] { background:#78364a; }
+.card-effect { display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border:1px solid #d4af677a; border-radius:8px 5px; background:#f4ebd1; color:var(--notice-navy); font-size:12px; }
+.card-effect[data-tone="emerald"] { background:#e6f0df; color:var(--notice-emerald); }
+.card-effect[data-tone="ruby"] { background:#f5e4df; color:var(--notice-rose); }
 .raid-option-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .raid-heist,.vault-choice,.raid-target { color:var(--ui-paper); border:1px solid #bd925f; background:radial-gradient(ellipse at 50% 48%,#6b4257,#33203f 76%); border-radius:16px 7px; padding:12px; display:grid; justify-items:center; gap:4px; }
 .raid-heist:hover,.vault-choice:hover,.raid-target:hover { border-color:var(--ui-bright); background-color:var(--ui-plum); }
@@ -178,7 +179,6 @@
 .online-dialog .city-profile-detail p { color:var(--ui-muted); }
 .online-dialog .city-profile-detail h2 { color:var(--ui-bright); }
 .online-dialog form > .royal-button { margin-top:14px; width:100%; }
-.match-announcement-heading .royal-art { width:84px; }
 .royal-button:disabled { color:#d6c8d9; background:#514357; border-color:#807183; cursor:not-allowed; }
 @media(max-width:600px){
  .trade-sides,.portfolio-grid,.raid-option-grid { grid-template-columns:1fr; }
@@ -228,13 +228,13 @@
 .solo-results li > strong { display: flex; align-items: center; gap: 8px; }
 .solo-results li > span { text-align: right; }
 .raid-payout { color: var(--ui-bright); font: 700 clamp(30px, 4vw, 47px)/1.1 var(--ui-display); }
-.match-notice .notice-gavel { width: 28px; height: 28px; flex: none; animation: gavel-strike .36s ease-out both; }
-.match-notice[data-raid-effect="vault"] .royal-art { animation: vault-reveal .47s ease-out both; }
-.match-notice[data-raid-effect="vault"] .raid-payout { animation: outcome-reveal .31s .13s ease-out both; }
-.match-notice[data-raid-effect="damage"] .match-announcement-icon { animation: landmark-impact .38s ease-out both; color: #ffb392; }
-.match-notice[data-activity-notice="jail"] .match-announcement-icon { animation: lock-drop .32s ease-out both; }
-.card-spread .card-parchment, .match-notice[data-deck] .royal-art { animation: card-turn .32s cubic-bezier(.2,.75,.38,1) both; }
-.card-spread .card-parchment { --card-entry-angle: -78deg; }
+.match-notice[data-animated][data-auction-win] .royal-art { animation: gavel-strike .36s ease-out both; }
+.match-notice[data-animated][data-raid-effect="vault"] .royal-art { animation: vault-reveal .47s ease-out both; }
+.match-notice[data-animated][data-raid-effect="vault"] .raid-payout { animation: outcome-reveal .31s .13s ease-out both; }
+.match-notice[data-animated][data-raid-effect="damage"] .match-notice-icon { animation: landmark-impact .38s ease-out both; }
+.match-notice[data-animated][data-activity-notice="jail"] .match-notice-icon { animation: lock-drop .32s ease-out both; }
+.match-notice[data-animated][data-deck] .royal-art { animation: card-turn .32s cubic-bezier(.2,.75,.38,1) both; }
+.card-spread .card-parchment { animation: outcome-reveal .21s ease-out both; }
 .card-spread .card-effect { animation: outcome-reveal .21s .1s ease-out both; }
 @keyframes gavel-strike {
   from { transform: rotate(-35deg) translateY(-4px); }
@@ -253,10 +253,58 @@
 @keyframes card-turn { from { transform: perspective(550px) rotateY(var(--card-entry-angle, -32deg)) translateY(5px); opacity: .45; } }
 @keyframes outcome-reveal { from { opacity: 0; transform: translateY(4px) scale(.94); } }
 @media (prefers-reduced-motion: reduce) {
-  .match-notice :is(.notice-gavel,.royal-art,.raid-payout,.match-announcement-icon),
+  .match-notice :is(.royal-art,.raid-payout,.match-notice-icon),
   .card-spread :is(.card-back,.card-parchment,.card-effect) { animation: none !important; }
 }
-.raid-event-copy { color: var(--ui-muted); }
+.raid-event-copy { color: var(--notice-muted); }
 .raid-target,.vault-choice { transition: transform .12s, filter .12s; }
 .raid-target:active,.vault-choice:active { transform: scale(.98); }
 .wheel-last-win { padding: 8px 10px; border: 1px solid #70a88b; background: #254a3f; border-radius: 8px; }
+
+.royal-dialog[data-notification] {
+  --ui-paper: var(--notice-navy);
+  --ui-bright: var(--notice-sapphire);
+  --ui-muted: var(--notice-muted);
+  --ui-line: #d4af67a9;
+  --ui-gold: var(--notice-gold);
+  --ui-deep: var(--notice-cream);
+  --ui-green: var(--notice-emerald);
+  --ui-ruby: var(--notice-rose);
+  --ui-display: var(--notice-display);
+  --ribbon-top: #24428a;
+  --ribbon-bottom: var(--notice-navy);
+  color-scheme: light;
+}
+.royal-dialog[data-notification] > .royal-frame {
+  background: var(--notice-ivory);
+  box-shadow: var(--notice-frame-shadow);
+}
+.royal-dialog[data-notification] .royal-dialog-title, .royal-dialog[data-notification] .royal-crest { color: #fff1c9; }
+.royal-dialog[data-notification] .royal-dialog-title { text-shadow: none; }
+.royal-dialog[data-notification] .royal-ribbon { box-shadow: inset 0 0 0 1px #fff4d04d, 0 3px 6px #34274e35; }
+.royal-dialog[data-notification] .royal-corners { opacity: .65; }
+.royal-dialog[data-notification] .royal-dialog-body { scrollbar-color: #ad8550 transparent; }
+.royal-dialog[data-notification] .royal-dialog-footer { border-color: var(--ui-line); }
+.royal-dialog[data-notification] :is(.royal-ui-panel, .royal-notice, .bidder-seat, .trade-side, .trade-deed, .debt-holding,
+  .rent-preview, .rent-amount, .raid-heist, .raid-target, .vault-choice, .opening-roll-list li) {
+  background: var(--notice-cream);
+  border-color: var(--ui-line);
+}
+.royal-dialog[data-notification] .rent-preview { border-top-color: var(--deed-color, var(--notice-gold)); }
+.royal-dialog[data-notification] .royal-notice[data-tone="ruby"],
+.royal-dialog[data-notification] .rent-amount strong { color: var(--notice-rose); }
+.royal-dialog[data-notification] .royal-notice[data-tone="emerald"] { color: var(--notice-emerald); }
+.royal-dialog[data-notification] :is(.raid-target-level, .opening-rank, .opening-dice) { color: var(--notice-sapphire); }
+.royal-dialog[data-notification] .royal-button:not([data-variant="primary"], [data-variant="danger"], [data-variant="success"]) {
+  color: var(--notice-navy);
+  border-color: var(--notice-gold);
+  background: var(--notice-cream);
+}
+.royal-dialog[data-notification] .royal-button:is([data-variant="danger"], [data-variant="success"]) { color: var(--notice-cream); }
+.royal-dialog[data-notification] .royal-button:disabled {
+  color: #625d64; background: #eee6d5; border-color: #c8b896;
+}
+.royal-dialog[data-notification] :is(.royal-button, summary, a):focus-visible { outline-color: var(--notice-sapphire); }
+.royal-dialog[data-notification] .royal-button.royal-dialog-close { color: #fff1c9; background: #714624; }
+.royal-dialog[data-notification] .seraphina-cue { padding-bottom: 10px; border-bottom: 1px solid var(--ui-line); }
+.royal-dialog[data-notification] .seraphina-cue .royal-notification { --notice-portrait: clamp(79px, 14vw, 114px); }

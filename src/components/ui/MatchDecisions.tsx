@@ -18,7 +18,7 @@ export function tradeConsent(game: Pick<GameStore, 'pendingTrade' | 'players' | 
   const offer = game.pendingTrade!;
   const from = game.players.find(player => player.id === offer.fromPlayerId)!;
   const to = game.players.find(player => player.id === offer.toPlayerId)!;
-  return <RoyalModal key="trade-consent" title="Review trade" titleId="trade-consent-title" icon={Handshake} priority="decision"
+  return <RoyalModal notification key="trade-consent" title="Review trade" titleId="trade-consent-title" icon={Handshake} priority="decision"
     description={`${to.name}, accept or reject the offer from ${from.name}.`}
     footer={<>
       <RoyalButton variant="danger" disabled={disabled} onClick={game.rejectTrade}>Reject trade</RoyalButton>
@@ -40,7 +40,7 @@ export function auctionDecision(game: Pick<GameStore, 'auction' | 'players' | 'l
   const increments = auction.currentBid === 0 ? [10, 50] : [1, 10, 50];
 
 
-  return <RoyalModal key="auction" title="Auction" titleId="auction-title" icon={Gavel} size="large" priority="decision" className="auction-modal"
+  return <RoyalModal notification key="auction" title="Auction" titleId="auction-title" icon={Gavel} size="large" priority="decision" className="auction-modal"
     footer={<>
       <RoyalButton disabled={options ? !options.canPass : !bidder || bidder.isAI} onClick={event => {
         if (event.detail <= 1) game.passAuction(bidder!.id);
@@ -129,7 +129,7 @@ export function debtDecision(game: Pick<GameStore, 'pendingDebt' | 'players' | '
   const showFunding = !rentSpace || shortfall > 0;
   const holdings = showFunding ? BOARD_SPACES.filter(space => game.properties[space.id]?.ownerId === payer.id) : [];
   const insolvent = options ? options.canBankrupt : shortfall > 0 && (game.liquidationValue?.(payer.id) ?? Infinity) < debt.amount;
-  return <RoyalModal key={rentSpace ? 'rent' : 'debt'} title={rentSpace ? 'Rent Payment' : `${payer.name} owes ${money(debt.amount)}`}
+  return <RoyalModal notification key={rentSpace ? 'rent' : 'debt'} title={rentSpace ? 'Rent Payment' : `${payer.name} owes ${money(debt.amount)}`}
     titleId="debt-title" icon={rentSpace ? Coins : Scale} tone={rentSpace ? 'gold' : 'ruby'}
     priority="decision" className={rentSpace ? 'debt-resolution rent-payment' : 'debt-resolution'} footer={<>
       {showFunding && <>
@@ -177,7 +177,7 @@ export function RailroadDecision({ mode, attacker, players, onHeist, onShutdown,
   canSkip?: boolean; disabled?: boolean; feedback?: React.ReactNode;
 }) {
   return <RoyalModal title={mode === 'choose' ? 'Railroad bonus' : 'Bank Heist'} titleId="raid-title"
-          icon={mode === 'choose' ? TrainFront : Vault} priority="decision" size="large" className="raid-modal">
+          notification icon={mode === 'choose' ? TrainFront : Vault} priority="decision" size="large" className="raid-modal">
             {mode === 'choose' ? (
               <>
 

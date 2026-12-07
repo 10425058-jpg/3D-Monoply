@@ -74,7 +74,7 @@ export function OpeningDialog({ opening, players, mode, viewer, offset, enabled,
   const timer = formatCountdown(Math.min(opening.closeAt === null ? Infinity : OPENING_ROUND_MS, openingDue(opening) - now));
   const status = order ? 'The match starts shortly.' : opening.closeAt === null ? 'Waiting for the boards to load' :
     opening.round > 1 ? `Round ${opening.round} · Tied players roll again` : 'Highest roll goes first';
-  return <RoyalModal title={order ? 'Turn Order Results' : 'Opening Dice Roll'} icon={order ? ListOrdered : Dice5} priority="decision"
+  return <RoyalModal notification title={order ? 'Turn Order Results' : 'Opening Dice Roll'} icon={order ? ListOrdered : Dice5} priority="decision"
     className="opening-match" description={`${matchModes[mode].label} · ${status}`} footer={<>
       {onExit && <RoyalButton onClick={onExit}>Leave board</RoyalButton>}
       {!order && <RoyalButton variant="primary" disabled={!mayRoll} onClick={roll}><Dice5 size={18} />Roll for turn order</RoyalButton>}
