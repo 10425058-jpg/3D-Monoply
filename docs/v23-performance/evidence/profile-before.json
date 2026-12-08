@@ -1,0 +1,244 @@
+{
+  "conditions": {
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "deviceScaleFactor": 1
+    },
+    "chrome": "Chrome/158.0.8127.108",
+    "node": "v24.21.0",
+    "cpu": "AMD Ryzen 9 8945HX with Radeon Graphics        ",
+    "ram": 16425459712,
+    "headless": true,
+    "directComposition": false
+  },
+  "meta": {
+    "quality": "balanced",
+    "three": "164",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "gpuTimerAvailable": true,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "drawingBuffer": [
+      1920,
+      1080
+    ],
+    "fogRange": [
+      58.5456885472357,
+      160.5456885472357
+    ],
+    "clipping": [
+      0.5,
+      400
+    ],
+    "camera": {
+      "position": [
+        -7.372558001565866,
+        62.69677244472994,
+        31.487367087943113
+      ],
+      "fov": 40,
+      "view": {
+        "enabled": true,
+        "fullWidth": 1920,
+        "fullHeight": 1080,
+        "offsetX": -117.50722563070602,
+        "offsetY": 93.02025245925381,
+        "width": 1920,
+        "height": 1080
+      },
+      "target": [
+        0,
+        0.7,
+        0
+      ]
+    },
+    "meshes": 310,
+    "materialTextures": [
+      {
+        "name": "Sunset atmosphere 2048x1024",
+        "width": 2048,
+        "height": 1024
+      },
+      {
+        "name": "Cloud deck density and lighting",
+        "width": 48,
+        "height": 48,
+        "depth": 48
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 128",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Kingdom_Surface_Atlas_128",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Sakura blossom atlas",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "name": "Offline cloud density atlas balanced",
+        "width": 768,
+        "height": 384
+      },
+      {
+        "name": "V16 royal tile engravings 1024",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "name": "Central_royal_surface_atlas_256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal currency | obverse, reverse and edge",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "name": "Royal currency | struck relief",
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "allocationEstimates": {
+      "geometryAttributeBytes": 34172262,
+      "instanceAttributeBytes": 693760,
+      "textureRgbaBytes": 35872767.999999985
+    },
+    "memory": {
+      "geometries": 185,
+      "textures": 35
+    },
+    "programs": 49
+  },
+  "samples": {
+    "frames": 46,
+    "fps": 9.508061182306738,
+    "low1": 4.233700253167322,
+    "p50": 96.90000009536743,
+    "p95": 202.19999992847443,
+    "p99": 236.20000004768372,
+    "cpu": 4.200000047683716,
+    "gpu": 74.51215,
+    "calls": 240,
+    "triangles": 1509924,
+    "textures": 36,
+    "geometries": 210
+  }
+}

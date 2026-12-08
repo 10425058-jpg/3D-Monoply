@@ -1,0 +1,72 @@
+{
+  "before": {
+    "durationMs": 4024.517,
+    "events": {
+      "MinorGC": {
+        "hits": 1,
+        "totalMs": 1.365,
+        "maxMs": 1.365
+      },
+      "MajorGC": {
+        "hits": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "FunctionCall": {
+        "hits": 376,
+        "totalMs": 1285.6129999999998,
+        "maxMs": 7.008
+      },
+      "UpdateLayoutTree": {
+        "hits": 369,
+        "totalMs": 42.406,
+        "maxMs": 0.4
+      },
+      "Layout": {
+        "hits": 1,
+        "totalMs": 0.167,
+        "maxMs": 0.167
+      },
+      "Paint": {
+        "hits": 5,
+        "totalMs": 0.225,
+        "maxMs": 0.083
+      }
+    }
+  },
+  "after": {
+    "durationMs": 4031.453,
+    "events": {
+      "MinorGC": {
+        "hits": 1,
+        "totalMs": 1.705,
+        "maxMs": 1.705
+      },
+      "MajorGC": {
+        "hits": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "FunctionCall": {
+        "hits": 422,
+        "totalMs": 1483.6120000000012,
+        "maxMs": 7.22
+      },
+      "UpdateLayoutTree": {
+        "hits": 420,
+        "totalMs": 55.21300000000002,
+        "maxMs": 0.987
+      },
+      "Layout": {
+        "hits": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "Paint": {
+        "hits": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      }
+    }
+  }
+}

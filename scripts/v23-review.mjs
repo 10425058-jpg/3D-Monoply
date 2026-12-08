@@ -36,7 +36,32 @@ function installProbes(quality, profile) {
   Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32);
   if (!profile) return;
   const stats = { subDataBytes: 0, subDataCalls: 0, newBuffers: 0, deletedBuffers: 0,
-    shaderCompiles: 0, programLinks: 0, linkStatusMs: 0, longTasks: [] };
+    shaderCompiles: 0, programLinks: 0, linkStatusMs: 0, longTasks: [], react: {} };
+  const renderers = new Map();
+  window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+    supportsFiber: true,
+    inject(renderer) {
+      const id = renderers.size + 1;
+      renderers.set(id, renderer.rendererPackageName);
+      return id;
+    },
+    onCommitFiberRoot(id, root) {
+      const renderer = renderers.get(id) ?? 'unknown';
+      const count = stats.react[renderer] ??= { commits: 0, componentsWithWork: 0 };
+      count.commits++;
+      const visit = node => {
+        for (let fiber = node; fiber; fiber = fiber.sibling) {
+          // React 18 PerformedWork. Count committed component work in both reconciler roots.
+          if (fiber.flags & 1 && (typeof fiber.type === 'function' || typeof fiber.type?.type === 'function')) {
+            count.componentsWithWork++;
+          }
+          if (fiber.child) visit(fiber.child);
+        }
+      };
+      visit(root.current);
+    },
+    onCommitFiberUnmount() {},
+  };
   new PerformanceObserver(list => {
     for (const entry of list.getEntries()) stats.longTasks.push(entry.duration);
   }).observe({ type: 'longtask', buffered: true });
@@ -163,11 +188,12 @@ async function perf(page,meta){
   for (const k of Object.keys(turns)) runs[k] = summarizeFrames(turns[k]);
   await persist();
   await page.evaluate(()=>[...document.querySelectorAll('.action-tray button')].find(b=>b.textContent.trim()==='Build').click());
-  const buy='.evolution-footer button';
+  const buy = '.evolution-footer button.is-primary';
+  const transact = () => mode === 'mobile' ? page.$eval(buy, button => button.click()) : page.click(buy);
   await wait(page,()=>document.querySelector('.evolution-footer button')?.textContent.includes('Buy'));
-  await sample('purchaseWithCoinTransfer',async()=>{await page.click(buy);await pause(1800)});
+  await sample('purchaseWithCoinTransfer', async () => { await transact(); await pause(1800); });
   await wait(page,()=>document.querySelector('.evolution-footer button')?.textContent.includes('House'));
-  await sample('upgradeWithNotifications',async()=>{await page.click(buy);await pause(1800)});
+  await sample('upgradeWithNotifications', async () => { await transact(); await pause(1800); });
   await wait(page,()=>window.__graphicsAudit.arcade().buildings.some(b=>b.level===1));
   await page.evaluate(()=>{
     const {properties}=window.__soloTest.fixture('arcade-gallery');
@@ -187,7 +213,9 @@ async function profile(page, meta) {
   await fixture(page, 'arcade-gallery-empty');
   await camera(page, board);
   await pause(1000);
+  const idleStart = await readProbe();
   const idle = await windowSample(page, () => pause(5000));
+  const idleEnd = await readProbe();
   // A diagnostic only. Bracket the isolated layer test with the authored scene.
   assert(await page.evaluate(() => window.__graphicsAudit.environmentLayer('low-cloud-deck', false)));
   await pause(750);
@@ -223,8 +251,14 @@ async function profile(page, meta) {
   await wait(page, () => window.__graphicsAudit.arcade().buildings.some(building => building.spaceId === 6 && building.level === 1));
   const upload = Object.fromEntries(['subDataBytes', 'subDataCalls', 'newBuffers', 'deletedBuffers']
     .map(key => [key, after[key] - previous[key]]));
+  function reactDelta(start, end) {
+    return Object.fromEntries(Object.entries(end.react).map(([renderer, counts]) =>
+      [renderer, Object.fromEntries(Object.entries(counts).map(([name, count]) =>
+        [name, count - (start.react[renderer]?.[name] ?? 0)]))]));
+  }
   await save('profile-' + side, { conditions, meta, startup, idle, withoutCloudDeck, restored,
-    denseUpgrade, upload, sampledLiveAllocationBytes: heapSamples, longTasks: after.longTasks });
+    denseUpgrade, upload, sampledLiveAllocationBytes: heapSamples, longTasks: after.longTasks,
+    react: { idle: reactDelta(idleStart, idleEnd), upgrade: reactDelta(previous, after) } });
 }
 
 async function tracePresentation(page, meta) {

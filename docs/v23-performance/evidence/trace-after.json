@@ -1,0 +1,6632 @@
+{
+  "conditions": {
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "deviceScaleFactor": 1
+    },
+    "chrome": "Chrome/158.0.8127.108",
+    "node": "v24.21.0",
+    "cpu": "AMD Ryzen 9 8945HX with Radeon Graphics        ",
+    "ram": 16425459712,
+    "os": "win32",
+    "powerPlan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "headless": false,
+    "args": [
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--window-size=2000,1200",
+      "--use-adapter-luid=0,67479"
+    ],
+    "gpuDevices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 11609,
+        "subSysId": 2151028650,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.1074"
+      },
+      {
+        "vendorId": 4098,
+        "deviceId": 5710,
+        "subSysId": 2151028650,
+        "revision": 216,
+        "vendorString": "",
+        "deviceString": "AMD Radeon(TM) 610M",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.21030.34003"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9818"
+      }
+    ],
+    "gpuFeatureStatus": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "enabled_on",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    }
+  },
+  "meta": {
+    "quality": "balanced",
+    "three": "164",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "gpuTimerAvailable": true,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "drawingBuffer": [
+      1920,
+      1080
+    ],
+    "fogRange": [
+      58.5456885472357,
+      160.5456885472357
+    ],
+    "clipping": [
+      0.5,
+      400
+    ],
+    "camera": {
+      "position": [
+        -7.372558001565866,
+        62.69677244472994,
+        31.487367087943113
+      ],
+      "fov": 40,
+      "view": {
+        "enabled": true,
+        "fullWidth": 1920,
+        "fullHeight": 1080,
+        "offsetX": -117.50722563070602,
+        "offsetY": 93.02025245925381,
+        "width": 1920,
+        "height": 1080
+      },
+      "target": [
+        0,
+        0.7,
+        0
+      ]
+    },
+    "meshes": 310,
+    "materialTextures": [
+      {
+        "name": "Sunset atmosphere 2048x1024",
+        "width": 2048,
+        "height": 1024
+      },
+      {
+        "name": "Cloud deck density and lighting",
+        "width": 48,
+        "height": 48,
+        "depth": 48
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 128",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Kingdom_Surface_Atlas_128",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Sakura blossom atlas",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "name": "Offline cloud density atlas balanced",
+        "width": 768,
+        "height": 384
+      },
+      {
+        "name": "V16 royal tile engravings 1024",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "name": "Central_royal_surface_atlas_256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal currency | obverse, reverse and edge",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "name": "Royal currency | struck relief",
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "allocationEstimates": {
+      "geometryAttributeBytes": 33925734,
+      "instanceAttributeBytes": 693760,
+      "textureRgbaBytes": 35872767.999999985
+    },
+    "memory": {
+      "geometries": 184,
+      "textures": 35
+    },
+    "programs": 47
+  },
+  "control": {
+    "frames": 353,
+    "fps": 85.61726897889899,
+    "low1": 18.81467544684852,
+    "p50": 12.099999999999909,
+    "p95": 18.40000000000009,
+    "p99": 30.300000000000182,
+    "cpu": null,
+    "gpu": null,
+    "calls": null,
+    "triangles": null,
+    "textures": null,
+    "geometries": null
+  },
+  "frameStats": {
+    "frames": 417,
+    "fps": 104.4170673101858,
+    "low1": 39.96802557191917,
+    "p50": 8,
+    "p95": 19.100000023841858,
+    "p99": 23.899999976158142,
+    "cpu": 3.3000000715255737,
+    "gpu": 1.186528,
+    "calls": 240,
+    "triangles": 1509924,
+    "textures": 36,
+    "geometries": 209
+  },
+  "chromeTrace": {
+    "windowMs": 4031.453,
+    "rendererMain": {
+      "pid": 129080,
+      "tid": 58772,
+      "process": "Renderer",
+      "thread": "CrRendererMain"
+    },
+    "events": [
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "PipelineReporter",
+        "durationMax": 60.757,
+        "cpuAtMax": null,
+        "hits": 1076,
+        "intervals": {
+          "p50": 6.037000000000035,
+          "p95": 6.138000000000034,
+          "p99": 6.2859999999999445
+        },
+        "duration": {
+          "p50": 24.287,
+          "p95": 42.52,
+          "p99": 48.635
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 25011.284000000003
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "SubmitCompositorFrameToPresentationCompositorFrame",
+        "durationMax": 47.492,
+        "cpuAtMax": null,
+        "hits": 837,
+        "intervals": {
+          "p50": 3.3059999999998126,
+          "p95": 16.122000000000014,
+          "p99": 22.325000000000045
+        },
+        "duration": {
+          "p50": 20.619,
+          "p95": 34.062,
+          "p99": 38.803
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 17705.725999999977
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "StartDrawToSwapStart",
+        "durationMax": 27.122,
+        "cpuAtMax": null,
+        "hits": 839,
+        "intervals": {
+          "p50": 2.9720000000002074,
+          "p95": 16.677999999999997,
+          "p99": 22.298000000000002
+        },
+        "duration": {
+          "p50": 7.965,
+          "p95": 18.751,
+          "p99": 23.17
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 7566.951999999998
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Graphics.Pipeline.DrawAndSwap",
+        "durationMax": 31.884,
+        "cpuAtMax": null,
+        "hits": 422,
+        "intervals": {
+          "p50": 8.164999999999964,
+          "p95": 19.054999999999836,
+          "p99": 23.394999999999982
+        },
+        "duration": {
+          "p50": 11.212,
+          "p95": 23.005,
+          "p99": 26.691
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 5127.247000000006
+      },
+      {
+        "pid": 127172,
+        "tid": 60520,
+        "process": "GPU Process",
+        "thread": "GpuVSyncThread",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 7.197,
+        "cpuAtMax": 0.079,
+        "hits": 664,
+        "intervals": {
+          "p50": 6.072999999999865,
+          "p95": 6.1720000000000255,
+          "p99": 6.347999999999956
+        },
+        "duration": {
+          "p50": 6.066,
+          "p95": 6.161,
+          "p99": 6.342
+        },
+        "threadCpu": {
+          "p50": 0.058,
+          "p95": 0.101,
+          "p99": 0.205
+        },
+        "durationTotal": 4027.532999999998
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "AnimationFrame",
+        "durationMax": 26.282,
+        "cpuAtMax": null,
+        "hits": 419,
+        "intervals": {
+          "p50": 8.137000000000171,
+          "p95": 20.29800000000023,
+          "p99": 25.394000000000005
+        },
+        "duration": {
+          "p50": 8.091,
+          "p95": 20.188,
+          "p99": 25.321
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 3982.259999999998
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 23.243,
+        "cpuAtMax": 0.465,
+        "hits": 4476,
+        "intervals": {
+          "p50": 0.25,
+          "p95": 4.893000000000029,
+          "p99": 13.063000000000102
+        },
+        "duration": {
+          "p50": 0.232,
+          "p95": 4.887,
+          "p99": 13.059
+        },
+        "threadCpu": {
+          "p50": 0.236,
+          "p95": 0.99,
+          "p99": 1.344
+        },
+        "durationTotal": 3955.5050000000124
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "Scheduler::RunTask",
+        "durationMax": 23.239,
+        "cpuAtMax": 0.462,
+        "hits": 3490,
+        "intervals": {
+          "p50": 0.4019999999998163,
+          "p95": 6.165999999999997,
+          "p99": 14.278000000000247
+        },
+        "duration": {
+          "p50": 0.386,
+          "p95": 6.145,
+          "p99": 13.922
+        },
+        "threadCpu": {
+          "p50": 0.361,
+          "p95": 1.029,
+          "p99": 1.368
+        },
+        "durationTotal": 3914.4850000000024
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "DisplayScheduler:pending_swaps",
+        "durationMax": 28.236,
+        "cpuAtMax": null,
+        "hits": 423,
+        "intervals": {
+          "p50": 8.161999999999978,
+          "p95": 18.91899999999987,
+          "p99": 23.404999999999973
+        },
+        "duration": {
+          "p50": 7.9,
+          "p95": 18.729,
+          "p99": 23.192
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 3792.149
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "Scheduler:pending_submit_frames",
+        "durationMax": 26.952,
+        "cpuAtMax": null,
+        "hits": 422,
+        "intervals": {
+          "p50": 8.081000000000131,
+          "p95": 18.97900000000027,
+          "p99": 23.61999999999989
+        },
+        "duration": {
+          "p50": 7.503,
+          "p95": 18.559,
+          "p99": 22.455
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 3789.176999999996
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "SkiaOutputSurfaceImplOnGpu::SwapBuffers",
+        "durationMax": 23.181,
+        "cpuAtMax": 0.408,
+        "hits": 423,
+        "intervals": {
+          "p50": 8.247000000000298,
+          "p95": 18.591000000000008,
+          "p99": 23.951000000000022
+        },
+        "duration": {
+          "p50": 5.08,
+          "p95": 16.122,
+          "p99": 19.502
+        },
+        "threadCpu": {
+          "p50": 0.422,
+          "p95": 0.698,
+          "p99": 1.254
+        },
+        "durationTotal": 2636.0720000000015
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "SwapEndToPresentationCompositorFrame",
+        "durationMax": 6.174,
+        "cpuAtMax": null,
+        "hits": 839,
+        "intervals": {
+          "p50": 2.4880000000000564,
+          "p95": 16.809999999999945,
+          "p99": 22.24899999999991
+        },
+        "duration": {
+          "p50": 3.072,
+          "p95": 5.684,
+          "p99": 5.987
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 2557.5600000000027
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "EndActivateToSubmitCompositorFrame",
+        "durationMax": 22.07,
+        "cpuAtMax": null,
+        "hits": 836,
+        "intervals": {
+          "p50": 4.2309999999999945,
+          "p95": 11.869000000000142,
+          "p99": 17.801999999999992
+        },
+        "duration": {
+          "p50": 0.288,
+          "p95": 11.996,
+          "p99": 17.941
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 2485.532999999997
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "Graphics.Pipeline",
+        "durationMax": 22.951,
+        "cpuAtMax": 0.276,
+        "hits": 846,
+        "intervals": {
+          "p50": 3.9020000000000437,
+          "p95": 12.673999999999978,
+          "p99": 18.18199999999979
+        },
+        "duration": {
+          "p50": 0.082,
+          "p95": 12.644,
+          "p99": 18.093
+        },
+        "threadCpu": {
+          "p50": 0.023,
+          "p95": 0.375,
+          "p99": 0.547
+        },
+        "durationTotal": 2463.3129999999996
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "SkiaOutputDevice->ScheduleOverlays()",
+        "durationMax": 22.919,
+        "cpuAtMax": 0.248,
+        "hits": 423,
+        "intervals": {
+          "p50": 8.189000000000306,
+          "p95": 18.83699999999999,
+          "p99": 23.96199999999999
+        },
+        "duration": {
+          "p50": 4.598,
+          "p95": 15.748,
+          "p99": 19.13
+        },
+        "threadCpu": {
+          "p50": 0.22,
+          "p95": 0.372,
+          "p99": 0.937
+        },
+        "durationTotal": 2447.2019999999998
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "DXGISwapChainImageBacking::Present",
+        "durationMax": 22.905,
+        "cpuAtMax": 0.237,
+        "hits": 423,
+        "intervals": {
+          "p50": 8.190000000000055,
+          "p95": 18.840000000000146,
+          "p99": 23.963000000000193
+        },
+        "duration": {
+          "p50": 4.588,
+          "p95": 15.732,
+          "p99": 19.113
+        },
+        "threadCpu": {
+          "p50": 0.211,
+          "p95": 0.36,
+          "p99": 0.916
+        },
+        "durationTotal": 2441.8370000000023
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "BeginImplFrameToSendBeginMainFrame",
+        "durationMax": 6.535,
+        "cpuAtMax": null,
+        "hits": 1076,
+        "intervals": {
+          "p50": 4.576000000000022,
+          "p95": 9.699999999999818,
+          "p99": 11.61999999999989
+        },
+        "duration": {
+          "p50": 0.169,
+          "p95": 6.061,
+          "p99": 6.061
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 1999.0590000000009
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 16.561,
+        "cpuAtMax": 6.865,
+        "hits": 3391,
+        "intervals": {
+          "p50": 0.009000000000014552,
+          "p95": 5.625,
+          "p99": 10.212999999999738
+        },
+        "duration": {
+          "p50": 0.004,
+          "p95": 4.272,
+          "p99": 5.628
+        },
+        "threadCpu": {
+          "p50": 0.005,
+          "p95": 4.318,
+          "p99": 5.565
+        },
+        "durationTotal": 1708.3859999999704
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "SendBeginMainFrameToCommit",
+        "durationMax": 8.019,
+        "cpuAtMax": null,
+        "hits": 417,
+        "intervals": {
+          "p50": 8.065000000000055,
+          "p95": 18.953999999999724,
+          "p99": 23.429000000000087
+        },
+        "duration": {
+          "p50": 4.047,
+          "p95": 6.088,
+          "p99": 7.318
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 1685.2720000000002
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "ProxyMain::BeginMainFrame",
+        "durationMax": 7.947,
+        "cpuAtMax": 5.069,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.047000000000025,
+          "p95": 18.962999999999738,
+          "p99": 23.411000000000058
+        },
+        "duration": {
+          "p50": 3.97,
+          "p95": 5.983,
+          "p99": 7.266
+        },
+        "threadCpu": {
+          "p50": 3.8,
+          "p95": 5.796,
+          "p99": 6.897
+        },
+        "durationTotal": 1670.5700000000004
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "AnimationFrame::Render",
+        "durationMax": 7.636,
+        "cpuAtMax": null,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.06399999999985,
+          "p95": 18.965000000000146,
+          "p99": 23.41300000000001
+        },
+        "duration": {
+          "p50": 3.852,
+          "p95": 5.762,
+          "p99": 7.015
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 1617.3139999999999
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "FireAnimationFrame",
+        "durationMax": 7.25,
+        "cpuAtMax": 4.399,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.08199999999988,
+          "p95": 18.96199999999999,
+          "p99": 23.445999999999913
+        },
+        "duration": {
+          "p50": 3.572,
+          "p95": 5.381,
+          "p99": 6.497
+        },
+        "threadCpu": {
+          "p50": 3.402,
+          "p95": 5.207,
+          "p99": 6.239
+        },
+        "durationTotal": 1490.3020000000001
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "Scheduler@cc\\scheduler\\scheduler.cc:64",
+        "durationMax": 7.346,
+        "cpuAtMax": null,
+        "hits": 604,
+        "intervals": {
+          "p50": 6.079999999999927,
+          "p95": 14.798999999999978,
+          "p99": 19.40800000000013
+        },
+        "duration": {
+          "p50": 0.841,
+          "p95": 5.653,
+          "p99": 6.023
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 1387.3500000000001
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "DrawToScheduleOverlay",
+        "durationMax": 22.683,
+        "cpuAtMax": null,
+        "hits": 423,
+        "intervals": {
+          "p50": 8.180000000000007,
+          "p95": 18.896999999999935,
+          "p99": 23.394000000000005
+        },
+        "duration": {
+          "p50": 3.33,
+          "p95": 4.825,
+          "p99": 5.709
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 1378.9540000000022
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "CommandBuffer::Flush",
+        "durationMax": 3.187,
+        "cpuAtMax": 2.727,
+        "hits": 2533,
+        "intervals": {
+          "p50": 0.5039999999999054,
+          "p95": 8.951999999999998,
+          "p99": 16.86299999999983
+        },
+        "duration": {
+          "p50": 0.379,
+          "p95": 1.106,
+          "p99": 1.496
+        },
+        "threadCpu": {
+          "p50": 0.368,
+          "p95": 1.061,
+          "p99": 1.372
+        },
+        "durationTotal": 1149.3399999999988
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "CommandBufferStub::OnAsyncFlush",
+        "durationMax": 3.187,
+        "cpuAtMax": 2.727,
+        "hits": 2533,
+        "intervals": {
+          "p50": 0.5039999999999623,
+          "p95": 8.951999999999998,
+          "p99": 16.864000000000033
+        },
+        "duration": {
+          "p50": 0.378,
+          "p95": 1.104,
+          "p99": 1.495
+        },
+        "threadCpu": {
+          "p50": 0.367,
+          "p95": 1.061,
+          "p99": 1.372
+        },
+        "durationTotal": 1146.5369999999994
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "MainThreadSchedulerIdlePeriod",
+        "durationMax": 22.113,
+        "cpuAtMax": null,
+        "hits": 159,
+        "intervals": {
+          "p50": 8.023000000000138,
+          "p95": 97.04500000000007,
+          "p99": 224.31599999999997
+        },
+        "duration": {
+          "p50": 4.153,
+          "p95": 11.199,
+          "p99": 16.683
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 836.3749999999997
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Scheduler::Running",
+        "durationMax": 258.383,
+        "cpuAtMax": null,
+        "hits": 23,
+        "intervals": {
+          "p50": 6.088999999999942,
+          "p95": 6.311000000000149,
+          "p99": 139.67700000000013
+        },
+        "duration": {
+          "p50": 0.959,
+          "p95": 5.442,
+          "p99": 137.725
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 433.51599999999996
+      },
+      {
+        "pid": 127172,
+        "tid": 116260,
+        "process": "GPU Process",
+        "thread": "Chrome_ChildIOThread",
+        "name": "Scheduler::Running",
+        "durationMax": 321.762,
+        "cpuAtMax": null,
+        "hits": 27,
+        "intervals": {
+          "p50": 3.5039999999999054,
+          "p95": 7.315000000000055,
+          "p99": 12.068000000000211
+        },
+        "duration": {
+          "p50": 1.254,
+          "p95": 3.452,
+          "p99": 3.655
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 354.845
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "Graphics.Pipeline",
+        "durationMax": 1.22,
+        "cpuAtMax": 0.441,
+        "hits": 2054,
+        "intervals": {
+          "p50": 0.20100000000002183,
+          "p95": 5.931999999999789,
+          "p99": 12.109000000000037
+        },
+        "duration": {
+          "p50": 0.1,
+          "p95": 0.315,
+          "p99": 0.501
+        },
+        "threadCpu": {
+          "p50": 0.092,
+          "p95": 0.274,
+          "p99": 0.404
+        },
+        "durationTotal": 265.8819999999999
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 1.252,
+        "cpuAtMax": 0.462,
+        "hits": 5881,
+        "intervals": {
+          "p50": 0.005000000000109139,
+          "p95": 4.407999999999902,
+          "p99": 7.355000000000018
+        },
+        "duration": {
+          "p50": 0.003,
+          "p95": 0.272,
+          "p99": 0.444
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.251,
+          "p99": 0.382
+        },
+        "durationTotal": 253.8770000000016
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.82,
+        "cpuAtMax": 0.789,
+        "hits": 2734,
+        "intervals": {
+          "p50": 0.44499999999993634,
+          "p95": 5.486000000000104,
+          "p99": 6.058999999999742
+        },
+        "duration": {
+          "p50": 0.05,
+          "p95": 0.312,
+          "p99": 0.427
+        },
+        "threadCpu": {
+          "p50": 0.04,
+          "p95": 0.284,
+          "p99": 0.4
+        },
+        "durationTotal": 229.52999999999918
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Graphics.Pipeline",
+        "durationMax": 0.809,
+        "cpuAtMax": 0.78,
+        "hits": 3516,
+        "intervals": {
+          "p50": 0.1449999999999818,
+          "p95": 5.432999999999993,
+          "p99": 10.228000000000065
+        },
+        "duration": {
+          "p50": 0.032,
+          "p95": 0.283,
+          "p99": 0.405
+        },
+        "threadCpu": {
+          "p50": 0.029,
+          "p95": 0.262,
+          "p99": 0.378
+        },
+        "durationTotal": 225.95699999999906
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "AnimationFrame::Script::Execute",
+        "durationMax": 7.228,
+        "cpuAtMax": null,
+        "hits": 32,
+        "intervals": {
+          "p50": 34.99499999999989,
+          "p95": 328.30399999999986,
+          "p99": 349.8119999999999
+        },
+        "duration": {
+          "p50": 5.692,
+          "p95": 6.877,
+          "p99": 6.911
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 187.752
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "EndCommitToActivation",
+        "durationMax": 16.295,
+        "cpuAtMax": null,
+        "hits": 417,
+        "intervals": {
+          "p50": 8.193000000000211,
+          "p95": 20.248000000000047,
+          "p99": 25.346000000000004
+        },
+        "duration": {
+          "p50": 0.14,
+          "p95": 2.802,
+          "p99": 4.19
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 173.1370000000002
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "DisplayScheduler::OnBeginFrameDeadline",
+        "durationMax": 0.816,
+        "cpuAtMax": 0.786,
+        "hits": 605,
+        "intervals": {
+          "p50": 6.506000000000313,
+          "p95": 11.865000000000009,
+          "p99": 13.353000000000065
+        },
+        "duration": {
+          "p50": 0.233,
+          "p95": 0.423,
+          "p99": 0.523
+        },
+        "threadCpu": {
+          "p50": 0.212,
+          "p95": 0.395,
+          "p99": 0.49
+        },
+        "durationTotal": 122.49
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "DisplayScheduler::DrawAndSwap",
+        "durationMax": 0.815,
+        "cpuAtMax": 0.785,
+        "hits": 424,
+        "intervals": {
+          "p50": 8.173999999999978,
+          "p95": 18.914999999999964,
+          "p99": 23.35699999999997
+        },
+        "duration": {
+          "p50": 0.273,
+          "p95": 0.458,
+          "p99": 0.544
+        },
+        "threadCpu": {
+          "p50": 0.249,
+          "p95": 0.415,
+          "p99": 0.499
+        },
+        "durationTotal": 121.4200000000001
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Display::DrawAndSwap",
+        "durationMax": 0.811,
+        "cpuAtMax": 0.782,
+        "hits": 424,
+        "intervals": {
+          "p50": 8.174999999999955,
+          "p95": 18.911000000000058,
+          "p99": 23.35699999999997
+        },
+        "duration": {
+          "p50": 0.27,
+          "p95": 0.452,
+          "p99": 0.541
+        },
+        "threadCpu": {
+          "p50": 0.248,
+          "p95": 0.414,
+          "p99": 0.498
+        },
+        "durationTotal": 120.47699999999993
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ProxyImpl::ScheduledActionDraw",
+        "durationMax": 1.233,
+        "cpuAtMax": 0.448,
+        "hits": 423,
+        "intervals": {
+          "p50": 7.9229999999997744,
+          "p95": 18.857000000000426,
+          "p99": 23.43199999999979
+        },
+        "duration": {
+          "p50": 0.257,
+          "p95": 0.49,
+          "p99": 0.694
+        },
+        "threadCpu": {
+          "p50": 0.223,
+          "p95": 0.41,
+          "p99": 0.5
+        },
+        "durationTotal": 119.38200000000002
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "AnimationFrame::StyleAndLayout",
+        "durationMax": 1.138,
+        "cpuAtMax": null,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.222000000000001,
+          "p95": 20.027000000000044,
+          "p99": 25.45600000000013
+        },
+        "duration": {
+          "p50": 0.208,
+          "p95": 0.445,
+          "p99": 0.548
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 99.38700000000004
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ProxyImpl::ReadyToCommit",
+        "durationMax": 0.436,
+        "cpuAtMax": 0.384,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.17599999999993,
+          "p95": 20.284999999999854,
+          "p99": 25.39300000000003
+        },
+        "duration": {
+          "p50": 0.163,
+          "p95": 0.288,
+          "p99": 0.356
+        },
+        "threadCpu": {
+          "p50": 0.119,
+          "p95": 0.24,
+          "p99": 0.306
+        },
+        "durationTotal": 74.03800000000005
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Graphics.Pipeline.Draw",
+        "durationMax": 0.434,
+        "cpuAtMax": null,
+        "hits": 424,
+        "intervals": {
+          "p50": 8.17599999999993,
+          "p95": 18.903999999999996,
+          "p99": 23.386999999999944
+        },
+        "duration": {
+          "p50": 0.152,
+          "p95": 0.271,
+          "p99": 0.332
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 69.83800000000004
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "DirectRenderer::DrawFrame",
+        "durationMax": 0.411,
+        "cpuAtMax": 0.182,
+        "hits": 424,
+        "intervals": {
+          "p50": 8.178999999999974,
+          "p95": 18.896999999999935,
+          "p99": 23.39300000000003
+        },
+        "duration": {
+          "p50": 0.138,
+          "p95": 0.248,
+          "p99": 0.303
+        },
+        "threadCpu": {
+          "p50": 0.131,
+          "p95": 0.231,
+          "p99": 0.287
+        },
+        "durationTotal": 63.09700000000001
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ExternalBeginFrameSource::OnBeginFrame",
+        "durationMax": 0.262,
+        "cpuAtMax": 0.14,
+        "hits": 604,
+        "intervals": {
+          "p50": 6.078999999999951,
+          "p95": 14.807999999999993,
+          "p99": 19.413999999999987
+        },
+        "duration": {
+          "p50": 0.085,
+          "p95": 0.153,
+          "p99": 0.208
+        },
+        "threadCpu": {
+          "p50": 0.069,
+          "p95": 0.136,
+          "p99": 0.177
+        },
+        "durationTotal": 54.07899999999999
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "Scheduler::BeginFrame",
+        "durationMax": 0.251,
+        "cpuAtMax": 0.13,
+        "hits": 604,
+        "intervals": {
+          "p50": 6.079000000000178,
+          "p95": 14.805999999999926,
+          "p99": 19.412000000000035
+        },
+        "duration": {
+          "p50": 0.077,
+          "p95": 0.14,
+          "p99": 0.194
+        },
+        "threadCpu": {
+          "p50": 0.064,
+          "p95": 0.121,
+          "p99": 0.16
+        },
+        "durationTotal": 49.41400000000004
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "LayerTreeHostImpl::CommitComplete",
+        "durationMax": 0.289,
+        "cpuAtMax": 0.261,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.193000000000211,
+          "p95": 20.248000000000047,
+          "p99": 25.346000000000004
+        },
+        "duration": {
+          "p50": 0.105,
+          "p95": 0.193,
+          "p99": 0.236
+        },
+        "threadCpu": {
+          "p50": 0.073,
+          "p95": 0.155,
+          "p99": 0.201
+        },
+        "durationTotal": 48.00200000000006
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "viz::BeginFrameArgs",
+        "durationMax": 0.246,
+        "cpuAtMax": 0.126,
+        "hits": 604,
+        "intervals": {
+          "p50": 6.078000000000429,
+          "p95": 14.799999999999955,
+          "p99": 19.40300000000002
+        },
+        "duration": {
+          "p50": 0.073,
+          "p95": 0.131,
+          "p99": 0.17
+        },
+        "threadCpu": {
+          "p50": 0.06,
+          "p95": 0.116,
+          "p99": 0.153
+        },
+        "durationTotal": 46.36699999999997
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "Scheduler::BeginImplFrame",
+        "durationMax": 0.241,
+        "cpuAtMax": 0.122,
+        "hits": 604,
+        "intervals": {
+          "p50": 6.0789999999997235,
+          "p95": 14.798999999999978,
+          "p99": 19.40300000000002
+        },
+        "duration": {
+          "p50": 0.069,
+          "p95": 0.127,
+          "p99": 0.166
+        },
+        "threadCpu": {
+          "p50": 0.057,
+          "p95": 0.113,
+          "p99": 0.15
+        },
+        "durationTotal": 44.31699999999992
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "ExternalBeginFrameSource::OnBeginFrame",
+        "durationMax": 0.525,
+        "cpuAtMax": 0.493,
+        "hits": 606,
+        "intervals": {
+          "p50": 6.0750000000000455,
+          "p95": 14.751999999999953,
+          "p99": 18.947000000000003
+        },
+        "duration": {
+          "p50": 0.062,
+          "p95": 0.106,
+          "p99": 0.26
+        },
+        "threadCpu": {
+          "p50": 0.053,
+          "p95": 0.095,
+          "p99": 0.23
+        },
+        "durationTotal": 40.865
+      },
+      {
+        "pid": 129080,
+        "tid": 95888,
+        "process": "Renderer",
+        "thread": "Chrome_ChildIOThread",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.837,
+        "cpuAtMax": 0.244,
+        "hits": 2375,
+        "intervals": {
+          "p50": 0.6269999999999527,
+          "p95": 8.591000000000008,
+          "p99": 15.461999999999989
+        },
+        "duration": {
+          "p50": 0.013,
+          "p95": 0.034,
+          "p99": 0.061
+        },
+        "threadCpu": {
+          "p50": 0.012,
+          "p95": 0.03,
+          "p99": 0.055
+        },
+        "durationTotal": 40.55900000000019
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ScheduledTasks",
+        "durationMax": 0.521,
+        "cpuAtMax": null,
+        "hits": 600,
+        "intervals": {
+          "p50": 5.811999999999898,
+          "p95": 15.076000000000022,
+          "p99": 19.891999999999825
+        },
+        "duration": {
+          "p50": 0.056,
+          "p95": 0.115,
+          "p99": 0.182
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 39.565999999999974
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "PipelineReporter",
+        "durationMax": 35.318,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 35.318,
+          "p95": 35.318,
+          "p99": 35.318
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 35.318
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "CommandBufferHelper::Flush",
+        "durationMax": 1.81,
+        "cpuAtMax": 0.029,
+        "hits": 1885,
+        "intervals": {
+          "p50": 0.625,
+          "p95": 10.731999999999971,
+          "p99": 17.963999999999942
+        },
+        "duration": {
+          "p50": 0.012,
+          "p95": 0.028,
+          "p99": 0.07
+        },
+        "threadCpu": {
+          "p50": 0.007,
+          "p95": 0.021,
+          "p99": 0.038
+        },
+        "durationTotal": 31.69700000000004
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "SubmitCompositorFrameToPresentationCompositorFrame",
+        "durationMax": 30.997,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 30.997,
+          "p95": 30.997,
+          "p99": 30.997
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 30.997
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "StartDrawToSwapStart",
+        "durationMax": 28.284,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 28.284,
+          "p95": 28.284,
+          "p99": 28.284
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 28.284
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "CommandBufferProxyImpl::Flush",
+        "durationMax": 1.807,
+        "cpuAtMax": 0.028,
+        "hits": 1884,
+        "intervals": {
+          "p50": 0.625,
+          "p95": 10.733000000000061,
+          "p99": 17.963999999999942
+        },
+        "duration": {
+          "p50": 0.01,
+          "p95": 0.023,
+          "p99": 0.049
+        },
+        "threadCpu": {
+          "p50": 0.007,
+          "p95": 0.019,
+          "p99": 0.035
+        },
+        "durationTotal": 27.608000000000075
+      },
+      {
+        "pid": 129080,
+        "tid": 112872,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 4.455,
+        "cpuAtMax": 4.419,
+        "hits": 62,
+        "intervals": {
+          "p50": 2.6680000000000064,
+          "p95": 356.94900000000007,
+          "p99": 686.135
+        },
+        "duration": {
+          "p50": 0.064,
+          "p95": 1.651,
+          "p99": 2.478
+        },
+        "threadCpu": {
+          "p50": 0.057,
+          "p95": 1.619,
+          "p99": 2.468
+        },
+        "durationTotal": 26.328000000000007
+      },
+      {
+        "pid": 127172,
+        "tid": 60520,
+        "process": "GPU Process",
+        "thread": "GpuVSyncThread",
+        "name": "WinVSyncProvider::GetVSyncIntervalIfAvailable",
+        "durationMax": 0.44,
+        "cpuAtMax": 0.035,
+        "hits": 664,
+        "intervals": {
+          "p50": 6.071999999999889,
+          "p95": 6.173999999999978,
+          "p99": 6.347999999999956
+        },
+        "duration": {
+          "p50": 0.029,
+          "p95": 0.059,
+          "p99": 0.19
+        },
+        "threadCpu": {
+          "p50": 0.028,
+          "p95": 0.055,
+          "p99": 0.077
+        },
+        "durationTotal": 23.464999999999954
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "Commit",
+        "durationMax": 0.135,
+        "cpuAtMax": null,
+        "hits": 417,
+        "intervals": {
+          "p50": 8.176999999999907,
+          "p95": 20.278000000000247,
+          "p99": 25.382000000000062
+        },
+        "duration": {
+          "p50": 0.045,
+          "p95": 0.087,
+          "p99": 0.106
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 20.283999999999985
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ProxyImpl::Commit",
+        "durationMax": 0.132,
+        "cpuAtMax": 0.032,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.176999999999907,
+          "p95": 20.277999999999793,
+          "p99": 25.381000000000085
+        },
+        "duration": {
+          "p50": 0.041,
+          "p95": 0.082,
+          "p99": 0.098
+        },
+        "threadCpu": {
+          "p50": 0.032,
+          "p95": 0.073,
+          "p99": 0.089
+        },
+        "durationTotal": 18.98999999999999
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "TileManager::ScheduleTasks",
+        "durationMax": 0.398,
+        "cpuAtMax": 0.054,
+        "hits": 601,
+        "intervals": {
+          "p50": 5.800000000000011,
+          "p95": 15.076999999999998,
+          "p99": 19.893999999999778
+        },
+        "duration": {
+          "p50": 0.026,
+          "p95": 0.053,
+          "p99": 0.068
+        },
+        "threadCpu": {
+          "p50": 0.015,
+          "p95": 0.039,
+          "p99": 0.054
+        },
+        "durationTotal": 17.94099999999999
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "Swap",
+        "durationMax": 0.108,
+        "cpuAtMax": null,
+        "hits": 839,
+        "intervals": {
+          "p50": 2.4950000000001182,
+          "p95": 16.814000000000306,
+          "p99": 22.21799999999996
+        },
+        "duration": {
+          "p50": 0.018,
+          "p95": 0.036,
+          "p99": 0.06
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 17.017999999999965
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "auto cc::Scheduler::FinishImplFrame()::(lambda)::operator()()::(lambda)::operator()(uint32_t) const",
+        "durationMax": 0.523,
+        "cpuAtMax": 0.518,
+        "hits": 604,
+        "intervals": {
+          "p50": 6.433999999999742,
+          "p95": 11.307000000000016,
+          "p99": 17.415999999999713
+        },
+        "duration": {
+          "p50": 0.006,
+          "p95": 0.099,
+          "p99": 0.135
+        },
+        "threadCpu": {
+          "p50": 0.004,
+          "p95": 0.088,
+          "p99": 0.118
+        },
+        "durationTotal": 15.17400000000001
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "LayerTreeHostImpl::ActivateSyncTree",
+        "durationMax": 0.184,
+        "cpuAtMax": 0.175,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.236000000000331,
+          "p95": 20.182999999999993,
+          "p99": 25.30499999999995
+        },
+        "duration": {
+          "p50": 0.027,
+          "p95": 0.052,
+          "p99": 0.067
+        },
+        "threadCpu": {
+          "p50": 0.015,
+          "p95": 0.036,
+          "p99": 0.044
+        },
+        "durationTotal": 12.756999999999971
+      },
+      {
+        "pid": 127172,
+        "tid": 116260,
+        "process": "GPU Process",
+        "thread": "Chrome_ChildIOThread",
+        "name": "GpuChannelMessageFilter::FlushDeferredRequests",
+        "durationMax": 0.041,
+        "cpuAtMax": 0.029,
+        "hits": 2314,
+        "intervals": {
+          "p50": 0.6319999999999482,
+          "p95": 8.88000000000011,
+          "p99": 16.302999999999884
+        },
+        "duration": {
+          "p50": 0.004,
+          "p95": 0.012,
+          "p99": 0.02
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.01,
+          "p99": 0.017
+        },
+        "durationTotal": 12.266000000000075
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "DisplayScheduler::BeginFrame",
+        "durationMax": 0.495,
+        "cpuAtMax": 0.468,
+        "hits": 607,
+        "intervals": {
+          "p50": 6.072999999999865,
+          "p95": 14.824999999999932,
+          "p99": 19.427000000000135
+        },
+        "duration": {
+          "p50": 0.014,
+          "p95": 0.031,
+          "p99": 0.22
+        },
+        "threadCpu": {
+          "p50": 0.011,
+          "p95": 0.026,
+          "p99": 0.199
+        },
+        "durationTotal": 11.938999999999984
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "BeginFrameArgs",
+        "durationMax": 0.054,
+        "cpuAtMax": 0.009,
+        "hits": 1208,
+        "intervals": {
+          "p50": 0.1629999999999967,
+          "p95": 10.89799999999991,
+          "p99": 17.54399999999987
+        },
+        "duration": {
+          "p50": 0.008,
+          "p95": 0.021,
+          "p99": 0.032
+        },
+        "threadCpu": {
+          "p50": 0.007,
+          "p95": 0.019,
+          "p99": 0.03
+        },
+        "durationTotal": 11.478999999999935
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "auto cc::Scheduler::SendDidNotProduceFrame(const viz::BeginFrameArgs &, FrameSkippedReason)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const",
+        "durationMax": 0.511,
+        "cpuAtMax": 0.509,
+        "hits": 181,
+        "intervals": {
+          "p50": 18.136999999999716,
+          "p95": 43.96199999999999,
+          "p99": 78.73700000000008
+        },
+        "duration": {
+          "p50": 0.052,
+          "p95": 0.121,
+          "p99": 0.219
+        },
+        "threadCpu": {
+          "p50": 0.049,
+          "p95": 0.108,
+          "p99": 0.152
+        },
+        "durationTotal": 11.203000000000007
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "DCompPresenter::Present",
+        "durationMax": 0.115,
+        "cpuAtMax": 0.023,
+        "hits": 423,
+        "intervals": {
+          "p50": 8.20699999999988,
+          "p95": 18.980999999999995,
+          "p99": 22.996999999999844
+        },
+        "duration": {
+          "p50": 0.024,
+          "p95": 0.043,
+          "p99": 0.07
+        },
+        "threadCpu": {
+          "p50": 0.021,
+          "p95": 0.039,
+          "p99": 0.059
+        },
+        "durationTotal": 10.815999999999978
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Surface::CommitFrame",
+        "durationMax": 0.085,
+        "cpuAtMax": 0.011,
+        "hits": 424,
+        "intervals": {
+          "p50": 8.036000000000058,
+          "p95": 18.90199999999993,
+          "p99": 23.5949999999998
+        },
+        "duration": {
+          "p50": 0.023,
+          "p95": 0.046,
+          "p99": 0.062
+        },
+        "threadCpu": {
+          "p50": 0.019,
+          "p95": 0.042,
+          "p99": 0.053
+        },
+        "durationTotal": 10.600999999999987
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "NeedsBeginFrames",
+        "durationMax": 10.416,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 10.416,
+          "p95": 10.416,
+          "p99": 10.416
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 10.416
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "ImplementationBase::WaitForCmd",
+        "durationMax": 9.669,
+        "cpuAtMax": 0.026,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 9.669,
+          "p95": 9.669,
+          "p99": 9.669
+        },
+        "threadCpu": {
+          "p50": 0.026,
+          "p95": 0.026,
+          "p99": 0.026
+        },
+        "durationTotal": 9.669
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "CommandBufferProxyImpl::WaitForGetOffset",
+        "durationMax": 9.657,
+        "cpuAtMax": 0.021,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 9.657,
+          "p95": 9.657,
+          "p99": 9.657
+        },
+        "threadCpu": {
+          "p50": 0.021,
+          "p95": 0.021,
+          "p99": 0.021
+        },
+        "durationTotal": 9.657
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "LayerTreeHostImpl::FinishCommit",
+        "durationMax": 0.117,
+        "cpuAtMax": 0.021,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.177000000000135,
+          "p95": 20.27500000000009,
+          "p99": 25.375
+        },
+        "duration": {
+          "p50": 0.02,
+          "p95": 0.037,
+          "p99": 0.049
+        },
+        "threadCpu": {
+          "p50": 0.015,
+          "p95": 0.031,
+          "p99": 0.043
+        },
+        "durationTotal": 9.188999999999982
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Surface::ActivateFrame",
+        "durationMax": 0.083,
+        "cpuAtMax": 0.009,
+        "hits": 424,
+        "intervals": {
+          "p50": 8.037000000000262,
+          "p95": 18.90199999999993,
+          "p99": 23.592999999999847
+        },
+        "duration": {
+          "p50": 0.019,
+          "p95": 0.038,
+          "p99": 0.049
+        },
+        "threadCpu": {
+          "p50": 0.016,
+          "p95": 0.035,
+          "p99": 0.046
+        },
+        "durationTotal": 8.72199999999998
+      },
+      {
+        "pid": 131004,
+        "tid": 127324,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 3.488,
+        "cpuAtMax": 2.671,
+        "hits": 32,
+        "intervals": {
+          "p50": 0.03699999999980719,
+          "p95": 106.92700000000013,
+          "p99": 509.3090000000002
+        },
+        "duration": {
+          "p50": 0.012,
+          "p95": 0.941,
+          "p99": 1.52
+        },
+        "threadCpu": {
+          "p50": 0.016,
+          "p95": 0.927,
+          "p99": 1.153
+        },
+        "durationTotal": 8.380000000000003
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ProxyImpl::ScheduledActionPrepareTiles",
+        "durationMax": 0.423,
+        "cpuAtMax": 0.073,
+        "hits": 186,
+        "intervals": {
+          "p50": 17.442999999999984,
+          "p95": 44.0179999999998,
+          "p99": 79.97200000000021
+        },
+        "duration": {
+          "p50": 0.035,
+          "p95": 0.065,
+          "p99": 0.088
+        },
+        "threadCpu": {
+          "p50": 0.02,
+          "p95": 0.044,
+          "p99": 0.072
+        },
+        "durationTotal": 7.633000000000001
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 1.122,
+        "cpuAtMax": 1.057,
+        "hits": 72,
+        "intervals": {
+          "p50": 3.9159999999997126,
+          "p95": 247.0079999999998,
+          "p99": 274.33799999999974
+        },
+        "duration": {
+          "p50": 0.052,
+          "p95": 0.278,
+          "p99": 1.033
+        },
+        "threadCpu": {
+          "p50": 0.051,
+          "p95": 0.196,
+          "p99": 1.022
+        },
+        "durationTotal": 7.041999999999999
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "BlinkScheduler_OnTaskCompleted",
+        "durationMax": 0.056,
+        "cpuAtMax": 0.005,
+        "hits": 3391,
+        "intervals": {
+          "p50": 0.009999999999990905,
+          "p95": 7.860999999999876,
+          "p99": 13.371999999999844
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.005,
+          "p99": 0.008
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.006,
+          "p99": 0.011
+        },
+        "durationTotal": 6.761000000000024
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "LocalFrameView::ScheduleAnimation",
+        "durationMax": 0.04,
+        "cpuAtMax": 0.005,
+        "hits": 848,
+        "intervals": {
+          "p50": 3.7660000000000764,
+          "p95": 12.476000000000113,
+          "p99": 18.264999999999986
+        },
+        "duration": {
+          "p50": 0.007,
+          "p95": 0.015,
+          "p99": 0.021
+        },
+        "threadCpu": {
+          "p50": 0.006,
+          "p95": 0.014,
+          "p99": 0.02
+        },
+        "durationTotal": 6.44499999999995
+      },
+      {
+        "pid": 127172,
+        "tid": 130996,
+        "process": "GPU Process",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 5.726,
+        "cpuAtMax": 3.111,
+        "hits": 3,
+        "intervals": {
+          "p50": 0.05299999999999727,
+          "p95": 0.05299999999999727,
+          "p99": 0.05299999999999727
+        },
+        "duration": {
+          "p50": 0.638,
+          "p95": 0.638,
+          "p99": 0.638
+        },
+        "threadCpu": {
+          "p50": 0.414,
+          "p95": 0.414,
+          "p99": 0.414
+        },
+        "durationTotal": 6.413
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "DisplayScheduler::ScheduleBeginFrameDeadline",
+        "durationMax": 0.035,
+        "cpuAtMax": 0.033,
+        "hits": 1454,
+        "intervals": {
+          "p50": 1.2210000000000036,
+          "p95": 9.880999999999858,
+          "p99": 16.59400000000005
+        },
+        "duration": {
+          "p50": 0.003,
+          "p95": 0.009,
+          "p99": 0.018
+        },
+        "threadCpu": {
+          "p50": 0.003,
+          "p95": 0.008,
+          "p99": 0.017
+        },
+        "durationTotal": 6.145999999999953
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "GpuChannelHost::VerifyFlush",
+        "durationMax": 0.281,
+        "cpuAtMax": 0.033,
+        "hits": 42,
+        "intervals": {
+          "p50": 67.02399999999989,
+          "p95": 242.94399999999996,
+          "p99": 256.625
+        },
+        "duration": {
+          "p50": 0.138,
+          "p95": 0.219,
+          "p99": 0.231
+        },
+        "threadCpu": {
+          "p50": 0.026,
+          "p95": 0.04,
+          "p99": 0.046
+        },
+        "durationTotal": 6.096000000000001
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ProxyImpl::ScheduledActionSendBeginMainFrame",
+        "durationMax": 0.043,
+        "cpuAtMax": 0.039,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.065000000000055,
+          "p95": 18.953999999999724,
+          "p99": 23.429000000000087
+        },
+        "duration": {
+          "p50": 0.014,
+          "p95": 0.024,
+          "p99": 0.029
+        },
+        "threadCpu": {
+          "p50": 0.011,
+          "p95": 0.021,
+          "p99": 0.025
+        },
+        "durationTotal": 5.8659999999999854
+      },
+      {
+        "pid": 129080,
+        "tid": 123740,
+        "process": "Renderer",
+        "name": "Scheduler@cc\\scheduler\\scheduler.cc:64",
+        "durationMax": 5.623,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 5.623,
+          "p95": 5.623,
+          "p99": 5.623
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 5.623
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "DCLayerTree::CommitAndClearPendingOverlays",
+        "durationMax": 0.072,
+        "cpuAtMax": 0.016,
+        "hits": 423,
+        "intervals": {
+          "p50": 8.206000000000131,
+          "p95": 18.983999999999924,
+          "p99": 23
+        },
+        "duration": {
+          "p50": 0.012,
+          "p95": 0.023,
+          "p99": 0.034
+        },
+        "threadCpu": {
+          "p50": 0.011,
+          "p95": 0.022,
+          "p99": 0.029
+        },
+        "durationTotal": 5.350999999999986
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "SkiaRenderer::SwapBuffers",
+        "durationMax": 0.082,
+        "cpuAtMax": 0.01,
+        "hits": 424,
+        "intervals": {
+          "p50": 8.159999999999968,
+          "p95": 18.91899999999987,
+          "p99": 23.40599999999995
+        },
+        "duration": {
+          "p50": 0.011,
+          "p95": 0.022,
+          "p99": 0.028
+        },
+        "threadCpu": {
+          "p50": 0.007,
+          "p95": 0.016,
+          "p99": 0.021
+        },
+        "durationTotal": 5.290999999999988
+      },
+      {
+        "pid": 129080,
+        "tid": 47672,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 1.427,
+        "cpuAtMax": 1.395,
+        "hits": 12,
+        "intervals": {
+          "p50": 4.834000000000003,
+          "p95": 98.42900000000003,
+          "p99": 98.42900000000003
+        },
+        "duration": {
+          "p50": 0.323,
+          "p95": 0.802,
+          "p99": 0.802
+        },
+        "threadCpu": {
+          "p50": 0.308,
+          "p95": 0.793,
+          "p99": 0.793
+        },
+        "durationTotal": 5.1
+      },
+      {
+        "pid": 129892,
+        "tid": 109104,
+        "process": "Browser",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 2.276,
+        "cpuAtMax": 1.912,
+        "hits": 11,
+        "intervals": {
+          "p50": 108.4699999999998,
+          "p95": 914.8649999999998,
+          "p99": 914.8649999999998
+        },
+        "duration": {
+          "p50": 0.166,
+          "p95": 0.923,
+          "p99": 0.923
+        },
+        "threadCpu": {
+          "p50": 0.148,
+          "p95": 0.222,
+          "p99": 0.222
+        },
+        "durationTotal": 4.5169999999999995
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "Scheduler::ScheduleBeginImplFrameDeadline",
+        "durationMax": 0.049,
+        "cpuAtMax": 0.049,
+        "hits": 956,
+        "intervals": {
+          "p50": 3.4599999999995816,
+          "p95": 12.396999999999935,
+          "p99": 17.80699999999979
+        },
+        "duration": {
+          "p50": 0.004,
+          "p95": 0.008,
+          "p99": 0.016
+        },
+        "threadCpu": {
+          "p50": 0.003,
+          "p95": 0.008,
+          "p99": 0.015
+        },
+        "durationTotal": 4.23699999999996
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "auto viz::SkiaRenderer::FlushOutputSurface()::(lambda)::operator()()::(lambda)::operator()(uint32_t) const",
+        "durationMax": 0.08,
+        "cpuAtMax": 0.009,
+        "hits": 424,
+        "intervals": {
+          "p50": 8.161000000000001,
+          "p95": 18.920000000000073,
+          "p99": 23.406999999999925
+        },
+        "duration": {
+          "p50": 0.008,
+          "p95": 0.017,
+          "p99": 0.024
+        },
+        "threadCpu": {
+          "p50": 0.005,
+          "p95": 0.013,
+          "p99": 0.019
+        },
+        "durationTotal": 4.047999999999982
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "DirectRenderer::DrawFrame ProcessForOverlays",
+        "durationMax": 0.032,
+        "cpuAtMax": 0.03,
+        "hits": 424,
+        "intervals": {
+          "p50": 8.177999999999997,
+          "p95": 18.896000000000186,
+          "p99": 23.3929999999998
+        },
+        "duration": {
+          "p50": 0.009,
+          "p95": 0.015,
+          "p99": 0.021
+        },
+        "threadCpu": {
+          "p50": 0.007,
+          "p95": 0.014,
+          "p99": 0.018
+        },
+        "durationTotal": 3.9929999999999835
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "SkiaOutputSurfaceImpl::FlushGpuTasks",
+        "durationMax": 0.078,
+        "cpuAtMax": 0.009,
+        "hits": 846,
+        "intervals": {
+          "p50": 0.55600000000004,
+          "p95": 16.68100000000004,
+          "p99": 22.374000000000024
+        },
+        "duration": {
+          "p50": 0.004,
+          "p95": 0.011,
+          "p99": 0.018
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.01,
+          "p99": 0.016
+        },
+        "durationTotal": 3.8459999999999654
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "ProxyMain::BeginMainFrame::commit",
+        "durationMax": 0.256,
+        "cpuAtMax": 0.224,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.177999999999884,
+          "p95": 20.282000000000153,
+          "p99": 25.398000000000025
+        },
+        "duration": {
+          "p50": 0.006,
+          "p95": 0.01,
+          "p99": 0.014
+        },
+        "threadCpu": {
+          "p50": 0.005,
+          "p95": 0.009,
+          "p99": 0.014
+        },
+        "durationTotal": 2.968999999999986
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "Scheduler::NotifyReadyToCommit",
+        "durationMax": 0.016,
+        "cpuAtMax": 0.015,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.17599999999993,
+          "p95": 20.282000000000153,
+          "p99": 25.38900000000001
+        },
+        "duration": {
+          "p50": 0.006,
+          "p95": 0.011,
+          "p99": 0.014
+        },
+        "threadCpu": {
+          "p50": 0.005,
+          "p95": 0.011,
+          "p99": 0.013
+        },
+        "durationTotal": 2.717999999999991
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "LayerTreeHostImpl::BeginCommit",
+        "durationMax": 0.022,
+        "cpuAtMax": 0.021,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.177999999999884,
+          "p95": 20.277999999999793,
+          "p99": 25.380999999999972
+        },
+        "duration": {
+          "p50": 0.006,
+          "p95": 0.011,
+          "p99": 0.014
+        },
+        "threadCpu": {
+          "p50": 0.004,
+          "p95": 0.01,
+          "p99": 0.013
+        },
+        "durationTotal": 2.708999999999991
+      },
+      {
+        "pid": 127172,
+        "tid": 116260,
+        "process": "GPU Process",
+        "thread": "Chrome_ChildIOThread",
+        "name": "Scheduler::ScheduleTask",
+        "durationMax": 0.024,
+        "cpuAtMax": 0.002,
+        "hits": 2393,
+        "intervals": {
+          "p50": 0.6240000000000236,
+          "p95": 8.588999999999999,
+          "p99": 16.304999999999836
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.008
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.004,
+          "p99": 0.011
+        },
+        "durationTotal": 2.6149999999998905
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "LayerTreeHost::WaitForCommitCompletion",
+        "durationMax": 0.023,
+        "cpuAtMax": 0.022,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.261999999999944,
+          "p95": 20.579999999999927,
+          "p99": 25.341000000000008
+        },
+        "duration": {
+          "p50": 0.005,
+          "p95": 0.012,
+          "p99": 0.017
+        },
+        "threadCpu": {
+          "p50": 0.005,
+          "p95": 0.011,
+          "p99": 0.014
+        },
+        "durationTotal": 2.5989999999999887
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "BlinkScheduler_PerformMicrotaskCheckpoint",
+        "durationMax": 0.055,
+        "cpuAtMax": 0.002,
+        "hits": 3391,
+        "intervals": {
+          "p50": 0.009999999999990905,
+          "p95": 7.860999999999876,
+          "p99": 13.374000000000251
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.005
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.006
+        },
+        "durationTotal": 2.422999999999884
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "Scheduler::FinishTask",
+        "durationMax": 0.019,
+        "cpuAtMax": 0.018,
+        "hits": 3236,
+        "intervals": {
+          "p50": 0.43600000000014916,
+          "p95": 6.873000000000047,
+          "p99": 14.745000000000005
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.007
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.007,
+          "p99": 0.014
+        },
+        "durationTotal": 2.283999999999887
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "SwapEndToPresentationCompositorFrame",
+        "durationMax": 2.28,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 2.28,
+          "p95": 2.28,
+          "p99": 2.28
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 2.28
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "Scheduler@cc\\scheduler\\scheduler.cc:64",
+        "durationMax": 2.143,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 2.143,
+          "p95": 2.143,
+          "p99": 2.143
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 2.143
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "SyncToken::Release",
+        "durationMax": 0.139,
+        "cpuAtMax": 0.003,
+        "hits": 499,
+        "intervals": {
+          "p50": 6.482000000000198,
+          "p95": 18.55099999999993,
+          "p99": 27.27300000000014
+        },
+        "duration": {
+          "p50": 0.003,
+          "p95": 0.007,
+          "p99": 0.027
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.005,
+          "p99": 0.02
+        },
+        "durationTotal": 2.064999999999988
+      },
+      {
+        "pid": 131004,
+        "tid": 130052,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.734,
+        "cpuAtMax": 0.386,
+        "hits": 13,
+        "intervals": {
+          "p50": 0.3720000000002983,
+          "p95": 1.7019999999997708,
+          "p99": 1.7019999999997708
+        },
+        "duration": {
+          "p50": 0.042,
+          "p95": 0.459,
+          "p99": 0.459
+        },
+        "threadCpu": {
+          "p50": 0.04,
+          "p95": 0.386,
+          "p99": 0.386
+        },
+        "durationTotal": 2.026
+      },
+      {
+        "pid": 131004,
+        "tid": 88856,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.772,
+        "cpuAtMax": 0.482,
+        "hits": 14,
+        "intervals": {
+          "p50": 0.4659999999998945,
+          "p95": 1.412000000000262,
+          "p99": 1.412000000000262
+        },
+        "duration": {
+          "p50": 0.013,
+          "p95": 0.623,
+          "p99": 0.623
+        },
+        "threadCpu": {
+          "p50": 0.009,
+          "p95": 0.482,
+          "p99": 0.482
+        },
+        "durationTotal": 1.922
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "TileTaskManagerImpl::ScheduleTasks",
+        "durationMax": 0.017,
+        "cpuAtMax": 0.016,
+        "hits": 601,
+        "intervals": {
+          "p50": 5.811000000000149,
+          "p95": 15.124000000000024,
+          "p99": 19.867999999999938
+        },
+        "duration": {
+          "p50": 0.003,
+          "p95": 0.006,
+          "p99": 0.008
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.004,
+          "p99": 0.007
+        },
+        "durationTotal": 1.906999999999989
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "CommandBuffer::FlushComplete",
+        "durationMax": 0.105,
+        "cpuAtMax": 0.006,
+        "hits": 2279,
+        "intervals": {
+          "p50": 0.6489999999998872,
+          "p95": 9.14799999999991,
+          "p99": 16.813000000000102
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.008
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.007,
+          "p99": 0.011
+        },
+        "durationTotal": 1.7749999999999406
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "DCompPresenter::CheckPendingFrames",
+        "durationMax": 0.051,
+        "cpuAtMax": 0.007,
+        "hits": 504,
+        "intervals": {
+          "p50": 6.1349999999997635,
+          "p95": 21.969999999999914,
+          "p99": 25.764999999999986
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.01,
+          "p99": 0.012
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.01,
+          "p99": 0.012
+        },
+        "durationTotal": 1.7609999999999864
+      },
+      {
+        "pid": 131004,
+        "tid": 127864,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.714,
+        "cpuAtMax": 0.507,
+        "hits": 9,
+        "intervals": {
+          "p50": 0.8380000000001928,
+          "p95": 1.7780000000002474,
+          "p99": 1.7780000000002474
+        },
+        "duration": {
+          "p50": 0.038,
+          "p95": 0.401,
+          "p99": 0.401
+        },
+        "threadCpu": {
+          "p50": 0.034,
+          "p95": 0.396,
+          "p99": 0.396
+        },
+        "durationTotal": 1.6829999999999998
+      },
+      {
+        "pid": 131004,
+        "tid": 126240,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.789,
+        "cpuAtMax": 0.669,
+        "hits": 6,
+        "intervals": {
+          "p50": 1.655999999999949,
+          "p95": 1.9079999999999018,
+          "p99": 1.9079999999999018
+        },
+        "duration": {
+          "p50": 0.135,
+          "p95": 0.407,
+          "p99": 0.407
+        },
+        "threadCpu": {
+          "p50": 0.031,
+          "p95": 0.387,
+          "p99": 0.387
+        },
+        "durationTotal": 1.5910000000000002
+      },
+      {
+        "pid": 131004,
+        "tid": 131380,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.723,
+        "cpuAtMax": 0.618,
+        "hits": 4,
+        "intervals": {
+          "p50": 1.8739999999997963,
+          "p95": 1.8739999999997963,
+          "p99": 1.8739999999997963
+        },
+        "duration": {
+          "p50": 0.121,
+          "p95": 0.588,
+          "p99": 0.588
+        },
+        "threadCpu": {
+          "p50": 0.118,
+          "p95": 0.556,
+          "p99": 0.556
+        },
+        "durationTotal": 1.47
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+        "durationMax": 1.147,
+        "cpuAtMax": 1.135,
+        "hits": 4,
+        "intervals": {
+          "p50": 0.26300000000014734,
+          "p95": 0.26300000000014734,
+          "p99": 0.26300000000014734
+        },
+        "duration": {
+          "p50": 0.042,
+          "p95": 0.194,
+          "p99": 0.194
+        },
+        "threadCpu": {
+          "p50": 0.042,
+          "p95": 0.194,
+          "p99": 0.194
+        },
+        "durationTotal": 1.419
+      },
+      {
+        "pid": 131004,
+        "tid": 68480,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.581,
+        "cpuAtMax": 0.251,
+        "hits": 9,
+        "intervals": {
+          "p50": 0.6159999999999854,
+          "p95": 1.7849999999998545,
+          "p99": 1.7849999999998545
+        },
+        "duration": {
+          "p50": 0.058,
+          "p95": 0.51,
+          "p99": 0.51
+        },
+        "threadCpu": {
+          "p50": 0.057,
+          "p95": 0.251,
+          "p99": 0.251
+        },
+        "durationTotal": 1.409
+      },
+      {
+        "pid": 131004,
+        "tid": 124196,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.587,
+        "cpuAtMax": 0.519,
+        "hits": 4,
+        "intervals": {
+          "p50": 1.4299999999998363,
+          "p95": 1.4299999999998363,
+          "p99": 1.4299999999998363
+        },
+        "duration": {
+          "p50": 0.209,
+          "p95": 0.56,
+          "p99": 0.56
+        },
+        "threadCpu": {
+          "p50": 0.018,
+          "p95": 0.519,
+          "p99": 0.519
+        },
+        "durationTotal": 1.3749999999999998
+      },
+      {
+        "pid": 131004,
+        "tid": 130064,
+        "process": "Renderer",
+        "thread": "PerfettoTrace",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.161,
+        "cpuAtMax": 0.082,
+        "hits": 38,
+        "intervals": {
+          "p50": 0.1299999999996544,
+          "p95": 507.14999999999986,
+          "p99": 508.255
+        },
+        "duration": {
+          "p50": 0.022,
+          "p95": 0.101,
+          "p99": 0.13
+        },
+        "threadCpu": {
+          "p50": 0.021,
+          "p95": 0.083,
+          "p99": 0.096
+        },
+        "durationTotal": 1.3469999999999995
+      },
+      {
+        "pid": 129892,
+        "tid": 19348,
+        "process": "Browser",
+        "thread": "PerfettoTrace",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.15,
+        "cpuAtMax": 0.147,
+        "hits": 20,
+        "intervals": {
+          "p50": 215.5619999999999,
+          "p95": 497.09299999999985,
+          "p99": 497.09299999999985
+        },
+        "duration": {
+          "p50": 0.064,
+          "p95": 0.123,
+          "p99": 0.123
+        },
+        "threadCpu": {
+          "p50": 0.065,
+          "p95": 0.14,
+          "p99": 0.14
+        },
+        "durationTotal": 1.3350000000000002
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "GpuChannel::Flush",
+        "durationMax": 0.424,
+        "cpuAtMax": 0.002,
+        "hits": 1884,
+        "intervals": {
+          "p50": 0.6220000000002983,
+          "p95": 10.733999999999924,
+          "p99": 17.965000000000146
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.003
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.007
+        },
+        "durationTotal": 1.3319999999999814
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "RasterDecoderImpl::DoFlushTileRasterGraphiteCommandsCHROMIUM",
+        "durationMax": 1.325,
+        "cpuAtMax": 0.908,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 1.325,
+          "p95": 1.325,
+          "p99": 1.325
+        },
+        "threadCpu": {
+          "p50": 0.908,
+          "p95": 0.908,
+          "p99": 0.908
+        },
+        "durationTotal": 1.325
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "SendBeginFrameDecision",
+        "durationMax": 0.042,
+        "cpuAtMax": 0.004,
+        "hits": 607,
+        "intervals": {
+          "p50": 6.074000000000069,
+          "p95": 14.75500000000011,
+          "p99": 18.94799999999998
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.004,
+          "p99": 0.012
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.008
+        },
+        "durationTotal": 1.2709999999999948
+      },
+      {
+        "pid": 129080,
+        "tid": 61076,
+        "process": "Renderer",
+        "thread": "PerfettoTrace",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.184,
+        "cpuAtMax": 0.182,
+        "hits": 29,
+        "intervals": {
+          "p50": 2.519999999999982,
+          "p95": 498.413,
+          "p99": 507.1869999999999
+        },
+        "duration": {
+          "p50": 0.026,
+          "p95": 0.13,
+          "p99": 0.137
+        },
+        "threadCpu": {
+          "p50": 0.024,
+          "p95": 0.128,
+          "p99": 0.136
+        },
+        "durationTotal": 1.2299999999999998
+      },
+      {
+        "pid": 131004,
+        "tid": 130424,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.533,
+        "cpuAtMax": 0.443,
+        "hits": 6,
+        "intervals": {
+          "p50": 1.2539999999999054,
+          "p95": 1.587999999999738,
+          "p99": 1.587999999999738
+        },
+        "duration": {
+          "p50": 0.009,
+          "p95": 0.375,
+          "p99": 0.375
+        },
+        "threadCpu": {
+          "p50": 0.007,
+          "p95": 0.255,
+          "p99": 0.255
+        },
+        "durationTotal": 1.186
+      },
+      {
+        "pid": 131004,
+        "tid": 131884,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.633,
+        "cpuAtMax": 0.391,
+        "hits": 5,
+        "intervals": {
+          "p50": 1.2449999999998909,
+          "p95": 1.3039999999996326,
+          "p99": 1.3039999999996326
+        },
+        "duration": {
+          "p50": 0.01,
+          "p95": 0.524,
+          "p99": 0.524
+        },
+        "threadCpu": {
+          "p50": 0.007,
+          "p95": 0.391,
+          "p99": 0.391
+        },
+        "durationTotal": 1.181
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ProxyImpl::SetNeedsCommitOnImplThread",
+        "durationMax": 0.069,
+        "cpuAtMax": 0.003,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.214999999999975,
+          "p95": 19.14300000000003,
+          "p99": 23.61999999999989
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.004,
+          "p99": 0.007
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.004,
+          "p99": 0.007
+        },
+        "durationTotal": 1.157999999999998
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "WidgetBase::WillBeginMainFrame",
+        "durationMax": 0.008,
+        "cpuAtMax": 0.007,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.056999999999789,
+          "p95": 18.963000000000193,
+          "p99": 23.411000000000058
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.006,
+          "p99": 0.007
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.005,
+          "p99": 0.007
+        },
+        "durationTotal": 1.1499999999999972
+      },
+      {
+        "pid": 127172,
+        "tid": 36240,
+        "process": "GPU Process",
+        "thread": "PerfettoTrace",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.157,
+        "cpuAtMax": 0.154,
+        "hits": 24,
+        "intervals": {
+          "p50": 186.35400000000004,
+          "p95": 507.15100000000007,
+          "p99": 508.1859999999999
+        },
+        "duration": {
+          "p50": 0.03,
+          "p95": 0.125,
+          "p99": 0.135
+        },
+        "threadCpu": {
+          "p50": 0.034,
+          "p95": 0.118,
+          "p99": 0.122
+        },
+        "durationTotal": 1.139
+      },
+      {
+        "pid": 129892,
+        "tid": 117084,
+        "process": "Browser",
+        "thread": "Chrome_IOThread",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.071,
+        "cpuAtMax": 0.058,
+        "hits": 63,
+        "intervals": {
+          "p50": 0.27899999999999636,
+          "p95": 267.269,
+          "p99": 274.09299999999985
+        },
+        "duration": {
+          "p50": 0.012,
+          "p95": 0.039,
+          "p99": 0.065
+        },
+        "threadCpu": {
+          "p50": 0.01,
+          "p95": 0.037,
+          "p99": 0.058
+        },
+        "durationTotal": 1.079
+      },
+      {
+        "pid": 129892,
+        "tid": 129900,
+        "process": "Browser",
+        "thread": "ThreadPoolServiceThread",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.306,
+        "cpuAtMax": 0.293,
+        "hits": 11,
+        "intervals": {
+          "p50": 108.77999999999997,
+          "p95": 759.5140000000001,
+          "p99": 759.5140000000001
+        },
+        "duration": {
+          "p50": 0.074,
+          "p95": 0.122,
+          "p99": 0.122
+        },
+        "threadCpu": {
+          "p50": 0.035,
+          "p95": 0.053,
+          "p99": 0.053
+        },
+        "durationTotal": 0.8799999999999999
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "Scheduler::OnBeginImplFrameDeadline",
+        "durationMax": 0.014,
+        "cpuAtMax": 0.014,
+        "hits": 604,
+        "intervals": {
+          "p50": 6.461999999999989,
+          "p95": 11.427000000000135,
+          "p99": 17.740999999999985
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.005
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.004
+        },
+        "durationTotal": 0.8550000000000006
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Scheduler::ScheduleTask",
+        "durationMax": 0.013,
+        "cpuAtMax": 0.013,
+        "hits": 846,
+        "intervals": {
+          "p50": 0.5619999999998981,
+          "p95": 16.687000000000126,
+          "p99": 22.37799999999993
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.004,
+          "p99": 0.011
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.01,
+          "p99": 0.012
+        },
+        "durationTotal": 0.8430000000000006
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "ScheduledTasks",
+        "durationMax": 0.577,
+        "cpuAtMax": null,
+        "hits": 2,
+        "intervals": {
+          "p50": 8.874000000000024,
+          "p95": 8.874000000000024,
+          "p99": 8.874000000000024
+        },
+        "duration": {
+          "p50": 0.199,
+          "p95": 0.199,
+          "p99": 0.199
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0.776
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "CommandBufferHelper::Flush",
+        "durationMax": 0.007,
+        "cpuAtMax": 0.001,
+        "hits": 600,
+        "intervals": {
+          "p50": 5.811999999999898,
+          "p95": 15.076000000000022,
+          "p99": 19.870000000000346
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.004
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.004
+        },
+        "durationTotal": 0.7730000000000006
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "cc::TaskGraphWorkQueue::ScheduleTasks",
+        "durationMax": 0.014,
+        "cpuAtMax": 0.002,
+        "hits": 601,
+        "intervals": {
+          "p50": 5.809999999999945,
+          "p95": 15.125999999999976,
+          "p99": 19.86499999999978
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.004
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.003
+        },
+        "durationTotal": 0.7710000000000006
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "EndActivateToSubmitCompositorFrame",
+        "durationMax": 0.76,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.76,
+          "p95": 0.76,
+          "p99": 0.76
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0.76
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "Graphics.Pipeline",
+        "durationMax": 0.154,
+        "cpuAtMax": 0.151,
+        "hits": 7,
+        "intervals": {
+          "p50": 0.052000000000134605,
+          "p95": 2.0150000000001,
+          "p99": 2.0150000000001
+        },
+        "duration": {
+          "p50": 0.12,
+          "p95": 0.149,
+          "p99": 0.149
+        },
+        "threadCpu": {
+          "p50": 0.108,
+          "p95": 0.148,
+          "p99": 0.148
+        },
+        "durationTotal": 0.74
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "TileManager::IsReadyToActivate",
+        "durationMax": 0.067,
+        "cpuAtMax": 0.004,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.23299999999972,
+          "p95": 20.18899999999985,
+          "p99": 25.31499999999994
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.005
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.005
+        },
+        "durationTotal": 0.7290000000000005
+      },
+      {
+        "pid": 129080,
+        "tid": 131836,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.709,
+        "cpuAtMax": 0.638,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.709,
+          "p95": 0.709,
+          "p99": 0.709
+        },
+        "threadCpu": {
+          "p50": 0.638,
+          "p95": 0.638,
+          "p99": 0.638
+        },
+        "durationTotal": 0.709
+      },
+      {
+        "pid": 129080,
+        "tid": 132556,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.707,
+        "cpuAtMax": 0.679,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.707,
+          "p95": 0.707,
+          "p99": 0.707
+        },
+        "threadCpu": {
+          "p50": 0.679,
+          "p95": 0.679,
+          "p99": 0.679
+        },
+        "durationTotal": 0.707
+      },
+      {
+        "pid": 129080,
+        "tid": 99148,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.667,
+        "cpuAtMax": 0.651,
+        "hits": 2,
+        "intervals": {
+          "p50": 0.70799999999997,
+          "p95": 0.70799999999997,
+          "p99": 0.70799999999997
+        },
+        "duration": {
+          "p50": 0.004,
+          "p95": 0.004,
+          "p99": 0.004
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "durationTotal": 0.671
+      },
+      {
+        "pid": 131004,
+        "tid": 132768,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.652,
+        "cpuAtMax": 0.622,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.652,
+          "p95": 0.652,
+          "p99": 0.652
+        },
+        "threadCpu": {
+          "p50": 0.622,
+          "p95": 0.622,
+          "p99": 0.622
+        },
+        "durationTotal": 0.652
+      },
+      {
+        "pid": 129080,
+        "tid": 103712,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.635,
+        "cpuAtMax": 0.615,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.635,
+          "p95": 0.635,
+          "p99": 0.635
+        },
+        "threadCpu": {
+          "p50": 0.615,
+          "p95": 0.615,
+          "p99": 0.615
+        },
+        "durationTotal": 0.635
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "SendBeginMainFrameToCommit",
+        "durationMax": 0.602,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.602,
+          "p95": 0.602,
+          "p99": 0.602
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0.602
+      },
+      {
+        "pid": 129080,
+        "tid": 109340,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.572,
+        "cpuAtMax": 0.541,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.572,
+          "p95": 0.572,
+          "p99": 0.572
+        },
+        "threadCpu": {
+          "p50": 0.541,
+          "p95": 0.541,
+          "p99": 0.541
+        },
+        "durationTotal": 0.572
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "auto cc::SchedulerStateMachine::SetNeedsBeginMainFrame(bool, bool)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const",
+        "durationMax": 0.067,
+        "cpuAtMax": 0.001,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.214999999999975,
+          "p95": 19.14300000000003,
+          "p99": 23.61999999999989
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.004
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.003
+        },
+        "durationTotal": 0.5530000000000004
+      },
+      {
+        "pid": 131004,
+        "tid": 131296,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.401,
+        "cpuAtMax": 0.281,
+        "hits": 4,
+        "intervals": {
+          "p50": 0.975999999999658,
+          "p95": 0.975999999999658,
+          "p99": 0.975999999999658
+        },
+        "duration": {
+          "p50": 0.035,
+          "p95": 0.105,
+          "p99": 0.105
+        },
+        "threadCpu": {
+          "p50": 0.005,
+          "p95": 0.105,
+          "p99": 0.105
+        },
+        "durationTotal": 0.549
+      },
+      {
+        "pid": 131148,
+        "tid": 7208,
+        "process": "Renderer",
+        "thread": "PerfettoTrace",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.13,
+        "cpuAtMax": 0.128,
+        "hits": 8,
+        "intervals": {
+          "p50": 498.40999999999985,
+          "p95": 508.225,
+          "p99": 508.225
+        },
+        "duration": {
+          "p50": 0.045,
+          "p95": 0.074,
+          "p99": 0.074
+        },
+        "threadCpu": {
+          "p50": 0.044,
+          "p95": 0.07,
+          "p99": 0.07
+        },
+        "durationTotal": 0.488
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "Scheduler::SequenceUnblocked",
+        "durationMax": 0.137,
+        "cpuAtMax": 0.002,
+        "hits": 459,
+        "intervals": {
+          "p50": 7.287000000000035,
+          "p95": 19.457999999999856,
+          "p99": 27.274000000000342
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.01
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.005,
+          "p99": 0.007
+        },
+        "durationTotal": 0.47200000000000025
+      },
+      {
+        "pid": 129892,
+        "tid": 124116,
+        "process": "Browser",
+        "thread": "CompositorTileWorker1",
+        "name": "SingleThreadTaskGraphRunner::RunTaskWithLockAcquired",
+        "durationMax": 0.372,
+        "cpuAtMax": 0.32,
+        "hits": 8,
+        "intervals": {
+          "p50": 0.015000000000100044,
+          "p95": 0.028999999999996362,
+          "p99": 0.028999999999996362
+        },
+        "duration": {
+          "p50": 0.014,
+          "p95": 0.029,
+          "p99": 0.029
+        },
+        "threadCpu": {
+          "p50": 0.007,
+          "p95": 0.013,
+          "p99": 0.013
+        },
+        "durationTotal": 0.4600000000000001
+      },
+      {
+        "pid": 129080,
+        "tid": 131564,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.44,
+        "cpuAtMax": 0.423,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.44,
+          "p95": 0.44,
+          "p99": 0.44
+        },
+        "threadCpu": {
+          "p50": 0.423,
+          "p95": 0.423,
+          "p99": 0.423
+        },
+        "durationTotal": 0.44
+      },
+      {
+        "pid": 129892,
+        "tid": 124116,
+        "process": "Browser",
+        "thread": "CompositorTileWorker1",
+        "name": "cc::SingleThreadTaskGraphRunner::RunTask",
+        "durationMax": 0.371,
+        "cpuAtMax": 0.32,
+        "hits": 7,
+        "intervals": {
+          "p50": 0.012999999999919964,
+          "p95": 0.020999999999958163,
+          "p99": 0.020999999999958163
+        },
+        "duration": {
+          "p50": 0.011,
+          "p95": 0.02,
+          "p99": 0.02
+        },
+        "threadCpu": {
+          "p50": 0.005,
+          "p95": 0.013,
+          "p99": 0.013
+        },
+        "durationTotal": 0.42900000000000005
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "AnimationHost::ActivateAnimations",
+        "durationMax": 0.008,
+        "cpuAtMax": 0.007,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.230999999999995,
+          "p95": 20.179999999999836,
+          "p99": 25.30200000000002
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.003
+        },
+        "durationTotal": 0.4110000000000003
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "SyncToken::Wait",
+        "durationMax": 0.016,
+        "cpuAtMax": 0.003,
+        "hits": 379,
+        "intervals": {
+          "p50": 9.011000000000081,
+          "p95": 20.69300000000021,
+          "p99": 27.317000000000007
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.005
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.003
+        },
+        "durationTotal": 0.3720000000000003
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "Scheduler::NotifyBeginMainFrameStarted",
+        "durationMax": 0.005,
+        "cpuAtMax": 0.004,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.17599999999993,
+          "p95": 20.284000000000106,
+          "p99": 25.390999999999963
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "durationTotal": 0.36400000000000027
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "SchedulerStateMachine::SetNeedsPrepareTiles",
+        "durationMax": 0.005,
+        "cpuAtMax": 0.005,
+        "hits": 601,
+        "intervals": {
+          "p50": 6.110000000000127,
+          "p95": 18.25400000000002,
+          "p99": 21.95699999999988
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.005,
+          "p99": 0.007
+        },
+        "durationTotal": 0.3080000000000002
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "InputHandler::ClearCurrentlyScrollingNode",
+        "durationMax": 0.006,
+        "cpuAtMax": 0.001,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.231999999999971,
+          "p95": 20.174999999999727,
+          "p99": 25.298999999999978
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.005
+        },
+        "durationTotal": 0.3080000000000002
+      },
+      {
+        "pid": 129892,
+        "tid": 131088,
+        "process": "Browser",
+        "thread": "ThreadPoolBackgroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.119,
+        "cpuAtMax": 0.101,
+        "hits": 210,
+        "intervals": {
+          "p50": 0.0009999999999763531,
+          "p95": 0.0039999999999054126,
+          "p99": 0.01999999999998181
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.017
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.014,
+          "p99": 0.014
+        },
+        "durationTotal": 0.3050000000000001
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "EndCommitToActivation",
+        "durationMax": 0.295,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.295,
+          "p95": 0.295,
+          "p99": 0.295
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0.295
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "SingleThreadProxy::DoPostCommit",
+        "durationMax": 0.293,
+        "cpuAtMax": 0.258,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.293,
+          "p95": 0.293,
+          "p99": 0.293
+        },
+        "threadCpu": {
+          "p50": 0.258,
+          "p95": 0.258,
+          "p99": 0.258
+        },
+        "durationTotal": 0.293
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "LayerTreeHostImpl::CommitComplete",
+        "durationMax": 0.283,
+        "cpuAtMax": 0.249,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.283,
+          "p95": 0.283,
+          "p99": 0.283
+        },
+        "threadCpu": {
+          "p50": 0.249,
+          "p95": 0.249,
+          "p99": 0.249
+        },
+        "durationTotal": 0.283
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "GpuChannel::Flush",
+        "durationMax": 0.013,
+        "cpuAtMax": 0.012,
+        "hits": 392,
+        "intervals": {
+          "p50": 8.422999999999774,
+          "p95": 23.053999999999974,
+          "p99": 27.029999999999973
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.002
+        },
+        "durationTotal": 0.2720000000000002
+      },
+      {
+        "pid": 129080,
+        "tid": 129924,
+        "process": "Renderer",
+        "thread": "ThreadPoolServiceThread",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.069,
+        "cpuAtMax": 0.034,
+        "hits": 8,
+        "intervals": {
+          "p50": 131.0880000000002,
+          "p95": 1003.8219999999999,
+          "p99": 1003.8219999999999
+        },
+        "duration": {
+          "p50": 0.008,
+          "p95": 0.068,
+          "p99": 0.068
+        },
+        "threadCpu": {
+          "p50": 0.006,
+          "p95": 0.034,
+          "p99": 0.034
+        },
+        "durationTotal": 0.26
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ProxyImpl::DidActivateSyncTreeOnImplThread",
+        "durationMax": 0.007,
+        "cpuAtMax": 0.007,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.232000000000085,
+          "p95": 20.175000000000182,
+          "p99": 25.298999999999978
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.002
+        },
+        "durationTotal": 0.25200000000000017
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "Scheduler:pending_submit_frames",
+        "durationMax": 0.245,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.245,
+          "p95": 0.245,
+          "p99": 0.245
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0.245
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ImageAnimationController::WillActivate",
+        "durationMax": 0.003,
+        "cpuAtMax": 0.003,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.230999999999995,
+          "p95": 20.177999999999884,
+          "p99": 25.30099999999993
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.22800000000000017
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "WidgetBase::DidCommitAndDrawCompositorFrame",
+        "durationMax": 0.002,
+        "cpuAtMax": 0.001,
+        "hits": 420,
+        "intervals": {
+          "p50": 8.243000000000166,
+          "p95": 20.30600000000004,
+          "p99": 25.383000000000038
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.22200000000000017
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "Commit",
+        "durationMax": 0.212,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.212,
+          "p95": 0.212,
+          "p99": 0.212
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0.212
+      },
+      {
+        "pid": 131004,
+        "tid": 127676,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.052,
+        "cpuAtMax": 0.045,
+        "hits": 28,
+        "intervals": {
+          "p50": 0.018999999999991246,
+          "p95": 15.911000000000001,
+          "p99": 15.994
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.026,
+          "p99": 0.03
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.015,
+          "p99": 0.015
+        },
+        "durationTotal": 0.20900000000000002
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "SingleThreadProxy::DoCommit",
+        "durationMax": 0.208,
+        "cpuAtMax": 0.197,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.208,
+          "p95": 0.208,
+          "p99": 0.208
+        },
+        "threadCpu": {
+          "p50": 0.197,
+          "p95": 0.197,
+          "p99": 0.197
+        },
+        "durationTotal": 0.208
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "SingleThreadProxy::ScheduledActionPrepareTiles",
+        "durationMax": 0.205,
+        "cpuAtMax": 0.187,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.205,
+          "p95": 0.205,
+          "p99": 0.205
+        },
+        "threadCpu": {
+          "p50": 0.187,
+          "p95": 0.187,
+          "p99": 0.187
+        },
+        "durationTotal": 0.205
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "Scheduler::ContinueTask",
+        "durationMax": 0.007,
+        "cpuAtMax": null,
+        "hits": 255,
+        "intervals": {
+          "p50": 0.055000000000063665,
+          "p95": 129.48100000000022,
+          "p99": 188.801
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.003
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.003
+        },
+        "durationTotal": 0.18200000000000013
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "ExternalBeginFrameSource::OnBeginFrame",
+        "durationMax": 0.112,
+        "cpuAtMax": 0.1,
+        "hits": 2,
+        "intervals": {
+          "p50": 2.7760000000000673,
+          "p95": 2.7760000000000673,
+          "p99": 2.7760000000000673
+        },
+        "duration": {
+          "p50": 0.07,
+          "p95": 0.07,
+          "p99": 0.07
+        },
+        "threadCpu": {
+          "p50": 0.056,
+          "p95": 0.056,
+          "p99": 0.056
+        },
+        "durationTotal": 0.182
+      },
+      {
+        "pid": 131004,
+        "tid": 127324,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "BlinkScheduler_OnTaskCompleted",
+        "durationMax": 0.03,
+        "cpuAtMax": 0.028,
+        "hits": 32,
+        "intervals": {
+          "p50": 0.014000000000123691,
+          "p95": 106.9359999999997,
+          "p99": 509.71900000000005
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.019,
+          "p99": 0.029
+        },
+        "threadCpu": {
+          "p50": 0.011,
+          "p95": 0.027,
+          "p99": 0.027
+        },
+        "durationTotal": 0.17200000000000004
+      },
+      {
+        "pid": 131004,
+        "tid": 131364,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.13,
+        "cpuAtMax": 0.022,
+        "hits": 3,
+        "intervals": {
+          "p50": 1.4339999999997417,
+          "p95": 1.4339999999997417,
+          "p99": 1.4339999999997417
+        },
+        "duration": {
+          "p50": 0.031,
+          "p95": 0.031,
+          "p99": 0.031
+        },
+        "threadCpu": {
+          "p50": 0.003,
+          "p95": 0.003,
+          "p99": 0.003
+        },
+        "durationTotal": 0.166
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "Scheduler::BeginFrame",
+        "durationMax": 0.099,
+        "cpuAtMax": 0.089,
+        "hits": 2,
+        "intervals": {
+          "p50": 2.768000000000029,
+          "p95": 2.768000000000029,
+          "p99": 2.768000000000029
+        },
+        "duration": {
+          "p50": 0.065,
+          "p95": 0.065,
+          "p99": 0.065
+        },
+        "threadCpu": {
+          "p50": 0.053,
+          "p95": 0.053,
+          "p99": 0.053
+        },
+        "durationTotal": 0.164
+      },
+      {
+        "pid": 127172,
+        "tid": 116260,
+        "process": "GPU Process",
+        "thread": "Chrome_ChildIOThread",
+        "name": "SyncToken::Wait",
+        "durationMax": 0.012,
+        "cpuAtMax": 0.011,
+        "hits": 120,
+        "intervals": {
+          "p50": 15.443999999999988,
+          "p95": 151.26899999999978,
+          "p99": 214.04499999999962
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.004
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.003,
+          "p99": 0.011
+        },
+        "durationTotal": 0.16100000000000012
+      },
+      {
+        "pid": 131004,
+        "tid": 120504,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.116,
+        "cpuAtMax": 0.005,
+        "hits": 3,
+        "intervals": {
+          "p50": 1.4070000000001528,
+          "p95": 1.4070000000001528,
+          "p99": 1.4070000000001528
+        },
+        "duration": {
+          "p50": 0.038,
+          "p95": 0.038,
+          "p99": 0.038
+        },
+        "threadCpu": {
+          "p50": 0.004,
+          "p95": 0.004,
+          "p99": 0.004
+        },
+        "durationTotal": 0.16
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "viz::BeginFrameArgs",
+        "durationMax": 0.095,
+        "cpuAtMax": 0.086,
+        "hits": 2,
+        "intervals": {
+          "p50": 2.765999999999849,
+          "p95": 2.765999999999849,
+          "p99": 2.765999999999849
+        },
+        "duration": {
+          "p50": 0.063,
+          "p95": 0.063,
+          "p99": 0.063
+        },
+        "threadCpu": {
+          "p50": 0.052,
+          "p95": 0.052,
+          "p99": 0.052
+        },
+        "durationTotal": 0.158
+      },
+      {
+        "pid": 129892,
+        "tid": 112004,
+        "process": "Browser",
+        "thread": "DevToolsPipeHandlerWriteThread",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.062,
+        "cpuAtMax": 0.044,
+        "hits": 4,
+        "intervals": {
+          "p50": 170.885,
+          "p95": 170.885,
+          "p99": 170.885
+        },
+        "duration": {
+          "p50": 0.033,
+          "p95": 0.034,
+          "p99": 0.034
+        },
+        "threadCpu": {
+          "p50": 0.03,
+          "p95": 0.031,
+          "p99": 0.031
+        },
+        "durationTotal": 0.15000000000000002
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "GpuChannelHost::VerifyFlush",
+        "durationMax": 0.15,
+        "cpuAtMax": 0.023,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.15,
+          "p95": 0.15,
+          "p99": 0.15
+        },
+        "threadCpu": {
+          "p50": 0.023,
+          "p95": 0.023,
+          "p99": 0.023
+        },
+        "durationTotal": 0.15
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "TileManager::ScheduleTasks",
+        "durationMax": 0.092,
+        "cpuAtMax": 0.079,
+        "hits": 2,
+        "intervals": {
+          "p50": 8.871999999999844,
+          "p95": 8.871999999999844,
+          "p99": 8.871999999999844
+        },
+        "duration": {
+          "p50": 0.056,
+          "p95": 0.056,
+          "p99": 0.056
+        },
+        "threadCpu": {
+          "p50": 0.045,
+          "p95": 0.045,
+          "p99": 0.045
+        },
+        "durationTotal": 0.148
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "Scheduler::BeginImplFrame",
+        "durationMax": 0.084,
+        "cpuAtMax": 0.075,
+        "hits": 2,
+        "intervals": {
+          "p50": 2.7590000000000146,
+          "p95": 2.7590000000000146,
+          "p99": 2.7590000000000146
+        },
+        "duration": {
+          "p50": 0.058,
+          "p95": 0.058,
+          "p99": 0.058
+        },
+        "threadCpu": {
+          "p50": 0.048,
+          "p95": 0.048,
+          "p99": 0.048
+        },
+        "durationTotal": 0.14200000000000002
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "LayerTreeHostImpl::FinishCommit",
+        "durationMax": 0.132,
+        "cpuAtMax": 0.122,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.132,
+          "p95": 0.132,
+          "p99": 0.132
+        },
+        "threadCpu": {
+          "p50": 0.122,
+          "p95": 0.122,
+          "p99": 0.122
+        },
+        "durationTotal": 0.132
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "CommandBufferProxyImpl::Flush",
+        "durationMax": 0.002,
+        "cpuAtMax": 0.001,
+        "hits": 170,
+        "intervals": {
+          "p50": 6.057000000000016,
+          "p95": 14.977999999999994,
+          "p99": 20.97199999999998
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.1220000000000001
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "CommandBufferHelper::Flush",
+        "durationMax": 0.035,
+        "cpuAtMax": 0.032,
+        "hits": 8,
+        "intervals": {
+          "p50": 0.1069999999999709,
+          "p95": 754.818,
+          "p99": 754.818
+        },
+        "duration": {
+          "p50": 0.007,
+          "p95": 0.031,
+          "p99": 0.031
+        },
+        "threadCpu": {
+          "p50": 0.008,
+          "p95": 0.027,
+          "p99": 0.027
+        },
+        "durationTotal": 0.11900000000000001
+      },
+      {
+        "pid": 131004,
+        "tid": 103220,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.108,
+        "cpuAtMax": 0.003,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.108,
+          "p95": 0.108,
+          "p99": 0.108
+        },
+        "threadCpu": {
+          "p50": 0.003,
+          "p95": 0.003,
+          "p99": 0.003
+        },
+        "durationTotal": 0.108
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "EventDispatch",
+        "durationMax": 0.108,
+        "cpuAtMax": 0.105,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.108,
+          "p95": 0.108,
+          "p99": 0.108
+        },
+        "threadCpu": {
+          "p50": 0.105,
+          "p95": 0.105,
+          "p99": 0.105
+        },
+        "durationTotal": 0.108
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "CommandBufferProxyImpl::Flush",
+        "durationMax": 0.034,
+        "cpuAtMax": 0.031,
+        "hits": 5,
+        "intervals": {
+          "p50": 0.10600000000022192,
+          "p95": 763.73,
+          "p99": 763.73
+        },
+        "duration": {
+          "p50": 0.026,
+          "p95": 0.029,
+          "p99": 0.029
+        },
+        "threadCpu": {
+          "p50": 0.022,
+          "p95": 0.025,
+          "p99": 0.025
+        },
+        "durationTotal": 0.103
+      },
+      {
+        "pid": 127172,
+        "tid": 128916,
+        "process": "GPU Process",
+        "thread": "ThreadPoolServiceThread",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.04,
+        "cpuAtMax": 0.02,
+        "hits": 3,
+        "intervals": {
+          "p50": 0.10700000000008458,
+          "p95": 0.10700000000008458,
+          "p99": 0.10700000000008458
+        },
+        "duration": {
+          "p50": 0.031,
+          "p95": 0.031,
+          "p99": 0.031
+        },
+        "threadCpu": {
+          "p50": 0.02,
+          "p95": 0.02,
+          "p99": 0.02
+        },
+        "durationTotal": 0.077
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "auto cc::LayerTreeHost::SetNeedsCommit(bool)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const",
+        "durationMax": 0.075,
+        "cpuAtMax": 0.074,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.075,
+          "p95": 0.075,
+          "p99": 0.075
+        },
+        "threadCpu": {
+          "p50": 0.074,
+          "p95": 0.074,
+          "p99": 0.074
+        },
+        "durationTotal": 0.075
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "auto cc::Scheduler::FinishImplFrame()::(lambda)::operator()()::(lambda)::operator()(uint32_t) const",
+        "durationMax": 0.058,
+        "cpuAtMax": 0.054,
+        "hits": 2,
+        "intervals": {
+          "p50": 7.9099999999998545,
+          "p95": 7.9099999999998545,
+          "p99": 7.9099999999998545
+        },
+        "duration": {
+          "p50": 0.011,
+          "p95": 0.011,
+          "p99": 0.011
+        },
+        "threadCpu": {
+          "p50": 0.009,
+          "p95": 0.009,
+          "p99": 0.009
+        },
+        "durationTotal": 0.069
+      },
+      {
+        "pid": 131004,
+        "tid": 126752,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.037,
+        "cpuAtMax": 0.008,
+        "hits": 4,
+        "intervals": {
+          "p50": 1.3340000000002874,
+          "p95": 1.3340000000002874,
+          "p99": 1.3340000000002874
+        },
+        "duration": {
+          "p50": 0.008,
+          "p95": 0.016,
+          "p99": 0.016
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.006,
+          "p99": 0.006
+        },
+        "durationTotal": 0.064
+      },
+      {
+        "pid": 131004,
+        "tid": 131056,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.056,
+        "cpuAtMax": 0.005,
+        "hits": 2,
+        "intervals": {
+          "p50": 1.3600000000001273,
+          "p95": 1.3600000000001273,
+          "p99": 1.3600000000001273
+        },
+        "duration": {
+          "p50": 0.005,
+          "p95": 0.005,
+          "p99": 0.005
+        },
+        "threadCpu": {
+          "p50": 0.003,
+          "p95": 0.003,
+          "p99": 0.003
+        },
+        "durationTotal": 0.061
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "BeginFrameArgs",
+        "durationMax": 0.029,
+        "cpuAtMax": 0.028,
+        "hits": 4,
+        "intervals": {
+          "p50": 0.0500000000001819,
+          "p95": 0.0500000000001819,
+          "p99": 0.0500000000001819
+        },
+        "duration": {
+          "p50": 0.011,
+          "p95": 0.013,
+          "p99": 0.013
+        },
+        "threadCpu": {
+          "p50": 0.01,
+          "p95": 0.011,
+          "p99": 0.011
+        },
+        "durationTotal": 0.06
+      },
+      {
+        "pid": 127172,
+        "tid": 116260,
+        "process": "GPU Process",
+        "thread": "Chrome_ChildIOThread",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.021,
+        "cpuAtMax": 0.02,
+        "hits": 8,
+        "intervals": {
+          "p50": 69.22199999999998,
+          "p95": 666.55,
+          "p99": 666.55
+        },
+        "duration": {
+          "p50": 0.003,
+          "p95": 0.015,
+          "p99": 0.015
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.013,
+          "p99": 0.013
+        },
+        "durationTotal": 0.054000000000000006
+      },
+      {
+        "pid": 129892,
+        "tid": 113148,
+        "process": "Browser",
+        "thread": "MemoryInfra",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.054,
+        "cpuAtMax": 0.01,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.054,
+          "p95": 0.054,
+          "p99": 0.054
+        },
+        "threadCpu": {
+          "p50": 0.01,
+          "p95": 0.01,
+          "p99": 0.01
+        },
+        "durationTotal": 0.054
+      },
+      {
+        "pid": 131004,
+        "tid": 104236,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.04,
+        "cpuAtMax": 0.002,
+        "hits": 2,
+        "intervals": {
+          "p50": 1.393000000000029,
+          "p95": 1.393000000000029,
+          "p99": 1.393000000000029
+        },
+        "duration": {
+          "p50": 0.011,
+          "p95": 0.011,
+          "p99": 0.011
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "durationTotal": 0.051000000000000004
+      },
+      {
+        "pid": 131004,
+        "tid": 127324,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "BlinkScheduler_PerformMicrotaskCheckpoint",
+        "durationMax": 0.008,
+        "cpuAtMax": 0.007,
+        "hits": 32,
+        "intervals": {
+          "p50": 0.01499999999987267,
+          "p95": 106.93700000000035,
+          "p99": 509.71900000000005
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.007,
+          "p99": 0.007
+        },
+        "threadCpu": {
+          "p50": 0.004,
+          "p95": 0.007,
+          "p99": 0.007
+        },
+        "durationTotal": 0.04800000000000001
+      },
+      {
+        "pid": 131004,
+        "tid": 131668,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.04,
+        "cpuAtMax": 0.002,
+        "hits": 2,
+        "intervals": {
+          "p50": 1.400000000000091,
+          "p95": 1.400000000000091,
+          "p99": 1.400000000000091
+        },
+        "duration": {
+          "p50": 0.008,
+          "p95": 0.008,
+          "p99": 0.008
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "durationTotal": 0.048
+      },
+      {
+        "pid": 131004,
+        "tid": 111024,
+        "process": "Renderer",
+        "thread": "Chrome_ChildIOThread",
+        "name": "ThreadControllerImpl::RunTask",
+        "durationMax": 0.037,
+        "cpuAtMax": 0.035,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.037,
+          "p95": 0.037,
+          "p99": 0.037
+        },
+        "threadCpu": {
+          "p50": 0.035,
+          "p95": 0.035,
+          "p99": 0.035
+        },
+        "durationTotal": 0.037
+      },
+      {
+        "pid": 131004,
+        "tid": 133100,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.035,
+        "cpuAtMax": 0.002,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.035,
+          "p95": 0.035,
+          "p99": 0.035
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "durationTotal": 0.035
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "BeginImplFrameToSendBeginMainFrame",
+        "durationMax": 0.032,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.032,
+          "p95": 0.032,
+          "p99": 0.032
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0.032
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "Swap",
+        "durationMax": 0.028,
+        "cpuAtMax": null,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.028,
+          "p95": 0.028,
+          "p99": 0.028
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0.028
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "TileTaskManagerImpl::ScheduleTasks",
+        "durationMax": 0.02,
+        "cpuAtMax": 0.018,
+        "hits": 2,
+        "intervals": {
+          "p50": 8.926999999999907,
+          "p95": 8.926999999999907,
+          "p99": 8.926999999999907
+        },
+        "duration": {
+          "p50": 0.005,
+          "p95": 0.005,
+          "p99": 0.005
+        },
+        "threadCpu": {
+          "p50": 0.004,
+          "p95": 0.004,
+          "p99": 0.004
+        },
+        "durationTotal": 0.025
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "auto cc::Scheduler::SendDidNotProduceFrame(const viz::BeginFrameArgs &, FrameSkippedReason)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const",
+        "durationMax": 0.022,
+        "cpuAtMax": 0.019,
+        "hits": 2,
+        "intervals": {
+          "p50": 7.288000000000011,
+          "p95": 7.288000000000011,
+          "p99": 7.288000000000011
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.023
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "SingleThreadTaskGraphRunner::ScheduleTasks",
+        "durationMax": 0.017,
+        "cpuAtMax": 0.016,
+        "hits": 2,
+        "intervals": {
+          "p50": 8.926999999999907,
+          "p95": 8.926999999999907,
+          "p99": 8.926999999999907
+        },
+        "duration": {
+          "p50": 0.003,
+          "p95": 0.003,
+          "p99": 0.003
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "durationTotal": 0.02
+      },
+      {
+        "pid": 131004,
+        "tid": 131048,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "ThreadPool_RunTask",
+        "durationMax": 0.019,
+        "cpuAtMax": 0.004,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.019,
+          "p95": 0.019,
+          "p99": 0.019
+        },
+        "threadCpu": {
+          "p50": 0.004,
+          "p95": 0.004,
+          "p99": 0.004
+        },
+        "durationTotal": 0.019
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "LayerTreeHostImpl::ActivateSyncTree",
+        "durationMax": 0.017,
+        "cpuAtMax": 0.012,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.017,
+          "p95": 0.017,
+          "p99": 0.017
+        },
+        "threadCpu": {
+          "p50": 0.012,
+          "p95": 0.012,
+          "p99": 0.012
+        },
+        "durationTotal": 0.017
+      },
+      {
+        "pid": 131004,
+        "tid": 127324,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "Major concurrent marking rescheduled",
+        "durationMax": 0.001,
+        "cpuAtMax": null,
+        "hits": 7,
+        "intervals": {
+          "p50": 0.10500000000001819,
+          "p95": 0.5610000000001492,
+          "p99": 0.5610000000001492
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.007
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "auto cc::ResourcePool::OnResourceReleased(size_t, const gpu::SyncToken &, bool)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const",
+        "durationMax": 0.004,
+        "cpuAtMax": 0.003,
+        "hits": 4,
+        "intervals": {
+          "p50": 0.0019999999999527063,
+          "p95": 0.0019999999999527063,
+          "p99": 0.0019999999999527063
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.007
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "cc::TaskGraphWorkQueue::ScheduleTasks",
+        "durationMax": 0.005,
+        "cpuAtMax": 0.005,
+        "hits": 2,
+        "intervals": {
+          "p50": 8.926000000000158,
+          "p95": 8.926000000000158,
+          "p99": 8.926000000000158
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.006
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "Scheduler::ScheduleBeginImplFrameDeadline",
+        "durationMax": 0.003,
+        "cpuAtMax": 0.003,
+        "hits": 2,
+        "intervals": {
+          "p50": 1.0979999999999563,
+          "p95": 1.0979999999999563,
+          "p99": 1.0979999999999563
+        },
+        "duration": {
+          "p50": 0.003,
+          "p95": 0.003,
+          "p99": 0.003
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "durationTotal": 0.006
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "Scheduler::OnBeginImplFrameDeadline",
+        "durationMax": 0.004,
+        "cpuAtMax": 0.004,
+        "hits": 2,
+        "intervals": {
+          "p50": 8.1400000000001,
+          "p95": 8.1400000000001,
+          "p99": 8.1400000000001
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.006
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "SingleThreadProxy::NotifyReadyToActivate",
+        "durationMax": 0.006,
+        "cpuAtMax": 0.006,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.006,
+          "p95": 0.006,
+          "p99": 0.006
+        },
+        "threadCpu": {
+          "p50": 0.006,
+          "p95": 0.006,
+          "p99": 0.006
+        },
+        "durationTotal": 0.006
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "GpuChannel::Flush",
+        "durationMax": 0.002,
+        "cpuAtMax": 0.001,
+        "hits": 4,
+        "intervals": {
+          "p50": 755.6210000000001,
+          "p95": 755.6210000000001,
+          "p99": 755.6210000000001
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.005
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "auto cc::SchedulerStateMachine::SetNeedsBeginMainFrame(bool, bool)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const",
+        "durationMax": 0.005,
+        "cpuAtMax": 0.005,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.005,
+          "p95": 0.005,
+          "p99": 0.005
+        },
+        "threadCpu": {
+          "p50": 0.005,
+          "p95": 0.005,
+          "p99": 0.005
+        },
+        "durationTotal": 0.005
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "Scheduler::NotifyReadyToCommit",
+        "durationMax": 0.005,
+        "cpuAtMax": 0.004,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.005,
+          "p95": 0.005,
+          "p99": 0.005
+        },
+        "threadCpu": {
+          "p50": 0.004,
+          "p95": 0.004,
+          "p99": 0.004
+        },
+        "durationTotal": 0.005
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "LayerTreeHost::WaitForCommitCompletion",
+        "durationMax": 0.005,
+        "cpuAtMax": 0.005,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.005,
+          "p95": 0.005,
+          "p99": 0.005
+        },
+        "threadCpu": {
+          "p50": 0.005,
+          "p95": 0.005,
+          "p99": 0.005
+        },
+        "durationTotal": 0.005
+      },
+      {
+        "pid": 129892,
+        "tid": 124116,
+        "process": "Browser",
+        "thread": "CompositorTileWorker1",
+        "name": "GpuRasterBufferProvider::FlushTileRasterGraphiteCommands",
+        "durationMax": 0.004,
+        "cpuAtMax": 0.001,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.004,
+          "p95": 0.004,
+          "p99": 0.004
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.004
+      },
+      {
+        "pid": 131004,
+        "tid": 127324,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "V8.GC_MC_CLEAR_FLUSHED_JS_FUNCTIONS",
+        "durationMax": 0.001,
+        "cpuAtMax": 0.001,
+        "hits": 2,
+        "intervals": {
+          "p50": 616.2690000000002,
+          "p95": 616.2690000000002,
+          "p99": 616.2690000000002
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.002
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "LayerTreeHostImpl::BeginCommit",
+        "durationMax": 0.002,
+        "cpuAtMax": 0.001,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.002
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "ImageAnimationController::WillActivate",
+        "durationMax": 0.002,
+        "cpuAtMax": 0.002,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "durationTotal": 0.002
+      },
+      {
+        "pid": 131004,
+        "tid": 127324,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "V8.GC_MC_CLEAR_FLUSHABLE_BYTECODE",
+        "durationMax": 0.002,
+        "cpuAtMax": 0.001,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.002
+      },
+      {
+        "pid": 131004,
+        "tid": 127864,
+        "process": "Renderer",
+        "thread": "ThreadPoolForegroundWorker",
+        "name": "V8.GC_MC_CLEAR_FLUSHABLE_BYTECODE",
+        "durationMax": 0.002,
+        "cpuAtMax": 0.002,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "durationTotal": 0.002
+      },
+      {
+        "pid": 127172,
+        "tid": 100944,
+        "process": "GPU Process",
+        "thread": "CrGpuMain",
+        "name": "CommandBufferStub::WaitForGetOffsetInRange",
+        "durationMax": 0.002,
+        "cpuAtMax": 0.001,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 0.002
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.002
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "SchedulerStateMachine::SetNeedsPrepareTiles",
+        "durationMax": 0.001,
+        "cpuAtMax": null,
+        "hits": 2,
+        "intervals": {
+          "p50": 0.2039999999999509,
+          "p95": 0.2039999999999509,
+          "p99": 0.2039999999999509
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0.001
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "SingleThreadProxy::ScheduledActionSendBeginMainFrame",
+        "durationMax": 0.001,
+        "cpuAtMax": 0.001,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.001
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "Scheduler::NotifyBeginMainFrameStarted",
+        "durationMax": 0.001,
+        "cpuAtMax": 0.001,
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "threadCpu": {
+          "p50": 0.001,
+          "p95": 0.001,
+          "p99": 0.001
+        },
+        "durationTotal": 0.001
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ScheduledTasksState",
+        "hits": 1801,
+        "intervals": {
+          "p50": 0.022000000000048203,
+          "p95": 9.869000000000142,
+          "p99": 16.623999999999796
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "auto cc::SchedulerStateMachine::ShouldThrottleSendBeginMainFrame()::(lambda)::operator()(uint32_t) const",
+        "hits": 1024,
+        "intervals": {
+          "p50": 3.138999999999669,
+          "p95": 11.919999999999618,
+          "p99": 17.66700000000003
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "BeginFrame",
+        "hits": 664,
+        "intervals": {
+          "p50": 6.067000000000007,
+          "p95": 6.1599999999998545,
+          "p99": 6.348999999999705
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Swap throttled",
+        "pendingSwaps": 1,
+        "maxPendingSwaps": 1,
+        "hits": 460,
+        "intervals": {
+          "p50": 6.113000000000056,
+          "p95": 18.32399999999984,
+          "p99": 24.536999999999807
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ProxyImpl::ReadyToActivate",
+        "hits": 425,
+        "intervals": {
+          "p50": 8.090999999999894,
+          "p95": 20.182999999999993,
+          "p99": 25.31499999999994
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Graphics.Pipeline.WaitForSwap",
+        "hits": 424,
+        "intervals": {
+          "p50": 8.163000000000011,
+          "p95": 18.914999999999964,
+          "p99": 23.403999999999996
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "DrawFrame",
+        "hits": 423,
+        "intervals": {
+          "p50": 8.045999999999992,
+          "p95": 18.896000000000072,
+          "p99": 23.618999999999687
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Swap",
+        "hits": 423,
+        "intervals": {
+          "p50": 8.20699999999988,
+          "p95": 18.980999999999995,
+          "p99": 22.996999999999844
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "WaitForPresentation",
+        "hits": 423,
+        "intervals": {
+          "p50": 8.208000000000084,
+          "p95": 18.99500000000012,
+          "p99": 23.021999999999935
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "SendBeginMainFrame",
+        "hits": 420,
+        "intervals": {
+          "p50": 8.06399999999985,
+          "p95": 18.954999999999927,
+          "p99": 23.429000000000087
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "RequestAnimationFrame",
+        "hits": 420,
+        "intervals": {
+          "p50": 8.097999999999956,
+          "p95": 18.97499999999991,
+          "p99": 23.450999999999567
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129080,
+        "tid": 34148,
+        "process": "Renderer",
+        "thread": "Compositor",
+        "name": "ActivateLayerTree",
+        "hits": 420,
+        "intervals": {
+          "p50": 8.231999999999971,
+          "p95": 20.177999999999884,
+          "p99": 25.299999999999955
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129080,
+        "tid": 58772,
+        "process": "Renderer",
+        "thread": "CrRendererMain",
+        "name": "AnimationFrame::Presentation",
+        "hits": 417,
+        "intervals": {
+          "p50": 6.138000000000034,
+          "p95": 18.257000000000062,
+          "p99": 24.297000000000025
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 127172,
+        "tid": 120404,
+        "process": "GPU Process",
+        "thread": "VizCompositorThread",
+        "name": "Waiting for next BeginFrame",
+        "hits": 400,
+        "intervals": {
+          "p50": 7.102999999999994,
+          "p95": 26.4820000000002,
+          "p99": 41.30899999999997
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "ScheduledTasksState",
+        "hits": 6,
+        "intervals": {
+          "p50": 0.09999999999990905,
+          "p95": 0.4230000000000018,
+          "p99": 0.4230000000000018
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "auto cc::SchedulerStateMachine::ShouldThrottleSendBeginMainFrame()::(lambda)::operator()(uint32_t) const",
+        "hits": 3,
+        "intervals": {
+          "p50": 0.0340000000001055,
+          "p95": 0.0340000000001055,
+          "p99": 0.0340000000001055
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "NeedsBeginFrameChanged",
+        "hits": 2,
+        "intervals": {
+          "p50": 10.410000000000082,
+          "p95": 10.410000000000082,
+          "p99": 10.410000000000082
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      },
+      {
+        "pid": 129892,
+        "tid": 123740,
+        "process": "Browser",
+        "thread": "CrBrowserMain",
+        "name": "FramePresented",
+        "hits": 1,
+        "intervals": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "duration": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "threadCpu": {
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "durationTotal": 0
+      }
+    ]
+  }
+}
