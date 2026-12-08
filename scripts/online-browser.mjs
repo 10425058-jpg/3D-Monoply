@@ -100,6 +100,9 @@ async function matchReady(page) {
       renderState: document.querySelector('.online-match')?.getAttribute('class'),
       loadingPhase: document.querySelector('.kingdom-loading')?.getAttribute('data-phase'),
       loadingStatus: document.querySelector('.kingdom-loading-status')?.textContent,
+      visibility: document.visibilityState,
+      firstFrameMarks: performance.getEntriesByType('mark')
+        .filter(mark => mark.name.startsWith('game-loading:')).map(mark => mark.name),
     })).catch(() => ({ browser: 'unresponsive' }));
     throw new Error('3D renderer did not initialize in time: ' + JSON.stringify(diagnostics) + '; ' + error);
   }
@@ -263,12 +266,19 @@ try {
   await a.setViewport({ width: 390, height: 844 }); await shot(a, '06-online-match-mobile');
   assert.equal(await a.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   await a.setViewport({ width: 1440, height: 900 }); passed('E: server dice, 3D movement, balances, ownership and turn handoff agree');
-  const matchUrl = b.url(); observations.get(b).match = null; await b.reload({ waitUntil: 'domcontentloaded' }); await matchReady(b); await synchronized(a, b);
+  const matchUrl = b.url();
+  observations.get(b).match = null;
+  // Activate the gameplay tab before its first WebGL submission after reload.
+  await b.bringToFront();
+  await b.reload({ waitUntil: 'domcontentloaded' });
+  await matchReady(b);
+  await synchronized(a, b);
   assert.equal(await b.$('.receipt-purchase'), null, 'restored ownership does not replay a celebration');
   assert.ok(await b.evaluate(() => window.__graphicsAudit.dice().every(die => !die.visible)), 'restoring stored dice does not replay the roll');
   passed('F: reload restores session, ownership and dice without replaying effects');
   const secondTab = await pageFor(cb); await go(secondTab, 'online/lobby'); await secondTab.waitForSelector('.city-lobby-actions');
   observations.get(b).match = null;
+  await b.bringToFront();
   await Promise.all([b.reload({ waitUntil: 'domcontentloaded' }), secondTab.reload({ waitUntil: 'domcontentloaded' })]);
   await matchReady(b); await secondTab.waitForSelector('.city-lobby-actions');
   assert.ok(await secondTab.$eval('.city-sidebar-profile', (el, expected) => el.textContent.includes(expected), bob.username));
