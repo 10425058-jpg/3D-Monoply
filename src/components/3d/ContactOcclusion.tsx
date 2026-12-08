@@ -17,18 +17,22 @@ const CONTACTS: readonly Contact[] = [
   [0, .465, -1.8, 10.3, 6.4],
 ];
 
-export function ContactOcclusion({ contacts = CONTACTS, dynamic }: {
-  contacts?: readonly Contact[]; dynamic?: RefObject<THREE.InstancedMesh>;
+export function ContactOcclusion({ contacts = CONTACTS, dynamic, capacity }: {
+  contacts?: readonly Contact[]; dynamic?: RefObject<THREE.InstancedMesh>; capacity?: number;
 }) {
   const local = useRef<THREE.InstancedMesh>(null);
   const mesh = dynamic ?? local;
+  const maxCount = Math.max(1, capacity ?? contacts.length);
   useLayoutEffect(() => {
     const instance = mesh.current!;
-    if (dynamic) instance.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    if (dynamic || capacity !== undefined) instance.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     return () => releaseInstanceBuffers(instance);
-  }, [contacts.length, dynamic, mesh]);
+  }, [maxCount, dynamic, capacity, mesh]);
   useLayoutEffect(() => {
     const instance = mesh.current!;
+    instance.count = contacts.length;
+    instance.visible = contacts.length > 0;
+    if (contacts.length === 0) return;
     const dummy = new THREE.Object3D();
     contacts.forEach(([x, y, z, width, depth, yaw = 0], i) => {
       dummy.position.set(x, y, z);
@@ -36,10 +40,12 @@ export function ContactOcclusion({ contacts = CONTACTS, dynamic }: {
       dummy.scale.set(width, depth, 1); dummy.updateMatrix();
       instance.setMatrixAt(i, dummy.matrix);
     });
+    instance.instanceMatrix.clearUpdateRanges();
+    instance.instanceMatrix.addUpdateRange(0, contacts.length * 16);
     instance.instanceMatrix.needsUpdate = true;
     instance.computeBoundingSphere();
   }, [contacts, mesh]);
-  return <instancedMesh ref={mesh} args={[undefined, undefined, contacts.length]} frustumCulled={!dynamic} raycast={() => {}}>
+  return <instancedMesh ref={mesh} args={[undefined, undefined, maxCount]} count={contacts.length} visible={contacts.length > 0} frustumCulled={!dynamic} raycast={() => {}}>
     <planeGeometry args={[1, 1]} />
     <shaderMaterial transparent depthWrite={false} polygonOffset polygonOffsetFactor={-1}
       vertexShader={`varying vec2 contactUv;

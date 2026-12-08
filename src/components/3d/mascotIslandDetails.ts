@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { releaseInstanceBuffers } from '../environment/instanceResources';
+import { createInstanceVisibility } from '../environment/instanceVisibility';
 import { ISLAND_SCALE, islandPosition, PLAYER_ISLANDS } from './playerIslandLayout';
 
 export type IslandVector = [number, number, number];
@@ -73,29 +74,76 @@ export function makeMascotDetailMeshes(details: readonly IslandDetail[][]) {
   const transform = new THREE.Object3D(), tint = new THREE.Color();
   const matrices = PLAYER_ISLANDS.map(site =>
     new THREE.Matrix4().makeScale(ISLAND_SCALE, 1, ISLAND_SCALE).setPosition(...islandPosition(site)));
+  const seatBounds = PLAYER_ISLANDS.map(site => {
+    const [x, y, z] = islandPosition(site);
+    // Conservative sphere enveloping every mascot island garden, column, and balustrade.
+    return new THREE.Sphere(new THREE.Vector3(x, y + 0.5, z), 5.6 * ISLAND_SCALE);
+  });
+  const visibility = createInstanceVisibility(seatBounds);
+  const byMesh: { mesh: THREE.InstancedMesh; seats: { matrices: Float32Array; colors: Float32Array; count: number }[] }[] = [];
   const meshes = (Object.keys(forms) as IslandDetail['kind'][]).map(kind => {
     const count = details.flat().filter(part => part.kind === kind).length;
     const mesh = new THREE.InstancedMesh(forms[kind], material, count);
     mesh.name = 'mascot-island-' + kind + '-instances';
+    mesh.frustumCulled = false;
     mesh.raycast = () => {};
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     let index = 0;
-    details.forEach((items, seat) => {
-      for (const part of items) {
-        if (part.kind !== kind) continue;
+    const seatData = details.map((items, seat) => {
+      const matching = items.filter(part => part.kind === kind);
+      const seatMatrices = new Float32Array(matching.length * 16);
+      const seatColors = new Float32Array(matching.length * 3);
+      matching.forEach((part, localIndex) => {
         transform.position.fromArray(part.position);
         transform.scale.fromArray(part.size);
         transform.rotation.set(...part.rotation);
         transform.updateMatrix();
-        mesh.setMatrixAt(index, transform.matrix.premultiply(matrices[seat]));
-        mesh.setColorAt(index, tint.set(part.color));
+        transform.matrix.premultiply(matrices[seat]);
+        seatMatrices.set(transform.matrix.elements, localIndex * 16);
+        tint.set(part.color);
+        seatColors[localIndex * 3] = tint.r;
+        seatColors[localIndex * 3 + 1] = tint.g;
+        seatColors[localIndex * 3 + 2] = tint.b;
+        mesh.setMatrixAt(index, transform.matrix);
+        mesh.setColorAt(index, tint);
         index++;
-      }
+      });
+      return { matrices: seatMatrices, colors: seatColors, count: matching.length };
     });
+    mesh.instanceColor?.setUsage(THREE.DynamicDrawUsage);
     mesh.computeBoundingSphere();
+    byMesh.push({ mesh, seats: seatData });
     return mesh;
   });
   return {
     meshes,
+    updateVisibility(camera: THREE.Camera, group: THREE.Object3D) {
+      const visibleSeats = visibility.update(camera, group);
+      if (!visibleSeats) return;
+      for (const { mesh, seats } of byMesh) {
+        let count = 0;
+        const matArray = mesh.instanceMatrix.array as Float32Array;
+        const colArray = mesh.instanceColor?.array as Float32Array | undefined;
+        for (const seat of visibleSeats) {
+          const entry = seats[seat];
+          if (!entry.count) continue;
+          matArray.set(entry.matrices, count * 16);
+          if (colArray) colArray.set(entry.colors, count * 3);
+          count += entry.count;
+        }
+        mesh.count = count;
+        mesh.visible = count > 0;
+        if (!mesh.visible) continue;
+        mesh.instanceMatrix.clearUpdateRanges();
+        mesh.instanceMatrix.addUpdateRange(0, count * 16);
+        mesh.instanceMatrix.needsUpdate = true;
+        if (mesh.instanceColor) {
+          mesh.instanceColor.clearUpdateRanges();
+          mesh.instanceColor.addUpdateRange(0, count * 3);
+          mesh.instanceColor.needsUpdate = true;
+        }
+      }
+    },
     dispose() {
       for (const mesh of meshes) {
         releaseInstanceBuffers(mesh);

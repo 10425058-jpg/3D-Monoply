@@ -1,0 +1,215 @@
+[
+  {
+    "tag": "v22",
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": "balanced",
+    "startup": {
+      "marksMs": {
+        "game-loading:scene-mounted": 2925.2000000476837,
+        "game-loading:first-frame-submitted": 5724.799999952316,
+        "game-loading:first-frame-ready": 5768.799999952316,
+        "game-loading:revealed": 6420.299999952316
+      }
+    },
+    "runs": {
+      "idle": {
+        "frames": 74,
+        "fps": 15.011055439333878,
+        "low1": 11.11111111111111,
+        "p50": 67,
+        "p95": 86.30000007152557,
+        "p99": 90,
+        "cpu": 2.8000000715255737,
+        "gpu": 48.50182,
+        "calls": 240,
+        "triangles": 1509924,
+        "textures": 36,
+        "geometries": 210
+      },
+      "orbit": {
+        "frames": 79,
+        "fps": 15.75242766836642,
+        "low1": 4.796163069544365,
+        "p50": 52.60000002384186,
+        "p95": 168.5,
+        "p99": 208.5,
+        "cpu": 2.600000023841858,
+        "gpu": 38.03637,
+        "calls": 237,
+        "triangles": 1438385,
+        "textures": 36,
+        "geometries": 212
+      },
+      "zoom": {
+        "frames": 65,
+        "fps": 12.748097591709397,
+        "low1": 7.8492935650482085,
+        "p50": 82.10000002384186,
+        "p95": 104,
+        "p99": 127.39999997615814,
+        "cpu": 3.100000023841858,
+        "gpu": 56.23828,
+        "calls": 230,
+        "triangles": 1435870,
+        "textures": 36,
+        "geometries": 214
+      },
+      "lateGame": {
+        "frames": 74,
+        "fps": 14.938027373069623,
+        "low1": 10.917030579051628,
+        "p50": 66.89999997615814,
+        "p95": 87.39999997615814,
+        "p99": 91.59999990463257,
+        "cpu": 3.1999999284744263,
+        "gpu": 44.51079,
+        "calls": 290,
+        "triangles": 1588456,
+        "textures": 36,
+        "geometries": 250
+      }
+    }
+  },
+  {
+    "tag": "v23",
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": "balanced",
+    "startup": {
+      "marksMs": {
+        "game-loading:scene-mounted": 2577.6999999284744,
+        "game-loading:first-frame-submitted": 5301.799999952316,
+        "game-loading:first-frame-ready": 5353.399999976158,
+        "game-loading:revealed": 5996.299999952316
+      }
+    },
+    "runs": {
+      "idle": {
+        "frames": 82,
+        "fps": 16.642312063888284,
+        "low1": 11.3507377948851,
+        "p50": 62.39999997615814,
+        "p95": 71.5,
+        "p99": 88.10000002384186,
+        "cpu": 2.8000000715255737,
+        "gpu": 40.55435,
+        "calls": 240,
+        "triangles": 1509924,
+        "textures": 36,
+        "geometries": 209
+      },
+      "orbit": {
+        "frames": 89,
+        "fps": 17.43935415572694,
+        "low1": 5.688282140336965,
+        "p50": 51.89999997615814,
+        "p95": 120.79999995231628,
+        "p99": 175.79999995231628,
+        "cpu": 2.899999976158142,
+        "gpu": 37.13616,
+        "calls": 237,
+        "triangles": 1440396,
+        "textures": 36,
+        "geometries": 211
+      },
+      "zoom": {
+        "frames": 69,
+        "fps": 13.782083291720763,
+        "low1": 7.651109408073196,
+        "p50": 70.69999992847443,
+        "p95": 113.70000004768372,
+        "p99": 130.70000004768372,
+        "cpu": 3,
+        "gpu": 51.84316,
+        "calls": 230,
+        "triangles": 1442560,
+        "textures": 36,
+        "geometries": 213
+      },
+      "lateGame": {
+        "frames": 73,
+        "fps": 14.881255733360515,
+        "low1": 8.064516129032258,
+        "p50": 66.5,
+        "p95": 93.20000004768372,
+        "p99": 124,
+        "cpu": 3.399999976158142,
+        "gpu": 46.72415,
+        "calls": 290,
+        "triangles": 1588456,
+        "textures": 36,
+        "geometries": 250
+      }
+    }
+  },
+  {
+    "tag": "v24",
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": "balanced",
+    "startup": {
+      "marksMs": {
+        "game-loading:scene-mounted": 2517.4000000953674,
+        "game-loading:first-frame-submitted": 3742.7000000476837,
+        "game-loading:first-frame-ready": 3980.7000000476837,
+        "game-loading:revealed": 4610.300000071526
+      }
+    },
+    "runs": {
+      "idle": {
+        "frames": 83,
+        "fps": 16.88811117691984,
+        "low1": 12.048192771084338,
+        "p50": 61.59999990463257,
+        "p95": 76.70000004768372,
+        "p99": 83,
+        "cpu": 3,
+        "gpu": 39.17629,
+        "calls": 238,
+        "triangles": 1509924,
+        "textures": 36,
+        "geometries": 249
+      },
+      "orbit": {
+        "frames": 92,
+        "fps": 17.95857814917882,
+        "low1": 6.825938566552901,
+        "p50": 49.200000047683716,
+        "p95": 135.89999997615814,
+        "p99": 146.5,
+        "cpu": 2.8000000715255737,
+        "gpu": 34.03782,
+        "calls": 235,
+        "triangles": 1441322,
+        "textures": 36,
+        "geometries": 251
+      },
+      "zoom": {
+        "frames": 83,
+        "fps": 16.563229630142107,
+        "low1": 7.1275837515315015,
+        "p50": 60.10000002384186,
+        "p95": 77,
+        "p99": 140.29999995231628,
+        "cpu": 2.600000023841858,
+        "gpu": 37.43567,
+        "calls": 227,
+        "triangles": 1429214,
+        "textures": 36,
+        "geometries": 253
+      },
+      "lateGame": {
+        "frames": 81,
+        "fps": 16.39211559445435,
+        "low1": 9.293680295338488,
+        "p50": 62.5,
+        "p95": 80.10000002384186,
+        "p99": 107.60000002384186,
+        "cpu": 3.100000023841858,
+        "gpu": 38.69529,
+        "calls": 288,
+        "triangles": 1588456,
+        "textures": 36,
+        "geometries": 270
+      }
+    }
+  }
+]

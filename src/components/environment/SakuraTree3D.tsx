@@ -73,10 +73,15 @@ function SakuraInstances({ name, placements, detail = 'lite', shadows = false, c
       rememberSharedGpuResource(geometry);
       rememberSharedGpuMaterial(material);
       const mesh = meshes[part];
-      mesh.count = matrices.length;
-      matrices.forEach((matrix, index) => mesh.setMatrixAt(index, matrix));
-      mesh.instanceMatrix.needsUpdate = true;
-      mesh.computeBoundingSphere();
+      const hasGeometry = (geometry.index ? geometry.index.count : geometry.getAttribute('position').count) > 0;
+      if (cullInstances && hasGeometry) mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      mesh.count = hasGeometry ? matrices.length : 0;
+      mesh.visible = hasGeometry && matrices.length > 0;
+      if (hasGeometry) {
+        matrices.forEach((matrix, index) => mesh.setMatrixAt(index, matrix));
+        mesh.instanceMatrix.needsUpdate = true;
+        mesh.computeBoundingSphere();
+      }
     });
     model.culling.reset();
     if (shadows) invalidateShadow();
@@ -91,10 +96,16 @@ function SakuraInstances({ name, placements, detail = 'lite', shadows = false, c
     if (!cullInstances || !group) return;
     const visible = model.culling.update(camera, group);
     if (!visible) return;
-    model.parts.forEach(({ matrices }, part) => {
+    const count = visible.length;
+    model.parts.forEach(({ matrices, geometry }, part) => {
       const mesh = group.children[part] as THREE.InstancedMesh;
-      mesh.count = visible.length;
-      visible.forEach((index, slot) => mesh.setMatrixAt(slot, matrices[index]));
+      const hasGeometry = (geometry.index ? geometry.index.count : geometry.getAttribute('position').count) > 0;
+      mesh.count = hasGeometry ? count : 0;
+      mesh.visible = hasGeometry && count > 0;
+      if (!mesh.visible) return;
+      for (let slot = 0; slot < count; slot++) mesh.setMatrixAt(slot, matrices[visible[slot]]);
+      mesh.instanceMatrix.clearUpdateRanges();
+      mesh.instanceMatrix.addUpdateRange(0, count * 16);
       mesh.instanceMatrix.needsUpdate = true;
     });
     if (shadows) invalidateShadow();
