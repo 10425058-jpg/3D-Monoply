@@ -13,7 +13,11 @@ const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH
 const errors = []; const results = [];
 const allowPreloads = { allowScenePreloads: true };
 async function click(page, text) {
-  const button = await page.evaluateHandle(label => [...(document.querySelector('dialog[open]') ?? document).querySelectorAll('button')].find(b => b.textContent.includes(label)), text);
+  const button = await page.evaluateHandle(label => {
+    const scope = document.querySelector('dialog[open]') ?? document;
+    return [...scope.querySelectorAll('button')]
+      .find(button => (button.getAttribute('aria-label') ?? button.textContent.trim()) === label);
+  }, text);
   assert.ok(button.asElement(), `Find ${text}`); await button.asElement().click(); await button.dispose();
 }
 try {

@@ -22,6 +22,7 @@ import { makeRoyalCoins } from './royalCoinMeshes';
 import { useIslandTreasuryMotion, type TreasuryBalance } from './useIslandTreasuryMotion';
 import { playerStatueUrl } from '../../loading/sceneAssetUrls';
 import { ContactOcclusion } from './ContactOcclusion';
+import { useCachedGpuModel } from '../environment/cachedGpuResources';
 
 const noRaycast = () => {};
 const fallbackColor = '#4564a2';
@@ -66,6 +67,7 @@ function statueContact(scene: THREE.Object3D) {
 
 function StatueSculpture({ url, name }: { url: string; name: string }) {
   const { scene } = useGLTF(url, false, false);
+  useCachedGpuModel(scene);
   const { sculpture, materials } = useMemo(() => {
     const copy = scene.clone();
     copy.traverse(object => { if (object instanceof THREE.Mesh) object.raycast = noRaycast; });

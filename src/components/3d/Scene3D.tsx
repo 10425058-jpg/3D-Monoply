@@ -19,6 +19,7 @@ import type { SceneFrameAttempt } from '../../loading/GameStartup';
 import { SceneFirstFrame } from '../../loading/SceneFirstFrame';
 import { BOARD_SPACES, boardSpaceSubtitle } from '../../data/boardData';
 import { useSceneState } from '../../presentation/SceneStore';
+import { retainGameRendererResources } from '../environment/cachedGpuResources';
 
 const CAMERA = { position: [0, 29, 27] as [number, number, number], fov: 40, near: .5, far: 400 };
 
@@ -42,6 +43,7 @@ export const Scene3D = React.memo<{ quality?: GraphicsQuality; mount?: boolean; 
   const root = React.useRef<RootState | null>(null);
   const [visible, setVisible] = React.useState(() => !document.hidden);
   const activeLoop = mount ? 'always' : 'demand';
+  React.useEffect(retainGameRendererResources, []);
 
   React.useEffect(() => {
     const sync = () => {

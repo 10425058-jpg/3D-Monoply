@@ -7,6 +7,7 @@ import { EnvironmentAssetBoundary } from '../environment/EnvironmentAssetBoundar
 import { useInvalidateBoardShadow } from './BoardShadowLight';
 import { finishSculptureMaterials } from '../environment/royalSurfaceFinish';
 import { playerTokenUrl } from '../../loading/sceneAssetUrls';
+import { useCachedGpuModel } from '../environment/cachedGpuResources';
 
 const standRadius = .35;
 const standHeight = .86;
@@ -38,6 +39,7 @@ function fitToken(scene: Object3D) {
 
 function TokenScene({ url, file, shadows }: { url: string; file: string; shadows: boolean }) {
   const { scene } = useGLTF(url, false, false);
+  useCachedGpuModel(scene);
   const invalidateShadow = useInvalidateBoardShadow();
   const actors = useMemo(() => {
     const { center, scale } = fitToken(scene);

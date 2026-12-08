@@ -7,6 +7,7 @@ import type { EnvironmentQuality } from './environmentLayout';
 import { SKY_BAKE_FRAGMENT } from './skyCloudBake';
 import { cloudAtlasTexture, cloudAtlasUrl } from './cloudAtlas';
 import { EnvironmentAssetBoundary } from './EnvironmentAssetBoundary';
+import { useCachedGpuTexture } from './cachedGpuResources';
 
 // Baked once on mount/quality change. No procedural noise or trig cloud mapping
 // runs in the full-screen gameplay pass. Direction projection is continuous at
@@ -21,6 +22,7 @@ export function FantasySky({ quality = 'balanced' }: { animate: boolean; quality
 
 function TexturedSky({quality}:{quality:EnvironmentQuality}){
   const source=useTexture(cloudAtlasUrl(quality));
+  useCachedGpuTexture(source);
   return <SkySurface quality={quality} cloudSource={source} />;
 }
 

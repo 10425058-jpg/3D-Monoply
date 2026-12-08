@@ -10,6 +10,7 @@ import { fantasyWorldFiles, royalIslandBatches } from './environmentAssets';
 import { SakuraTree3D, sakuraModelUrl, type SakuraPlacement } from './SakuraTree3D';
 import { islandSakura } from './sakuraLayout';
 import { useEnvironmentTime } from './useEnvironmentTime';
+import { useCachedGpuTexture } from './cachedGpuResources';
 export { LEFT_ISLAND, RIGHT_ISLAND } from './sunsetKingdomLayout';
 
 export const WORLD_MILESTONE = 'v19-royal-floating-islands';
@@ -80,7 +81,8 @@ export function EnvironmentReady({ urls, quality }: { urls: string[]; quality: E
 }
 
 function LoadedCloudAtlas({quality}:{quality:EnvironmentQuality}){
-  useTexture(cloudAtlasUrl(quality));
+  const source = useTexture(cloudAtlasUrl(quality));
+  useCachedGpuTexture(source);
   return null;
 }
 

@@ -9,6 +9,7 @@ import { createInstanceVisibility } from './instanceVisibility';
 import { sakuraParts } from './sakuraModel';
 import { useInvalidateBoardShadow } from '../3d/BoardShadowLight';
 import { sakuraModelUrl } from '../../loading/sceneAssetUrls';
+import { rememberSharedGpuMaterial, rememberSharedGpuResource } from './cachedGpuResources';
 export { sakuraModelUrl } from '../../loading/sceneAssetUrls';
 
 type SakuraDetail = 'full' | 'lite' | 'scenic';
@@ -68,7 +69,9 @@ function SakuraInstances({ name, placements, detail = 'lite', shadows = false, c
   }, [liteScene, scene, detail, placements]);
   useLayoutEffect(() => {
     const meshes = [...root.current!.children] as THREE.InstancedMesh[];
-    model.parts.forEach(({ matrices }, part) => {
+    model.parts.forEach(({ matrices, geometry, material }, part) => {
+      rememberSharedGpuResource(geometry);
+      rememberSharedGpuMaterial(material);
       const mesh = meshes[part];
       mesh.count = matrices.length;
       matrices.forEach((matrix, index) => mesh.setMatrixAt(index, matrix));
