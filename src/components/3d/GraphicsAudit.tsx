@@ -426,69 +426,6 @@ export function GraphicsAudit({ quality }: { quality: string }) {
           },
           memory: { ...gl.info.memory }, programs: gl.info.programs?.length };
       },
-      drawBreakdown() {
-        camera.updateMatrixWorld();
-        const frustum = new THREE.Frustum().setFromProjectionMatrix(
-          new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
-        );
-        const sphere = new THREE.Sphere();
-        const items: {
-          path: string; top: string; type: string; instances: number; trisPerInst: number;
-          totalTris: number; drawGroups: number; frustumCulled: boolean; inFrustum: boolean;
-          castShadow: boolean; matType: string;
-        }[] = [];
-        const pathOf = (o: THREE.Object3D) => {
-          const parts: string[] = [];
-          for (let p: THREE.Object3D | null = o; p && p !== scene; p = p.parent) parts.push(p.name || p.type);
-          return parts.reverse().join('/');
-        };
-        scene.traverseVisible(o => {
-          if (!(o instanceof THREE.Mesh || o instanceof THREE.Points || o instanceof THREE.Sprite)) return;
-          const count = o instanceof THREE.InstancedMesh ? o.count : 1;
-          if (count === 0) return;
-          const g = o.geometry;
-          const idxCount = g.index ? g.index.count : (g.attributes.position?.count ?? 0);
-          const trisPerInst = o instanceof THREE.Points ? 0 : Math.round(idxCount / 3);
-          let inFrustum = true;
-          if (o.frustumCulled) {
-            const bs = o instanceof THREE.InstancedMesh ? o.boundingSphere : g.boundingSphere;
-            if (bs) {
-              sphere.copy(bs).applyMatrix4(o.matrixWorld);
-              inFrustum = frustum.intersectsSphere(sphere);
-            }
-          }
-          const path = pathOf(o);
-          const mats = Array.isArray(o.material) ? o.material : [o.material];
-          items.push({
-            path,
-            top: path.split('/')[0],
-            type: o instanceof THREE.InstancedMesh ? 'InstancedMesh' : o.type,
-            instances: count,
-            trisPerInst,
-            totalTris: trisPerInst * count,
-            drawGroups: g.groups?.length ? g.groups.length : 1,
-            frustumCulled: o.frustumCulled,
-            inFrustum,
-            castShadow: o.castShadow,
-            matType: mats.map(m => `${m.type}${m.name ? `(${m.name})` : ''}`).join(','),
-          });
-        });
-        const rendered = items.filter(i => i.inFrustum);
-        const byTop: Record<string, { draws: number; tris: number }> = {};
-        for (const item of rendered) {
-          const agg = byTop[item.top] ??= { draws: 0, tris: 0 };
-          agg.draws += item.drawGroups;
-          agg.tris += item.totalTris;
-        }
-        rendered.sort((a, b) => b.totalTris - a.totalTris);
-        return {
-          totalRenderedDraws: rendered.reduce((s, i) => s + i.drawGroups, 0),
-          totalRenderedTris: rendered.reduce((s, i) => s + i.totalTris, 0),
-          culledCount: items.length - rendered.length,
-          byTop,
-          rendered,
-        };
-      },
     };
     const unsubscribe = store.subscribe((next, previousState) => {
       if (next.hoveredSpaceId !== null && next.hoveredSpaceId !== previousState.hoveredSpaceId) audit.hovered.push(next.hoveredSpaceId);

@@ -161,7 +161,7 @@ function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;ani
       matrix={part.matrix} matrixAutoUpdate={false} visible={part.level<=displayedLevel} dispose={null}
       castShadow={part.shadow} receiveShadow raycast={()=>{}}/>) }
     <ContactOcclusion contacts={CITY_CONTACTS} />
-    <SakuraTree3D name="board-sakura" placements={quality === 'high' ? LITE_BOARD_TREES : BOARD_SAKURA} shadows={quality === 'high'} cullInstances={quality !== 'high'} />
+    <SakuraTree3D name="board-sakura" placements={quality === 'high' ? LITE_BOARD_TREES : BOARD_SAKURA} shadows={quality === 'high'} />
     {quality === 'high' && <SakuraTree3D name="board-sakura-full" detail="full" placements={FULL_BOARD_TREES} shadows />}
     <RoyalCityEffects anchors={model.anchors} level={displayedLevel} quality={quality} animate={animate} time={cityTime}/>
   </group>;

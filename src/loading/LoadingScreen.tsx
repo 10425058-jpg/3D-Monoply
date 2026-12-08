@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useState } from 'react';
 import { Box, Check, ChevronRight, Crown, Dice5, Image, Layers3, Sparkles } from 'lucide-react';
 import { useReducedMotion } from '../presentation/useMotionPreferences';
 import { MiniatureCityWordmark } from '../menu/MainMenu';
@@ -41,25 +41,9 @@ export function LoadingScreen({ phase = 'initialize', progress = 0, status = 'Op
   const headingId = useId();
   const ready = phase === 'ready';
   const [tip, setTip] = useState(0);
-  const revealedRef = useRef(false);
-  const completeReveal = useCallback(() => {
-    if (revealedRef.current) return;
-    revealedRef.current = true;
-    onRevealed?.();
-  }, [onRevealed]);
-  useEffect(() => {
-    if (!ready) revealedRef.current = false;
-  }, [ready]);
   useLayoutEffect(() => {
-    if (ready && reduced) completeReveal();
-  }, [ready, reduced, completeReveal]);
-  useEffect(() => {
-    if (!ready || reduced) return;
-    // Fallback if the 500ms CSS reveal animation is skipped or interrupted during
-    // a backgrounded tab, rapid restart, or multi-tab reload.
-    const timer = window.setTimeout(completeReveal, 750);
-    return () => window.clearTimeout(timer);
-  }, [ready, reduced, completeReveal]);
+    if (ready && reduced) onRevealed?.();
+  }, [ready, reduced, onRevealed]);
   useEffect(() => {
     if (ready || issue || reduced) return;
     const rotation = window.setInterval(() => setTip(index => (index + 1) % tips.length), 6200);
@@ -71,7 +55,7 @@ export function LoadingScreen({ phase = 'initialize', progress = 0, status = 'Op
   return <section className="kingdom-loading" data-phase={phase} aria-hidden={ready || undefined}
     aria-labelledby={headingId}
     onAnimationEnd={event => {
-      if (ready && event.target === event.currentTarget && event.animationName === 'kingdom-loading-reveal') completeReveal();
+      if (ready && event.target === event.currentTarget && event.animationName === 'kingdom-loading-reveal') onRevealed?.();
     }}>
     <img className="kingdom-loading-art" src={loadingArtwork} alt="" fetchPriority="high" decoding="async" width="1600" height="900" />
     <div className="kingdom-loading-shade" aria-hidden="true" />
