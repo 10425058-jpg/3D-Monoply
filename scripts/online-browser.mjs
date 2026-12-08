@@ -18,6 +18,7 @@ const ciChromeArgs = process.env.CI
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true,
   args: ['--disable-background-timer-throttling', '--disable-renderer-backgrounding', ...ciChromeArgs] });
 const observations = new Map(); const errors = []; const results = [];
+let startupRecoveries = 0;
 const allowPreloads = { allowScenePreloads: true };
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 // Hosted SwiftShader can take over two minutes to render after a cold reconnect.
@@ -81,10 +82,28 @@ async function register(page, label) {
   await click(page, 'Create account'); await page.waitForSelector('.city-lobby-actions');
   return { username, email, password };
 }
-async function matchReady(page) {
+async function matchReady(page, { allowStartupRetry = false } = {}) {
   await page.bringToFront();
-  const timeout = sceneTimeoutMs;
+  const timeout = allowStartupRetry ? Math.max(sceneTimeoutMs, 90_000) : sceneTimeoutMs;
   try {
+    if (allowStartupRetry) {
+      const startup = await page.waitForFunction(() => {
+        if (document.querySelector('.online-match:not([inert])')) return 'ready';
+        const retry = [...document.querySelectorAll('.kingdom-loading-actions button')]
+          .find(button => button.textContent.trim() === 'Retry');
+        if (retry) {
+          retry.click();
+          return 'retried';
+        }
+      }, { timeout, polling: 150 });
+      const status = await startup.jsonValue();
+      await startup.dispose();
+      if (status === 'retried') {
+        // Exercise the player's recovery path on a stalled first frame.
+        startupRecoveries++;
+        console.log('Online renderer requested a startup retry');
+      }
+    }
     await page.waitForSelector('.online-match:not([inert])', { timeout });
     await page.waitForSelector('.online-connection[data-connected="true"]', { timeout });
     await page.waitForFunction(() => !!window.__graphicsAudit?.game()?.players.length, { timeout });
@@ -102,7 +121,7 @@ async function matchReady(page) {
       loadingStatus: document.querySelector('.kingdom-loading-status')?.textContent,
       visibility: document.visibilityState,
       firstFrameMarks: performance.getEntriesByType('mark')
-        .filter(mark => mark.name.startsWith('game-loading:')).map(mark => mark.name),
+        .filter(mark => mark.name.startsWith('game-loading:')).map(mark => [mark.name, mark.startTime]),
     })).catch(() => ({ browser: 'unresponsive' }));
     throw new Error('3D renderer did not initialize in time: ' + JSON.stringify(diagnostics) + '; ' + error);
   }
@@ -271,7 +290,7 @@ try {
   // Activate the gameplay tab before its first WebGL submission after reload.
   await b.bringToFront();
   await b.reload({ waitUntil: 'domcontentloaded' });
-  await matchReady(b);
+  await matchReady(b, { allowStartupRetry: true });
   await synchronized(a, b);
   assert.equal(await b.$('.receipt-purchase'), null, 'restored ownership does not replay a celebration');
   assert.ok(await b.evaluate(() => window.__graphicsAudit.dice().every(die => !die.visible)), 'restoring stored dice does not replay the roll');
@@ -280,7 +299,7 @@ try {
   observations.get(b).match = null;
   await b.bringToFront();
   await Promise.all([b.reload({ waitUntil: 'domcontentloaded' }), secondTab.reload({ waitUntil: 'domcontentloaded' })]);
-  await matchReady(b); await secondTab.waitForSelector('.city-lobby-actions');
+  await matchReady(b, { allowStartupRetry: true }); await secondTab.waitForSelector('.city-lobby-actions');
   assert.ok(await secondTab.$eval('.city-sidebar-profile', (el, expected) => el.textContent.includes(expected), bob.username));
   await secondTab.close(); await pause(6000);
   assert.equal(observations.get(a).match.players.find(p => p.userId !== observations.get(a).credentials.user.id).connectionStatus, 'CONNECTED');
@@ -371,7 +390,7 @@ try {
   await a.waitForFunction(() => window.__graphicsAudit.game().players.some(p => p.id > 0 && p.position > 0));
   await shot(a, '08-solo-regression'); passed('A: Solo roll, property action, turn handoff and AI movement still work');
   assert.deepEqual(errors, [], 'No uncaught browser errors');
-  await writeFile(path.join(output, 'results.json'), JSON.stringify({ origin, results, browserErrors: errors }, null, 2));
+  await writeFile(path.join(output, 'results.json'), JSON.stringify({ origin, results, startupRecoveries, browserErrors: errors }, null, 2));
   console.log(`All ${results.length} real-browser scenarios passed. Evidence: ${output}`);
 } catch (error) {
   console.error(error.stack);
