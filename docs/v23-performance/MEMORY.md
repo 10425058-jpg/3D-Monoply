@@ -31,8 +31,37 @@ Two authenticated Chrome profiles played a match against a local PostgreSQL-back
 
 The scene no longer accumulated DOM nodes or listeners across Online returns in this run. The post-GC heap still grew by 1.35 MB from the first to the third return. Three's counters describe the active renderer. [Main Online](evidence/online-before.json) · [V23 Online](evidence/online-after.json)
 
-## Continuous gameplay
+## Repeated match starts
 
-The soak uses one live Solo scene with repeated match starts and the same seeded dice roll and token movement. Each cycle includes ten seconds of live frames followed by a memory sample. Both builds ran at 1080p Balanced on the Radeon 610M via ANGLE D3D11, with DirectComposition disabled for the diagnostic browser. Shared laptop load varied, so the soak measures resource retention over time. Foreground RTX runs provide the frame-pacing comparison.
+Each cycle starts a Solo match with the same seeded dice roll and token movement, then samples ten seconds of live frames and collects memory. Both builds ran at 1080p Balanced on the Radeon 610M via ANGLE D3D11, with DirectComposition disabled for the diagnostic browser. Shared laptop load varied, and the builds completed different numbers of cycles. Foreground RTX runs provide the frame-pacing comparison.
 
-Main completed 65 sampled cycles in 1,813.7 seconds. Its post-GC heap rose from 18.86 to 21.51 MB. DOM nodes and JS listeners stayed at 787 and 205. The first V23 attempt sampled 19 cycles over 1,457.0 seconds before a later restart timed out waiting for the game to reveal and enable Roll. The last recorded heap was 20.45 MB, up from 18.81 MB. DOM and listener counts stayed at 787 and 205. [Main soak](evidence/soak-before.json) · [Interrupted V23 soak](evidence/soak-after-interrupted.json)
+| Measurement | Main | V23 |
+| --- | ---: | ---: |
+| Duration | 1,813.7 s | 1,814.8 s |
+| Sampled cycles | 65 | 26 |
+| Post-GC heap, first → last sample | 18.86 → 21.51 MB | 18.79 → 20.65 MB |
+| DOM nodes | 787 | 787 |
+| JS listeners | 205 | 205 |
+| Live Three.js geometries | 217–219 | 216–218 |
+| Live Three.js textures | 36 | 36 |
+
+Both runs kept DOM, listener, and texture counts flat. After the first sample at or after 10 minutes, the heap grew by 0.92 MB on main and 0.73 MB on V23. [Main restart soak](evidence/soak-before.json) · [V23 restart soak](evidence/soak-after.json)
+
+The first V23 attempt sampled 19 cycles over 1,457.0 seconds before a restart timed out waiting for the game to reveal and enable Roll. Its last recorded heap was 20.45 MB, up from 18.81 MB. The repeat completed the full run. [Interrupted V23 restart soak](evidence/soak-after-interrupted.json)
+
+## Continuous live matches
+
+Each build played one 30-minute Solo match in a separate Chrome process at 1920 × 1080, DPR 1, and Balanced. Both used the same RTX 5060 Laptop GPU at the same time. The four seats cycled through seeded rolls, movement, purchases, and turn handoffs using the gameplay controls. The harness verified that the game ID stayed fixed and collected memory after each turn. These diagnostic windows shared GPU and CPU capacity. The foreground benchmarks measure frame pacing separately.
+
+| Measurement | Main | V23 |
+| --- | ---: | ---: |
+| Duration | 1,801.8 s | 1,807.1 s |
+| Completed turns | 243 | 244 |
+| Post-GC heap, first → last sample | 19.40 → 21.97 MB | 19.44 → 21.98 MB |
+| Post-GC heap, 20-minute → last sample | 21.89 → 21.97 MB | 21.90 → 21.98 MB |
+| DOM node range | 734–809 | 734–809 |
+| JS listener range | 199–204 | 199–204 |
+| Live Three.js geometries after 20 minutes | 232 | 232 |
+| Live Three.js textures | 36 | 36 |
+
+Post-GC heap rose during warm-up and grew by about 0.08 MB on each build over the final 10 minutes. The live scene counts stayed in bounded ranges. The separate route tests still measured some post-GC heap growth across exits and one retained gameplay tree after eight V23 exits. [Main continuous match](evidence/session-before.json) · [V23 continuous match](evidence/session-after.json)

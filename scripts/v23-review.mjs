@@ -10,8 +10,8 @@ import { summarizeFrames } from './v23-frame-summary.mjs';
 import { capture as trace } from './chrome-frame-trace.mjs';
 
 const [mode, dist, side] = process.argv.slice(2);
-assert(['soak', 'perf', 'profile', 'mobile', 'trace'].includes(mode) && dist && ['before', 'after'].includes(side),
-  'Usage: node scripts/v23-review.mjs soak|perf|profile|mobile|trace <production directory> before|after');
+assert(['soak', 'session', 'perf', 'profile', 'mobile', 'trace'].includes(mode) && dist && ['before', 'after'].includes(side),
+  'Usage: node scripts/v23-review.mjs soak|session|perf|profile|mobile|trace <production directory> before|after');
 const out = process.env.V23_OUTPUT ?? 'docs/v23-performance/evidence';
 const suffix = process.env.V23_RUN ? `-${process.env.V23_RUN}` : '';
 await mkdir(out, {recursive:true});
@@ -119,12 +119,12 @@ async function fixture(page,name) {
   await wait(page,()=>document.querySelector('.monopoly-app:not([inert])') && document.querySelector('.fantasy-roll:enabled'));
   await frame(page);
 }
-const roll = page => page.evaluate(()=>{
-  const orig=Math.random, faces=[2,4]; try {
+const roll = (page, faces = [2, 4]) => page.evaluate(faces => {
+  const orig=Math.random; try {
     Math.random=()=>faces.length?(faces.shift()-.5)/6:orig();
     const b=document.querySelector('.fantasy-roll:enabled'); if(!b) throw Error('Roll unavailable'); b.click();
   } finally {Math.random=orig}
-});
+}, faces);
 async function windowSample(page,action) {
   await page.evaluate(()=>window.__graphicsAudit.start());
   await action();
@@ -145,6 +145,54 @@ async function soak(page,meta) {
     samples.push({seconds:(performance.now()-start)/1000,frames:frameStats,heap:m.JSHeapUsedSize,nodes:m.Nodes,listeners:m.JSEventListeners});
     await save('soak-'+side,{meta,conditions,samples});
     if(samples.length%10===0) console.log('soak',side,samples.at(-1).seconds);
+  }
+}
+
+async function session(page, meta) {
+  const durationSeconds = Number(process.env.V23_SESSION_SECONDS ?? 1800);
+  assert(Number.isInteger(durationSeconds) && durationSeconds >= 15, 'Session duration must be at least 15 seconds');
+  const landings = [6, 8, 9, 11];
+  await fixture(page, 'arcade-evolution');
+  const gameId = await page.evaluate(() => {
+    window.__soloTest.setSpeed(1);
+    return window.__soloTest.state().gameId;
+  });
+  await camera(page, board);
+  const cdp = await page.createCDPSession();
+  const samples = [];
+  const start = performance.now();
+  function clickAction(label) {
+    return page.evaluate(label => {
+      const button = [...document.querySelectorAll('.action-tray button:enabled')]
+        .find(button => button.textContent.trim() === label);
+      if (!button) throw new Error('Action unavailable: ' + label);
+      button.click();
+    }, label);
+  }
+  while (performance.now() - start < durationSeconds * 1000) {
+    const seat = await page.evaluate(landings => {
+      const seat = window.__soloTest.state().currentPlayerIndex;
+      window.__soloTest.prepareArcadeVisit(landings[seat]);
+      return seat;
+    }, landings);
+    const frames = await windowSample(page, async () => {
+      await roll(page, [1, 2]);
+      await wait(page, () => ['LANDED_ACTION', 'END_TURN'].includes(window.__soloTest.state().turnPhase));
+      if (await page.evaluate(() => window.__soloTest.state().turnPhase === 'LANDED_ACTION')) {
+        await clickAction('Buy');
+        await wait(page, () => window.__soloTest.state().turnPhase === 'END_TURN');
+      }
+      await pause(6000);
+    });
+    await clickAction('End Turn');
+    await wait(page, () => document.querySelector('.fantasy-roll:enabled'));
+    assert.equal(await page.evaluate(() => window.__soloTest.state().gameId), gameId, 'The session stays in the same live game');
+    await cdp.send('HeapProfiler.collectGarbage');
+    const { JSHeapUsedSize, Nodes, JSEventListeners } = await page.metrics();
+    samples.push({ seconds: (performance.now() - start) / 1000, seat, frames,
+      heap: JSHeapUsedSize, nodes: Nodes, listeners: JSEventListeners });
+    await save('session-' + side, { durationSeconds, gameId, meta, conditions, samples });
+    if (samples.length % 10 === 0) console.log('session', side, samples.length, samples.at(-1).seconds);
   }
 }
 async function perf(page,meta){
@@ -308,7 +356,7 @@ function powerPlan() {
 let conditions;
 try {
   const headless = process.env.V23_HEADED !== '1';
-  const noDirectComposition = mode === 'soak' || mode === 'profile' || process.env.V23_DISABLE_DIRECT_COMPOSITION === '1';
+  const noDirectComposition = ['soak', 'session', 'profile'].includes(mode) || process.env.V23_DISABLE_DIRECT_COMPOSITION === '1';
   const args = ['--no-first-run', '--no-default-browser-check'];
   if (!headless) args.push('--window-size=2000,1200');
   if (process.env.GPU_ADAPTER_LUID) args.push('--use-adapter-luid=' + process.env.GPU_ADAPTER_LUID);
@@ -324,6 +372,7 @@ try {
     os: process.platform, powerPlan: powerPlan(), headless, args, gpuDevices: system.gpu.devices,
     gpuFeatureStatus: system.gpu.featureStatus };
   if (mode === 'soak') await visit('balanced', soak);
+  if (mode === 'session') await visit('balanced', session);
   if (mode === 'perf' || mode === 'mobile') await visit(mode === 'mobile' ? 'low' : 'balanced', perf);
   if (mode === 'profile') await visit('balanced', profile);
   if (mode === 'trace') await visit('balanced', tracePresentation);

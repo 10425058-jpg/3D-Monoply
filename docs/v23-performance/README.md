@@ -83,8 +83,10 @@ An explicitly selected render scale could lower pixel work on integrated adapter
 - Frontend and backend TypeScript checks, both production builds, and 263 frontend and 71 backend tests passed with Node 24.21.0.
 - The browser matched all 40 board picking targets, city bounds, island statues, environment assets, and fallback counts. Desktop mouse and mobile viewport touch both opened the same deed. The live water clocks advanced, froze with reduced motion or a hidden document, and resumed as expected. [Browser regression](evidence/board-regression.json)
 - The menu and route checks passed at four viewport sizes. Pixel comparisons after WebGL context recovery passed at Low, Balanced, and High. [Menu](evidence/menu-regression.json) · [Low recovery](evidence/context-low.json) · [Balanced recovery](evidence/context-balanced.json) · [High recovery](evidence/context-high.json)
+- Both builds completed the 30-minute restart soak and a separate 30-minute continuous match. The V23 continuous match completed 244 turns and ended at 21.98 MB of post-GC heap. [Memory report](MEMORY.md)
 - A local NestJS and PostgreSQL server backed two authenticated browser seats. Both builds verified opening rolls, a $25 trade, committed dice and movement, purchase synchronization, and reconnecting to the same match. The live server generated the opening and turn dice. [Main Online](evidence/online-before.json) · [V23 Online](evidence/online-after.json)
 - The Solo browser suite passed, including movement, rent, buildings, cards, auctions, AI, restart, all three context recovery checks, and eight focused rules scenarios. The longer Online suite exposed an intermittent first-frame timeout on hard reload on both main and V23. A diagnostic V23 run completed all 11 scenarios with the gameplay tab activated before reload and startup fence instrumentation enabled. A subsequent run without the probe still hit the timeout. [Online diagnostic](evidence/online-browser-diagnostic.json)
+- Hosted CI passed the build, all 11 Online scenarios, the authenticated rules check, and the menu browser tests. The Online hard reload used the existing Retry button once. The remaining CI failure was the Solo dice observer on SwiftShader. Its trace jumped from a pre-roll frame to a settled board 5.9 seconds later and missed the visible dice window. The same Solo suite passed locally with hardware-backed Chrome. [Hosted CI](https://github.com/10425058-jpg/3D-Monoply/actions/runs/48015837971)
 
 ## Online and mobile measurements
 
@@ -100,7 +102,7 @@ The mobile check uses a 390 × 844 touch viewport with browser DPR 2 and the exi
 
 ## Reproduce
 
-Build the baseline and candidate from their respective source trees with the checked-in dependency lockfile. The scripts use Chrome at the default Windows install path unless `CHROME_PATH` is set. Set `GPU_ADAPTER_LUID` for the test GPU when using a hybrid Windows laptop. `V23_HEADED=1` uses a foreground window for the primary benchmark. The soak and detailed WebGL profiling commands disable DirectComposition in their dedicated test browser.
+Build the baseline and candidate from their respective source trees with the checked-in dependency lockfile. The scripts use Chrome at the default Windows install path unless `CHROME_PATH` is set. Set `GPU_ADAPTER_LUID` for the test GPU when using a hybrid Windows laptop. `V23_HEADED=1` uses a foreground window for the primary benchmark. The restart soak, continuous match, and detailed WebGL profiling commands disable DirectComposition in their dedicated test browser. The `session` workload stays in the same match for 30 minutes and measures memory after each turn.
 
 ```powershell
 npm.cmd run lint
@@ -124,6 +126,8 @@ node scripts/v23-review.mjs mobile $baselineDist before
 node scripts/v23-review.mjs mobile dist after
 node scripts/v23-review.mjs soak $baselineDist before
 node scripts/v23-review.mjs soak dist after
+node scripts/v23-review.mjs session $baselineDist before
+node scripts/v23-review.mjs session dist after
 $env:V23_EXIT_CYCLES = '8'
 node scripts/v23-detached.mjs $baselineDist before
 $env:V23_EXPECT_BOUNDED = '1'

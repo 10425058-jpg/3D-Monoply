@@ -1,0 +1,805 @@
+{
+  "meta": {
+    "quality": "balanced",
+    "three": "164",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "gpuTimerAvailable": true,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "drawingBuffer": [
+      1920,
+      1080
+    ],
+    "fogRange": [
+      58.5456885472357,
+      160.5456885472357
+    ],
+    "clipping": [
+      0.5,
+      400
+    ],
+    "camera": {
+      "position": [
+        -7.372558001565866,
+        62.69677244472994,
+        31.487367087943113
+      ],
+      "fov": 40,
+      "view": {
+        "enabled": true,
+        "fullWidth": 1920,
+        "fullHeight": 1080,
+        "offsetX": -117.50722563070602,
+        "offsetY": 93.02025245925381,
+        "width": 1920,
+        "height": 1080
+      },
+      "target": [
+        0,
+        0.7,
+        0
+      ]
+    },
+    "meshes": 310,
+    "materialTextures": [
+      {
+        "name": "Sunset atmosphere 2048x1024",
+        "width": 2048,
+        "height": 1024
+      },
+      {
+        "name": "Cloud deck density and lighting",
+        "width": 48,
+        "height": 48,
+        "depth": 48
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "V19 Royal surfaces 128",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Kingdom_Surface_Atlas_128",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Sakura blossom atlas",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "name": "Offline cloud density atlas balanced",
+        "width": 768,
+        "height": 384
+      },
+      {
+        "name": "V16 royal tile engravings 1024",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "name": "Central_royal_surface_atlas_256",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Statue contact occlusion",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal finishes | painted color atlas",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "name": "Royal currency | obverse, reverse and edge",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "name": "Royal currency | struck relief",
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "allocationEstimates": {
+      "geometryAttributeBytes": 33925734,
+      "instanceAttributeBytes": 693760,
+      "textureRgbaBytes": 35872767.999999985
+    },
+    "memory": {
+      "geometries": 184,
+      "textures": 35
+    },
+    "programs": 47
+  },
+  "conditions": {
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "deviceScaleFactor": 1
+    },
+    "chrome": "Chrome/158.0.8127.108",
+    "node": "v24.21.0",
+    "cpu": "AMD Ryzen 9 8945HX with Radeon Graphics        ",
+    "ram": 16425459712,
+    "os": "win32",
+    "powerPlan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "headless": true,
+    "args": [
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-direct-composition"
+    ],
+    "gpuDevices": [
+      {
+        "vendorId": 4098,
+        "deviceId": 5710,
+        "subSysId": 2151028650,
+        "revision": 216,
+        "vendorString": "",
+        "deviceString": "AMD Radeon(TM) 610M",
+        "driverVendor": "AMD",
+        "driverVersion": "32.0.21030.34003"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 11609,
+        "subSysId": 2151028650,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.1074"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9818"
+      }
+    ],
+    "gpuFeatureStatus": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "enabled_on",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    }
+  },
+  "samples": [
+    {
+      "seconds": 56.691435000000006,
+      "frames": {
+        "frames": 282,
+        "fps": 28.432578492270135,
+        "low1": 1.3501957784023544,
+        "p50": 6.199999928474426,
+        "p95": 236.60000002384186,
+        "p99": 433.5,
+        "cpu": 1.7999999523162842,
+        "gpu": 150.62426,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 216
+      },
+      "heap": 18790384,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 138.8586926,
+      "frames": {
+        "frames": 283,
+        "fps": 29.09786341497743,
+        "low1": 2.0895730306815197,
+        "p50": 6.200000047683716,
+        "p95": 248.70000004768372,
+        "p99": 418.7999999523163,
+        "cpu": 2.100000023841858,
+        "gpu": 157.35496,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 19153784,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 222.2184929,
+      "frames": {
+        "frames": 279,
+        "fps": 29.4714158953281,
+        "low1": 1.5858751387240997,
+        "p50": 6.100000023841858,
+        "p95": 251,
+        "p99": 497.6999999284744,
+        "cpu": 1.7999999523162842,
+        "gpu": 171.49446,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 19299588,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 306.9637083,
+      "frames": {
+        "frames": 282,
+        "fps": 29.89124674080876,
+        "low1": 1.7863522686927416,
+        "p50": 6.199999928474426,
+        "p95": 224,
+        "p99": 425.5,
+        "cpu": 2.799999952316284,
+        "gpu": 165.94739,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 19526808,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 391.1668714,
+      "frames": {
+        "frames": 276,
+        "fps": 29.266120224225613,
+        "low1": 1.4604936468356842,
+        "p50": 6.200000047683716,
+        "p95": 235.79999995231628,
+        "p99": 487.7000000476837,
+        "cpu": 3.700000047683716,
+        "gpu": 190.0693,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 19613264,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 457.2138471,
+      "frames": {
+        "frames": 407,
+        "fps": 40.97205444139316,
+        "low1": 5.543237249089124,
+        "p50": 6.600000023841858,
+        "p95": 85.19999992847443,
+        "p99": 151.10000002384186,
+        "cpu": 3.799999952316284,
+        "gpu": 56.55591,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 19725948,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 499.9269648,
+      "frames": {
+        "frames": 309,
+        "fps": 31.790123456790123,
+        "low1": 2.7721948853462433,
+        "p50": 6.299999952316284,
+        "p95": 157.20000004768372,
+        "p99": 289.3000000715256,
+        "cpu": 2.9000000953674316,
+        "gpu": 104.37245,
+        "calls": 240,
+        "triangles": 1509708,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 19744516,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 553.6816855,
+      "frames": {
+        "frames": 312,
+        "fps": 31.68735146538655,
+        "low1": 2.7645310664634124,
+        "p50": 6.299999952316284,
+        "p95": 140.09999990463257,
+        "p99": 282,
+        "cpu": 2.8000000715255737,
+        "gpu": 104.95815,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 19847984,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 607.6189038,
+      "frames": {
+        "frames": 313,
+        "fps": 31.996565224713148,
+        "low1": 3.2,
+        "p50": 6.200000047683716,
+        "p95": 139.89999997615814,
+        "p99": 234.70000004768372,
+        "cpu": 2.9000000953674316,
+        "gpu": 106.66135,
+        "calls": 240,
+        "triangles": 1509708,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 19927152,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 660.9580207,
+      "frames": {
+        "frames": 315,
+        "fps": 32.179633867433644,
+        "low1": 3.004356316174955,
+        "p50": 6.299999952316284,
+        "p95": 146.5,
+        "p99": 291.7000000476837,
+        "cpu": 3.100000023841858,
+        "gpu": 103.05202,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20039424,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 715.3031534999999,
+      "frames": {
+        "frames": 316,
+        "fps": 32.0672193866159,
+        "low1": 3.453336787167692,
+        "p50": 6.200000047683716,
+        "p95": 132.59999990463257,
+        "p99": 254.39999997615814,
+        "cpu": 3.399999976158142,
+        "gpu": 97.46141,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20079680,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 770.4511660999999,
+      "frames": {
+        "frames": 286,
+        "fps": 30.258146424037243,
+        "low1": 1.613684040747616,
+        "p50": 6.199999928474426,
+        "p95": 230.79999995231628,
+        "p99": 430.2999999523163,
+        "cpu": 3.200000047683716,
+        "gpu": 109.04008,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20219876,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 855.0162703999999,
+      "frames": {
+        "frames": 279,
+        "fps": 28.546580037857474,
+        "low1": 1.5511892450879008,
+        "p50": 6.199999928474426,
+        "p95": 224.70000004768372,
+        "p99": 486.3000000715256,
+        "cpu": 3.4000000953674316,
+        "gpu": 195.89275,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20231616,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 938.4990121,
+      "frames": {
+        "frames": 279,
+        "fps": 30.810685455089196,
+        "low1": 0.9759588795689271,
+        "p50": 6.199999928474426,
+        "p95": 198.20000004768372,
+        "p99": 664.8000000715256,
+        "cpu": 3.1999999284744263,
+        "gpu": 140.04838,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20273668,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1020.4504516,
+      "frames": {
+        "frames": 275,
+        "fps": 28.381237421951596,
+        "low1": 1.5233839434779053,
+        "p50": 6.399999976158142,
+        "p95": 214.70000004768372,
+        "p99": 485.7000000476837,
+        "cpu": 4.599999904632568,
+        "gpu": 160.16932,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20259472,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1072.5750784,
+      "frames": {
+        "frames": 288,
+        "fps": 31.087747325618118,
+        "low1": 1.4853691142774876,
+        "p50": 6.200000047683716,
+        "p95": 212.40000009536743,
+        "p99": 453.2999999523163,
+        "cpu": 3.4000000953674316,
+        "gpu": 164.35618,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20315220,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1158.042015,
+      "frames": {
+        "frames": 259,
+        "fps": 27.04734852453996,
+        "low1": 0.8822750933864865,
+        "p50": 12.199999928474426,
+        "p95": 73.20000004768372,
+        "p99": 719.2999999523163,
+        "cpu": 9.799999952316284,
+        "gpu": 237.04639,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20320040,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1236.0511119999999,
+      "frames": {
+        "frames": 284,
+        "fps": 28.98402816757667,
+        "low1": 1.685866816521495,
+        "p50": 16.299999952316284,
+        "p95": 176.80000007152557,
+        "p99": 503.89999997615814,
+        "cpu": 6.700000047683716,
+        "gpu": 142.73182,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20392964,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1328.0604471,
+      "frames": {
+        "frames": 298,
+        "fps": 30.528407810429638,
+        "low1": 2.3588614562922467,
+        "p50": 16.799999952316284,
+        "p95": 135.69999992847443,
+        "p99": 299.7999999523163,
+        "cpu": 7.100000023841858,
+        "gpu": 118.91667,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20408120,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1397.2544566,
+      "frames": {
+        "frames": 298,
+        "fps": 30.254728570633013,
+        "low1": 2.1414804766905364,
+        "p50": 16.799999952316284,
+        "p95": 148.89999997615814,
+        "p99": 450,
+        "cpu": 6.900000095367432,
+        "gpu": 116.7003,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20453852,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1460.1947031,
+      "frames": {
+        "frames": 300,
+        "fps": 30.96422599748795,
+        "low1": 2.669751712977393,
+        "p50": 16.800000071525574,
+        "p95": 138.5,
+        "p99": 276.89999997615814,
+        "cpu": 6.5,
+        "gpu": 130.31179,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20535748,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1527.1443246,
+      "frames": {
+        "frames": 300,
+        "fps": 30.674846625766868,
+        "low1": 2.494595044021723,
+        "p50": 16.799999952316284,
+        "p95": 143.80000007152557,
+        "p99": 254,
+        "cpu": 7,
+        "gpu": 140.00971,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20592700,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1593.0182128,
+      "frames": {
+        "frames": 290,
+        "fps": 30.27898429661691,
+        "low1": 2.2153300842995516,
+        "p50": 16.699999928474426,
+        "p95": 154.39999997615814,
+        "p99": 367,
+        "cpu": 6.599999904632568,
+        "gpu": 138.969,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20593512,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1670.9595863,
+      "frames": {
+        "frames": 294,
+        "fps": 30.030643513789578,
+        "low1": 2.775978532310198,
+        "p50": 16.799999952316284,
+        "p95": 152.30000007152557,
+        "p99": 329.8000000715256,
+        "cpu": 6.799999952316284,
+        "gpu": 136.56342,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20624256,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1743.6553225,
+      "frames": {
+        "frames": 279,
+        "fps": 28.39001160028867,
+        "low1": 1.815101645744525,
+        "p50": 9,
+        "p95": 173.60000002384186,
+        "p99": 468,
+        "cpu": 6.5,
+        "gpu": 235.45296,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20624772,
+      "nodes": 787,
+      "listeners": 205
+    },
+    {
+      "seconds": 1814.8208200000001,
+      "frames": {
+        "frames": 288,
+        "fps": 29.509103763291176,
+        "low1": 1.9157088124063666,
+        "p50": 16.700000047683716,
+        "p95": 177,
+        "p99": 431.7999999523163,
+        "cpu": 6.700000047683716,
+        "gpu": 138.82862,
+        "calls": 241,
+        "triangles": 1509972,
+        "textures": 36,
+        "geometries": 218
+      },
+      "heap": 20654416,
+      "nodes": 787,
+      "listeners": 205
+    }
+  ]
+}
