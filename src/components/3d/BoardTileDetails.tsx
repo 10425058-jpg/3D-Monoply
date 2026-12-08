@@ -111,7 +111,11 @@ export function BoardTileDetails(){
     }
     labelRects.needsUpdate=true;badgeRects.needsUpdate=true;
     for(const [mesh,count] of [[labels.current,40],[bands.current,bandCount],[dividers.current,bandCount],[badges.current,badgeCount],[ribbons.current,ribbonCount],[frames.current,frameCount],[ownerEdges.current,edgeCount],[ownerHalos.current,haloCount]] as const){
-      if(!mesh)continue;mesh.count=count;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.computeBoundingSphere();
+      if(!mesh)continue;
+      mesh.count=count;
+      mesh.visible=count>0;
+      if(!mesh.visible)continue;
+      mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.computeBoundingSphere();
     }
   },[resources,store,properties,seatColors,selected,hovered,auctionId,landedId,landedCash]);
   useFrame(()=>{

@@ -33,6 +33,10 @@ export const Board3D: React.FC<{ low?: boolean }> = ({ low = false }) => {
   const topMaterial = useMemo(() => new THREE.MeshPhysicalMaterial({
     color: royalStone.ivory, roughness: 0.62, metalness: 0, clearcoat: 0.12, clearcoatRoughness: 0.42,
   }), []);
+  useEffect(() => () => {
+    [cornerBaseGeometry, edgeBaseGeometry, cornerTopGeometry, edgeTopGeometry, baseMaterial, topMaterial]
+      .forEach(resource => resource.dispose());
+  }, [cornerBaseGeometry, edgeBaseGeometry, cornerTopGeometry, edgeTopGeometry, baseMaterial, topMaterial]);
 
   const cornerBase = useRef<THREE.InstancedMesh>(null);
   const edgeBase = useRef<THREE.InstancedMesh>(null);

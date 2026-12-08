@@ -53,7 +53,7 @@ function periodicBillows(cells: number) {
   };
 }
 
-function createDensityField() {
+function generateDensityData() {
   const broad = periodicNoise(4), folds = periodicBillows(9), detail = periodicNoise(18);
   const size = FIELD_SIZE;
   const density = new Uint8Array(size ** 3);
@@ -75,7 +75,14 @@ function createDensityField() {
     data[2 * index] = Math.round(255 * body * body);
     data[2 * index + 1] = Math.round(255 * THREE.MathUtils.smoothstep(light / 255, .20, .78));
   }
-  const texture = new THREE.Data3DTexture(data, size, size, size);
+  return data;
+}
+
+// The lattice has a fixed seed and size across presets. Each renderer still owns
+// its texture and can release or restore it independently of these immutable bytes.
+let cloudVoxels: Uint8Array<ArrayBuffer> | undefined;
+function createDensityField() {
+  const texture = new THREE.Data3DTexture(cloudVoxels ??= generateDensityData(), FIELD_SIZE, FIELD_SIZE, FIELD_SIZE);
   texture.name = 'Cloud deck density and lighting';
   texture.format = THREE.RGFormat;
   texture.minFilter = texture.magFilter = THREE.LinearFilter;

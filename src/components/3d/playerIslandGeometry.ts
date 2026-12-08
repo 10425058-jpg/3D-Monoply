@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { mergeSculptureParts } from './sculptureGeometry';
 import { buildMascotCourt } from './mascotIslandArchitecture';
 import type { IslandDetail } from './mascotIslandDetails';
 import { addMascotLandform } from './mascotIslandLandform';
@@ -26,8 +26,7 @@ function islandBatch() {
   const add = (surface: Surface, source: THREE.BufferGeometry, color?: string, at: Point = [0, 0, 0],
     scale: Point = [1, 1, 1], rotate: Point = [0, 0, 0]) => {
     const mesh = source;
-    // Preserve shared vertices on mouldings, toruses and cylinders when batching their finishes.
-    if (!mesh.index) mesh.setIndex(Array.from({ length: mesh.getAttribute('position').count }, (_, index) => index));
+    // The batch builder offsets source indices directly, including triangle lists.
     mesh.deleteAttribute('uv');
     mesh.scale(...scale).rotateX(rotate[0]).rotateY(rotate[1]).rotateZ(rotate[2]).translate(...at);
     if (color) {
@@ -39,7 +38,7 @@ function islandBatch() {
     parts[surface].push(mesh);
   };
   const finish = (surface: Surface) => {
-    const geometry = mergeGeometries(parts[surface]);
+    const geometry = mergeSculptureParts(parts[surface]);
     parts[surface].forEach(mesh => mesh.dispose());
     return geometry;
   };

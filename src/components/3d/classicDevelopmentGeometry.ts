@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeSculptureParts } from './sculptureGeometry';
 import type { District } from '../../data/boardData';
 import { classicDevelopment } from './propertyDevelopments';
 import { createPropertyDevelopmentKit } from './propertyDevelopmentKit';
@@ -19,7 +19,7 @@ export function createClassicDevelopmentGeometry() {
       const pigment = new THREE.Color();
       for (const { shape, color, matrix } of classicDevelopment(district, kind).pieces) {
         const source = kit.geometry[shape];
-        const part = source.index ? source.toNonIndexed() : source.clone();
+        const part = source.clone();
         part.deleteAttribute('uv');
         part.applyMatrix4(matrix);
         if (color === null) heraldry.push(part);
@@ -31,7 +31,7 @@ export function createClassicDevelopmentGeometry() {
           body.push(part);
         }
       }
-      const model = { body: mergeGeometries(body)!, heraldry: mergeGeometries(heraldry)! };
+      const model = { body: mergeSculptureParts(body), heraldry: mergeSculptureParts(heraldry) };
       models.set(key, model);
       return model;
     },

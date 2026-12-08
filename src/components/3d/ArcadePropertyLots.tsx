@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { BOARD_SPACES, type District } from '../../data/boardData';
@@ -30,7 +30,42 @@ type Construction = { event: PresentationEvent; duration: number };
 
 const streets = BOARD_SPACES.filter(space => space.type === 'property');
 const NO_RAYCAST = () => {};
+
+// Contiguous slots for a single lot usually touch only a small part of a batch.
+// Preserve pending writes when a mesh is culled or two sites animate together.
+function includeMatrix(attribute: THREE.InstancedBufferAttribute, index: number) {
+  const start = index * 16;
+  const range = attribute.updateRanges[0];
+  if (range) {
+    const end = Math.max(range.start + range.count, start + 16);
+    range.start = Math.min(range.start, start);
+    range.count = end - range.start;
+  } else attribute.addUpdateRange(start, 16);
+  attribute.needsUpdate = true;
+}
 const settledPose = arcadeConstructionPose(CONSTRUCTION_MS, CONSTRUCTION_MS);
+
+function DevelopmentPart({ name, geometry, material, count, castShadow, receiveShadow, meshes }: {
+  name: string; geometry: THREE.BufferGeometry; material: THREE.Material; count: number;
+  castShadow: boolean; receiveShadow: boolean; meshes: MutableRefObject<Map<string, THREE.InstancedMesh>>;
+}) {
+  const attach = useCallback((mesh: THREE.InstancedMesh | null) => {
+    const previous = meshes.current.get(name);
+    if (previous === mesh) return;
+    // Three caches vertex bindings for the attribute objects. Disposing and
+    // recreating buffers under live attributes can leave those bindings stale.
+    if (previous) releaseInstanceBuffers(previous);
+    if (!mesh) {
+      meshes.current.delete(name);
+      return;
+    }
+    meshes.current.set(name, mesh);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  }, [meshes, name]);
+
+  return <instancedMesh ref={attach} name={name} args={[geometry, material, count]} matrixAutoUpdate={false}
+    castShadow={castShadow} receiveShadow={receiveShadow} dispose={null} raycast={NO_RAYCAST} />;
+}
 
 function compileDevelopments(sites: readonly Site[]) {
   const mortgageOwner = new THREE.Color('#848394');
@@ -75,7 +110,7 @@ function PropertyBatch({ sites, quality, active, hovered, selected }: {
   }), [sites, hovered, selected]);
 
   useEffect(() => () => { kit.dispose(); pondMaterial.dispose(); }, [kit, pondMaterial]);
-  function place(site: Site, shape: ReturnType<typeof arcadeConstructionPose>) {
+  function place(site: Site, shape: ReturnType<typeof arcadeConstructionPose>, partial = false) {
     const plot = arcadePlotPlacement(site.spaceId, hovered, selected);
     pose.actor.position.fromArray(plot.position);
     pose.actor.rotation.y = plot.rotationY;
@@ -83,26 +118,29 @@ function PropertyBatch({ sites, quality, active, hovered, selected }: {
     pose.actor.updateMatrix();
     for (const { name, index, local } of slots.get(site.spaceId) ?? []) {
       const mesh = meshes.current.get(name);
-      mesh?.setMatrixAt(index, pose.matrix.multiplyMatrices(pose.actor.matrix, local));
+      if (!mesh) continue;
+      mesh.setMatrixAt(index, pose.matrix.multiplyMatrices(pose.actor.matrix, local));
+      if (partial) includeMatrix(mesh.instanceMatrix, index);
     }
   }
 
   useLayoutEffect(() => {
     const color = new THREE.Color();
-    const mounted = [...meshes.current.values()];
     for (const [name, batch] of batches) {
       const mesh = meshes.current.get(name)!;
       batch.forEach((piece, index) => mesh.setColorAt(index, color.set(piece.color)));
       mesh.instanceColor!.needsUpdate = true;
     }
-    return () => mounted.forEach(releaseInstanceBuffers);
   }, [batches]);
 
   useLayoutEffect(() => {
     animated.current.clear();
     for (const site of sites) place(site, settledPose);
     for (const mesh of meshes.current.values()) {
-      mesh.instanceMatrix.needsUpdate = true;
+      const attr = mesh.instanceMatrix;
+      attr.clearUpdateRanges();
+      attr.addUpdateRange(0, attr.array.length);
+      attr.needsUpdate = true;
       mesh.computeBoundingSphere();
     }
     if (shadows) invalidateShadow();
@@ -120,11 +158,10 @@ function PropertyBatch({ sites, quality, active, hovered, selected }: {
         ? arcadeConstructionPose(elapsed, construction.duration, site.level) : settledPose;
       if (shape.t < 1) animated.current.add(site.spaceId);
       else if (!animated.current.delete(site.spaceId)) continue;
-      place(site, shape);
+      place(site, shape, true);
       changed = true;
     }
     if (!changed) return;
-    for (const mesh of meshes.current.values()) mesh.instanceMatrix.needsUpdate = true;
     if (shadows) invalidateShadow();
   });
 
@@ -134,10 +171,8 @@ function PropertyBatch({ sites, quality, active, hovered, selected }: {
       const { shape, finish } = pieces[0];
       const glazed = finish === 'satin' && ['gable', 'swept', 'butterfly', 'barrel', 'hip', 'mansard', 'dome'].includes(shape);
       const material = name === 'glass-plinth' ? pondMaterial : kit.materials[glazed ? 'glaze' : finish];
-      return <instancedMesh key={name} ref={mesh => { if (mesh) meshes.current.set(name, mesh); else meshes.current.delete(name); }}
-        name={name} args={[kit.geometry[shape], material, pieces.length]} matrixAutoUpdate={false}
-        castShadow={shadows && finish === 'satin'} receiveShadow={quality !== 'low' && finish === 'satin'}
-        dispose={null} raycast={NO_RAYCAST} />;
+      return <DevelopmentPart key={name} name={name} geometry={kit.geometry[shape]} material={material} count={pieces.length}
+        castShadow={shadows && finish === 'satin'} receiveShadow={quality !== 'low' && finish === 'satin'} meshes={meshes} />;
     })}
   </group>;
 }

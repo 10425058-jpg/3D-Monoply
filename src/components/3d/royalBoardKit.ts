@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { indexSculpturePrimitive } from './sculptureGeometry';
 import { finishReflectiveSurface } from '../environment/royalSurfaceFinish';
 
 type Vector = [number, number, number];
@@ -90,6 +91,7 @@ export function createRoyalBoardKit() {
     gem: new THREE.OctahedronGeometry(.64),
     ring: new THREE.TorusGeometry(.43, .05, 5, 24),
   };
+  Object.values(geometry).forEach(indexSculpturePrimitive);
   const materials = {
     satin: new THREE.MeshStandardMaterial({ roughness: .71 }),
     gilt: finishReflectiveSurface(new THREE.MeshStandardMaterial(), 'gold'),
