@@ -279,16 +279,6 @@ async function captureBuild(label, url) {
       const notice = '.match-notice:not([aria-hidden="true"]) .royal-notification:has(img)';
       await when(sel => document.querySelector(sel)?.querySelector('img')?.naturalWidth > 0, notice);
       await page.addStyleTag({content:'.match-notice, .match-notice * { animation-duration: 0s !important; transition-duration: 0s !important }'});
-      // When a faster build advances the mocked performance.now() clock ahead of
-      // document.timeline.currentTime, Framer Motion's finite WAAPI entrance on
-      // .match-notice starts in the future. Finish finite entrance animations so
-      // both builds capture the settled Seraphina panel.
-      await page.evaluate(sel => {
-        const host = document.querySelector(sel)?.closest('.match-notice');
-        host?.getAnimations().forEach(animation => {
-          if (Number.isFinite(animation.effect?.getComputedTiming().endTime)) animation.finish();
-        });
-      }, notice);
       const panel = await page.$(notice);
       await panel.screenshot({path:join(output,label,'seraphina.png')});
       report.images.seraphina = await page.$eval(notice, el=>({text:el.textContent,topic:el.dataset.topic,

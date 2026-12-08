@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { useSceneStore } from '../../presentation/SceneStore';
-import { anchorLandedDiceTime, createDicePose, DICE_IMPACTS, DICE_ROLL_MS, DIE_REST_ROTATIONS, diceRestYaw, diceResultScale, diceThrow } from '../../presentation/animationMath';
+import { createDicePose, DICE_IMPACTS, DICE_ROLL_MS, DIE_REST_ROTATIONS, diceRestYaw, diceResultScale, diceThrow } from '../../presentation/animationMath';
 import { useMotionPreferences } from '../../presentation/useMotionPreferences';
 import { didEndGame, isGameReset } from '../../presentation/effectEvents';
 import { sounds } from '../../utils/audio';
@@ -55,7 +55,6 @@ const Die: React.FC<{ index: number; reduced: boolean; visible: boolean; impact:
   const dust = useRef<THREE.InstancedMesh>(null);
   const started = useRef(performance.now());
   const landed = useRef<number | null>(null);
-  const landedShown = useRef(false);
   const hadRoll = useRef(!document.hidden && store.getState().turnPhase === 'ROLLING');
   const duration = useRef(DICE_ROLL_MS / store.getState().gameSpeed);
   const sequence = useRef(0);
@@ -80,7 +79,6 @@ const Die: React.FC<{ index: number; reduced: boolean; visible: boolean; impact:
     const clear = () => {
       hadRoll.current = false;
       landed.current = null;
-      landedShown.current = false;
       impactAt.current = -Infinity;
     };
     const syncVisibility = () => { if (document.hidden) clear(); };
@@ -98,7 +96,6 @@ const Die: React.FC<{ index: number; reduced: boolean; visible: boolean; impact:
         started.current = performance.now();
         duration.current = DICE_ROLL_MS / next.gameSpeed;
         landed.current = null;
-        landedShown.current = false;
         hadRoll.current = true;
         impactIndex.current = 0;
         impactAt.current = -Infinity;
@@ -106,7 +103,6 @@ const Die: React.FC<{ index: number; reduced: boolean; visible: boolean; impact:
       if (begins || next.dice[index] !== previous.dice[index]) setFace(next.dice[index]);
       if (previous.turnPhase === 'ROLLING' && next.turnPhase !== 'ROLLING' && hadRoll.current) {
         landed.current = performance.now();
-        landedShown.current = false;
         die.current?.quaternion.copy(rest);
       }
     });
@@ -141,10 +137,6 @@ const Die: React.FC<{ index: number; reduced: boolean; visible: boolean; impact:
     const now = performance.now();
     const actual = store.getState();
     const rollingNow = hadRoll.current && actual.turnPhase === 'ROLLING';
-    if (!rollingNow && landed.current !== null && !landedShown.current) {
-      landedShown.current = true;
-      landed.current = anchorLandedDiceTime(landed.current, now);
-    }
     const age = landed.current === null ? Infinity : (now - landed.current) / 1000;
     die.current.visible = rollingNow || age < 2.2;
     if (contact.current) contact.current.visible = die.current.visible;

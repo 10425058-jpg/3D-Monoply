@@ -3,17 +3,7 @@ import { Mesh, Texture, type Object3D, type BufferGeometry, type Material } from
 
 type Resource = BufferGeometry | Material | Texture;
 const resources = new Set<Resource>();
-const exitCallbacks = new Set<() => void>();
 let renderers = 0;
-
-export function hasActiveGameRenderer() {
-  return renderers > 0;
-}
-
-export function onLastGameRendererExit(callback: () => void) {
-  exitCallbacks.add(callback);
-  return () => { exitCallbacks.delete(callback); };
-}
 
 /** Cached glTF objects and Three's shared sprite geometry keep their CPU data.
  * Release their WebGL bindings once the last game renderer has left, including
@@ -27,7 +17,6 @@ export function retainGameRendererResources() {
     // in that commit, including Strict Mode's replay, retains shared bindings.
     queueMicrotask(() => {
       if (renderers) return;
-      for (const callback of exitCallbacks) callback();
       for (const resource of resources) resource.dispose();
       resources.clear();
     });

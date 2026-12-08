@@ -45,21 +45,10 @@ function includeMatrix(attribute: THREE.InstancedBufferAttribute, index: number)
 }
 const settledPose = arcadeConstructionPose(CONSTRUCTION_MS, CONSTRUCTION_MS);
 
-function nextCapacity(count: number) {
-  let cap = 16;
-  while (cap < count) cap *= 2;
-  return cap;
-}
-
-const WHITE = new THREE.Color('#ffffff');
-
 function DevelopmentPart({ name, geometry, material, count, castShadow, receiveShadow, meshes }: {
   name: string; geometry: THREE.BufferGeometry; material: THREE.Material; count: number;
   castShadow: boolean; receiveShadow: boolean; meshes: MutableRefObject<Map<string, THREE.InstancedMesh>>;
 }) {
-  const capacityRef = useRef(0);
-  const capacity = Math.max(capacityRef.current, nextCapacity(count));
-  capacityRef.current = capacity;
   const attach = useCallback((mesh: THREE.InstancedMesh | null) => {
     const previous = meshes.current.get(name);
     if (previous === mesh) return;
@@ -72,13 +61,9 @@ function DevelopmentPart({ name, geometry, material, count, castShadow, receiveS
     }
     meshes.current.set(name, mesh);
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    // Ensure instanceColor attribute exists at full capacity from creation.
-    mesh.setColorAt(capacity - 1, WHITE);
-    mesh.instanceColor?.setUsage(THREE.DynamicDrawUsage);
-  }, [capacity, meshes, name]);
+  }, [meshes, name]);
 
-  return <instancedMesh ref={attach} key={capacity} name={name} args={[geometry, material, capacity]}
-    count={count} visible={count > 0} matrixAutoUpdate={false}
+  return <instancedMesh ref={attach} name={name} args={[geometry, material, count]} matrixAutoUpdate={false}
     castShadow={castShadow} receiveShadow={receiveShadow} dispose={null} raycast={NO_RAYCAST} />;
 }
 
@@ -111,8 +96,7 @@ function PropertyBatch({ sites, quality, active, hovered, selected }: {
   hovered: number | null; selected: number | null;
 }) {
   const kit = useMemo(createPropertyDevelopmentKit, []);
-  const time = useEnvironmentTime(sites.length > 0);
-  useLayoutEffect(() => { if (sites.length === 0) time.value = 0; }, [sites.length, time]);
+  const time = useEnvironmentTime();
   const pondMaterial = useMemo(() => finishMiniatureWater(new THREE.MeshBasicMaterial(), time), [time]);
   const { batches, slots } = useMemo(() => compileDevelopments(sites), [sites]);
   const meshes = useRef(new Map<string, THREE.InstancedMesh>());
@@ -143,36 +127,25 @@ function PropertyBatch({ sites, quality, active, hovered, selected }: {
   useLayoutEffect(() => {
     const color = new THREE.Color();
     for (const [name, batch] of batches) {
-      const mesh = meshes.current.get(name);
-      if (!mesh) continue;
-      mesh.count = batch.length;
-      mesh.visible = batch.length > 0;
+      const mesh = meshes.current.get(name)!;
       batch.forEach((piece, index) => mesh.setColorAt(index, color.set(piece.color)));
-      if (mesh.instanceColor) {
-        mesh.instanceColor.clearUpdateRanges();
-        mesh.instanceColor.addUpdateRange(0, batch.length * 3);
-        mesh.instanceColor.needsUpdate = true;
-      }
+      mesh.instanceColor!.needsUpdate = true;
     }
   }, [batches]);
 
   useLayoutEffect(() => {
     animated.current.clear();
     for (const site of sites) place(site, settledPose);
-    for (const [name, batch] of batches) {
-      const mesh = meshes.current.get(name);
-      if (!mesh) continue;
-      mesh.count = batch.length;
-      mesh.visible = batch.length > 0;
+    for (const mesh of meshes.current.values()) {
       const attr = mesh.instanceMatrix;
       attr.clearUpdateRanges();
-      attr.addUpdateRange(0, batch.length * 16);
+      attr.addUpdateRange(0, attr.array.length);
       attr.needsUpdate = true;
       mesh.computeBoundingSphere();
     }
     if (shadows) invalidateShadow();
     return shadows ? invalidateShadow : undefined;
-  }, [batches, sites, hovered, selected, shadows, invalidateShadow]);
+  }, [sites, hovered, selected, shadows, invalidateShadow]);
 
   useFrame(() => {
     if (!active.size && !animated.current.size) return;
@@ -192,28 +165,8 @@ function PropertyBatch({ sites, quality, active, hovered, selected }: {
     if (shadows) invalidateShadow();
   });
 
-  // Hidden 1-instance proxies allow startup compileAsync to pre-compile every
-  // development shader variant (including USE_INSTANCING + USE_INSTANCING_COLOR)
-  // before the first purchase or upgrade occurs.
-  const warmupProxy = useCallback((mesh: THREE.InstancedMesh | null) => {
-    if (!mesh) return;
-    mesh.setColorAt(0, WHITE);
-  }, []);
-
   return <group name="royal-district-developments" userData={{ sites, slots }}>
-    <group name="development-shader-warmup" visible={false}>
-      <instancedMesh ref={warmupProxy} args={[kit.geometry.box, kit.materials.satin, 1]} visible={false}
-        castShadow={shadows} receiveShadow={quality !== 'low'} dispose={null} raycast={NO_RAYCAST} />
-      <instancedMesh ref={warmupProxy} args={[kit.geometry.box, kit.materials.glaze, 1]} visible={false}
-        castShadow={shadows} receiveShadow={quality !== 'low'} dispose={null} raycast={NO_RAYCAST} />
-      <instancedMesh ref={warmupProxy} args={[kit.geometry.box, kit.materials.gilt, 1]} visible={false}
-        dispose={null} raycast={NO_RAYCAST} />
-      <instancedMesh ref={warmupProxy} args={[kit.geometry.box, kit.materials.glass, 1]} visible={false}
-        dispose={null} raycast={NO_RAYCAST} />
-      <instancedMesh ref={warmupProxy} args={[kit.geometry.box, pondMaterial, 1]} visible={false}
-        dispose={null} raycast={NO_RAYCAST} />
-    </group>
-    <ContactOcclusion contacts={contacts} capacity={streets.length} />
+    {contacts.length > 0 && <ContactOcclusion contacts={contacts} />}
     {batches.map(([name, pieces]) => {
       const { shape, finish } = pieces[0];
       const glazed = finish === 'satin' && ['gable', 'swept', 'butterfly', 'barrel', 'hip', 'mansard', 'dome'].includes(shape);
@@ -224,11 +177,7 @@ function PropertyBatch({ sites, quality, active, hovered, selected }: {
   </group>;
 }
 
-type BurstGeometry = { ring: THREE.RingGeometry; crown: THREE.RingGeometry; spark: THREE.OctahedronGeometry };
-
-function ConstructionBurst({ site, construction, quality, geometry }: {
-  site: Site & ReturnType<typeof arcadePlotPlacement>; construction: Construction; quality: string; geometry: BurstGeometry;
-}) {
+function ConstructionBurst({ site, construction, quality }: { site: Site & ReturnType<typeof arcadePlotPlacement>; construction: Construction; quality: string }) {
   const { event, duration } = construction;
   const level = event.developmentLevel!;
   const hotel = level === 3;
@@ -274,14 +223,16 @@ function ConstructionBurst({ site, construction, quality, geometry }: {
   });
   return <group ref={group} position={site.position} rotation={[0, site.rotationY, 0]}
     name={`arcade-construction-${site.spaceId}`} userData={{ spaceId: site.spaceId, level: event.developmentLevel }}>
-    <mesh ref={ring} geometry={geometry.ring} position={[0, .118, 0]} rotation={[-Math.PI / 2, 0, 0]} dispose={null} raycast={NO_RAYCAST}>
+    <mesh ref={ring} position={[0, .118, 0]} rotation={[-Math.PI / 2, 0, 0]} raycast={NO_RAYCAST}>
+      <ringGeometry args={[.92, 1, 32]} />
       <meshBasicMaterial color={hotel ? '#fff2aa' : '#ffcb61'} transparent opacity={0} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} forceSinglePass />
     </mesh>
-    {hotel && <mesh ref={crown} geometry={geometry.crown} rotation={[-Math.PI / 2, 0, 0]} dispose={null} raycast={NO_RAYCAST}>
+    {hotel && <mesh ref={crown} rotation={[-Math.PI / 2, 0, 0]} raycast={NO_RAYCAST}>
+      <ringGeometry args={[.90, 1, 32]} />
       <meshBasicMaterial color="#ffe47f" transparent opacity={0} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} forceSinglePass />
     </mesh>}
-    {count > 0 && <instancedMesh ref={sparks} args={[geometry.spark, undefined, count]} frustumCulled={false} dispose={null} raycast={NO_RAYCAST}>
-      <meshBasicMaterial color={level === 1 ? '#dfb994' : '#ffe5a4'} toneMapped={false} />
+    {count > 0 && <instancedMesh ref={sparks} args={[undefined, undefined, count]} frustumCulled={false} raycast={NO_RAYCAST}>
+      <octahedronGeometry args={[1, 0]} /><meshBasicMaterial color={level === 1 ? '#dfb994' : '#ffe5a4'} toneMapped={false} />
     </instancedMesh>}
   </group>;
 }
@@ -294,12 +245,6 @@ export function ArcadePropertyLots({ quality, reduced, visible }: { quality: str
   const selected = useSceneState(s => s.selectedSpaceId);
   const speed = useSceneState(s => s.gameSpeed);
   const mountedAt = useRef(performance.now());
-  const burstGeometry = useMemo<BurstGeometry>(() => ({
-    ring: new THREE.RingGeometry(.92, 1, 32),
-    crown: new THREE.RingGeometry(.90, 1, 32),
-    spark: new THREE.OctahedronGeometry(1, 0),
-  }), []);
-  useEffect(() => () => Object.values(burstGeometry).forEach(shape => shape.dispose()), [burstGeometry]);
   const sites = useMemo(() => {
     const ownerColors = new Map(colors.split('|').map(entry => entry.split(':') as [string, string]));
     return streets.flatMap(({ id: spaceId }): Site[] => {
@@ -329,20 +274,11 @@ export function ArcadePropertyLots({ quality, reduced, visible }: { quality: str
     return result;
   }, [events, properties, reduced, speed, visible]);
   return <group name="arcade-property-buildings">
-    <PropertyBatch sites={sites} quality={quality} active={active} hovered={hovered} selected={selected} />
-    <group name="construction-burst-warmup" visible={false}>
-      <mesh geometry={burstGeometry.ring} visible={false} dispose={null} raycast={NO_RAYCAST}>
-        <meshBasicMaterial color="#ffcb61" transparent opacity={0} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} forceSinglePass />
-      </mesh>
-      <instancedMesh args={[burstGeometry.spark, undefined, 1]} visible={false} dispose={null} raycast={NO_RAYCAST}>
-        <meshBasicMaterial color="#ffe5a4" toneMapped={false} />
-      </instancedMesh>
-    </group>
+    {sites.length > 0 && <PropertyBatch sites={sites} quality={quality} active={active} hovered={hovered} selected={selected} />}
     {sites.flatMap(site => {
       const construction = active.get(site.spaceId);
       const pose = arcadePlotPlacement(site.spaceId, hovered, selected);
-      return construction ? <ConstructionBurst key={construction.event.id} site={{ ...site, ...pose }}
-        construction={construction} quality={quality} geometry={burstGeometry} /> : [];
+      return construction ? <ConstructionBurst key={construction.event.id} site={{ ...site, ...pose }} construction={construction} quality={quality} /> : [];
     })}
   </group>;
 }

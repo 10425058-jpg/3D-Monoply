@@ -15,7 +15,6 @@ import {
 import { Scene3D } from './components/3d/Scene3D';
 import { BOARD_SPACES } from './data/boardData';
 import { useGameStore } from './store/useGameStore';
-import { useShallow } from 'zustand/react/shallow';
 import type { BoardSpace, SoloRuleset, TokenType, TradeOffer } from './types/game';
 import { SoloActionDock, SoloPlayerSidebar, SoloStatsModal, SoloTopHeader } from './game/SoloHud';
 import { SoloPropertyCard } from './game/SoloPropertyCard';
@@ -63,39 +62,7 @@ export const App: React.FC<{
   onHome: () => void; quality: GraphicsQuality; setQuality: (quality: GraphicsQuality) => void;
 }> = ({ onHome, quality: graphicsQuality, setQuality }) => {
   useSoloAudit();
-  const game = useGameStore(useShallow(s => ({
-    gameId: s.gameId,
-    players: s.players,
-    currentPlayerIndex: s.currentPlayerIndex,
-    activeCard: s.activeCard,
-    cardDrawId: s.cardDrawId,
-    turnPhase: s.turnPhase,
-    winner: s.winner,
-    activity: s.activity,
-    logs: s.logs,
-    pendingDebt: s.pendingDebt,
-    ruleset: s.ruleset,
-    opening: s.opening,
-    matchClock: s.matchClock,
-    timedResult: s.timedResult,
-    selectedSpaceId: s.selectedSpaceId,
-    properties: s.properties,
-    pendingTrade: s.pendingTrade,
-    railroadRaid: s.railroadRaid,
-    gameSpeed: s.gameSpeed,
-    auction: s.auction,
-    turnNumber: s.turnNumber,
-    selectSpace: s.selectSpace,
-    proposeTrade: s.proposeTrade,
-    startNewGame: s.startNewGame,
-    auctionCurrentProperty: s.auctionCurrentProperty,
-    startBankHeist: s.startBankHeist,
-    shutdownLandmark: s.shutdownLandmark,
-    resolveBankHeist: s.resolveBankHeist,
-    skipRailroadRaid: s.skipRailroadRaid,
-    drawPendingCard: s.drawPendingCard,
-    applyActiveCard: s.applyActiveCard,
-  })));
+  const game = useGameStore();
   const [showSetup, setShowSetup] = useState(() => game.gameId === 0 && !new URLSearchParams(location.search).has('soloTest'));
   const [nextRuleset, setNextRuleset] = useState<SoloRuleset>('arcade');
   const [nextMode, setNextMode] = useState<MatchMode>('unlimited');
