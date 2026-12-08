@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { TreasuryBalance } from './useIslandTreasuryMotion';
+import { rememberSharedGpuResource } from '../environment/cachedGpuResources';
 
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2, minimumFractionDigits: 0 });
 export const formatIslandMoney = (amount: number) => currency.format(amount);
@@ -76,6 +77,9 @@ export function IslandPlaque({ title, detail, accent, size, position, tone = 'ba
   const sprite = useRef<THREE.Sprite>(null);
   const counter = useRef({ value: balance?.value, from: balance?.value, to: balance?.value, at: 0, drawnAt: 0 });
   const liveBalance = tone === 'balance';
+  useLayoutEffect(() => {
+    if (sprite.current) rememberSharedGpuResource(sprite.current.geometry);
+  }, []);
   const { ctx, engraving, texture, material } = useMemo(() => {
     const resolution = liveBalance ? .75 : 1;
     const canvas = document.createElement('canvas');

@@ -70,6 +70,9 @@ jobs:
       - name: V19 island placement and compressed asset checks
         run: node --import tsx --test tests/royal-islands-v19.test.ts
 
+      - name: V23 geometry and shared GPU resource regressions
+        run: node --import tsx --test tests/sculpture-geometry.test.ts tests/cached-gpu-resources.test.ts
+
       - name: Build production bundle
         run: npm run build
 

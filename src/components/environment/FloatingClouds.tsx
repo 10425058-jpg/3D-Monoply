@@ -9,6 +9,7 @@ import { SKY_SUN_DIRECTION } from './sunConfig';
 import { cloudAtlasTexture, cloudAtlasUrl, CLOUD_LIGHT_RESPONSE } from './cloudAtlas';
 import { releaseInstanceBuffers } from './instanceResources';
 import { createInstanceVisibility } from './instanceVisibility';
+import { useCachedGpuTexture } from './cachedGpuResources';
 
 function markSlots(attribute: THREE.InstancedBufferAttribute, first: number, last: number) {
   const start=first*attribute.itemSize,end=(last+1)*attribute.itemSize;
@@ -26,6 +27,7 @@ function markSlots(attribute: THREE.InstancedBufferAttribute, first: number, las
 export function FloatingClouds({ quality, animate }: { quality:EnvironmentQuality;animate:boolean }){
   const ref=useRef<THREE.InstancedMesh>(null);
   const source=useTexture(cloudAtlasUrl(quality));
+  useCachedGpuTexture(source);
   const atlas=useMemo(()=>cloudAtlasTexture(source,quality),[source,quality]);
   useEffect(()=>()=>atlas.dispose(),[atlas]);
   const clouds=useMemo(()=>atmosphereCloudLayout(quality),[quality]);

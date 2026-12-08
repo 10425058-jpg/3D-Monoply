@@ -19,6 +19,7 @@ assert(qualities.every(quality => ['low', 'balanced', 'high'].includes(quality))
 const fullWorkloads = compare && process.env.V20_IDLE_ORBIT_ONLY !== '1';
 const chromeArgs = ['--no-first-run', '--no-default-browser-check'];
 if (process.env.V20_BYPASS_DIRECT_COMPOSITION === '1') chromeArgs.push('--disable-direct-composition');
+if (process.env.GPU_ADAPTER_LUID) chromeArgs.push(`--use-adapter-luid=${process.env.GPU_ADAPTER_LUID}`);
 const overview = [[0, 35, 37], [0, .5, 0]];
 const views = {
   world: [[34, 48, 87], [0, -12, -22]],

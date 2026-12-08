@@ -12,6 +12,7 @@ import {BOARD_SAKURA} from '../environment/sakuraLayout';
 import {ContactOcclusion, type Contact} from './ContactOcclusion';
 import {useInvalidateBoardShadow} from './BoardShadowLight';
 import {centralCityUrl} from '../../loading/sceneAssetUrls';
+import { useCachedGpuModel } from '../environment/cachedGpuResources';
 
 type Quality='low'|'balanced'|'high';
 
@@ -94,6 +95,7 @@ function recolorFloristAwning(object: THREE.Mesh, material: THREE.Material) {
 
 function RoyalDistrict({quality,level,animate}:{quality:Quality;level:number;animate:boolean}){
   const url=centralCityUrl(quality),{scene}=useGLTF(url);
+  useCachedGpuModel(scene);
   const root=useRef<THREE.Group>(null);
   const [preview,setPreview]=useState<number|null>(null);
   const displayedLevel=preview??level;

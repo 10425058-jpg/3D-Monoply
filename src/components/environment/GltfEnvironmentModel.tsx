@@ -6,6 +6,7 @@ import { finishEnvironmentMaterial, isScenicEnvironmentAsset } from './environme
 import { releaseInstanceBuffers } from './instanceResources';
 import { createInstanceVisibility } from './instanceVisibility';
 import { environmentModelUrl } from '../../loading/sceneAssetUrls';
+import { useCachedGpuModel } from './cachedGpuResources';
 export { environmentModelUrl } from '../../loading/sceneAssetUrls';
 
 export interface EnvironmentPlacement {
@@ -21,6 +22,7 @@ export function GltfEnvironmentModel({ file, placements, name, atmosphere = 0, w
   file: string; placements: readonly EnvironmentPlacement[]; name: string; atmosphere?: number; waterTime?: THREE.IUniform<number>;
 }) {
   const { scene } = useGLTF(environmentModelUrl(file));
+  useCachedGpuModel(scene);
   const group = useRef<THREE.Group>(null);
   const parts = useMemo(() => {
     scene.updateMatrixWorld(true);

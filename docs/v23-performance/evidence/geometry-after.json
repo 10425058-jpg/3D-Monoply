@@ -1,0 +1,139 @@
+{
+  "node": "v24.21.0",
+  "durations": [
+    {
+      "islandMs": 1265.3499,
+      "classicMs": 141.7438000000002
+    },
+    {
+      "islandMs": 963.1370999999999,
+      "classicMs": 86.86279999999988
+    },
+    {
+      "islandMs": 664.5643000000005,
+      "classicMs": 51.64480000000003
+    },
+    {
+      "islandMs": 280.4224999999997,
+      "classicMs": 27.715400000000045
+    },
+    {
+      "islandMs": 241.32639999999992,
+      "classicMs": 26.126600000000508
+    },
+    {
+      "islandMs": 221.32200000000012,
+      "classicMs": 24.673099999999977
+    }
+  ],
+  "groups": {
+    "boardKit": {
+      "bytes": 37264,
+      "vertices": 1015,
+      "triangles": 880,
+      "digests": {
+        "box": "82a1610a95f8bc443ea79485ac459582d86b322c2d87b6caee94afd4b8fa800f",
+        "plinth": "9710d4cb5f1613e2f0683d8890a7ce4720a9cc28d5c20bcd7c730193e335e821",
+        "column": "13181bcc7e08f79243c7dcf03b0775b0e0b2e17d7c32f0de1d21640f09ad9a4f",
+        "spire": "d605124e7c1cd84fce082ffaa3913a0edebb7c51fefe87955a131d8f8ecf2d9b",
+        "dome": "51b9346c7d0a6212f8f2a79e0407865e93832372e364aff85d8b2dae6f1bfa53",
+        "roof": "af68df237d5968a05360c7d87063dee1d47f4501e389f65ece76dc0b91bafb67",
+        "pagoda": "3e777c659e9be26e2aa207a8de93967ee34e473c129c983c4131a94086c5c7ff",
+        "arch": "e30cab3eae3cc2d97e4fcf5b4d529f6333977abf3f421fa2fad193674666a325",
+        "door": "db9cf815529c0535e2aa09fe1db8fa0142ec9315ca444f4275cb5c43a348f4a3",
+        "banner": "04d53a82a17ef2dba3950de1dfcf83ae4d989478de71e31c6c490cc526034f79",
+        "round": "860dccc6b6d916c8b9e1fb0e79c2775946a278d1a0f7ee179c0f63f945c8aa54",
+        "bead": "3ecfff5adad8a8ea63b50ecd56202914c37feab1b3df1412b36e0ff5e3cb1d9d",
+        "leaf": "0f7a910338fa9f2585d40bd92b6d197820c1630848de47adae0b7756494d4950",
+        "gem": "312dc45cd68cf177e5c05204113a386f87dcdaa29fb029ac07f9cb9513065729",
+        "ring": "17ba127d8b8f92200f1bc5231522a0981d014662975a9406843cbc557d62d1b5"
+      }
+    },
+    "propertyKit": {
+      "bytes": 27012,
+      "vertices": 812,
+      "triangles": 466,
+      "digests": {
+        "box": "82a1610a95f8bc443ea79485ac459582d86b322c2d87b6caee94afd4b8fa800f",
+        "plinth": "9710d4cb5f1613e2f0683d8890a7ce4720a9cc28d5c20bcd7c730193e335e821",
+        "drum": "57687684f531194838ed897f464722b7b500be45b9080ecf30f3b8e6f54117d0",
+        "dome": "098dece80783a6586c7b8e101be8553c4a273cee57a039c882f9d1dc3124028f",
+        "domeRibs": "dd07024e9f7e469c76bd995eff341ab73aaa7b537a57c56adb6090734d1c3941",
+        "gable": "1c91f29bf97efad336a8cbbc400f210d80cb201df73b7c14b2363e954373a34b",
+        "swept": "8f656a7434db2a9941ec9a04097f15d0f90470488a81341162139468e6ffbe09",
+        "butterfly": "18b4ccfe11cef966ac4abb3bf4ffe24d518f3472cf4126bce2de300edc7dcd16",
+        "butterflyAttic": "053eed328124e3eef72202f835dbec88803e24a77e2a0a4c6b9261f59c704801",
+        "barrel": "72f473894670ce1212329163ac866ffb07daecaca41df3934a1af10e5c3234ac",
+        "hip": "309f32c0b04d70c3c7b31b6b68c3c8ba633aaadd591c595a39df5a0591b68acb",
+        "mansard": "130f71ba2dccb7971471c85515f02ee4af05569f83f3f0207a8277a19827b82e",
+        "arch": "0f8322eaf07069d9007a2549a216ef445d8d25f62ef634833b606081f1aba908",
+        "pointed": "79ccc1d0685a0df22352f5c4aa0adbb849d219a39a7fa05e9423877ab706a2fb",
+        "banner": "3b0b1b9759416b5fb767180eec1c4316cb6c1345a7d2aa389ab3a1471fb629ff",
+        "diamond": "0e81ce64ed89af59c5f5b1a5f278c840f11fd9f580b3423e26f8aa32cecafb3a",
+        "shrub": "f45743aa38c585c0aba6eaedc9c146b0ad2409b59be5f676134a71fdf0f1a62d"
+      }
+    },
+    "classic": {
+      "bytes": 865296,
+      "vertices": 22436,
+      "triangles": 12256,
+      "digests": {
+        "brown-hotel/body": "d3f3f065c2b939e7150b2474eb016ef6c22c5cf70bd57c6a4d05c8076b6eb90b",
+        "brown-hotel/heraldry": "6a5bd305e39ac671cb6dfa58d62289fc8ea93c40dddd3a50691db3fd93a75b54",
+        "brown-cottage/body": "018daaf38058b2e46612644c050664786540301d32201dbacf071fea902cfa76",
+        "brown-cottage/heraldry": "0df43f34f446a95c15b5b07ec5dfd365c5ce0bdad2848048b61e49c51faa39b0",
+        "light_blue-hotel/body": "7084b2756deee4794c25bfbed5227ba8efca974928aaa13e2c51cc2ba65f25b4",
+        "light_blue-hotel/heraldry": "6a5bd305e39ac671cb6dfa58d62289fc8ea93c40dddd3a50691db3fd93a75b54",
+        "light_blue-cottage/body": "baac2bdc477e83c1b09b1a93b8aa2e5f7201e3d1b4c7d1feb4e3aa34db65cb79",
+        "light_blue-cottage/heraldry": "35225e14306f40b99ca96eb740b467518aa298f3cd8bfc8be17838aa6253f0ce",
+        "pink-hotel/body": "6fb377cbefd1e91c0fe939be50163b403a50cbbe0f67d0f4d957e68872b45ec1",
+        "pink-hotel/heraldry": "6a5bd305e39ac671cb6dfa58d62289fc8ea93c40dddd3a50691db3fd93a75b54",
+        "pink-cottage/body": "9f7030c606147c420b7b7946f087300c81002f6e0e3bd95bba858a42611bbb5b",
+        "pink-cottage/heraldry": "56a5c78bf62e5a56e11324c29c89acf87d15bb9ac448d271a44523f4e54994af",
+        "orange-hotel/body": "8fcbe4824be1157481e5aa988f9ac8b7ae687122a5151a2ec9150d0eb1fd5e45",
+        "orange-hotel/heraldry": "01d99149e4e818f62e8a11934e8692d5451162b9e107e7246fd730706b895ccb",
+        "orange-cottage/body": "f2deb72cac3c9e6326e1182c00872b4220cc52b380e71f803cb3332258515aaa",
+        "orange-cottage/heraldry": "f24d023823e114d978ace32dfea675a795a81e627746470b769c8b390fa2c242",
+        "red-hotel/body": "0ccc444fd60e77e7d4849a61fa12a8a2c096317f23040cbcdb73f90d6b6fbbdb",
+        "red-hotel/heraldry": "6a5bd305e39ac671cb6dfa58d62289fc8ea93c40dddd3a50691db3fd93a75b54",
+        "red-cottage/body": "5847ec8946123ee0960cd4ddcc6ace588de1f8b924d7de4e0888fa86fbf29367",
+        "red-cottage/heraldry": "7df6f266aafd06b2016010dcfa1bfa098acb36a7fa6bb7127822d7029f4d4353",
+        "yellow-hotel/body": "423ab25567415086f8c7abc6de0f8ffd041d62e8beae7d44bdad52278f3f35c3",
+        "yellow-hotel/heraldry": "6a5bd305e39ac671cb6dfa58d62289fc8ea93c40dddd3a50691db3fd93a75b54",
+        "yellow-cottage/body": "1acbd9f7cbd6aa0bac1285a2d7c3eed3114a464028be1865ad34e13ac4cc0456",
+        "yellow-cottage/heraldry": "896793767a4d51579b5084e10fa9331a2c708f665f171b2bad58ea0ba489bdb5",
+        "green-hotel/body": "6f39b73b1e870094c60289ba78ddcd2514c925078c354d73801bd55754f8ed65",
+        "green-hotel/heraldry": "6a5bd305e39ac671cb6dfa58d62289fc8ea93c40dddd3a50691db3fd93a75b54",
+        "green-cottage/body": "e5088a16c99bc0759ee342bd7d9fdc07fb5a6ed430402242f196c0911eb61aec",
+        "green-cottage/heraldry": "7dc8b20df0c73a43775e1db12ac06cba01812fc6f88175ec6344acf61ccffce3",
+        "dark_blue-hotel/body": "1c05fd2c1a117de5f9f084b057703432b069df61bb9950af446dbbd98186c1f3",
+        "dark_blue-hotel/heraldry": "6a5bd305e39ac671cb6dfa58d62289fc8ea93c40dddd3a50691db3fd93a75b54",
+        "dark_blue-cottage/body": "58164a26a3354d74639de797c8de24ce5d294bfa91fb0fe2756b2be2e97462db",
+        "dark_blue-cottage/heraldry": "9d6b0086943ddd628f19791ee7d9aadf3e4f7156a763871e0c5b5141dd6dd251"
+      }
+    },
+    "islands": {
+      "bytes": 9267324,
+      "vertices": 225285,
+      "triangles": 192844,
+      "digests": {
+        "0/painted": "30d0652ffb1881ab8e52652aa455afa28d457f439c289a8356f3fcca25c993a7",
+        "0/metal": "48ced525bc0d3925ec22f5c34f15a29efb72fe07972e425e7deeeb387f8d09a0",
+        "0/light": "302c48eda45ff36e5b734bcf6afa8629a9cf1077dbee1a17c10380d4e537994a",
+        "0/accent": "fcfd5a3c81fad39173a5fe58800ce95fdbb10846ca314823ed81393cec43a6b1",
+        "1/painted": "546b93504ecd5164563e7d1b17c000664eee16bf137229eebb54e23a7334b035",
+        "1/metal": "de9c6492bdae858aeb0da97f4205afb4f271902624eda75862d40fbaf2d01650",
+        "1/light": "7fb3ff02be3a84f6a8ed9dfa8e8eb28222ea1944aca26c392c25ddfebda424ce",
+        "1/accent": "4770eed115288c19d40affddb3dc497f0ee3347545e30ab4c7fba53e5b0dd080",
+        "2/painted": "78b80cd0e5c6113c4b313532aa452f4f3aebf070ad76066d5b6a8dc60e4dbda5",
+        "2/metal": "abedeb1cbcfe949e44bf385797518e218856555d456eaf659156ac68c36cf70b",
+        "2/light": "507e13ec9e921ed4e145bd6bc2b8532d172e8d23e2d4b723229450e53ccb4ea4",
+        "2/accent": "266e8049538f0508b61ce0b94b23a52ab54adc8e75f009c9c445aaf8b4dddd2d",
+        "3/painted": "c5199afdbb28bde1be189961ef46439c54e5cd69cf2a42742883c03784874fb2",
+        "3/metal": "1afca778f684200edf06012773d6e035a7fa521ace86c7fb7794f7bc459eed1b",
+        "3/light": "9704826a4260de5065bcd8a9251861274fefbcc6c65404ea9b1245baf1fe8f3d",
+        "3/accent": "45e10b12a752c2775d1dbe9c2d4df352010e49a28149d1313abe3917e3df891c"
+      }
+    }
+  }
+}

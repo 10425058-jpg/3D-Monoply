@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three-stdlib';
 import { BOARD_SPACES, getSpaceTransform } from '../../data/boardData';
@@ -99,7 +99,7 @@ function buildArchitecture() {
   return groupBoardPieces(model.pieces);
 }
 
-export function RoyalBoardDiorama({ low }: { low: boolean }) {
+export const RoyalBoardDiorama = memo(function RoyalBoardDiorama({ low }: { low: boolean }) {
   const kit = useMemo(createRoyalBoardKit, []);
   const batches = useMemo(buildArchitecture, []);
   const time = useEnvironmentTime();
@@ -139,4 +139,4 @@ export function RoyalBoardDiorama({ low }: { low: boolean }) {
       return <SculptureBatch key={name} name={`royal-board-${name}`} pieces={pieces} kit={kit} material={material} />;
     })}
   </group>;
-}
+});

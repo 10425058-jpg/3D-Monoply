@@ -4,11 +4,13 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import puppeteer from 'puppeteer-core';
+import { summarizeFrames } from './v23-frame-summary.mjs';
 
 const origin = process.env.V15_TEST_URL ?? 'http://127.0.0.1:5197';
 assert(['127.0.0.1', 'localhost'].includes(new URL(origin).hostname));
 const output = process.env.V15_TEST_OUT ?? '.online-test/v15-browser';
-const desktop = { width: 1440, height: 900, deviceScaleFactor: 1 };
+const measureV23 = process.env.V23_ONLINE_PERF === '1';
+const desktop = { width: measureV23 ? 1920 : 1440, height: measureV23 ? 1080 : 900, deviceScaleFactor: 1 };
 const mobile = { width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true };
 const pause = delay => new Promise(resolve => setTimeout(resolve, delay));
 const cases = [
@@ -55,9 +57,45 @@ async function shot(page, name) {
 
 async function ready(page, count) {
   await page.bringToFront();
-  await page.waitForSelector('.online-match:not([inert]) .online-connection[data-connected=true]', { timeout: 90_000 });
-  await page.waitForFunction(expected => window.__phase2Environment?.ready && window.__graphicsAudit?.game()?.players.length === expected,
-    { timeout: 90_000 }, count);
+  await (await page.waitForSelector('.online-match:not([inert]) .online-connection[data-connected=true]', { timeout: 90_000 })).dispose();
+  await (await page.waitForFunction(expected => window.__phase2Environment?.ready && window.__graphicsAudit?.game()?.players.length === expected,
+    { timeout: 90_000 }, count)).dispose();
+}
+
+async function measureModeChanges(page, matchId, count) {
+  const cdp = await page.createCDPSession();
+  const readings = [];
+  async function sample(label) {
+    await pause(1200); // Allow deferred R3F disposal of the previous canvas.
+    await cdp.send('HeapProfiler.collectGarbage');
+    const metrics = await page.metrics();
+    const { memory, programs, quality } = await page.evaluate(() => window.__graphicsAudit.metadata());
+    readings.push({ label, quality, memory, programs,
+      heapBytes: metrics.JSHeapUsedSize, nodes: metrics.Nodes, listeners: metrics.JSEventListeners });
+  }
+  await sample('Initial Online');
+  for (let cycle = 1; cycle <= 3; cycle++) {
+    await page.evaluate(() => { location.hash = 'solo'; });
+    await (await page.waitForFunction(() => window.__soloTest)).dispose();
+    await page.evaluate(() => window.__soloTest.fixture('arcade-gallery-empty'));
+    await (await page.waitForFunction(() => document.querySelector('.monopoly-app:not([inert])') &&
+      window.__phase2Environment?.ready && window.__graphicsAudit && window.__soloTest.state().gameId > 0,
+    { timeout: 90_000 })).dispose();
+    await click(page, 'Game Settings & New Game');
+    for (const quality of ['low', 'high', 'balanced']) {
+      await page.select('.setup-modal select:not([name])', quality);
+      await (await page.waitForFunction(tier => window.__graphicsAudit?.quality === tier &&
+        window.__phase2Environment?.quality === tier && window.__centralCityAudit?.quality === tier, { timeout: 90000 }, quality)).dispose();
+      await pause(400);
+    }
+    await click(page, 'Close settings');
+    await sample(`Solo ${cycle} after Low, High, Balanced`);
+    await page.evaluate(id => { location.hash = 'online/match/' + id; }, matchId);
+    await ready(page, count);
+    await sample(`Online ${cycle}`);
+  }
+  await cdp.detach();
+  return readings;
 }
 
 async function account(browser, prefix) {
@@ -67,6 +105,13 @@ async function account(browser, prefix) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
+  if (measureV23) {
+    await page.setRequestInterception(true);
+    page.on('request', request => {
+      if (request.url().startsWith('https://fonts.googleapis.com/')) void request.respond({ contentType: 'text/css', body: '' });
+      else void request.continue();
+    });
+  }
   await page.evaluateOnNewDocument(quality => localStorage.setItem('monopoly-graphics-quality', quality), process.env.V15_QUALITY ?? 'low');
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
   assert(await page.evaluate(async ({ email, password }) => (await fetch('/api/v1/auth/login', { method: 'POST',
@@ -77,6 +122,7 @@ async function account(browser, prefix) {
 await mkdir(output, { recursive: true });
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true, protocolTimeout: 120_000, args: ['--disable-background-timer-throttling', '--disable-renderer-backgrounding',
+    ...(measureV23 && process.env.GPU_ADAPTER_LUID ? [`--use-adapter-luid=${process.env.GPU_ADAPTER_LUID}`] : []),
     ...(process.env.CI ? ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [])] });
 const accounts = [];
 try {
@@ -105,7 +151,7 @@ try {
     const started = host.page.waitForResponse(resp => resp.url().endsWith(`/rooms/${room.roomId}/start`) && resp.ok());
     await click(host.page, 'Start game');
     const { data: { matchId } } = await (await started).json();
-    const route = `${origin}/?graphicsAudit#online/match/${matchId}`;
+    const route = `${origin}/?graphicsAudit${measureV23 ? '&soloTest' : ''}#online/match/${matchId}`;
     const snapshot = (member = host) => api(`/matches/${matchId}`, member.accessToken);
     for (const member of team) {
       await member.page.goto(route, { waitUntil: 'domcontentloaded' });
@@ -143,21 +189,47 @@ try {
     const active = team.find(member => view.players.find(row => row.playerId === view.currentPlayerId).userId === member.user.id);
     const rival = team.find(member => member !== active);
     await active.page.bringToFront();
-    await active.page.waitForFunction(() => !document.querySelector('dialog[open]'));
+    await (await active.page.waitForFunction(() => !document.querySelector('dialog[open]'))).dispose();
     if (mode !== 'unlimited') assert.match(await active.page.$eval('.match-clock strong', el => el.textContent), /^\d{2}:\d{2}$/);
     await shot(active.page, `after-online-${mode === 'quick' ? 'mobile' : mode === 'unlimited' ? 'desktop' : 'standard'}`);
 
+    const performance = {};
+    if (measureV23) {
+      await active.page.evaluate(() => {
+        window.__graphicsAudit.camera([0, 35, 37], [0, .5, 0], true);
+        window.__graphicsAudit.start();
+      });
+      await pause(6000);
+      const { samples, metadata } = await active.page.evaluate(() => window.__graphicsAudit.stop());
+      performance.idle = summarizeFrames(samples);
+      performance.renderer = metadata.renderer;
+      performance.buffer = metadata.drawingBuffer;
+      performance.dpr = metadata.dpr;
+    }
     await click(active.page, 'Trade');
     const input = await active.page.waitForSelector('dialog[open] input[type=number]');
     await input.click({ clickCount: 3 }); await input.type('25');
     await click(active.page, 'Send offer');
     const pending = await until(async () => { const state = await snapshot(); return state.parity.pendingTrade && state; }, 'pending trade');
     const receiver = team.find(member => pending.players.find(row => row.seatOrder === pending.parity.pendingTrade.toPlayerId).userId === member.user.id);
+    if (measureV23) {
+      await receiver.page.bringToFront();
+      await receiver.page.evaluate(() => {
+        window.__graphicsAudit.camera([0, 35, 37], [0, .5, 0], true);
+        window.__graphicsAudit.start();
+      });
+    }
     await click(receiver.page, 'Accept trade');
     const trade = await until(async () => { const state = await snapshot(); return !state.parity.pendingTrade && state.players.some(row => row.money === 1525) && state; }, 'trade settlement');
     assert.equal(trade.players.find(row => row.userId === active.user.id).money, 1475);
     assert.equal(trade.players.find(row => row.userId === receiver.user.id).money, 1525);
     assert.equal(trade.players.reduce((sum, row) => sum + row.money, 0), count * 1500);
+    if (measureV23) {
+      await pause(2400);
+      performance.trade = summarizeFrames(await receiver.page.evaluate(() => window.__graphicsAudit.stop().samples));
+      await active.page.bringToFront();
+      await active.page.evaluate(() => window.__graphicsAudit.start());
+    }
 
     const [rollResponse] = await Promise.all([
       active.page.waitForResponse(response => response.request().method() === 'POST' &&
@@ -177,6 +249,9 @@ try {
     assert.deepEqual(mirrored.players, rolled.players);
     assert.deepEqual(mirrored.dice, rolled.dice);
     assert(!('gameplayState' in mirrored) && !('chanceDeck' in mirrored.parity));
+    if (measureV23) {
+      performance.rollAndMove = summarizeFrames(await active.page.evaluate(() => window.__graphicsAudit.stop().samples));
+    }
     let landing = rolled.turnPhase;
     if (rolled.turnPhase === 'LANDED_ACTION' && (await snapshot(active)).allowedActions.includes('buy-property')) {
       await click(active.page, 'Buy property');
@@ -206,7 +281,9 @@ try {
       await ready(rival.page, count);
       assert.deepEqual((await snapshot(rival)).parity.openingRolls, trade.parity.openingRolls);
     }
+    if (measureV23) performance.modeChanges = await measureModeChanges(active.page, matchId, count);
     results.push({ mode, rules, count, viewport: format, manualRolls, seats: originalSeats, order, clock: view.parity.clock,
+      ...(measureV23 && { performance }),
       tradeBalances: trade.players.map(row => row.money), gameplayDice: rolled.dice.values, landing });
     console.log(`PASS ${count} authenticated ${rules} browser seats in ${mode}, opening, trade, committed movement and synchronization`);
     for (const member of team) await member.page.goto(origin, { waitUntil: 'domcontentloaded' });

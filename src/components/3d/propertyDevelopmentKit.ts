@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { indexSculpturePrimitive } from './sculptureGeometry';
 import { royalStone as s } from './royalBoardKit';
 import { finishReflectiveSurface } from '../environment/royalSurfaceFinish';
 
@@ -80,6 +81,7 @@ function createGeometry() {
 
 export function createPropertyDevelopmentKit() {
   const geometry = createGeometry();
+  Object.values(geometry).forEach(indexSculpturePrimitive);
   const materials = {
     satin: new THREE.MeshStandardMaterial({ roughness: .67 }),
     gilt: finishReflectiveSurface(new THREE.MeshStandardMaterial(), 'gold'),
