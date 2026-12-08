@@ -1,0 +1,183 @@
+{
+  "chrome": "Chrome/158.0.8127.108",
+  "results": [
+    {
+      "mode": "standard",
+      "rules": "classic-v2",
+      "count": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1
+      },
+      "manualRolls": 2,
+      "seats": [
+        [
+          0,
+          "#f59e0b",
+          "rubber_duck"
+        ],
+        [
+          1,
+          "#ec4899",
+          "cat"
+        ]
+      ],
+      "order": [
+        1,
+        0
+      ],
+      "clock": {
+        "mode": "standard",
+        "deadline": 1796715562293,
+        "startedAt": 1796714962293
+      },
+      "performance": {
+        "idle": {
+          "frames": 274,
+          "fps": 45.765061548814764,
+          "low1": 11.169024570862657,
+          "p50": 20.100000023841858,
+          "p95": 42.60000002384186,
+          "p99": 63,
+          "cpu": 1.7999999523162842,
+          "gpu": 1.042208,
+          "calls": 220,
+          "triangles": 1437770,
+          "textures": 34,
+          "geometries": 191
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "buffer": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "trade": {
+          "frames": 113,
+          "fps": 40.102207396519354,
+          "low1": 7.482229702449791,
+          "p50": 20.699999928474426,
+          "p95": 47.700000047683716,
+          "p99": 112.70000004768372,
+          "cpu": 2.799999952316284,
+          "gpu": 1.132704,
+          "calls": 226,
+          "triangles": 1441354,
+          "textures": 35,
+          "geometries": 196
+        },
+        "rollAndMove": {
+          "frames": 53,
+          "fps": 33.45959595959596,
+          "low1": 2.9180040858147414,
+          "p50": 18.399999976158142,
+          "p95": 67.60000002384186,
+          "p99": 342.6999999284744,
+          "cpu": 3.399999976158142,
+          "gpu": 1.291264,
+          "calls": 246,
+          "triangles": 1545102,
+          "textures": 34,
+          "geometries": 205
+        },
+        "modeChanges": [
+          {
+            "label": "Initial Online",
+            "quality": "balanced",
+            "memory": {
+              "geometries": 207,
+              "textures": 34
+            },
+            "programs": 58,
+            "heapBytes": 19499188,
+            "nodes": 895,
+            "listeners": 218
+          },
+          {
+            "label": "Solo 1 after Low, High, Balanced",
+            "quality": "balanced",
+            "memory": {
+              "geometries": 272,
+              "textures": 58
+            },
+            "programs": 106,
+            "heapBytes": 24692456,
+            "nodes": 897,
+            "listeners": 216
+          },
+          {
+            "label": "Online 1",
+            "quality": "balanced",
+            "memory": {
+              "geometries": 171,
+              "textures": 33
+            },
+            "programs": 48,
+            "heapBytes": 23148392,
+            "nodes": 854,
+            "listeners": 219
+          },
+          {
+            "label": "Solo 2 after Low, High, Balanced",
+            "quality": "balanced",
+            "memory": {
+              "geometries": 272,
+              "textures": 58
+            },
+            "programs": 67,
+            "heapBytes": 25002104,
+            "nodes": 1553,
+            "listeners": 239
+          },
+          {
+            "label": "Online 2",
+            "quality": "balanced",
+            "memory": {
+              "geometries": 171,
+              "textures": 33
+            },
+            "programs": 48,
+            "heapBytes": 23956516,
+            "nodes": 821,
+            "listeners": 215
+          },
+          {
+            "label": "Solo 3 after Low, High, Balanced",
+            "quality": "balanced",
+            "memory": {
+              "geometries": 272,
+              "textures": 58
+            },
+            "programs": 67,
+            "heapBytes": 25930764,
+            "nodes": 1522,
+            "listeners": 235
+          },
+          {
+            "label": "Online 3",
+            "quality": "balanced",
+            "memory": {
+              "geometries": 171,
+              "textures": 33
+            },
+            "programs": 48,
+            "heapBytes": 24502724,
+            "nodes": 821,
+            "listeners": 215
+          }
+        ]
+      },
+      "tradeBalances": [
+        1525,
+        1475
+      ],
+      "gameplayDice": [
+        4,
+        2
+      ],
+      "landing": "PURCHASED"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,133 @@
+{
+  "chrome": "Chrome/158.0.8127.108",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+  },
+  "quality": "balanced",
+  "readings": [
+    {
+      "mode": "Solo",
+      "heapBytes": 17116580,
+      "nodes": 723,
+      "listeners": 195,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Menu",
+      "heapBytes": 11540348,
+      "nodes": 802,
+      "listeners": 167,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Solo",
+      "heapBytes": 18658404,
+      "nodes": 1391,
+      "listeners": 216,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Menu",
+      "heapBytes": 12880492,
+      "nodes": 1470,
+      "listeners": 188,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Solo",
+      "heapBytes": 19743876,
+      "nodes": 2059,
+      "listeners": 237,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Menu",
+      "heapBytes": 13972816,
+      "nodes": 2138,
+      "listeners": 209,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Solo",
+      "heapBytes": 20530300,
+      "nodes": 2727,
+      "listeners": 258,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Menu",
+      "heapBytes": 14710152,
+      "nodes": 2806,
+      "listeners": 230,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Solo",
+      "heapBytes": 21789444,
+      "nodes": 3395,
+      "listeners": 279,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Menu",
+      "heapBytes": 15982112,
+      "nodes": 3474,
+      "listeners": 251,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Solo",
+      "heapBytes": 22635972,
+      "nodes": 4063,
+      "listeners": 300,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Menu",
+      "heapBytes": 16762420,
+      "nodes": 4142,
+      "listeners": 272,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Solo",
+      "heapBytes": 23351476,
+      "nodes": 4731,
+      "listeners": 321,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Menu",
+      "heapBytes": 17472308,
+      "nodes": 4810,
+      "listeners": 293,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Solo",
+      "heapBytes": 24163332,
+      "nodes": 5399,
+      "listeners": 342,
+      "glbRequests": 21
+    },
+    {
+      "mode": "Menu",
+      "heapBytes": 18233736,
+      "nodes": 5478,
+      "listeners": 314,
+      "glbRequests": 21
+    }
+  ],
+  "retainedGameplayTrees": [
+    467,
+    467,
+    467,
+    467,
+    467,
+    467,
+    467,
+    467
+  ]
+}
