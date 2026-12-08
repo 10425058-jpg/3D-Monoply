@@ -15,8 +15,10 @@ const allowPreloads = { allowScenePreloads: true };
 async function click(page, text) {
   const button = await page.evaluateHandle(label => {
     const scope = document.querySelector('dialog[open]') ?? document;
-    return [...scope.querySelectorAll('button')]
-      .find(button => (button.getAttribute('aria-label') ?? button.textContent.trim()) === label);
+    return [...scope.querySelectorAll('button')].find(button => {
+      const accessibleLabel = button.getAttribute('aria-label');
+      return accessibleLabel === null ? button.textContent.includes(label) : accessibleLabel === label;
+    });
   }, text);
   assert.ok(button.asElement(), `Find ${text}`); await button.asElement().click(); await button.dispose();
 }
