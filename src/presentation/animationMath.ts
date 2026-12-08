@@ -85,3 +85,8 @@ export function hopPose(progress: number, pose = createHopPose()) {
 }
 
 export const turnAngle = (from: number, to: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
+
+/** On slow software WebGL (e.g. SwiftShader in CI), a single frame can span
+ * longer than the 2.2s dice linger window. Anchor the linger start to the
+ * first actually rendered landed frame when a frame stall exceeds 100ms. */
+export const anchorLandedDiceTime = (landedAt: number, now: number) => (now - landedAt > 100 ? now : landedAt);

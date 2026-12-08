@@ -53,7 +53,16 @@ export function BoardTileDetails(){
   useEffect(()=>()=>{resources.texture.dispose();resources.box.dispose();resources.labelGeometry.dispose();resources.badgeGeometry.dispose();
     resources.labelMaterial.dispose();resources.bandMaterial.dispose();resources.goldMaterial.dispose();resources.stateMaterial.dispose();
     resources.glowMaterial.dispose();resources.haloMaterial.dispose();},[resources]);
-  useEffect(()=>{const instances=[labels.current,bands.current,dividers.current,badges.current,ribbons.current,frames.current,ownerEdges.current,ownerHalos.current];return()=>instances.forEach(i=>{if(i)releaseInstanceBuffers(i);});},[]);
+  useLayoutEffect(()=>{
+    const instances=[labels.current,bands.current,dividers.current,badges.current,ribbons.current,frames.current,ownerEdges.current,ownerHalos.current];
+    // Pre-allocate instanceColor on initially empty overlays so startup shader
+    // warmup compiles the USE_INSTANCING_COLOR variants before the first purchase.
+    const white = new THREE.Color('#ffffff');
+    for (const mesh of [bands.current, ribbons.current, frames.current, ownerEdges.current, ownerHalos.current]) {
+      if (mesh && !mesh.instanceColor) mesh.setColorAt(0, white);
+    }
+    return()=>instances.forEach(i=>{if(i)releaseInstanceBuffers(i);});
+  },[]);
   useLayoutEffect(()=>{
     const players=store.getState().players;
     ownerBadges.current.clear();

@@ -168,9 +168,13 @@ const IslandLandmark = memo(function IslandLandmark({ site, assets, balance, fla
 
 export function PlayerIslands3D({ reducedMotion, quality }: { reducedMotion: boolean; quality: string }) {
   const low = quality === 'low';
+  const root = useRef<THREE.Group>(null);
   const { balances, flights } = useIslandTreasuryMotion(reducedMotion, low);
   const assets = useMemo(islandResources, []);
   const time = useEnvironmentTime(!reducedMotion);
+  useFrame(({ camera }) => {
+    if (root.current) assets.details.updateVisibility(camera, root.current);
+  });
   const flashes = new Map<number, number>();
   for (const flight of flights) if (flight.toId !== null) {
     flashes.set(flight.toId, Math.max(flashes.get(flight.toId) ?? 0, flight.arrivesAt));
@@ -184,7 +188,7 @@ export function PlayerIslands3D({ reducedMotion, quality }: { reducedMotion: boo
     details.dispose();
   }, [assets]);
 
-  return <group name="player-islands">
+  return <group ref={root} name="player-islands">
     <ContactOcclusion contacts={GROVE_CONTACTS} />
     <SakuraTree3D name="mascot-blossom-groves" placements={mascotBlossomTrees} detail="scenic" cullInstances />
     {assets.details.meshes.map(mesh => <primitive key={mesh.name} object={mesh} dispose={null} />)}
