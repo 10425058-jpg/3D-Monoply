@@ -8,6 +8,70 @@ const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: '
 export const formatIslandMoney = (amount: number) => currency.format(amount);
 type Tone = 'balance' | 'gain' | 'loss';
 
+type PlaqueSurface = {
+  ctx: CanvasRenderingContext2D;
+  engraving: CanvasRenderingContext2D;
+  texture: THREE.CanvasTexture;
+  material: THREE.SpriteMaterial;
+};
+
+const transientPlaquePool: PlaqueSurface[] = [];
+const MAX_TRANSIENT_PLAQUES = 4;
+
+function createPlaqueSurface(liveBalance: boolean): PlaqueSurface {
+  const resolution = liveBalance ? .75 : 1;
+  const canvas = document.createElement('canvas');
+  canvas.width = 512 * resolution; canvas.height = 192 * resolution;
+  const stationary = document.createElement('canvas');
+  stationary.width = canvas.width; stationary.height = canvas.height;
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.name = 'Royal island plaque';
+  texture.colorSpace = THREE.SRGBColorSpace;
+  if (liveBalance) { texture.generateMipmaps = false; texture.minFilter = THREE.LinearFilter; }
+  const material = new THREE.SpriteMaterial({ map: texture, toneMapped: false, depthWrite: false });
+  const ctx = canvas.getContext('2d')!, engraving = stationary.getContext('2d')!;
+  ctx.scale(resolution, resolution); engraving.scale(resolution, resolution);
+  return { ctx, engraving, texture, material };
+}
+
+function acquirePlaqueSurface(liveBalance: boolean): PlaqueSurface {
+  if (!liveBalance && transientPlaquePool.length > 0) {
+    const recycled = transientPlaquePool.pop()!;
+    recycled.material.opacity = 1;
+    return recycled;
+  }
+  return createPlaqueSurface(liveBalance);
+}
+
+function releasePlaqueSurface(surface: PlaqueSurface, liveBalance: boolean) {
+  if (!liveBalance && transientPlaquePool.length < MAX_TRANSIENT_PLAQUES) {
+    rememberSharedGpuResource(surface.texture);
+    rememberSharedGpuResource(surface.material);
+    transientPlaquePool.push(surface);
+    return;
+  }
+  surface.material.dispose();
+  surface.texture.dispose();
+}
+
+export function warmTransientPlaquePool(count = 2) {
+  while (transientPlaquePool.length < Math.min(count, MAX_TRANSIENT_PLAQUES)) {
+    const surface = createPlaqueSurface(false);
+    plaqueArt(surface.engraving, undefined, undefined, 'loss');
+    rememberSharedGpuResource(surface.texture);
+    rememberSharedGpuResource(surface.material);
+    transientPlaquePool.push(surface);
+  }
+}
+
+export function clearTransientPlaquePool() {
+  for (const surface of transientPlaquePool) {
+    surface.material.dispose();
+    surface.texture.dispose();
+  }
+  transientPlaquePool.length = 0;
+}
+
 function plaqueArt(ctx: CanvasRenderingContext2D, detail: string | undefined, accent: string | undefined, tone: Tone) {
   const shape = (inset: number) => {
     ctx.beginPath();
@@ -80,21 +144,8 @@ export function IslandPlaque({ title, detail, accent, size, position, tone = 'ba
   useLayoutEffect(() => {
     if (sprite.current) rememberSharedGpuResource(sprite.current.geometry);
   }, []);
-  const { ctx, engraving, texture, material } = useMemo(() => {
-    const resolution = liveBalance ? .75 : 1;
-    const canvas = document.createElement('canvas');
-    canvas.width = 512 * resolution; canvas.height = 192 * resolution;
-    const stationary = document.createElement('canvas');
-    stationary.width = canvas.width; stationary.height = canvas.height;
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.name = 'Royal island plaque';
-    texture.colorSpace = THREE.SRGBColorSpace;
-    if (liveBalance) { texture.generateMipmaps = false; texture.minFilter = THREE.LinearFilter; }
-    const material = new THREE.SpriteMaterial({ map: texture, toneMapped: false, depthWrite: false });
-    const ctx = canvas.getContext('2d')!, engraving = stationary.getContext('2d')!;
-    ctx.scale(resolution, resolution); engraving.scale(resolution, resolution);
-    return { ctx, engraving, texture, material };
-  }, [liveBalance]);
+  const surface = useMemo(() => acquirePlaqueSurface(liveBalance), [liveBalance]);
+  const { ctx, engraving, texture, material } = surface;
 
   const paint = (value?: number) => {
     ctx.clearRect(0, 0, 512, 192);
@@ -127,6 +178,6 @@ export function IslandPlaque({ title, detail, accent, size, position, tone = 'ba
     motion.drawnAt = now;
     paint(value);
   });
-  useEffect(() => () => { material.dispose(); texture.dispose(); }, [material, texture]);
+  useEffect(() => () => { releasePlaqueSurface(surface, liveBalance); }, [surface, liveBalance]);
   return <sprite ref={sprite} position={position} scale={[...size, 1]} material={material} raycast={() => {}} />;
 }

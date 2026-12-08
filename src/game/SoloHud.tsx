@@ -10,7 +10,7 @@ import { TopHeader } from '../components/ui/TopHeader';
 import { LandmarkUpgrade } from '../components/ui/LandmarkUpgrade';
 import { MatchCountdown } from '../components/ui/MatchTiming';
 
-export function SoloTopHeader({ onOpenSettings }: { onOpenSettings: () => void }) {
+export const SoloTopHeader = React.memo(function SoloTopHeader({ onOpenSettings }: { onOpenSettings: () => void }) {
   const active = useGameStore(s => s.players[s.currentPlayerIndex] || s.players[0]);
   const gameId = useGameStore(s => s.gameId);
   const cameraMode = useGameStore(s => s.cameraMode);
@@ -23,9 +23,9 @@ export function SoloTopHeader({ onOpenSettings }: { onOpenSettings: () => void }
     camera={{ mode: cameraMode, toggle: () => setCameraMode(cameraMode === 'top' ? 'isometric' : 'top') }}
     status={<MatchCountdown clock={clock} final={complete} />}
     tool={{ label: 'Inbox & Rewards', Icon: Mail }} />;
-}
+});
 
-export function SoloPlayerSidebar() {
+export const SoloPlayerSidebar = React.memo(function SoloPlayerSidebar() {
   const players = useGameStore(s => s.players);
   const gameId = useGameStore(s => s.gameId);
   const currentPlayerIndex = useGameStore(s => s.currentPlayerIndex);
@@ -63,12 +63,12 @@ export function SoloPlayerSidebar() {
     <LandmarkUpgrade name={active.name} level={active.landmarkLevel} unavailable={upgradeUnavailable}
       onUpgrade={() => upgradeLandmark(active.landmarkLevel, active.id)} />
   </PlayerSidebar>;
-}
+});
 
-export const SoloActionDock: React.FC<{
+export const SoloActionDock = React.memo(function SoloActionDock({ onOpenStats, onOpenRules, onOpenTrade, onOpenAuction, onOpenEvolution }: {
   onOpenStats: () => void; onOpenRules: () => void; onOpenTrade: () => void; onOpenAuction: () => void;
   onOpenEvolution: (spaceId: number) => void;
-}> = ({ onOpenStats, onOpenRules, onOpenTrade, onOpenAuction, onOpenEvolution }) => {
+}) {
   const phase = useGameStore(s => s.turnPhase);
   const players = useGameStore(s => s.players);
   const currentIndex = useGameStore(s => s.currentPlayerIndex);
@@ -139,7 +139,7 @@ export const SoloActionDock: React.FC<{
   return <BottomActionDock actions={actions} onOpenStats={onOpenStats} onOpenRules={onOpenRules}
     cue={showCue ? { color: active.color, name: `${active.name}${active.isAI ? ' · AI' : ''}`, text: nextAction } : undefined}
     roll={{ enabled: canRoll, motion: rolling ? phase : undefined, hint: nextAction, run: () => { if (canRoll) rollDice(); } }} />;
-};
+});
 
 export function SoloStatsModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const players = useGameStore(s => s.players);

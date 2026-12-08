@@ -1,4 +1,4 @@
-import React, { Suspense, useLayoutEffect, useMemo, useRef } from 'react';
+import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Billboard, Text } from '@react-three/drei';
 import * as THREE from 'three';
@@ -39,7 +39,16 @@ class MoneyLabelBoundary extends React.Component<{children:React.ReactNode},{fai
   render(){return this.state.failed?null:this.props.children;}
 }
 
-function Pulse({ event, reduced }: { event: PresentationEvent; reduced: boolean }) {
+type PulseGeometry = {
+  framedRing: THREE.RingGeometry;
+  roundRing: THREE.RingGeometry;
+  wash: THREE.PlaneGeometry;
+  lockArc: THREE.RingGeometry;
+  lockBody: THREE.PlaneGeometry;
+  lockHole: THREE.CircleGeometry;
+};
+
+function Pulse({ event, reduced, geometry }: { event: PresentationEvent; reduced: boolean; geometry: PulseGeometry }) {
   const store = useSceneStore();
   const root = useRef<THREE.Group>(null);
   const ring = useRef<THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>>(null);
@@ -77,24 +86,23 @@ function Pulse({ event, reduced }: { event: PresentationEvent; reduced: boolean 
   });
   return <group ref={root} position={[...anchor.position]} rotation-y={anchor.rotationY}
     name={`effect-${event.kind}-${event.spaceId ?? event.playerId}`}>
-    <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]} raycast={NO_RAYCAST}>
-      <ringGeometry args={[.91, 1, framed ? 4 : 32, 1, framed ? Math.PI / 4 : 0]} />
+    <mesh ref={ring} geometry={framed ? geometry.framedRing : geometry.roundRing} rotation={[-Math.PI / 2, 0, 0]} dispose={null} raycast={NO_RAYCAST}>
       <meshBasicMaterial color={color} transparent opacity={0} depthWrite={false} toneMapped={false} />
     </mesh>
-    {ground && <mesh ref={tileWash} position-y={-.006} rotation={[-Math.PI / 2, 0, 0]} raycast={NO_RAYCAST}>
-      <planeGeometry args={[width * .88, depth * .88]} />
+    {ground && <mesh ref={tileWash} geometry={geometry.wash} position-y={-.006} rotation={[-Math.PI / 2, 0, 0]}
+      scale={[width * .88, depth * .88, 1]} dispose={null} raycast={NO_RAYCAST}>
       <meshBasicMaterial color={ground} transparent opacity={0} depthWrite={false} toneMapped={false} />
     </mesh>}
     {event.kind === 'jail' && <group ref={lock} name="jail-lock" position-y={1.1}>
       <Billboard>
-        <mesh position-y={.092} raycast={NO_RAYCAST}>
-          <ringGeometry args={[.11, .16, 20, 1, 0, Math.PI]} /><meshBasicMaterial color="#d6c6ff" toneMapped={false} />
+        <mesh geometry={geometry.lockArc} position-y={.092} dispose={null} raycast={NO_RAYCAST}>
+          <meshBasicMaterial color="#d6c6ff" toneMapped={false} />
         </mesh>
-        <mesh raycast={NO_RAYCAST}>
-          <planeGeometry args={[.38, .25]} /><meshBasicMaterial color="#e7d5ff" toneMapped={false} />
+        <mesh geometry={geometry.lockBody} dispose={null} raycast={NO_RAYCAST}>
+          <meshBasicMaterial color="#e7d5ff" toneMapped={false} />
         </mesh>
-        <mesh position-z={.006} raycast={NO_RAYCAST}>
-          <circleGeometry args={[.046, 12]} /><meshBasicMaterial color="#432756" toneMapped={false} />
+        <mesh geometry={geometry.lockHole} position-z={.006} dispose={null} raycast={NO_RAYCAST}>
+          <meshBasicMaterial color="#432756" toneMapped={false} />
         </mesh>
       </Billboard>
     </group>}
@@ -179,11 +187,23 @@ function MoneyLabel({ event, reduced }: { event: PresentationEvent; reduced: boo
 export function GameplayEffects({ quality }: { quality: string }) {
   const events = usePresentationEvents();
   const { reducedMotion, visible } = useMotionPreferences();
+  const pulseGeometry = useMemo<PulseGeometry>(() => ({
+    framedRing: new THREE.RingGeometry(.91, 1, 4, 1, Math.PI / 4),
+    roundRing: new THREE.RingGeometry(.91, 1, 32, 1, 0),
+    wash: new THREE.PlaneGeometry(1, 1),
+    lockArc: new THREE.RingGeometry(.11, .16, 20, 1, 0, Math.PI),
+    lockBody: new THREE.PlaneGeometry(.38, .25),
+    lockHole: new THREE.CircleGeometry(.046, 12),
+  }), []);
+  useEffect(() => () => Object.values(pulseGeometry).forEach(shape => shape.dispose()), [pulseGeometry]);
   const pulses = useMemo(() => [...tilePulseEvents(events),
     ...events.filter(event => event.kind === 'shutdown' && cueAnchor(event))].slice(-4), [events]);
   if (!visible) return null;
   return <group name="presentation-effects">
-    {pulses.map(event => <Pulse key={event.id} event={event} reduced={reducedMotion} />)}
+    <mesh geometry={pulseGeometry.framedRing} visible={false} dispose={null} raycast={NO_RAYCAST}>
+      <meshBasicMaterial color="#ffd271" transparent opacity={0} depthWrite={false} toneMapped={false} />
+    </mesh>
+    {pulses.map(event => <Pulse key={event.id} event={event} reduced={reducedMotion} geometry={pulseGeometry} />)}
     {!reducedMotion && quality !== 'low' && <CueSparks events={pulses} quality={quality} />}
     <MoneyLabelBoundary><Suspense fallback={null}>
       {events.filter(e => e.kind === 'money' && e.spaceId !== undefined && islandSeat(e.playerId ?? null) === null)

@@ -52,13 +52,23 @@ export function GltfEnvironmentModel({ file, placements, name, atmosphere = 0, w
     if(!group.current)return;
     const visible = culling.update(camera, group.current);
     if (!visible) return;
+    const show = visible.length > 0;
+    group.current.visible = show;
+    if (placements.length === 1 || !show) {
+      group.current.children.forEach(object => {
+        if (object instanceof THREE.InstancedMesh) object.count = visible.length;
+      });
+      return;
+    }
     group.current.children.forEach(object=>{
       if(!(object instanceof THREE.InstancedMesh))return;
       const matrices=object.userData.placementMatrices as THREE.Matrix4[]|undefined;
       if(!matrices)return;
-      visible.forEach((index,slot)=>object.setMatrixAt(slot,matrices[index]));
-      object.count=visible.length;object.instanceMatrix.needsUpdate=true;
-      object.computeBoundingSphere();
+      for (let slot = 0; slot < visible.length; slot++) object.setMatrixAt(slot, matrices[visible[slot]]);
+      object.count = visible.length;
+      object.instanceMatrix.clearUpdateRanges();
+      object.instanceMatrix.addUpdateRange(0, visible.length * 16);
+      object.instanceMatrix.needsUpdate = true;
     });
   });
   useEffect(() => () => { parts.forEach(part => part.material.dispose()); }, [parts]);
@@ -72,19 +82,21 @@ function ModelPart({ geometry, material, matrix, placements }: {
   useLayoutEffect(() => {
     const transform = new THREE.Object3D();
     const matrices:THREE.Matrix4[]=[];
+    const instance = ref.current!;
+    if (placements.length > 1) instance.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     placements.forEach((placement, index) => {
       transform.position.fromArray(placement.position);
       transform.rotation.set(0, placement.rotation ?? 0, 0);
       transform.scale.setScalar(placement.scale); transform.updateMatrix();
       const placed=transform.matrix.clone().multiply(matrix);
-      matrices.push(placed);ref.current!.setMatrixAt(index, placed);
+      matrices.push(placed);instance.setMatrixAt(index, placed);
     });
-    const instance = ref.current!;
     instance.userData.placementMatrices=matrices;
     instance.instanceMatrix.needsUpdate = true; instance.computeBoundingSphere();
     // Instance buffers belong to this component; cached geometry/atlas do not.
     return () => { releaseInstanceBuffers(instance); };
   }, [placements, matrix]);
-  return <instancedMesh ref={ref} args={[geometry, material, placements.length]} matrixAutoUpdate={false} dispose={null} raycast={() => {}}
+  return <instancedMesh ref={ref} args={[geometry, material, placements.length]} matrixAutoUpdate={false}
+    frustumCulled={false} dispose={null} raycast={() => {}}
     castShadow={false} receiveShadow={false} />;
 }

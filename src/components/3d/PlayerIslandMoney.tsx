@@ -1,9 +1,9 @@
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useSceneState } from '../../presentation/SceneStore';
 import { releaseInstanceBuffers } from '../environment/instanceResources';
-import { IslandPlaque, formatIslandMoney } from './IslandPlaque';
+import { IslandPlaque, formatIslandMoney, warmTransientPlaquePool } from './IslandPlaque';
 import { coinFlightPath, COIN_STAGGER_MS, MAX_FLIGHT_COINS, MAX_ISLAND_TRANSFERS, type IslandFlight } from './islandMoneyMotion';
 import { ISLAND_SCALE, PLAYER_ISLANDS, STATUE_PLINTH_TOP, islandPosition } from './playerIslandLayout';
 import { RoyalCoinInstances, useCoinInstances } from './RoyalCoinInstances';
@@ -11,9 +11,12 @@ import type { makeRoyalCoins } from './royalCoinMeshes';
 
 const capacity = MAX_ISLAND_TRANSFERS * MAX_FLIGHT_COINS;
 const trailArgs: [undefined, undefined, number] = [undefined, undefined, capacity];
+const NO_RAYCAST = () => {};
 type Signal = { playerId: number; amount: number; from: number; emphasisAt: number; until: number };
 
-function MoneySignal({ cue, reduced, paired }: { cue: Signal; reduced: boolean; paired: boolean }) {
+function MoneySignal({ cue, reduced, paired, ringGeometry }: {
+  cue: Signal; reduced: boolean; paired: boolean; ringGeometry: THREE.RingGeometry;
+}) {
   const label = useRef<THREE.Group>(null);
   const ring = useRef<THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>>(null);
   const color = useSceneState(state => state.players.find(player => player.id === cue.playerId)?.color ?? '#f5cb69');
@@ -43,8 +46,7 @@ function MoneySignal({ cue, reduced, paired }: { cue: Signal; reduced: boolean; 
       <IslandPlaque title={text} accent={gain ? color : undefined} tone={gain ? 'gain' : 'loss'}
         size={[paired ? 2.03 + magnitude * .18 : 2.62 + magnitude * .31, paired ? .83 : .93]} />
     </group>
-    <mesh ref={ring} position={[0, STATUE_PLINTH_TOP + .019, 0]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => {}}>
-      <ringGeometry args={[1.01, 1.13, 32]} />
+    <mesh ref={ring} geometry={ringGeometry} position={[0, STATUE_PLINTH_TOP + .019, 0]} rotation={[-Math.PI / 2, 0, 0]} dispose={null} raycast={NO_RAYCAST}>
       <meshBasicMaterial color={gain ? color : '#ff9c79'} transparent opacity={0} depthWrite={false} />
     </mesh>
   </group>;
@@ -122,6 +124,11 @@ function CoinFlights({ flights, coins, low }: { flights: IslandFlight[]; coins: 
 export function PlayerIslandMoney({ coins, flights, reduced, low }: {
   coins: ReturnType<typeof makeRoyalCoins>; flights: IslandFlight[]; reduced: boolean; low: boolean;
 }) {
+  const ringGeometry = useMemo(() => new THREE.RingGeometry(1.01, 1.13, 32), []);
+  useEffect(() => {
+    warmTransientPlaquePool(2);
+    return () => ringGeometry.dispose();
+  }, [ringGeometry]);
   const signals = useMemo(() => {
     const combined = new Map<string, Signal>();
     for (const flight of flights) for (const [playerId, sign, when] of [
@@ -137,7 +144,10 @@ export function PlayerIslandMoney({ coins, flights, reduced, low }: {
     return [...combined.entries()];
   }, [flights]);
   return <group name="player-island-money" userData={{ transactions: flights.map(({ id, fromId, toId, amount, pieces }) => ({ id, fromId, toId, amount, pieces })) }}>
-    {signals.map(([key, cue]) => <MoneySignal key={key} cue={cue} reduced={reduced}
+    <mesh geometry={ringGeometry} visible={false} dispose={null} raycast={NO_RAYCAST}>
+      <meshBasicMaterial color="#ff9c79" transparent opacity={0} depthWrite={false} />
+    </mesh>
+    {signals.map(([key, cue]) => <MoneySignal key={key} cue={cue} reduced={reduced} ringGeometry={ringGeometry}
       paired={signals.some(([, other]) => other !== cue && other.playerId === cue.playerId)} />)}
     {!reduced && <CoinFlights flights={flights} coins={coins} low={low} />}
   </group>;

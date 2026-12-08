@@ -1,0 +1,2478 @@
+{
+  "quality": "low",
+  "before": {
+    "images": {
+      "01-overview": {
+        "camera": {
+          "position": [
+            -7.372558001565866,
+            62.69677244472994,
+            31.487367087943113
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": true,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4520,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.520000000000001,
+          "waterfall-right": 3.520000000000001,
+          "waterfall-citadel-0": 3.520000000000001,
+          "waterfall-citadel-1": 3.520000000000001,
+          "waterfall-citadel-2": 3.520000000000001,
+          "waterfall-windmill-0": 3.520000000000001,
+          "waterfall-windmill-1": 3.520000000000001,
+          "waterfall-windmill-2": 3.520000000000001,
+          "waterfall-sakura-0": 3.520000000000001,
+          "waterfall-sakura-1": 3.520000000000001,
+          "waterfall-sakura-2": 3.520000000000001,
+          "waterfall-harbor-0": 3.520000000000001,
+          "waterfall-aqueduct-0": 3.520000000000001,
+          "upper-cascade-aqueduct-0": 3.520000000000001,
+          "waterfall-aqueduct-1": 3.520000000000001,
+          "upper-cascade-aqueduct-1": 3.520000000000001,
+          "waterfall-aqueduct-2": 3.520000000000001,
+          "upper-cascade-aqueduct-2": 3.520000000000001,
+          "waterfall-hamlet-0": 3.520000000000001,
+          "waterfall-hamlet-1": 3.520000000000001,
+          "waterfall-hamlet-2": 3.520000000000001
+        },
+        "fountain": 3.520000000000001
+      },
+      "02-castle": {
+        "camera": {
+          "position": [
+            10.999999999999998,
+            12.000000000000004,
+            14.999999999999998
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            2.2,
+            -1
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "east": {
+        "camera": {
+          "position": [
+            25,
+            4.999999999999999,
+            7.999999999999999
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            16,
+            0,
+            0
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "west": {
+        "camera": {
+          "position": [
+            -25,
+            4.999999999999999,
+            7.999999999999999
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            -16,
+            0,
+            0
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "north": {
+        "camera": {
+          "position": [
+            6,
+            5,
+            -25
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0,
+            -16
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "south": {
+        "camera": {
+          "position": [
+            5.999999999999998,
+            5,
+            25
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0,
+            16
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "fountain": {
+        "camera": {
+          "position": [
+            2.3999999999999995,
+            6.9,
+            10.699999999999998
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0.95,
+            2.86
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "03-tokens-on-go": {
+        "camera": {
+          "position": [
+            13,
+            15,
+            18
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            9.6,
+            0.4,
+            9.6
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "04-floating-islands-waterfalls": {
+        "camera": {
+          "position": [
+            -7.0000000000000036,
+            -10,
+            9
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            -30,
+            -30,
+            -18
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "08-late-game": {
+        "camera": {
+          "position": [
+            0,
+            32,
+            32
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "05-dice-rolling": {
+        "camera": {
+          "position": [
+            6,
+            7,
+            14.000000000000004
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0.8,
+            4.2
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4860,
+        "phase": "ROLLING",
+        "waterfalls": {
+          "waterfall-left": 3.86,
+          "waterfall-right": 3.86,
+          "waterfall-citadel-0": 3.86,
+          "waterfall-citadel-1": 3.86,
+          "waterfall-citadel-2": 3.86,
+          "waterfall-windmill-0": 3.86,
+          "waterfall-windmill-1": 3.86,
+          "waterfall-windmill-2": 3.86,
+          "waterfall-sakura-0": 3.86,
+          "waterfall-sakura-1": 3.86,
+          "waterfall-sakura-2": 3.86,
+          "waterfall-harbor-0": 3.86,
+          "waterfall-aqueduct-0": 3.86,
+          "upper-cascade-aqueduct-0": 3.86,
+          "waterfall-aqueduct-1": 3.86,
+          "upper-cascade-aqueduct-1": 3.86,
+          "waterfall-aqueduct-2": 3.86,
+          "upper-cascade-aqueduct-2": 3.86,
+          "waterfall-hamlet-0": 3.86,
+          "waterfall-hamlet-1": 3.86,
+          "waterfall-hamlet-2": 3.86
+        },
+        "fountain": 3.86
+      },
+      "06-token-moving": {
+        "camera": {
+          "position": [
+            9,
+            6.999999999999999,
+            21
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            6,
+            0.5,
+            9.6
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 5350,
+        "phase": "MOVING",
+        "waterfalls": {
+          "waterfall-left": 4.3500000000000005,
+          "waterfall-right": 4.3500000000000005,
+          "waterfall-citadel-0": 4.3500000000000005,
+          "waterfall-citadel-1": 4.3500000000000005,
+          "waterfall-citadel-2": 4.3500000000000005,
+          "waterfall-windmill-0": 4.3500000000000005,
+          "waterfall-windmill-1": 4.3500000000000005,
+          "waterfall-windmill-2": 4.3500000000000005,
+          "waterfall-sakura-0": 4.3500000000000005,
+          "waterfall-sakura-1": 4.3500000000000005,
+          "waterfall-sakura-2": 4.3500000000000005,
+          "waterfall-harbor-0": 4.3500000000000005,
+          "waterfall-aqueduct-0": 4.3500000000000005,
+          "upper-cascade-aqueduct-0": 4.3500000000000005,
+          "waterfall-aqueduct-1": 4.3500000000000005,
+          "upper-cascade-aqueduct-1": 4.3500000000000005,
+          "waterfall-aqueduct-2": 4.3500000000000005,
+          "upper-cascade-aqueduct-2": 4.3500000000000005,
+          "waterfall-hamlet-0": 4.3500000000000005,
+          "waterfall-hamlet-1": 4.3500000000000005,
+          "waterfall-hamlet-2": 4.3500000000000005
+        },
+        "fountain": 4.3500000000000005
+      },
+      "property-purchase": {
+        "camera": {
+          "position": [
+            -1.9999999999999998,
+            6,
+            17
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            -3.5,
+            0.5,
+            9.9
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 6580,
+        "phase": "END_TURN",
+        "waterfalls": {
+          "waterfall-left": 5.579999999999997,
+          "waterfall-right": 5.579999999999997,
+          "waterfall-citadel-0": 5.579999999999997,
+          "waterfall-citadel-1": 5.579999999999997,
+          "waterfall-citadel-2": 5.579999999999997,
+          "waterfall-windmill-0": 5.579999999999997,
+          "waterfall-windmill-1": 5.579999999999997,
+          "waterfall-windmill-2": 5.579999999999997,
+          "waterfall-sakura-0": 5.579999999999997,
+          "waterfall-sakura-1": 5.579999999999997,
+          "waterfall-sakura-2": 5.579999999999997,
+          "waterfall-harbor-0": 5.579999999999997,
+          "waterfall-aqueduct-0": 5.579999999999997,
+          "upper-cascade-aqueduct-0": 5.579999999999997,
+          "waterfall-aqueduct-1": 5.579999999999997,
+          "upper-cascade-aqueduct-1": 5.579999999999997,
+          "waterfall-aqueduct-2": 5.579999999999997,
+          "upper-cascade-aqueduct-2": 5.579999999999997,
+          "waterfall-hamlet-0": 5.579999999999997,
+          "waterfall-hamlet-1": 5.579999999999997,
+          "waterfall-hamlet-2": 5.579999999999997
+        },
+        "fountain": 5.579999999999997
+      },
+      "07-property-construction": {
+        "camera": {
+          "position": [
+            -1.9999999999999998,
+            6,
+            17
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            -3.5,
+            0.5,
+            9.9
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 8660,
+        "phase": "END_TURN",
+        "waterfalls": {
+          "waterfall-left": 7.659999999999992,
+          "waterfall-right": 7.659999999999992,
+          "waterfall-citadel-0": 7.659999999999992,
+          "waterfall-citadel-1": 7.659999999999992,
+          "waterfall-citadel-2": 7.659999999999992,
+          "waterfall-windmill-0": 7.659999999999992,
+          "waterfall-windmill-1": 7.659999999999992,
+          "waterfall-windmill-2": 7.659999999999992,
+          "waterfall-sakura-0": 7.659999999999992,
+          "waterfall-sakura-1": 7.659999999999992,
+          "waterfall-sakura-2": 7.659999999999992,
+          "waterfall-harbor-0": 7.659999999999992,
+          "waterfall-aqueduct-0": 7.659999999999992,
+          "upper-cascade-aqueduct-0": 7.659999999999992,
+          "waterfall-aqueduct-1": 7.659999999999992,
+          "upper-cascade-aqueduct-1": 7.659999999999992,
+          "waterfall-aqueduct-2": 7.659999999999992,
+          "upper-cascade-aqueduct-2": 7.659999999999992,
+          "waterfall-hamlet-0": 7.659999999999992,
+          "waterfall-hamlet-1": 7.659999999999992,
+          "waterfall-hamlet-2": 7.659999999999992
+        },
+        "fountain": 7.659999999999992,
+        "effects": {
+          "buildings": [
+            {
+              "color": "#f59e0b",
+              "ownerId": 0,
+              "mortgaged": false,
+              "level": 1,
+              "spaceId": 6,
+              "position": [
+                -1.7999999523162842,
+                0.4379999954253435,
+                8.463000297546387
+              ],
+              "scale": [
+                0.9704304068055872,
+                0.39382348768413067,
+                0.9704303902548712
+              ],
+              "rotationY": 0,
+              "parts": 62,
+              "source": "procedural"
+            }
+          ],
+          "construction": [
+            {
+              "spaceId": 6,
+              "level": 1
+            }
+          ],
+          "drawMeshes": 18,
+          "triangles": 1086,
+          "shadowCasters": 0,
+          "atlasTextures": 0,
+          "coins": [
+            {
+              "value": 50,
+              "count": 1
+            }
+          ],
+          "cues": []
+        }
+      },
+      "seraphina": {
+        "text": "SeraphinaProperty purchaseYou purchased Crystal Lake for $100!The deed to Crystal Lake is yours for $100. A lovely addition to your kingdom!Purchased Crystal Lake $100You now owns the property.You−$100 · $1,400 leftBank+$100",
+        "topic": "purchase",
+        "portrait": "./assets/seraphina/celebration.webp",
+        "time": 8660
+      },
+      "settled-house": {
+        "camera": {
+          "position": [
+            -1.9999999999999998,
+            6,
+            17
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            -3.5,
+            0.5,
+            9.9
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 8660,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 7.659999999999992,
+          "waterfall-right": 7.659999999999992,
+          "waterfall-citadel-0": 7.659999999999992,
+          "waterfall-citadel-1": 7.659999999999992,
+          "waterfall-citadel-2": 7.659999999999992,
+          "waterfall-windmill-0": 7.659999999999992,
+          "waterfall-windmill-1": 7.659999999999992,
+          "waterfall-windmill-2": 7.659999999999992,
+          "waterfall-sakura-0": 7.659999999999992,
+          "waterfall-sakura-1": 7.659999999999992,
+          "waterfall-sakura-2": 7.659999999999992,
+          "waterfall-harbor-0": 7.659999999999992,
+          "waterfall-aqueduct-0": 7.659999999999992,
+          "upper-cascade-aqueduct-0": 7.659999999999992,
+          "waterfall-aqueduct-1": 7.659999999999992,
+          "upper-cascade-aqueduct-1": 7.659999999999992,
+          "waterfall-aqueduct-2": 7.659999999999992,
+          "upper-cascade-aqueduct-2": 7.659999999999992,
+          "waterfall-hamlet-0": 7.659999999999992,
+          "waterfall-hamlet-1": 7.659999999999992,
+          "waterfall-hamlet-2": 7.659999999999992
+        },
+        "fountain": 7.659999999999992
+      },
+      "09-classic-houses-hotels": {
+        "camera": {
+          "position": [
+            7.000000000000002,
+            7,
+            20
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            1,
+            0.5,
+            10
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 8980,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 7.979999999999992,
+          "waterfall-right": 7.979999999999992,
+          "waterfall-citadel-0": 7.979999999999992,
+          "waterfall-citadel-1": 7.979999999999992,
+          "waterfall-citadel-2": 7.979999999999992,
+          "waterfall-windmill-0": 7.979999999999992,
+          "waterfall-windmill-1": 7.979999999999992,
+          "waterfall-windmill-2": 7.979999999999992,
+          "waterfall-sakura-0": 7.979999999999992,
+          "waterfall-sakura-1": 7.979999999999992,
+          "waterfall-sakura-2": 7.979999999999992,
+          "waterfall-harbor-0": 7.979999999999992,
+          "waterfall-aqueduct-0": 7.979999999999992,
+          "upper-cascade-aqueduct-0": 7.979999999999992,
+          "waterfall-aqueduct-1": 7.979999999999992,
+          "upper-cascade-aqueduct-1": 7.979999999999992,
+          "waterfall-aqueduct-2": 7.979999999999992,
+          "upper-cascade-aqueduct-2": 7.979999999999992,
+          "waterfall-hamlet-0": 7.979999999999992,
+          "waterfall-hamlet-1": 7.979999999999992,
+          "waterfall-hamlet-2": 7.979999999999992
+        },
+        "fountain": 7.979999999999992
+      },
+      "10-sunset-horizon": {
+        "camera": {
+          "position": [
+            44,
+            -11.999999999999996,
+            42.99999999999999
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            45.5,
+            -29.5,
+            -7
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 8980,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 7.979999999999992,
+          "waterfall-right": 7.979999999999992,
+          "waterfall-citadel-0": 7.979999999999992,
+          "waterfall-citadel-1": 7.979999999999992,
+          "waterfall-citadel-2": 7.979999999999992,
+          "waterfall-windmill-0": 7.979999999999992,
+          "waterfall-windmill-1": 7.979999999999992,
+          "waterfall-windmill-2": 7.979999999999992,
+          "waterfall-sakura-0": 7.979999999999992,
+          "waterfall-sakura-1": 7.979999999999992,
+          "waterfall-sakura-2": 7.979999999999992,
+          "waterfall-harbor-0": 7.979999999999992,
+          "waterfall-aqueduct-0": 7.979999999999992,
+          "upper-cascade-aqueduct-0": 7.979999999999992,
+          "waterfall-aqueduct-1": 7.979999999999992,
+          "upper-cascade-aqueduct-1": 7.979999999999992,
+          "waterfall-aqueduct-2": 7.979999999999992,
+          "upper-cascade-aqueduct-2": 7.979999999999992,
+          "waterfall-hamlet-0": 7.979999999999992,
+          "waterfall-hamlet-1": 7.979999999999992,
+          "waterfall-hamlet-2": 7.979999999999992
+        },
+        "fountain": 7.979999999999992
+      },
+      "11-volume-through-cloud-deck": {
+        "camera": {
+          "position": [
+            13.999999999999998,
+            -31,
+            27.999999999999993
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            -77,
+            -7
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 8980,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 7.979999999999992,
+          "waterfall-right": 7.979999999999992,
+          "waterfall-citadel-0": 7.979999999999992,
+          "waterfall-citadel-1": 7.979999999999992,
+          "waterfall-citadel-2": 7.979999999999992,
+          "waterfall-windmill-0": 7.979999999999992,
+          "waterfall-windmill-1": 7.979999999999992,
+          "waterfall-windmill-2": 7.979999999999992,
+          "waterfall-sakura-0": 7.979999999999992,
+          "waterfall-sakura-1": 7.979999999999992,
+          "waterfall-sakura-2": 7.979999999999992,
+          "waterfall-harbor-0": 7.979999999999992,
+          "waterfall-aqueduct-0": 7.979999999999992,
+          "upper-cascade-aqueduct-0": 7.979999999999992,
+          "waterfall-aqueduct-1": 7.979999999999992,
+          "upper-cascade-aqueduct-1": 7.979999999999992,
+          "waterfall-aqueduct-2": 7.979999999999992,
+          "upper-cascade-aqueduct-2": 7.979999999999992,
+          "waterfall-hamlet-0": 7.979999999999992,
+          "waterfall-hamlet-1": 7.979999999999992,
+          "waterfall-hamlet-2": 7.979999999999992
+        },
+        "fountain": 7.979999999999992
+      }
+    },
+    "shadowPasses": {
+      "stationary": 0,
+      "camera-only": 0,
+      "dice": 0,
+      "movement": 0,
+      "construction": 0,
+      "landmark": 0
+    },
+    "beforeUpgradeStaleDraws": 0,
+    "upgradeTransfers": [
+      {
+        "id": 2,
+        "fromId": 0,
+        "toId": null,
+        "amount": 50,
+        "pieces": [
+          50
+        ]
+      }
+    ],
+    "afterUpgradeStaleDraws": 0,
+    "hiddenFrames": 0
+  },
+  "after": {
+    "images": {
+      "01-overview": {
+        "camera": {
+          "position": [
+            -7.372558001565866,
+            62.69677244472994,
+            31.487367087943113
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": true,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4520,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.520000000000001,
+          "waterfall-right": 3.520000000000001,
+          "waterfall-citadel-0": 3.520000000000001,
+          "waterfall-citadel-1": 3.520000000000001,
+          "waterfall-citadel-2": 3.520000000000001,
+          "waterfall-windmill-0": 3.520000000000001,
+          "waterfall-windmill-1": 3.520000000000001,
+          "waterfall-windmill-2": 3.520000000000001,
+          "waterfall-sakura-0": 3.520000000000001,
+          "waterfall-sakura-1": 3.520000000000001,
+          "waterfall-sakura-2": 3.520000000000001,
+          "waterfall-harbor-0": 3.520000000000001,
+          "waterfall-aqueduct-0": 3.520000000000001,
+          "upper-cascade-aqueduct-0": 3.520000000000001,
+          "waterfall-aqueduct-1": 3.520000000000001,
+          "upper-cascade-aqueduct-1": 3.520000000000001,
+          "waterfall-aqueduct-2": 3.520000000000001,
+          "upper-cascade-aqueduct-2": 3.520000000000001,
+          "waterfall-hamlet-0": 3.520000000000001,
+          "waterfall-hamlet-1": 3.520000000000001,
+          "waterfall-hamlet-2": 3.520000000000001
+        },
+        "fountain": 3.520000000000001
+      },
+      "02-castle": {
+        "camera": {
+          "position": [
+            10.999999999999998,
+            12.000000000000004,
+            14.999999999999998
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            2.2,
+            -1
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "east": {
+        "camera": {
+          "position": [
+            25,
+            4.999999999999999,
+            7.999999999999999
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            16,
+            0,
+            0
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "west": {
+        "camera": {
+          "position": [
+            -25,
+            4.999999999999999,
+            7.999999999999999
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            -16,
+            0,
+            0
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "north": {
+        "camera": {
+          "position": [
+            6,
+            5,
+            -25
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0,
+            -16
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "south": {
+        "camera": {
+          "position": [
+            5.999999999999998,
+            5,
+            25
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0,
+            16
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "fountain": {
+        "camera": {
+          "position": [
+            2.3999999999999995,
+            6.9,
+            10.699999999999998
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0.95,
+            2.86
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "03-tokens-on-go": {
+        "camera": {
+          "position": [
+            13,
+            15,
+            18
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            9.6,
+            0.4,
+            9.6
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "04-floating-islands-waterfalls": {
+        "camera": {
+          "position": [
+            -7.0000000000000036,
+            -10,
+            9
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            -30,
+            -30,
+            -18
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "08-late-game": {
+        "camera": {
+          "position": [
+            0,
+            32,
+            32
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4580,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 3.5800000000000005,
+          "waterfall-right": 3.5800000000000005,
+          "waterfall-citadel-0": 3.5800000000000005,
+          "waterfall-citadel-1": 3.5800000000000005,
+          "waterfall-citadel-2": 3.5800000000000005,
+          "waterfall-windmill-0": 3.5800000000000005,
+          "waterfall-windmill-1": 3.5800000000000005,
+          "waterfall-windmill-2": 3.5800000000000005,
+          "waterfall-sakura-0": 3.5800000000000005,
+          "waterfall-sakura-1": 3.5800000000000005,
+          "waterfall-sakura-2": 3.5800000000000005,
+          "waterfall-harbor-0": 3.5800000000000005,
+          "waterfall-aqueduct-0": 3.5800000000000005,
+          "upper-cascade-aqueduct-0": 3.5800000000000005,
+          "waterfall-aqueduct-1": 3.5800000000000005,
+          "upper-cascade-aqueduct-1": 3.5800000000000005,
+          "waterfall-aqueduct-2": 3.5800000000000005,
+          "upper-cascade-aqueduct-2": 3.5800000000000005,
+          "waterfall-hamlet-0": 3.5800000000000005,
+          "waterfall-hamlet-1": 3.5800000000000005,
+          "waterfall-hamlet-2": 3.5800000000000005
+        },
+        "fountain": 3.5800000000000005
+      },
+      "05-dice-rolling": {
+        "camera": {
+          "position": [
+            6,
+            7,
+            14.000000000000004
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            0.8,
+            4.2
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 4860,
+        "phase": "ROLLING",
+        "waterfalls": {
+          "waterfall-left": 3.86,
+          "waterfall-right": 3.86,
+          "waterfall-citadel-0": 3.86,
+          "waterfall-citadel-1": 3.86,
+          "waterfall-citadel-2": 3.86,
+          "waterfall-windmill-0": 3.86,
+          "waterfall-windmill-1": 3.86,
+          "waterfall-windmill-2": 3.86,
+          "waterfall-sakura-0": 3.86,
+          "waterfall-sakura-1": 3.86,
+          "waterfall-sakura-2": 3.86,
+          "waterfall-harbor-0": 3.86,
+          "waterfall-aqueduct-0": 3.86,
+          "upper-cascade-aqueduct-0": 3.86,
+          "waterfall-aqueduct-1": 3.86,
+          "upper-cascade-aqueduct-1": 3.86,
+          "waterfall-aqueduct-2": 3.86,
+          "upper-cascade-aqueduct-2": 3.86,
+          "waterfall-hamlet-0": 3.86,
+          "waterfall-hamlet-1": 3.86,
+          "waterfall-hamlet-2": 3.86
+        },
+        "fountain": 3.86
+      },
+      "06-token-moving": {
+        "camera": {
+          "position": [
+            9,
+            6.999999999999999,
+            21
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            6,
+            0.5,
+            9.6
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 5350,
+        "phase": "MOVING",
+        "waterfalls": {
+          "waterfall-left": 4.3500000000000005,
+          "waterfall-right": 4.3500000000000005,
+          "waterfall-citadel-0": 4.3500000000000005,
+          "waterfall-citadel-1": 4.3500000000000005,
+          "waterfall-citadel-2": 4.3500000000000005,
+          "waterfall-windmill-0": 4.3500000000000005,
+          "waterfall-windmill-1": 4.3500000000000005,
+          "waterfall-windmill-2": 4.3500000000000005,
+          "waterfall-sakura-0": 4.3500000000000005,
+          "waterfall-sakura-1": 4.3500000000000005,
+          "waterfall-sakura-2": 4.3500000000000005,
+          "waterfall-harbor-0": 4.3500000000000005,
+          "waterfall-aqueduct-0": 4.3500000000000005,
+          "upper-cascade-aqueduct-0": 4.3500000000000005,
+          "waterfall-aqueduct-1": 4.3500000000000005,
+          "upper-cascade-aqueduct-1": 4.3500000000000005,
+          "waterfall-aqueduct-2": 4.3500000000000005,
+          "upper-cascade-aqueduct-2": 4.3500000000000005,
+          "waterfall-hamlet-0": 4.3500000000000005,
+          "waterfall-hamlet-1": 4.3500000000000005,
+          "waterfall-hamlet-2": 4.3500000000000005
+        },
+        "fountain": 4.3500000000000005
+      },
+      "property-purchase": {
+        "camera": {
+          "position": [
+            -1.9999999999999998,
+            6,
+            17
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            -3.5,
+            0.5,
+            9.9
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 6580,
+        "phase": "END_TURN",
+        "waterfalls": {
+          "waterfall-left": 5.579999999999997,
+          "waterfall-right": 5.579999999999997,
+          "waterfall-citadel-0": 5.579999999999997,
+          "waterfall-citadel-1": 5.579999999999997,
+          "waterfall-citadel-2": 5.579999999999997,
+          "waterfall-windmill-0": 5.579999999999997,
+          "waterfall-windmill-1": 5.579999999999997,
+          "waterfall-windmill-2": 5.579999999999997,
+          "waterfall-sakura-0": 5.579999999999997,
+          "waterfall-sakura-1": 5.579999999999997,
+          "waterfall-sakura-2": 5.579999999999997,
+          "waterfall-harbor-0": 5.579999999999997,
+          "waterfall-aqueduct-0": 5.579999999999997,
+          "upper-cascade-aqueduct-0": 5.579999999999997,
+          "waterfall-aqueduct-1": 5.579999999999997,
+          "upper-cascade-aqueduct-1": 5.579999999999997,
+          "waterfall-aqueduct-2": 5.579999999999997,
+          "upper-cascade-aqueduct-2": 5.579999999999997,
+          "waterfall-hamlet-0": 5.579999999999997,
+          "waterfall-hamlet-1": 5.579999999999997,
+          "waterfall-hamlet-2": 5.579999999999997
+        },
+        "fountain": 5.579999999999997
+      },
+      "07-property-construction": {
+        "camera": {
+          "position": [
+            -1.9999999999999998,
+            6,
+            17
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            -3.5,
+            0.5,
+            9.9
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 8660,
+        "phase": "END_TURN",
+        "waterfalls": {
+          "waterfall-left": 7.659999999999992,
+          "waterfall-right": 7.659999999999992,
+          "waterfall-citadel-0": 7.659999999999992,
+          "waterfall-citadel-1": 7.659999999999992,
+          "waterfall-citadel-2": 7.659999999999992,
+          "waterfall-windmill-0": 7.659999999999992,
+          "waterfall-windmill-1": 7.659999999999992,
+          "waterfall-windmill-2": 7.659999999999992,
+          "waterfall-sakura-0": 7.659999999999992,
+          "waterfall-sakura-1": 7.659999999999992,
+          "waterfall-sakura-2": 7.659999999999992,
+          "waterfall-harbor-0": 7.659999999999992,
+          "waterfall-aqueduct-0": 7.659999999999992,
+          "upper-cascade-aqueduct-0": 7.659999999999992,
+          "waterfall-aqueduct-1": 7.659999999999992,
+          "upper-cascade-aqueduct-1": 7.659999999999992,
+          "waterfall-aqueduct-2": 7.659999999999992,
+          "upper-cascade-aqueduct-2": 7.659999999999992,
+          "waterfall-hamlet-0": 7.659999999999992,
+          "waterfall-hamlet-1": 7.659999999999992,
+          "waterfall-hamlet-2": 7.659999999999992
+        },
+        "fountain": 7.659999999999992,
+        "effects": {
+          "buildings": [
+            {
+              "color": "#f59e0b",
+              "ownerId": 0,
+              "mortgaged": false,
+              "level": 1,
+              "spaceId": 6,
+              "position": [
+                -1.7999999523162842,
+                0.4379999954253435,
+                8.463000297546387
+              ],
+              "scale": [
+                0.9704304068055872,
+                0.39382348768413067,
+                0.9704303902548712
+              ],
+              "rotationY": 0,
+              "parts": 62,
+              "source": "procedural"
+            }
+          ],
+          "construction": [
+            {
+              "spaceId": 6,
+              "level": 1
+            }
+          ],
+          "drawMeshes": 18,
+          "triangles": 1086,
+          "shadowCasters": 0,
+          "atlasTextures": 0,
+          "coins": [
+            {
+              "value": 50,
+              "count": 1
+            }
+          ],
+          "cues": []
+        }
+      },
+      "seraphina": {
+        "text": "SeraphinaProperty purchaseYou purchased Crystal Lake for $100!The deed to Crystal Lake is yours for $100. A lovely addition to your kingdom!Purchased Crystal Lake $100You now owns the property.You−$100 · $1,400 leftBank+$100",
+        "topic": "purchase",
+        "portrait": "./assets/seraphina/celebration.webp",
+        "time": 8660
+      },
+      "settled-house": {
+        "camera": {
+          "position": [
+            -1.9999999999999998,
+            6,
+            17
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            -3.5,
+            0.5,
+            9.9
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 8660,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 7.659999999999992,
+          "waterfall-right": 7.659999999999992,
+          "waterfall-citadel-0": 7.659999999999992,
+          "waterfall-citadel-1": 7.659999999999992,
+          "waterfall-citadel-2": 7.659999999999992,
+          "waterfall-windmill-0": 7.659999999999992,
+          "waterfall-windmill-1": 7.659999999999992,
+          "waterfall-windmill-2": 7.659999999999992,
+          "waterfall-sakura-0": 7.659999999999992,
+          "waterfall-sakura-1": 7.659999999999992,
+          "waterfall-sakura-2": 7.659999999999992,
+          "waterfall-harbor-0": 7.659999999999992,
+          "waterfall-aqueduct-0": 7.659999999999992,
+          "upper-cascade-aqueduct-0": 7.659999999999992,
+          "waterfall-aqueduct-1": 7.659999999999992,
+          "upper-cascade-aqueduct-1": 7.659999999999992,
+          "waterfall-aqueduct-2": 7.659999999999992,
+          "upper-cascade-aqueduct-2": 7.659999999999992,
+          "waterfall-hamlet-0": 7.659999999999992,
+          "waterfall-hamlet-1": 7.659999999999992,
+          "waterfall-hamlet-2": 7.659999999999992
+        },
+        "fountain": 7.659999999999992
+      },
+      "09-classic-houses-hotels": {
+        "camera": {
+          "position": [
+            7.000000000000002,
+            7,
+            20
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            1,
+            0.5,
+            10
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 8980,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 7.979999999999992,
+          "waterfall-right": 7.979999999999992,
+          "waterfall-citadel-0": 7.979999999999992,
+          "waterfall-citadel-1": 7.979999999999992,
+          "waterfall-citadel-2": 7.979999999999992,
+          "waterfall-windmill-0": 7.979999999999992,
+          "waterfall-windmill-1": 7.979999999999992,
+          "waterfall-windmill-2": 7.979999999999992,
+          "waterfall-sakura-0": 7.979999999999992,
+          "waterfall-sakura-1": 7.979999999999992,
+          "waterfall-sakura-2": 7.979999999999992,
+          "waterfall-harbor-0": 7.979999999999992,
+          "waterfall-aqueduct-0": 7.979999999999992,
+          "upper-cascade-aqueduct-0": 7.979999999999992,
+          "waterfall-aqueduct-1": 7.979999999999992,
+          "upper-cascade-aqueduct-1": 7.979999999999992,
+          "waterfall-aqueduct-2": 7.979999999999992,
+          "upper-cascade-aqueduct-2": 7.979999999999992,
+          "waterfall-hamlet-0": 7.979999999999992,
+          "waterfall-hamlet-1": 7.979999999999992,
+          "waterfall-hamlet-2": 7.979999999999992
+        },
+        "fountain": 7.979999999999992
+      },
+      "10-sunset-horizon": {
+        "camera": {
+          "position": [
+            44,
+            -11.999999999999996,
+            42.99999999999999
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            45.5,
+            -29.5,
+            -7
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 8980,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 7.979999999999992,
+          "waterfall-right": 7.979999999999992,
+          "waterfall-citadel-0": 7.979999999999992,
+          "waterfall-citadel-1": 7.979999999999992,
+          "waterfall-citadel-2": 7.979999999999992,
+          "waterfall-windmill-0": 7.979999999999992,
+          "waterfall-windmill-1": 7.979999999999992,
+          "waterfall-windmill-2": 7.979999999999992,
+          "waterfall-sakura-0": 7.979999999999992,
+          "waterfall-sakura-1": 7.979999999999992,
+          "waterfall-sakura-2": 7.979999999999992,
+          "waterfall-harbor-0": 7.979999999999992,
+          "waterfall-aqueduct-0": 7.979999999999992,
+          "upper-cascade-aqueduct-0": 7.979999999999992,
+          "waterfall-aqueduct-1": 7.979999999999992,
+          "upper-cascade-aqueduct-1": 7.979999999999992,
+          "waterfall-aqueduct-2": 7.979999999999992,
+          "upper-cascade-aqueduct-2": 7.979999999999992,
+          "waterfall-hamlet-0": 7.979999999999992,
+          "waterfall-hamlet-1": 7.979999999999992,
+          "waterfall-hamlet-2": 7.979999999999992
+        },
+        "fountain": 7.979999999999992
+      },
+      "11-volume-through-cloud-deck": {
+        "camera": {
+          "position": [
+            13.999999999999998,
+            -31,
+            27.999999999999993
+          ],
+          "fov": 40,
+          "view": {
+            "enabled": false,
+            "fullWidth": 1920,
+            "fullHeight": 1080,
+            "offsetX": -117.50722563070602,
+            "offsetY": 93.02025245925381,
+            "width": 1920,
+            "height": 1080
+          },
+          "target": [
+            0,
+            -77,
+            -7
+          ]
+        },
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 0.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "time": 8980,
+        "phase": "PRE_ROLL",
+        "waterfalls": {
+          "waterfall-left": 7.979999999999992,
+          "waterfall-right": 7.979999999999992,
+          "waterfall-citadel-0": 7.979999999999992,
+          "waterfall-citadel-1": 7.979999999999992,
+          "waterfall-citadel-2": 7.979999999999992,
+          "waterfall-windmill-0": 7.979999999999992,
+          "waterfall-windmill-1": 7.979999999999992,
+          "waterfall-windmill-2": 7.979999999999992,
+          "waterfall-sakura-0": 7.979999999999992,
+          "waterfall-sakura-1": 7.979999999999992,
+          "waterfall-sakura-2": 7.979999999999992,
+          "waterfall-harbor-0": 7.979999999999992,
+          "waterfall-aqueduct-0": 7.979999999999992,
+          "upper-cascade-aqueduct-0": 7.979999999999992,
+          "waterfall-aqueduct-1": 7.979999999999992,
+          "upper-cascade-aqueduct-1": 7.979999999999992,
+          "waterfall-aqueduct-2": 7.979999999999992,
+          "upper-cascade-aqueduct-2": 7.979999999999992,
+          "waterfall-hamlet-0": 7.979999999999992,
+          "waterfall-hamlet-1": 7.979999999999992,
+          "waterfall-hamlet-2": 7.979999999999992
+        },
+        "fountain": 7.979999999999992
+      }
+    },
+    "shadowPasses": {
+      "stationary": 0,
+      "camera-only": 0,
+      "dice": 0,
+      "movement": 0,
+      "construction": 0,
+      "landmark": 0
+    },
+    "beforeUpgradeStaleDraws": 0,
+    "upgradeTransfers": [
+      {
+        "id": 2,
+        "fromId": 0,
+        "toId": null,
+        "amount": 50,
+        "pieces": [
+          50
+        ]
+      }
+    ],
+    "afterUpgradeStaleDraws": 0,
+    "hiddenFrames": 0
+  },
+  "pixels": {
+    "01-overview": {
+      "hashes": [
+        "b67c96ecd42a714caa87eecc04944dafb1f96a2ff6c4171042b2dc8a4d417cd1",
+        "c96b8951ad3ab50b75b61907a7cc6da82ecc3fbd6013aea3d899d3df0357f83c"
+      ],
+      "changedPixels": 36,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "02-castle": {
+      "hashes": [
+        "54b94a7472820bda6770ae203961b6a6f31aa93c731e2e189490b9fc07a8a7b4",
+        "c9260008ebc852f8997c97752f087fcc9ca07909c290ab00a562e39ab6642587"
+      ],
+      "changedPixels": 404,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "east": {
+      "hashes": [
+        "28c8183303602d0b7c6f1779b0b4facafb83a572950943d750f70862cbbe5ece",
+        "9ad84bb05fd1d0a88ed002952720ff91e68c0a759cece334b371831bde1ef60d"
+      ],
+      "changedPixels": 176,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "west": {
+      "hashes": [
+        "7b95494510bb0c25a4ea5e03b8516bd0528adee5d670dd25fbd5f5e569ca5ee6",
+        "e5d2ac46c85c827f66cff39253a989ecf71cbaf580f0b119e4d7787bc68657bc"
+      ],
+      "changedPixels": 219,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "north": {
+      "hashes": [
+        "88b16d539da618e5cc7aeb666eda64d26e2fcc1f9fb5f41518164f8cb27665d7",
+        "6417f80e7932d5035561121cc2e2c2a90ec3e3fad5f564f543505e769b5b9bc0"
+      ],
+      "changedPixels": 236,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "south": {
+      "hashes": [
+        "aee9947cc770ad865d4b7548e9feab64fae27bbe09363106d8e66adb8cf9a2a8",
+        "b0e1a04e8639013ad1d04f35db1f706fca2ed2a10acfb3a5079be35ec6b2e7e9"
+      ],
+      "changedPixels": 261,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "fountain": {
+      "hashes": [
+        "c660ab6f995edd4a47606ddca8f3ca2607e47687a8a76e61c3caf55c39cbd8ec",
+        "e7f7a4b4d7de09eeb7b0d5ce1d2dd5bd451c15fb870a88ef6ced47054af7a129"
+      ],
+      "changedPixels": 1790,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "03-tokens-on-go": {
+      "hashes": [
+        "bd0ebf07fa1639e55dc3255674bc8163e68e9e272f61adb4deb5171b213ca2bc",
+        "7372f3226b3a5c6ae8cfc64c126766154e8860a9ce8f58294ce4ee5eb9e19099"
+      ],
+      "changedPixels": 219,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "04-floating-islands-waterfalls": {
+      "hashes": [
+        "ae2cebdad01e2bf7f38f1afd9a374d64a90c50ef2854058d093bb3dc79c67c27",
+        "d764566fac6863fd9206d20b7de4ebdd9ebb2172d689cb7f8ee3c1be45ad0225"
+      ],
+      "changedPixels": 161,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "08-late-game": {
+      "hashes": [
+        "775ddcb2e8ea0f93fa938b18002bee2516962c763390e07e89030efbd4ea8b5e",
+        "ce80ac4e0f2cbf3ac327b1dd13a0a978bc70ca19d22f11eb4469ce7d308dbf44"
+      ],
+      "changedPixels": 107,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "05-dice-rolling": {
+      "hashes": [
+        "bf57543d5cdfebd1297179aa71a062040ec4ea760733133bf35473d0c5bccbd2",
+        "a4ce1b3c1c3bcd6e247b3a2d931722af214d70b8efb67bd24cf5ff8e44180cb5"
+      ],
+      "changedPixels": 677,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "06-token-moving": {
+      "hashes": [
+        "99dc20205c16964bf388ca8f7e0017df7ff262705f0525890d6f8b3e0d367b29",
+        "6e91b32d94c3cf1a88dea16e8526091983c150d2033ac629bc54026dd63f4241"
+      ],
+      "changedPixels": 287,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "property-purchase": {
+      "hashes": [
+        "a4250e71a1c6a7ce00c3f597c265ad7a9aaedc4d487a98d7979ca0bc0095fd14",
+        "4131bdef34196a6331c001b2dbc0c3afca4b6fb981e2ee158a471086b9f40044"
+      ],
+      "changedPixels": 346,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "07-property-construction": {
+      "hashes": [
+        "f2248b5397e6369610b5a3bbee1028f849ea019bea0446906578ff0a00b7bf0a",
+        "158a14a91f9245d33bedf32f96b01eab295f3cf06f806b3cfbe8876c8aea7904"
+      ],
+      "changedPixels": 346,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "seraphina": {
+      "hashes": [
+        "10317196325feb73ffeded397b6ca56718af67b84b10985fd4a1cded766e794d",
+        "10317196325feb73ffeded397b6ca56718af67b84b10985fd4a1cded766e794d"
+      ],
+      "changedPixels": 0,
+      "aboveThree": 0,
+      "maxChannelDelta": 0,
+      "largestRegion": 0,
+      "pixels": null
+    },
+    "settled-house": {
+      "hashes": [
+        "39911093bae6056846209b4fcfd1e0113b6006dab5378009912d70be34ade31e",
+        "d6ddf11b6e2944420916fc198fa8404adb787f89f60e4d021ea5c746bc29d9b3"
+      ],
+      "changedPixels": 350,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "09-classic-houses-hotels": {
+      "hashes": [
+        "ed3184906fd2b218ece133afc8683d397f6d94e6407875abefd6ec62f789266f",
+        "4f680ae2a8b3d94edd46ce8bc92539feaac80dbcc505a87c209f7c72a15e2cd5"
+      ],
+      "changedPixels": 359,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "10-sunset-horizon": {
+      "hashes": [
+        "81135a9c73cf84b204b852fee785357d54207158af5e4bf3e7533b379648f0dc",
+        "54ebdbecb36f596a27d3130cd6992f5996dc2da920d009a2d2cc646b0ea98104"
+      ],
+      "changedPixels": 167,
+      "aboveThree": 0,
+      "maxChannelDelta": 1,
+      "largestRegion": 0,
+      "bounds": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "pixels": 1679616
+    },
+    "11-volume-through-cloud-deck": {
+      "hashes": [
+        "422a694e83b7747b90eff346ee31f4065685a114daf466a153f6bb7371e38fcb",
+        "422a694e83b7747b90eff346ee31f4065685a114daf466a153f6bb7371e38fcb"
+      ],
+      "changedPixels": 0,
+      "aboveThree": 0,
+      "maxChannelDelta": 0,
+      "largestRegion": 0,
+      "pixels": null
+    }
+  }
+}
